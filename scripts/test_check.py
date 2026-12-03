@@ -12,7 +12,7 @@ import tempfile
 import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SKILL = os.path.join(ROOT, "skill", "planners-line-test")
+SKILL = os.path.join(ROOT, "skill", "media-line-test")
 
 sys.dont_write_bytecode = True
 spec = importlib.util.spec_from_file_location("check", os.path.join(SKILL, "scripts", "check.py"))

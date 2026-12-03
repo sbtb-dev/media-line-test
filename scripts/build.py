@@ -5,10 +5,10 @@ Run it through scripts/build.sh. Steps, in order:
 1. Check data/mapping.yaml against the source files.
 2. Render the mapping table in mapping/MAPPING.md.
 3. Build prompt/PROMPT.md.
-4. Copy the source files into skill/planners-line-test/ (references/ and data/).
-5. Write skill/planners-line-test/MANIFEST.txt.
-6. Write dist/planners-line-test-<VERSION>-claude-skill.zip
-   and dist/planners-line-test-<VERSION>-chatgpt-plugin.zip.
+4. Copy the source files into skill/media-line-test/ (references/ and data/).
+5. Write skill/media-line-test/MANIFEST.txt.
+6. Write dist/media-line-test-<VERSION>-claude-skill.zip
+   and dist/media-line-test-<VERSION>-chatgpt-plugin.zip.
 7. Run scripts/test_check.py and tests/run_check_tests.py.
 
 Standard library only. No network. Running it twice changes no file.
@@ -23,8 +23,8 @@ import sys
 import zipfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SKILL = os.path.join(ROOT, "skill", "planners-line-test")
-NAME = "planners-line-test"
+SKILL = os.path.join(ROOT, "skill", "media-line-test")
+NAME = "media-line-test"
 
 BEGIN = "<!-- BEGIN GENERATED TABLE -->"
 END = "<!-- END GENERATED TABLE -->"
@@ -40,7 +40,7 @@ PROMPT_SOURCES = [
     "forms/OFFER_FORM.md",
     "forms/PROPOSED_LINE_FORM.md",
 ]
-# Source file -> file in skill/planners-line-test/references/.
+# Source file -> file in skill/media-line-test/references/.
 REFERENCES = [
     ("prompt/INSTRUCTIONS.md", "INSTRUCTIONS.md"),
     ("line-test/RULE.md", "RULE.md"),
@@ -187,7 +187,7 @@ def render_mapping(data):
 def build_prompt(version):
     parts = [
         "<!-- Generated file. Do not edit by hand. -->\n",
-        "# Prompt for the planner's line test, applied to gaming media\n",
+        "# Prompt for the Media Line Test, applied to gaming media\n",
         "\n",
         "Version: %s. Generated file.\n" % version,
         "\n",
@@ -212,19 +212,19 @@ def build_skill(version):
     changed = False
     skill_md = os.path.join(SKILL, "SKILL.md")
     if not os.path.exists(skill_md):
-        raise BuildError("skill/planners-line-test/SKILL.md is missing")
-    text = read("skill/planners-line-test/SKILL.md")
+        raise BuildError("skill/media-line-test/SKILL.md is missing")
+    text = read("skill/media-line-test/SKILL.md")
     new = re.sub(r'^(  version: ")[^"]*(")', lambda m: m.group(1) + version + m.group(2), text, flags=re.M)
     new = re.sub(r'^(  "version": ")[^"]*(")', lambda m: m.group(1) + version + m.group(2), new, flags=re.M)
     new = re.sub(r"^Skill version: .*$", "Skill version: %s." % version, new, flags=re.M)
     if "Skill version: %s." % version not in new or ('version: "%s"' % version) not in new:
         raise BuildError("SKILL.md must have a metadata version line and a 'Skill version:' line")
-    changed |= write("skill/planners-line-test/SKILL.md", new)
+    changed |= write("skill/media-line-test/SKILL.md", new)
     for src, name in REFERENCES:
         body = plain_links(drop_markers(read(src)))
-        changed |= write("skill/planners-line-test/references/" + name,
+        changed |= write("skill/media-line-test/references/" + name,
                          header(src, version, "html") + body)
-    changed |= write("skill/planners-line-test/data/mapping.yaml",
+    changed |= write("skill/media-line-test/data/mapping.yaml",
                      header("data/mapping.yaml", version, "yaml") + read("data/mapping.yaml"))
     return changed
 
@@ -253,7 +253,7 @@ def manifest_text(version, commit=None):
         with open(os.path.join(SKILL, *rel.split("/")), "rb") as handle:
             entries.append((rel, sha256(handle.read())))
     overall = sha256(("\n".join(sorted(h for _, h in entries)) + "\n").encode("ascii"))
-    lines = ["planners-line-test skill manifest", "Version: %s" % version]
+    lines = ["media-line-test skill manifest", "Version: %s" % version]
     if commit:
         lines.append("Source commit: %s" % commit)
     lines += ["", "SHA-256 of each file:"]
@@ -304,12 +304,12 @@ def build_plugin_zip(version):
                    "Does not price, recommend, or rate sellers.")
     base = {"name": NAME, "version": version, "description": description,
             "author": {"name": "SBTB", "url": "https://github.com/sbtb-dev"},
-            "homepage": "https://github.com/sbtb-dev/planners-line-test",
-            "repository": "https://github.com/sbtb-dev/planners-line-test",
+            "homepage": "https://github.com/sbtb-dev/media-line-test",
+            "repository": "https://github.com/sbtb-dev/media-line-test",
             "license": "CC-BY-4.0", "keywords": ["media planning", "advertising"],
             "skills": "./skills/"}
     codex = dict(base, interface={
-        "displayName": "Planner's line test",
+        "displayName": "Media Line Test",
         "shortDescription": "Place an offer sold on a label in a media-plan line.",
         "longDescription": description,
         "developerName": "SBTB",
@@ -353,7 +353,7 @@ def main():
     print("4. copying the source files into the skill folder")
     build_skill(version)
     print("5. writing MANIFEST.txt")
-    write("skill/planners-line-test/MANIFEST.txt", manifest_text(version))
+    write("skill/media-line-test/MANIFEST.txt", manifest_text(version))
     print("6. writing the zip")
     out = build_zip(version)
     build_plugin_zip(version)

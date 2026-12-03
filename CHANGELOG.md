@@ -6,6 +6,15 @@ This repository uses semantic versions.
 - A new mapping row is a patch.
 - Every change gets a version and a stated reason.
 
+## 0.6.1 — 2026-12-03
+
+Reason: the test is no longer meant only for planners. It will be used in media audits. This is a name change only.
+
+- **Name.** "The planner's line test" is now the Media Line Test. The short form "the line test" does not change.
+- **Slug.** `media-line-test` replaces `planners-line-test` in the skill folder, the skill name, the zip names, the manifest, the plugin manifests, and the repository address.
+- **README.** A new title and subtitle. The audience wording no longer names planners as the only reader. The citation example names this version. A line states the former name.
+- **No change** to the rule, the reading notes, the checks, the forms, the mapping results, or any ID. In the rule, only the heading changes.
+
 ## 0.6.0 — 2026-11-23
 
 Reason: a run of 0.5.2 on an Overwolf offer found three gaps, and two weaknesses in the process. Overwolf serves ads in its own overlay, on top of games that other companies run. The glossary defined the host as "the party that runs the venue," so the run took Overwolf as the host of one party's venue, and the count of Fortnite installs by Overwolf looked like a count by "a party that is not the host" (N-5). That defeats the purpose of the rule. The run also placed a brand's challenge by judgment, and it did not say so. The change to the definition of "host" can change results, so this is a minor version. Each change and its reason:

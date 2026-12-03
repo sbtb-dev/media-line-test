@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run skill/planners-line-test/scripts/check.py on every fixture in tests/check_fixtures/.
+"""Run skill/media-line-test/scripts/check.py on every fixture in tests/check_fixtures/.
 
 Pass fixtures must exit 0. Fail fixtures must exit 1 and print the message in their
 field "_expect_error". A fixture can set "version" to "@VERSION". The runner then
@@ -15,7 +15,7 @@ import sys
 import tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CHECK = os.path.join(ROOT, "skill", "planners-line-test", "scripts", "check.py")
+CHECK = os.path.join(ROOT, "skill", "media-line-test", "scripts", "check.py")
 FIXTURES = os.path.join(ROOT, "tests", "check_fixtures")
 
 

@@ -1,16 +1,16 @@
 ---
-name: planners-line-test
+name: media-line-test
 description: Use to place an offer sold on a label such as gaming in a media-plan line, or to test a proposed line. Cites IDs, lists facts to confirm. Does not price, recommend, or rate sellers.
 license: CC-BY-4.0
 metadata:
-  version: "0.6.0"
+  version: "0.6.1"
 ---
 
-# The planner's line test
+# Media Line Test
 
-This skill applies the planner's line test to an offer or to a proposed media line that is sold on a venue label or an audience label, such as "gaming." It places each item in a line, says what to compare it with, and lists what to confirm.
+This skill applies the Media Line Test to an offer or to a proposed media line that is sold on a venue label or an audience label, such as "gaming." It places each item in a line, says what to compare it with, and lists what to confirm.
 
-Skill version: 0.6.0.
+Skill version: 0.6.1.
 
 ## The rules
 
@@ -38,7 +38,7 @@ The check script finds format errors. It does not show that a placement is right
 
 ```json
 {
-  "version": "0.6.0",
+  "version": "0.6.1",
   "input_type": "offer",
   "items": [
     {"item": "Onsite placements on the hub", "format": "retail media",

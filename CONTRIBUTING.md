@@ -28,7 +28,7 @@ Use the issue template "Propose a boundary." See the [register README](register/
 - Do not add prices, recommendations, ratings of sellers, or verdicts on attention.
 - Do not attribute motives to any party. The error the test addresses is in the structure, not in the people.
 - Write short sentences, in active voice, with common words. Aim for about 80% of the way to ASD-STE100.
-- Edit `data/mapping.yaml` for mapping rows. Do not edit the generated table in `mapping/MAPPING.md`, `prompt/PROMPT.md`, or the generated files in `skill/planners-line-test/`. The files `SKILL.md` and `scripts/check.py` in the skill folder are written by hand.
+- Edit `data/mapping.yaml` for mapping rows. Do not edit the generated table in `mapping/MAPPING.md`, `prompt/PROMPT.md`, or the generated files in `skill/media-line-test/`. The files `SKILL.md` and `scripts/check.py` in the skill folder are written by hand.
 - Run `scripts/build.sh`. It checks the data file, builds the generated files, and runs the tests. (`scripts/build-prompt.sh` runs the same build.)
 - Do not edit dated test records, such as the folders under `tests/adversarial/` and `tests/runs/`.
 - Update `VERSION` and `CHANGELOG.md`, with a reason.

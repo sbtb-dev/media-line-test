@@ -1,8 +1,10 @@
-# planners-line-test
+# Media Line Test
 
-**The planner's line test, applied to gaming media.**
+**Which line, and what to compare it with.**
 
-A neutral reference for media planners. It answers one question: can this thing be a line in a media plan, and if so, which one?
+The Media Line Test, applied to gaming media.
+
+A neutral reference for media plans. It answers one question: can this thing be a line in a media plan, and if so, which one?
 
 The test is general. Gaming media is the first thing it is applied to.
 
@@ -22,7 +24,9 @@ This repository, at a tagged version, is the only authoritative text of the line
 
 The license lets anyone change the text if they give credit and say what they changed. This statement covers the text of the rule, the notes, the mapping, and the forms. It makes no claim about any boundary's merit.
 
-To cite: name the version tag and the commit, for example "the planner's line test, applied to gaming media, v0.4.0". The tag names the version. The commit shows the exact text.
+To cite: name the version tag and the commit, for example "the Media Line Test, applied to gaming media, v0.6.1". The tag names the version. The commit shows the exact text.
+
+Formerly the planner's line test. Citations of versions up to 0.6.0 use that name.
 
 To cite an item inside the test, use its ID, such as M-10 for a mapping row or N-9 for a reading note. [The mapping README](mapping/README.md) lists the ID formats.
 
@@ -30,7 +34,7 @@ To cite an item inside the test, use its ID, such as M-10 for a mapping row or N
 
 | Reader | Use |
 |---|---|
-| Planners and line owners | Decide where an item goes and what to compare it with |
+| People who plan or own a line | Decide where an item goes and what to compare it with |
 | Procurement | Know the basis for comparison before comparing prices |
 | Reviewers of gaming commitments | Apply a fixed, published rule |
 | Sellers | Know the bar before they pitch |
@@ -38,7 +42,7 @@ To cite an item inside the test, use its ID, such as M-10 for a mapping row or N
 ## What's here
 
 ```
-planners-line-test/
+media-line-test/
 ├── README.md
 ├── WHY.md
 ├── GLOSSARY.md
@@ -66,7 +70,7 @@ planners-line-test/
 │   ├── INSTRUCTIONS.md
 │   └── PROMPT.md
 ├── skill/
-│   └── planners-line-test/
+│   └── media-line-test/
 │       ├── SKILL.md
 │       ├── MANIFEST.txt
 │       ├── data/
@@ -95,7 +99,7 @@ planners-line-test/
 - [**forms/**](forms/) holds two forms. One is for an offer. One is for a proposed line.
 - [**register/**](register/) lists boundaries that state a route under the test.
 - [**prompt/**](prompt/) holds a paste-ready prompt that applies both forms in any LLM. `PROMPT.md` is built from the source files by [scripts/build.sh](scripts/build.sh). Do not edit it by hand.
-- [**skill/**](skill/planners-line-test/) holds the same test as an Agent Skill. It is generated from the source files by [scripts/build.sh](scripts/build.sh), except `SKILL.md` and `scripts/check.py`, which are written by hand. A zip of it is attached to each GitHub release. Do not edit the generated files by hand.
+- [**skill/**](skill/media-line-test/) holds the same test as an Agent Skill. It is generated from the source files by [scripts/build.sh](scripts/build.sh), except `SKILL.md` and `scripts/check.py`, which are written by hand. A zip of it is attached to each GitHub release. Do not edit the generated files by hand.
 - [**scripts/**](scripts/) holds the build (`build.sh`, `build.py`), the old name of the build (`build-prompt.sh`, which runs the same build), and the tests of the check script (`test_check.py`).
 - [**tests/**](tests/) holds fixtures that check the prompt and the skill. `adversarial/` and `runs/` hold dated records of past runs. Do not edit them.
 - [GLOSSARY.md](GLOSSARY.md) defines the terms. [CONTRIBUTING.md](CONTRIBUTING.md) says how to propose a change. [CHANGELOG.md](CHANGELOG.md) records every change and its reason.
@@ -112,22 +116,22 @@ planners-line-test/
 
 ## Use as a skill
 
-The folder `skill/planners-line-test/` is an [Agent Skill](https://agentskills.io/specification). It holds the rule, the mapping, the forms, a data file, and a short script, `scripts/check.py`. The script checks the format of an answer: that every placement cites an ID that exists, that the version is right, and that the answer has no price. It runs in the host's sandbox. It uses only the Python standard library and makes no network calls. You can read it before you install the skill.
+The folder `skill/media-line-test/` is an [Agent Skill](https://agentskills.io/specification). It holds the rule, the mapping, the forms, a data file, and a short script, `scripts/check.py`. The script checks the format of an answer: that every placement cites an ID that exists, that the version is right, and that the answer has no price. It runs in the host's sandbox. It uses only the Python standard library and makes no network calls. You can read it before you install the skill.
 
 **Claude.ai**
 
-1. Get the zip `planners-line-test-<version>-claude-skill.zip` from the GitHub release. Or run `scripts/build.sh` and take it from `dist/`.
+1. Get the zip `media-line-test-<version>-claude-skill.zip` from the GitHub release. Or run `scripts/build.sh` and take it from `dist/`.
 2. Open Settings > Capabilities. Turn on code execution ("Create and edit files" in newer layouts). Claude.ai needs it for skills.
-3. Open Customize > Skills (claude.ai/customize/skills). Click "+", then "Create skill", then "Upload a skill". Upload the zip. The zip has the folder `planners-line-test/` at its root.
+3. Open Customize > Skills (claude.ai/customize/skills). Click "+", then "Create skill", then "Upload a skill". Upload the zip. The zip has the folder `media-line-test/` at its root.
 4. On a Team or Enterprise plan, an owner must allow skills and code execution first.
 
 **ChatGPT** (and other hosts that load plugins)
 
-Use `planners-line-test-<version>-chatgpt-plugin.zip` from `dist/` or the release. It holds the same skill files under `skills/planners-line-test/`, with a plugin manifest in `.codex-plugin/plugin.json`. Do not upload the Claude.ai zip there. ChatGPT rejects it, because it has no `skills/*/SKILL.md` path.
+Use `media-line-test-<version>-chatgpt-plugin.zip` from `dist/` or the release. It holds the same skill files under `skills/media-line-test/`, with a plugin manifest in `.codex-plugin/plugin.json`. Do not upload the Claude.ai zip there. ChatGPT rejects it, because it has no `skills/*/SKILL.md` path.
 
 **Claude Code**
 
-Copy the folder `skill/planners-line-test/` to `~/.claude/skills/planners-line-test/` for all projects. Or copy it to `.claude/skills/planners-line-test/` inside one project.
+Copy the folder `skill/media-line-test/` to `~/.claude/skills/media-line-test/` for all projects. Or copy it to `.claude/skills/media-line-test/` inside one project.
 
 **Other platforms** that support the Agent Skills standard can load the same folder. Follow that platform's own steps.
 

@@ -4,7 +4,7 @@
 
 ## Checklist
 
-- [ ] I changed source files. I did not edit a generated file: `prompt/PROMPT.md`, the table in `mapping/MAPPING.md`, or the generated files in `skill/planners-line-test/`.
+- [ ] I changed source files. I did not edit a generated file: `prompt/PROMPT.md`, the table in `mapping/MAPPING.md`, or the generated files in `skill/media-line-test/`.
 - [ ] I ran `scripts/build.sh`, and it passed.
 - [ ] Every new mapping row is in `data/mapping.yaml` and has an unused ID. No ID is reused or renumbered.
 - [ ] I updated `VERSION` and `CHANGELOG.md`, with a reason.

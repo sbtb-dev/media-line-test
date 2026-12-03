@@ -1,4 +1,4 @@
-<!-- Generated file. Do not edit by hand. Source: GLOSSARY.md. Version: 0.6.0. -->
+<!-- Generated file. Do not edit by hand. Source: GLOSSARY.md. Version: 0.6.1. -->
 
 # Glossary
 

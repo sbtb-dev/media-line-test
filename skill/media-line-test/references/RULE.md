@@ -1,6 +1,6 @@
-<!-- Generated file. Do not edit by hand. Source: line-test/RULE.md. Version: 0.6.0. -->
+<!-- Generated file. Do not edit by hand. Source: line-test/RULE.md. Version: 0.6.1. -->
 
-# The planner's line test: the rule
+# The Media Line Test: the rule
 
 The test answers one question: can this thing be a line in a media plan, and if so, which one?
 

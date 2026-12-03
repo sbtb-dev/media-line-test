@@ -1,4 +1,4 @@
-# The planner's line test: the rule
+# The Media Line Test: the rule
 
 The test answers one question: can this thing be a line in a media plan, and if so, which one?
 

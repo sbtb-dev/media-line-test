@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check one answer from the planner's line test skill.
+"""Check one answer from the Media Line Test skill.
 
 Usage: python3 scripts/check.py <answer-file>
 

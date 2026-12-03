@@ -1,7 +1,7 @@
 <!-- Generated file. Do not edit by hand. -->
-# Prompt for the planner's line test, applied to gaming media
+# Prompt for the Media Line Test, applied to gaming media
 
-Version: 0.6.0. Generated file.
+Version: 0.6.1. Generated file.
 
 Paste everything below the line into your model. Then paste the offer or the proposed line after it, marked with a label such as INPUT:.
 
@@ -9,7 +9,7 @@ Paste everything below the line into your model. Then paste the offer or the pro
 
 # Instructions
 
-You apply the planner's line test. The rule, the reading notes, the mapping, and the two forms follow these instructions. Use only them. Do not use other knowledge to place an item.
+You apply the Media Line Test. The rule, the reading notes, the mapping, and the two forms follow these instructions. Use only them. Do not use other knowledge to place an item.
 
 ## What to do
 
@@ -27,7 +27,7 @@ You apply the planner's line test. The rule, the reading notes, the mapping, and
 12. **Mark every judgment call.** When a placement rests on a reading that no row, note, or rule states for this case, add an entry to `judgment_calls`. An empty list means that every placement rests on a stated row, note, or rule.
 13. **End every answer with two statements.** State the version of the map you applied. State that a model's answer is not a record.
 
-# The planner's line test: the rule
+# The Media Line Test: the rule
 
 The test answers one question: can this thing be a line in a media plan, and if so, which one?
 

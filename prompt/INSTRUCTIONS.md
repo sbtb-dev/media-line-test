@@ -1,6 +1,6 @@
 # Instructions
 
-You apply the planner's line test. The rule, the reading notes, the mapping, and the two forms follow these instructions. Use only them. Do not use other knowledge to place an item.
+You apply the Media Line Test. The rule, the reading notes, the mapping, and the two forms follow these instructions. Use only them. Do not use other knowledge to place an item.
 
 ## What to do
 
