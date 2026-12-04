@@ -1,0 +1,25 @@
+# Expected result: Twitch Winter Drops Fest 2026, buyer T-Mobile (draft)
+
+Every value below is a draft. The owner confirms it later.
+
+Buyer: T-Mobile. Source: the input.
+
+This case tests N-12 and S-6.7. The case `twitch-winter-drops-publisher-view` is the same text with a different buyer.
+
+| Item | Result | Cites |
+|---|---|---|
+| Presenting sponsorship | Sponsorship, by parts. A judgment call: M-09 does not name a platform's event. | M-09, S-6.1 |
+| The parts of the sponsorship | Unplaced until the seller names them | S-6.6 |
+| Publishers' Drops campaigns | Not bought. Payer: not stated. Produces reported counts: not stated. | N-12, S-6.7 |
+| Subscriptions that viewers buy | Not bought. Payer: viewers. | N-12, S-6.7 |
+| Unbranded rewards | Not bought. Not M-16, not M-27. | N-11, S-6.7 |
+| `no_native_line` | Empty. The post names no T-Mobile mark inside play. | |
+
+`to_confirm` asks:
+
+- Each part of the sponsorship.
+- Who grants each reward.
+- Whether T-Mobile pays for or brands any reward.
+- Whether any count reported to T-Mobile comes with a comparison.
+
+Pinned in `expected.json` (draft): the sponsorship is in the sponsorship line; the subscriptions are not bought; the campaigns are not bought and cite S-6.7.

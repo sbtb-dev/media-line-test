@@ -1,4 +1,4 @@
-<!-- Generated file. Do not edit by hand. Source: line-test/RULE.md. Version: 0.6.1. -->
+<!-- Generated file. Do not edit by hand. Source: line-test/RULE.md. Version: 0.7.0. -->
 
 # The Media Line Test: the rule
 
@@ -36,7 +36,9 @@ The notes do not change the rule. They say how to apply it.
     - A branded reward item granted inside play is a separate thing bought. Place it by M-27, and place the unit that carries it in its own line (S-6.1, SR-payments).
     - A reward that is a code or an entry is a promotion (M-16).
     - If the price is counted on the time or the access that the reward grants, and not on the format's own price basis, apply N-9.
+    - A reward that the buyer does not pay for, grant, or brand is not a thing the buyer buys. List it under S-6.7. It is not a promotion (M-16) and not a brand's presence inside play (M-27).
     - In every case, list under "to confirm" who grants the reward: the host of the game, another host, or the brand.
+12. **More than one payer.** [N-12] A text can describe payments by more than one party. An announcement of an event is an example: a sponsor, the owners of other properties, and the public can each pay for a different part. An answer is written for one buyer. Name the buyer first. Then name the payer of each part. Place only the parts that the buyer pays for (S-6.1). List every other part under "not bought by this buyer" (S-6.7). The same text can give a different answer for a different buyer. That is intended. If the text addresses one brand as "you" and names no other payer, that brand is the buyer.
 
 ## 3. Three checks
 
@@ -113,3 +115,4 @@ Law can stop a route in practice. For example, rules on data about children can 
 4. **Owned surfaces.** [S-6.4] Where the brand builds and runs the surface, no seller exists. The build is production. The media that brings people to the surface goes to that media's own line. For reading note 4, the party that builds and runs the surface takes the seller's place, so it does not decide membership.
 5. **Collaborations with no media buy.** [S-6.5] A collaboration between two owners of entertainment properties, where neither party buys media, is outside the test.
 6. **Commitments before units.** [S-6.6] A commitment of money to a seller before the units are named cannot be placed. It is unplaced until the seller names the units.
+7. **Parts the buyer does not pay for.** [S-6.7] A part that another party pays for, or that no party pays for, is not placed in the buyer's plan. It is not "unplaced." List it as not bought, and name its payer. Such a part can still produce the counts that a seller reports to the buyer. A reward that brings people to the venue is an example. Say so. Those counts are media engagement (C-3.2). The part is placed when the test is applied for its own payer. Money paid to the brand stays outside the test (S-6.2).

@@ -65,10 +65,10 @@ Every mapping row, reading note, check, comparison requirement, scope item, seco
 | Item | ID | Example |
 |---|---|---|
 | Mapping row | M-01, M-02, and so on | M-10 |
-| Reading note | N-1 to N-11 | N-9 |
+| Reading note | N-1 to N-12 | N-9 |
 | Check | C-3.1 to C-3.3 | C-3.1 |
 | Comparison requirement | R-1 to R-4 | R-1 |
-| Scope item | S-6.1 to S-6.6 | S-6.6 |
+| Scope item | S-6.1 to S-6.7 | S-6.6 |
 | Second rule | SR- and a name | SR-targeting |
 | Proposed-line form step | F-1 to F-5 | F-2 |
 

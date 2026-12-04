@@ -2,6 +2,8 @@
 
 Use this form for anyone who describes a line. The line can use an existing label, a new label, or be a seller's proposal.
 
+A proposed line needs no buyer, but apply reading note 12 (N-12) if the text names payments by more than one party.
+
 Work the steps in order. Stop at the first step that gives a result.
 
 | Step | Question |

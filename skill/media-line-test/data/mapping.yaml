@@ -1,4 +1,4 @@
-# Generated file. Do not edit by hand. Source: data/mapping.yaml. Version: 0.6.1.
+# Generated file. Do not edit by hand. Source: data/mapping.yaml. Version: 0.7.0.
 # Source of the mapping table and of all citation IDs.
 # Simple format: top-level keys "rows" and "others"; each list item starts with "  - ";
 # every value is a JSON string or a JSON list. No anchors, no other YAML features.
@@ -263,6 +263,9 @@ others:
   - id: "N-11"
     title: "Rewards"
     status: "active"
+  - id: "N-12"
+    title: "More than one payer"
+    status: "active"
   - id: "C-3.1"
     title: "The exchange check (currency route)"
     status: "active"
@@ -301,6 +304,9 @@ others:
     status: "active"
   - id: "S-6.6"
     title: "Commitments before units"
+    status: "active"
+  - id: "S-6.7"
+    title: "Parts the buyer does not pay for"
     status: "active"
   - id: "F-1"
     title: "Do the units already have a line?"

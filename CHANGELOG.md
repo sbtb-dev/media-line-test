@@ -6,6 +6,49 @@ This repository uses semantic versions.
 - A new mapping row is a patch.
 - Every change gets a version and a stated reason.
 
+## 0.7.0 — 2026-12-04
+
+Reason: a run of 0.6.1 on a Twitch post (Winter Drops Fest 2026, presented by T-Mobile) found three gaps.
+
+1. The text holds payments by three parties: a sponsor, game publishers, and viewers. The forms assume one seller and one buyer. S-6.1 says the test applies to each payment the brand makes, but no step asks which brand, and who pays for each part.
+2. Parts that the buyer does not pay for have no place in the answer. They are not unplaced, because no unit or price basis is missing. The run put them under `outside_the_test` with S-6.1. No rule states that reading.
+3. The skill asks one question only: offer or proposed line. It has no rule for questions about facts, and no record of the answers.
+
+The rule's two sentences do not change. No mapping row changes. No ID is renumbered or reused. A new reading note and a new scope item can change answers, so this is a minor version. Each change and its reason:
+
+**Change A: the buyer and the payers**
+
+- **Glossary.** Two new terms. The buyer is the brand whose plan the answer is written for. An answer has one buyer. The payer is the party that pays for a part. One text can hold parts with different payers. Reason: the forms used "buyer" and "brand" with no definition, and had no word for the other parties that pay.
+- **Reading note 12 (N-12), new.** More than one payer. Name the buyer first, then the payer of each part. Place only the parts that the buyer pays for (S-6.1). List every other part as not bought (S-6.7). The same text can give a different answer for a different buyer. If the text addresses one brand as "you" and names no other payer, that brand is the buyer. Reason: gap 1.
+- **Scope item 7 (S-6.7), new.** Parts the buyer does not pay for. Such a part is not placed in the buyer's plan, and it is not "unplaced." List it as not bought, and name its payer. If it produces counts that a seller reports to the buyer, say so. Those counts are media engagement (C-3.2). The part is placed when the test is applied for its own payer. Reason: gap 2.
+- **S-6.7, last sentence: "Money paid to the brand stays outside the test (S-6.2)."** This sentence was not in the change prompt. A review before the edit found that S-6.7 and S-6.2 both applied to fixture 16, where a publisher pays the brand. The two give different answers. The owner chose to keep S-6.2 first. Fixture 16 does not change. The offer form and `SKILL.md` say the same.
+- **Reading note 11 (N-11).** A new bullet: a reward that the buyer does not pay for, grant, or brand is not a thing the buyer buys. List it under S-6.7. It is not a promotion (M-16) and not a brand's presence inside play (M-27). Reason: the run had no place for rewards that other parties give.
+- **Offer form.** A Buyer line above part 1. A new part 6, "What this buyer does not buy." Parts 1 to 5 keep their numbers. New form rules match N-12 and S-6.7. The filled example has a Buyer line, a question about the buyer under part 4, and part 6 with "None."
+- **Proposed-line form.** A proposed line needs no buyer. If the text names payments by more than one party, apply N-12.
+
+**Change B: the fact round**
+
+- **Instructions 13 to 18, new.** Ask for facts before you place, in one round. Ask only for a fact that a placement depends on and the input does not state. Never ask which line an item goes in, and never offer lines to choose from. The user's answer is a claim. It does not replace the seller's text. If you cannot ask, or the user does not answer, write "not stated" and list the question under "what to confirm." Ask about the buyer only when the text names more than one party that pays, or addresses no party as the buyer. Record every question and answer. Reason: gap 3.
+- **Instruction 13 ("End every answer") is now instruction 19.** `SKILL.md` says so.
+- **`SKILL.md`.** A new workflow step 4 for the buyer (N-12) and the fact round. Steps 4 to 8 are now steps 5 to 9. The answer shows six parts for an offer. The answer format, the field table, the list of check errors, and the version change.
+
+**Change C: answer format and check script**
+
+- **`buyer` and `buyer_source`, new.** Required for an offer. `buyer_source` is `input`, `user`, or `assumed`. If the buyer is assumed or "not stated", `to_confirm` must not be empty.
+- **`not_bought`, new.** Required for an offer. Each entry has `item`, `payer`, `produces_reported_counts`, and `cite`. `cite` must include S-6.7.
+- **`clarifications`, new.** Required for every answer. Each entry has `fact`, `question`, `answer`, and `source`. `fact` is one of ten named facts. `source` is `user`.
+- **Check script.** It checks each of these rules. A `judgment_calls` entry can name an item in `not_bought`. A field whose name starts with `_` is still ignored.
+- **`scripts/compare_case.py`.** It also searches `not_bought`. An expected `line` of `"not_bought"` matches an entry found there.
+
+**Change D: tests**
+
+- **Check fixtures.** Every existing fixture has the new required fields. Each fail fixture still fails for the same reason. One new pass fixture and six new fail fixtures cover the new fields. `scripts/test_check.py` has new tests for each rule.
+- **`overwolf-2026-11/answer_example.json`.** The new fields: buyer "not stated", source `assumed`, an empty `not_bought` and `clarifications`, and a question about the buyer under `to_confirm`. The version is 0.7.0. No placement changes.
+- **New case `twitch-winter-drops-2026-12`,** buyer T-Mobile, with `input.md`, `source.md`, `expected.md`, `expected.json`, and `answer_example.json`. Every expected value is a draft.
+- **New case `twitch-winter-drops-publisher-view`,** a synthetic control: the same text, with a game publisher as the buyer. The pair shows one text with two buyers.
+
+**Existing results that this version can change.** No mapping result changes. An answer from 0.6.x does not pass the check, because of the new required fields. Fixtures 01 to 31 keep their expected results, and each addresses one buyer as "you" or names none. In fixture 16 the publisher pays the brand. That stays outside the test (S-6.2).
+
 ## 0.6.1 — 2026-12-03
 
 Reason: the test is no longer meant only for planners. It will be used in media audits. This is a name change only.

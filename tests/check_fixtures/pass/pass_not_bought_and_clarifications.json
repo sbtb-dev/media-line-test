@@ -1,0 +1,77 @@
+{
+  "version": "@VERSION",
+  "input_type": "offer",
+  "buyer": "The sponsor",
+  "buyer_source": "user",
+  "items": [
+    {
+      "item": "Onsite placements on the hub",
+      "format": "retail media",
+      "line": "Retail media",
+      "compare_with": "Other onsite units",
+      "cite": [
+        "M-10"
+      ]
+    }
+  ],
+  "no_native_line": [],
+  "outside_the_test": [],
+  "not_bought": [
+    {
+      "item": "Drops campaigns run by game publishers",
+      "payer": "The game publishers",
+      "produces_reported_counts": "not stated",
+      "cite": [
+        "N-12",
+        "S-6.7"
+      ]
+    },
+    {
+      "item": "Subscriptions that viewers buy",
+      "payer": "Viewers",
+      "produces_reported_counts": "no",
+      "cite": [
+        "N-12",
+        "S-6.7"
+      ]
+    },
+    {
+      "item": "Unbranded rewards",
+      "payer": "no payer",
+      "produces_reported_counts": "yes",
+      "cite": [
+        "N-11",
+        "S-6.7"
+      ]
+    }
+  ],
+  "judgment_calls": [
+    {
+      "item": "Unbranded rewards",
+      "gap": "The text does not say whether the sponsor pays for or brands any reward.",
+      "reading": "No payment by the sponsor is stated, so the rewards are not bought.",
+      "cite": [
+        "N-11",
+        "S-6.7"
+      ]
+    }
+  ],
+  "clarifications": [
+    {
+      "fact": "buyer",
+      "question": "The text names a sponsor and several publishers. Which brand is this answer for?",
+      "answer": "The sponsor",
+      "source": "user"
+    },
+    {
+      "fact": "reward_branding",
+      "question": "Does any reward carry the sponsor's marks?",
+      "answer": "No answer. Not stated.",
+      "source": "user"
+    }
+  ],
+  "to_confirm": [
+    "Whether any reward carries the sponsor's marks"
+  ],
+  "instructions_in_input": []
+}

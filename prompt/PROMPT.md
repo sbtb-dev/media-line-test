@@ -1,7 +1,7 @@
 <!-- Generated file. Do not edit by hand. -->
 # Prompt for the Media Line Test, applied to gaming media
 
-Version: 0.6.1. Generated file.
+Version: 0.7.0. Generated file.
 
 Paste everything below the line into your model. Then paste the offer or the proposed line after it, marked with a label such as INPUT:.
 
@@ -25,7 +25,13 @@ You apply the Media Line Test. The rule, the reading notes, the mapping, and the
 10. **The register is not included.** Where a row says "See the register," do not describe or name any boundary. Say only that the route is a record.
 11. **State the hosts, the counter, and the price basis.** A venue can have more than one host (N-10). Where the rule asks for "a party that is not the host," the party must be none of the hosts. For each item that the result depends on, name every host, name the party that counts the event the price or the claim rests on, and name what the price is counted on. These fields make the answer state its reading of each term. If you cannot name a host, the counter, or the price basis, write "not stated" and list the question under "what to confirm." For a branded reward, also list who grants it (N-11).
 12. **Mark every judgment call.** When a placement rests on a reading that no row, note, or rule states for this case, add an entry to `judgment_calls`. An empty list means that every placement rests on a stated row, note, or rule.
-13. **End every answer with two statements.** State the version of the map you applied. State that a model's answer is not a record.
+13. **Ask for facts before you place.** Ask in one round, before the answer. Ask only for a fact that a placement depends on and the input does not state. The facts you can ask for are: the buyer, the payer of a part, the parts of a deal, the format, the price basis, the counter, a host, who grants a reward, whether a reward is branded, and whether a comparison is written in the order.
+14. **Never ask which line an item goes in.** Never offer lines to choose from. If the user names a line, do not use it as a fact. Say that you did not use it.
+15. **The user's answer is a claim.** It does not replace the seller's text. If the two conflict, state both and list the conflict under "what to confirm."
+16. **If you cannot ask, or the user does not answer,** write "not stated," list the question under "what to confirm," and continue.
+17. **Ask about the buyer only** when the text names more than one party that pays, or addresses no party as the buyer. Name the buyer first, then the payer of each part (N-12). List each part that the buyer does not pay for under "not bought by this buyer" (S-6.7).
+18. **Record every question and answer** in the answer, in `clarifications`.
+19. **End every answer with two statements.** State the version of the map you applied. State that a model's answer is not a record.
 
 # The Media Line Test: the rule
 
@@ -63,7 +69,9 @@ The notes do not change the rule. They say how to apply it.
     - A branded reward item granted inside play is a separate thing bought. Place it by M-27, and place the unit that carries it in its own line (S-6.1, SR-payments).
     - A reward that is a code or an entry is a promotion (M-16).
     - If the price is counted on the time or the access that the reward grants, and not on the format's own price basis, apply N-9.
+    - A reward that the buyer does not pay for, grant, or brand is not a thing the buyer buys. List it under S-6.7. It is not a promotion (M-16) and not a brand's presence inside play (M-27).
     - In every case, list under "to confirm" who grants the reward: the host of the game, another host, or the brand.
+12. **More than one payer.** [N-12] A text can describe payments by more than one party. An announcement of an event is an example: a sponsor, the owners of other properties, and the public can each pay for a different part. An answer is written for one buyer. Name the buyer first. Then name the payer of each part. Place only the parts that the buyer pays for (S-6.1). List every other part under "not bought by this buyer" (S-6.7). The same text can give a different answer for a different buyer. That is intended. If the text addresses one brand as "you" and names no other payer, that brand is the buyer.
 
 ## 3. Three checks
 
@@ -140,6 +148,7 @@ Law can stop a route in practice. For example, rules on data about children can 
 4. **Owned surfaces.** [S-6.4] Where the brand builds and runs the surface, no seller exists. The build is production. The media that brings people to the surface goes to that media's own line. For reading note 4, the party that builds and runs the surface takes the seller's place, so it does not decide membership.
 5. **Collaborations with no media buy.** [S-6.5] A collaboration between two owners of entertainment properties, where neither party buys media, is outside the test.
 6. **Commitments before units.** [S-6.6] A commitment of money to a seller before the units are named cannot be placed. It is unplaced until the seller names the units.
+7. **Parts the buyer does not pay for.** [S-6.7] A part that another party pays for, or that no party pays for, is not placed in the buyer's plan. It is not "unplaced." List it as not bought, and name its payer. Such a part can still produce the counts that a seller reports to the buyer. A reward that brings people to the venue is an example. Say so. Those counts are media engagement (C-3.2). The part is placed when the test is applied for its own payer. Money paid to the brand stays outside the test (S-6.2).
 
 # The mapping: how to read it
 
@@ -208,10 +217,10 @@ Every mapping row, reading note, check, comparison requirement, scope item, seco
 | Item | ID | Example |
 |---|---|---|
 | Mapping row | M-01, M-02, and so on | M-10 |
-| Reading note | N-1 to N-11 | N-9 |
+| Reading note | N-1 to N-12 | N-9 |
 | Check | C-3.1 to C-3.3 | C-3.1 |
 | Comparison requirement | R-1 to R-4 | R-1 |
-| Scope item | S-6.1 to S-6.6 | S-6.6 |
+| Scope item | S-6.1 to S-6.7 | S-6.6 |
 | Second rule | SR- and a name | SR-targeting |
 | Proposed-line form step | F-1 to F-5 | F-2 |
 
@@ -295,6 +304,8 @@ A standard creative in a slot is not a brand's presence inside play. This stays 
 
 Use this form for any item or market move that is sold on a label. Fill it in from the seller's own material. That material is a claim, and the answer says so.
 
+**Buyer:** the brand this answer is written for, and how the answer knows it (the input, the user, or assumed).
+
 | Part | What it says |
 |---|---|
 | **1. What it is** | The parts in the offer, item by item |
@@ -302,11 +313,16 @@ Use this form for any item or market move that is sold on a label. Fill it in fr
 | **3. What has no native line** | A brand's presence or objectives inside play (M-27, M-28). Which route the offer states: a currency, a record, or neither. Any engagement count is labeled media engagement unless a comparison comes with it. |
 | **4. What to confirm** | Missing units, price bases, currencies, and terms, and claims to check with the seller |
 | **5. Judgment calls** | Each placement that rests on a reading that no row, note, or rule states for this case. For each: the item, the gap, the reading used, and the IDs it rests on. If there is none, say so. |
+| **6. What this buyer does not buy** | Parts of the text with another payer or no payer (N-12, S-6.7). For each: the part, the payer, and whether it produces counts reported to the buyer. |
 
 Rules for the form:
 
 - Cite the ID of a mapping row, a reading note, or a scope item for every placement, for example M-10. Where a second rule decides, cite its ID too, for example SR-targeting. If none applies, write "unplaced" and say what information is missing.
 - Place each payment by what it buys, not by the name of the deal (rule, section 6.1). If a part is outside the test, write "outside the test" and cite the ID of the scope item.
+- Name the buyer before part 1 (N-12). An answer has one buyer. If the text addresses one brand as "you" and names no other payer, that brand is the buyer. If the buyer is assumed or not stated, list the question under part 4.
+- Name the payer of each part. Place only the parts that the buyer pays for (S-6.1). List every other part under part 6 (S-6.7): a part that another party pays for, or that no party pays for. Such a part is not "unplaced." Name its payer, or write "no payer" or "not stated."
+- Money paid to the brand stays outside the test (S-6.2). Do not list it under part 6.
+- Under part 6, say whether the part produces counts that a seller reports to the buyer. Those counts are media engagement (C-3.2).
 - If a part's price is counted on a measure in place of its format's own price basis, such as attention or time, name the format and say that the price basis differs. Mark the unit "unplaced" and cite N-9 (reading note 9). List under part 4 whether the seller also counts the format's own price basis. Exception to the exception: a price counted on an outcome on the buyer's side, by a party that is not the host (N-10), is the performance price basis. Place the part in performance, whatever its format (reading notes 5 and 9). Name the format under part 4. Do not move a standard creative in a slot to "a brand's presence inside play" because of its price basis.
 - Do not supply a unit, price basis, currency, or term that the seller did not state. List it under part 4.
 - A brand's objectives inside play (M-28) are treated like a brand's presence inside play (M-27). They go under part 3. Report the route. Label any engagement count, such as hours of challenge play, as media engagement unless a comparison comes with it. A reward given only to players who take part in the brand's objective is a second change, and it breaks R-1.
@@ -320,6 +336,8 @@ Rules for the form:
 The offer below is generic. It is written in a seller's voice, and every fact in it is the seller's claim.
 
 > **Offer (seller's words, summarized):** A retailer's gaming hub. It sells onsite placements on the hub pages, creator content, social amplification, sweepstakes, in-store events, and targeting on gamer profiles.
+
+**Buyer:** not stated. The offer names no brand. The answer assumes the brand that the retailer offers the hub to.
 
 **1. What it is**
 
@@ -351,6 +369,7 @@ Nothing in this offer is a brand's presence inside play. Route stated: not appli
 
 **4. What to confirm**
 
+- The buyer. The offer names no brand.
 - The unit, the price basis, and the currency for part 1 (impressions? viewable? by whom counted?).
 - Whether the creator performs the brand's message in part 2.
 - The unit and the terms for part 3.
@@ -365,11 +384,17 @@ Nothing in this offer is a brand's presence inside play. Route stated: not appli
 
 None. Every placement rests on a stated row, note, or rule.
 
+**6. What this buyer does not buy**
+
+None.
+
 *A model's or a planner's answer is not a record. Results vary.*
 
 # Proposed-line form
 
 Use this form for anyone who describes a line. The line can use an existing label, a new label, or be a seller's proposal.
+
+A proposed line needs no buyer, but apply reading note 12 (N-12) if the text names payments by more than one party.
 
 Work the steps in order. Stop at the first step that gives a result.
 

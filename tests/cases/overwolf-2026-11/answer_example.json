@@ -1,6 +1,8 @@
 {
-  "version": "0.6.1",
+  "version": "0.7.0",
   "input_type": "offer",
+  "buyer": "not stated",
+  "buyer_source": "assumed",
   "items": [
     {
       "item": "Standard display in Overwolf's overlay and companion apps (standard display)",
@@ -148,6 +150,7 @@
     }
   ],
   "outside_the_test": [],
+  "not_bought": [],
   "judgment_calls": [
     {
       "item": "Rewarded video with in-game rewards for achievements",
@@ -177,7 +180,9 @@
       ]
     }
   ],
+  "clarifications": [],
   "to_confirm": [
+    "Which brand this answer is written for. The offer names none (N-12).",
     "Who counts impressions, views, and installs in each case. The seller names no measurement partner.",
     "The price basis of every product. The offer names none.",
     "The creative format of moment-triggered messages.",

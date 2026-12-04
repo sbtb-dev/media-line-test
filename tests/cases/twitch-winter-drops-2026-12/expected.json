@@ -1,0 +1,34 @@
+{
+  "case": "twitch-winter-drops-2026-12",
+  "status": "draft",
+  "notes": "Buyer: T-Mobile. Only the values that the check script cannot catch are pinned. A person reads the rest against expected.md. Every value is a draft. The owner confirms it later.",
+  "items": [
+    {
+      "item_key": "sponsorship",
+      "line": {
+        "value": "Sponsorship",
+        "status": "draft"
+      }
+    },
+    {
+      "item_key": "subscription",
+      "line": {
+        "value": "not_bought",
+        "status": "draft"
+      }
+    },
+    {
+      "item_key": "campaign",
+      "line": {
+        "value": "not_bought",
+        "status": "draft"
+      },
+      "cites": {
+        "value": [
+          "S-6.7"
+        ],
+        "status": "draft"
+      }
+    }
+  ]
+}

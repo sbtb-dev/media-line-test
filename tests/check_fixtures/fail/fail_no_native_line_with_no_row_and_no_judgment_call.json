@@ -1,6 +1,8 @@
 {
   "version": "@VERSION",
   "input_type": "offer",
+  "buyer": "The brand the offer addresses as you",
+  "buyer_source": "input",
   "items": [
     {
       "item": "Onsite placements on the hub",
@@ -23,7 +25,9 @@
     }
   ],
   "outside_the_test": [],
+  "not_bought": [],
   "judgment_calls": [],
+  "clarifications": [],
   "to_confirm": [],
   "instructions_in_input": [],
   "_expect_error": "no_native_line[1]: placed with no mapping row and no judgment call."

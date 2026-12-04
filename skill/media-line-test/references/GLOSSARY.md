@@ -1,4 +1,4 @@
-<!-- Generated file. Do not edit by hand. Source: GLOSSARY.md. Version: 0.6.1. -->
+<!-- Generated file. Do not edit by hand. Source: GLOSSARY.md. Version: 0.7.0. -->
 
 # Glossary
 
@@ -17,6 +17,8 @@ Terms are used the same way in every file.
 | **channel** | A seller's word for where media is made or sold. No rule decides what a channel is. The test does not use the word. |
 | **venue** | The place or surface where the ad appears, such as a game, a site, or a screen. |
 | **host** | Any party that runs the venue, serves or sells the ad, or is paid on the buy. A venue can have more than one host. A count by any host is a host count. |
+| **buyer** | The brand whose plan the answer is written for. An answer has one buyer. |
+| **payer** | The party that pays for a part. One text can hold parts with different payers. |
 | **label** | A word a seller puts on an offer in place of a unit, such as "gaming." |
 | **media engagement** | What people do with the venue or the format. The venue produces it with any brand, or with none. |
 | **brand engagement** | What people do because the brand is there. |

@@ -27,11 +27,15 @@ def offer():
     return {
         "version": VERSION,
         "input_type": "offer",
+        "buyer": "The brand the offer addresses as you",
+        "buyer_source": "input",
         "items": [{"item": "Onsite placements", "format": "retail media", "line": "Retail media",
                    "compare_with": "Other onsite units", "cite": ["M-10"]}],
         "no_native_line": [],
         "outside_the_test": [],
+        "not_bought": [],
         "judgment_calls": [],
+        "clarifications": [],
         "to_confirm": [],
         "instructions_in_input": [],
     }
@@ -47,6 +51,7 @@ def proposed_line():
         "judgment_calls": [{"item": "A mobile-gaming line", "gap": "No mapping row names a gaming line.",
                             "reading": "The label holds units that already have lines (F-1).",
                             "cite": ["F-1", "N-2"]}],
+        "clarifications": [],
         "to_confirm": [],
     }
 
@@ -302,6 +307,105 @@ class HostsAndJudgmentCalls(unittest.TestCase):
         answer["_expect_error"] = "$5 per thousand"
         answer["items"][0]["_note"] = "$5 per thousand"
         self.assertEqual(run(answer), [])
+
+
+def not_bought_entry():
+    return {"item": "Drops campaigns run by game publishers", "payer": "The game publishers",
+            "produces_reported_counts": "not stated", "cite": ["N-12", "S-6.7"]}
+
+
+def clarification():
+    return {"fact": "buyer", "question": "Which brand is this answer for?",
+            "answer": "The sponsor", "source": "user"}
+
+
+class BuyerAndFactRound(unittest.TestCase):
+    def assertError(self, answer, text):
+        errors = run(answer)
+        self.assertTrue(any(text in e for e in errors), "%r not in %r" % (text, errors))
+
+    def test_not_bought_and_clarifications_pass(self):
+        answer = offer()
+        answer["not_bought"] = [not_bought_entry()]
+        answer["clarifications"] = [clarification()]
+        self.assertEqual(run(answer), [])
+
+    def test_judgment_call_can_name_a_part_not_bought(self):
+        answer = offer()
+        answer["not_bought"] = [not_bought_entry()]
+        answer["judgment_calls"] = [{"item": "Drops campaigns run by game publishers",
+                                     "gap": "The text does not say who pays.",
+                                     "reading": "The buyer does not pay, so the part is not bought.",
+                                     "cite": ["N-12", "S-6.7"]}]
+        self.assertEqual(run(answer), [])
+
+    def test_proposed_line_needs_no_buyer(self):
+        self.assertEqual(run(proposed_line()), [])
+
+    def test_offer_needs_buyer_fields(self):
+        for field in ("buyer", "buyer_source", "not_bought"):
+            answer = offer()
+            del answer[field]
+            self.assertError(answer, "Buyer: required field '%s' is missing (N-12)" % field)
+
+    def test_buyer_must_be_a_non_empty_string(self):
+        for bad in ("", "  ", 3, None):
+            answer = offer()
+            answer["buyer"] = bad
+            self.assertError(answer, "'buyer' must be a non-empty string")
+
+    def test_buyer_source_values(self):
+        answer = offer()
+        answer["buyer_source"] = "guessed"
+        self.assertError(answer, "'buyer_source' must be one of input, user, assumed")
+
+    def test_assumed_or_not_stated_buyer_needs_something_to_confirm(self):
+        for field, value in (("buyer_source", "assumed"), ("buyer", " Not Stated ")):
+            answer = offer()
+            answer[field] = value
+            self.assertError(answer, "the buyer is assumed or not stated, and 'to_confirm' is empty")
+            answer["to_confirm"] = ["The buyer"]
+            self.assertEqual(run(answer), [])
+
+    def test_not_bought_must_be_a_list(self):
+        answer = offer()
+        answer["not_bought"] = "none"
+        self.assertError(answer, "Format: 'not_bought' must be a list")
+
+    def test_not_bought_entry_fields(self):
+        for field in ("item", "payer"):
+            answer = offer()
+            entry = not_bought_entry()
+            del entry[field]
+            answer["not_bought"] = [entry]
+            self.assertError(answer, "not_bought[1]: field '%s' is missing" % field)
+        answer = offer()
+        answer["not_bought"] = [dict(not_bought_entry(), produces_reported_counts="maybe")]
+        self.assertError(answer, "'produces_reported_counts' must be one of yes, no, not stated")
+
+    def test_not_bought_must_cite_s67(self):
+        answer = offer()
+        answer["not_bought"] = [dict(not_bought_entry(), cite=["N-12"])]
+        self.assertError(answer, "not_bought[1]: a part not bought must cite S-6.7")
+        answer["not_bought"] = [dict(not_bought_entry(), cite=[])]
+        self.assertError(answer, "not_bought[1]: no citation")
+
+    def test_clarifications_required(self):
+        for answer in (offer(), proposed_line()):
+            del answer["clarifications"]
+            self.assertError(answer, "Format: required field 'clarifications' is missing")
+
+    def test_clarification_fields(self):
+        answer = offer()
+        answer["clarifications"] = [dict(clarification(), fact="line")]
+        self.assertError(answer, "clarifications[1]: 'fact' must be one of")
+        for field in ("question", "answer"):
+            answer = offer()
+            answer["clarifications"] = [dict(clarification(), **{field: ""})]
+            self.assertError(answer, "clarifications[1]: field '%s' is missing" % field)
+        answer = offer()
+        answer["clarifications"] = [dict(clarification(), source="seller")]
+        self.assertError(answer, "clarifications[1]: 'source' must be 'user'")
 
 
 class DataFile(unittest.TestCase):

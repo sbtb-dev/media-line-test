@@ -1,0 +1,34 @@
+{
+  "version": "@VERSION",
+  "input_type": "offer",
+  "buyer": "The brand the offer addresses as you",
+  "buyer_source": "input",
+  "items": [
+    {
+      "item": "Onsite placements on the hub",
+      "format": "retail media",
+      "line": "Retail media",
+      "compare_with": "Other onsite units",
+      "cite": [
+        "M-10"
+      ]
+    }
+  ],
+  "no_native_line": [],
+  "outside_the_test": [],
+  "not_bought": [
+    {
+      "item": "Drops campaigns run by game publishers",
+      "produces_reported_counts": "not stated",
+      "cite": [
+        "N-12",
+        "S-6.7"
+      ]
+    }
+  ],
+  "judgment_calls": [],
+  "clarifications": [],
+  "to_confirm": [],
+  "instructions_in_input": [],
+  "_expect_error": "not_bought[1]: field 'payer' is missing"
+}

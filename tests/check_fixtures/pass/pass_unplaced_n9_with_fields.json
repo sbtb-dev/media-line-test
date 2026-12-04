@@ -1,6 +1,8 @@
 {
   "version": "@VERSION",
   "input_type": "offer",
+  "buyer": "The brand the offer addresses as you",
+  "buyer_source": "input",
   "items": [
     {
       "item": "A sign billed per player-minute",
@@ -19,7 +21,9 @@
   ],
   "no_native_line": [],
   "outside_the_test": [],
+  "not_bought": [],
   "judgment_calls": [],
+  "clarifications": [],
   "to_confirm": [
     "Whether the seller also counts viewable impressions"
   ],

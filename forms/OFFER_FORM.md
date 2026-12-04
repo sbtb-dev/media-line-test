@@ -2,6 +2,8 @@
 
 Use this form for any item or market move that is sold on a label. Fill it in from the seller's own material. That material is a claim, and the answer says so.
 
+**Buyer:** the brand this answer is written for, and how the answer knows it (the input, the user, or assumed).
+
 | Part | What it says |
 |---|---|
 | **1. What it is** | The parts in the offer, item by item |
@@ -9,11 +11,16 @@ Use this form for any item or market move that is sold on a label. Fill it in fr
 | **3. What has no native line** | A brand's presence or objectives inside play (M-27, M-28). Which route the offer states: a currency, a record, or neither. Any engagement count is labeled media engagement unless a comparison comes with it. |
 | **4. What to confirm** | Missing units, price bases, currencies, and terms, and claims to check with the seller |
 | **5. Judgment calls** | Each placement that rests on a reading that no row, note, or rule states for this case. For each: the item, the gap, the reading used, and the IDs it rests on. If there is none, say so. |
+| **6. What this buyer does not buy** | Parts of the text with another payer or no payer (N-12, S-6.7). For each: the part, the payer, and whether it produces counts reported to the buyer. |
 
 Rules for the form:
 
 - Cite the ID of a mapping row, a reading note, or a scope item for every placement, for example M-10. Where a second rule decides, cite its ID too, for example SR-targeting. If none applies, write "unplaced" and say what information is missing.
 - Place each payment by what it buys, not by the name of the deal (rule, section 6.1). If a part is outside the test, write "outside the test" and cite the ID of the scope item.
+- Name the buyer before part 1 (N-12). An answer has one buyer. If the text addresses one brand as "you" and names no other payer, that brand is the buyer. If the buyer is assumed or not stated, list the question under part 4.
+- Name the payer of each part. Place only the parts that the buyer pays for (S-6.1). List every other part under part 6 (S-6.7): a part that another party pays for, or that no party pays for. Such a part is not "unplaced." Name its payer, or write "no payer" or "not stated."
+- Money paid to the brand stays outside the test (S-6.2). Do not list it under part 6.
+- Under part 6, say whether the part produces counts that a seller reports to the buyer. Those counts are media engagement (C-3.2).
 - If a part's price is counted on a measure in place of its format's own price basis, such as attention or time, name the format and say that the price basis differs. Mark the unit "unplaced" and cite N-9 (reading note 9). List under part 4 whether the seller also counts the format's own price basis. Exception to the exception: a price counted on an outcome on the buyer's side, by a party that is not the host (N-10), is the performance price basis. Place the part in performance, whatever its format (reading notes 5 and 9). Name the format under part 4. Do not move a standard creative in a slot to "a brand's presence inside play" because of its price basis.
 - Do not supply a unit, price basis, currency, or term that the seller did not state. List it under part 4.
 - A brand's objectives inside play (M-28) are treated like a brand's presence inside play (M-27). They go under part 3. Report the route. Label any engagement count, such as hours of challenge play, as media engagement unless a comparison comes with it. A reward given only to players who take part in the brand's objective is a second change, and it breaks R-1.
@@ -27,6 +34,8 @@ Rules for the form:
 The offer below is generic. It is written in a seller's voice, and every fact in it is the seller's claim.
 
 > **Offer (seller's words, summarized):** A retailer's gaming hub. It sells onsite placements on the hub pages, creator content, social amplification, sweepstakes, in-store events, and targeting on gamer profiles.
+
+**Buyer:** not stated. The offer names no brand. The answer assumes the brand that the retailer offers the hub to.
 
 **1. What it is**
 
@@ -58,6 +67,7 @@ Nothing in this offer is a brand's presence inside play. Route stated: not appli
 
 **4. What to confirm**
 
+- The buyer. The offer names no brand.
 - The unit, the price basis, and the currency for part 1 (impressions? viewable? by whom counted?).
 - Whether the creator performs the brand's message in part 2.
 - The unit and the terms for part 3.
@@ -71,5 +81,9 @@ Nothing in this offer is a brand's presence inside play. Route stated: not appli
 **5. Judgment calls**
 
 None. Every placement rests on a stated row, note, or rule.
+
+**6. What this buyer does not buy**
+
+None.
 
 *A model's or a planner's answer is not a record. Results vary.*

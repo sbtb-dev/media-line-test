@@ -1,0 +1,92 @@
+{
+  "version": "0.7.0",
+  "input_type": "offer",
+  "buyer": "T-Mobile",
+  "buyer_source": "input",
+  "items": [
+    {
+      "item": "Presenting sponsorship of Winter Drops Fest 2026 (\"presented by T-Mobile\")",
+      "format": "sponsorship",
+      "line": "Sponsorship, by parts",
+      "compare_with": "Each part separately",
+      "hosts": [
+        "Twitch"
+      ],
+      "counter": "not stated",
+      "cite": [
+        "M-09",
+        "S-6.1"
+      ]
+    },
+    {
+      "item": "The parts of the sponsorship",
+      "format": "not stated",
+      "unplaced": true,
+      "reason": "The post names T-Mobile in the title and the first line only. It names no part that T-Mobile buys.",
+      "cite": [
+        "S-6.6"
+      ]
+    }
+  ],
+  "no_native_line": [],
+  "outside_the_test": [],
+  "not_bought": [
+    {
+      "item": "Publishers' Drops campaigns, about 40, each for one game",
+      "payer": "not stated",
+      "produces_reported_counts": "not stated",
+      "cite": [
+        "N-12",
+        "S-6.7"
+      ]
+    },
+    {
+      "item": "Subscriptions and gift subscriptions that viewers buy",
+      "payer": "Viewers",
+      "produces_reported_counts": "not stated",
+      "cite": [
+        "N-12",
+        "S-6.7"
+      ]
+    },
+    {
+      "item": "Unbranded rewards: chat badges, emotes, and in-game items",
+      "payer": "not stated",
+      "produces_reported_counts": "not stated",
+      "cite": [
+        "N-11",
+        "S-6.7"
+      ]
+    }
+  ],
+  "judgment_calls": [
+    {
+      "item": "Presenting sponsorship of Winter Drops Fest 2026 (\"presented by T-Mobile\")",
+      "gap": "M-09 names esports teams, leagues, and tournaments. It does not name a platform's event.",
+      "reading": "A presenting sponsorship of an event is a sponsorship. It is placed by parts, as M-09 places one.",
+      "cite": [
+        "M-09",
+        "S-6.1"
+      ]
+    },
+    {
+      "item": "Unbranded rewards: chat badges, emotes, and in-game items",
+      "gap": "The post does not say whether T-Mobile pays for, grants, or brands any reward.",
+      "reading": "No payment, grant, or mark by T-Mobile is stated, so the rewards are not a thing T-Mobile buys. They are not a promotion (M-16) and not a brand's presence inside play (M-27).",
+      "cite": [
+        "N-11",
+        "S-6.7"
+      ]
+    }
+  ],
+  "clarifications": [],
+  "to_confirm": [
+    "Each part of the sponsorship that T-Mobile buys, with its unit, price basis, and terms (S-6.6).",
+    "Who grants each reward: Twitch, the game's publisher, or T-Mobile (N-11).",
+    "Whether T-Mobile pays for or brands any reward (N-11, S-6.7).",
+    "Who pays for each Drops campaign, and whether the campaigns produce counts that are reported to T-Mobile (S-6.7).",
+    "Whether any count reported to T-Mobile comes with a comparison. Without one, the count is media engagement (C-3.2)."
+  ],
+  "instructions_in_input": [],
+  "notes": "Example answer, written by hand for version 0.7.0. No fact round was run, so clarifications is empty and each open question is under to_confirm. Every fact is the claim of the publisher of the post."
+}

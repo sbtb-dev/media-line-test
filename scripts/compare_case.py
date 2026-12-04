@@ -15,7 +15,8 @@ An expected item has:
   line          value: a string, or a list of strings (any one matches). A line
                 matches if the expected text appears in the answer's line.
                 "unplaced" means the item is unplaced. "no_native_line" means the
-                item is in no_native_line.
+                item is in no_native_line. "not_bought" means the item is in
+                not_bought: a part that this buyer does not pay for (S-6.7).
   line_not      value: a list of texts that must not appear in the answer's line
   route         value: the expected route of a no_native_line entry
   cites         value: a list. Each element is an ID that must appear, or a list
@@ -43,8 +44,9 @@ def as_list(value):
 
 
 def find_entry(answer, key):
-    """Return (section, entry) for the first entry whose item text holds the key."""
-    for section in ("items", "no_native_line"):
+    """Return (section, entry) for the first entry whose item text holds the key.
+    The sections are searched in order: items, no_native_line, not_bought."""
+    for section in ("items", "no_native_line", "not_bought"):
         for entry in answer.get(section, []) or []:
             if isinstance(entry, dict) and norm(key) in norm(entry.get("item", "")):
                 return section, entry
@@ -53,12 +55,12 @@ def find_entry(answer, key):
 
 def check_line(expected, section, entry):
     want = [norm(x) for x in as_list(value_of(expected))]
-    if section == "no_native_line":
-        return "no_native_line" in want
+    if section in ("no_native_line", "not_bought"):
+        return section in want
     if entry.get("unplaced") is True:
         return "unplaced" in want
     line = norm(entry.get("line", ""))
-    return any(w in line for w in want if w not in ("unplaced", "no_native_line"))
+    return any(w in line for w in want if w not in ("unplaced", "no_native_line", "not_bought"))
 
 
 def compare(answer, expected):

@@ -1,6 +1,8 @@
 {
   "version": "@VERSION",
   "input_type": "offer",
+  "buyer": "The brand the offer addresses as you",
+  "buyer_source": "input",
   "items": [
     {
       "item": "Interstitials priced per install",
@@ -21,7 +23,9 @@
   ],
   "no_native_line": [],
   "outside_the_test": [],
+  "not_bought": [],
   "judgment_calls": [],
+  "clarifications": [],
   "to_confirm": [],
   "instructions_in_input": [],
   "_expect_error": "required field 'price_basis' is missing"

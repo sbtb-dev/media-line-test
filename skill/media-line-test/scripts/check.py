@@ -29,6 +29,12 @@ HOST_CITES = {"N-3", "N-5", "N-9", "N-10", "C-3.1", "M-18"}
 PRICE_BASIS_CITES = {"N-9", "SR-price-basis"}
 NOT_STATED = "not stated"
 
+# The buyer, the parts it does not buy, and the fact round (N-12, S-6.7).
+BUYER_SOURCES = ("input", "user", "assumed")
+REPORTED_COUNTS = ("yes", "no", "not stated")
+FACTS = ("buyer", "payer", "parts", "format", "price_basis", "counter", "host",
+         "reward_grantor", "reward_branding", "comparison")
+
 
 def norm(text):
     """Names are compared exactly, after trimming spaces and ignoring case."""
@@ -163,7 +169,8 @@ def check_answer(answer, data, version):
         return ["Format: the answer must be a JSON object"]
 
     # Format and version
-    for field in ("version", "input_type", "items", "to_confirm", "judgment_calls"):
+    for field in ("version", "input_type", "items", "to_confirm", "judgment_calls",
+                  "clarifications"):
         if field not in answer:
             err("Format: required field '%s' is missing" % field)
     if "version" in answer and answer["version"] != version:
@@ -171,6 +178,43 @@ def check_answer(answer, data, version):
     input_type = answer.get("input_type")
     if "input_type" in answer and input_type not in INPUT_TYPES:
         err("Input type: %r is not 'offer' or 'proposed_line'" % (input_type,))
+
+    # The buyer and the parts it does not buy (N-12, S-6.7). Required for an offer.
+    to_confirm = answer.get("to_confirm")
+    has_to_confirm = isinstance(to_confirm, list) and bool(to_confirm)
+    if input_type == "offer":
+        for field in ("buyer", "buyer_source", "not_bought"):
+            if field not in answer:
+                err("Buyer: required field '%s' is missing (N-12)" % field)
+    buyer = answer.get("buyer")
+    if "buyer" in answer and (not isinstance(buyer, str) or not buyer.strip()):
+        err("Buyer: 'buyer' must be a non-empty string, or \"not stated\"")
+    source = answer.get("buyer_source")
+    if "buyer_source" in answer and source not in BUYER_SOURCES:
+        err("Buyer: 'buyer_source' must be one of %s" % ", ".join(BUYER_SOURCES))
+    if (source == "assumed" or (isinstance(buyer, str) and norm(buyer) == NOT_STATED)) \
+            and not has_to_confirm:
+        err("Buyer: the buyer is assumed or not stated, and 'to_confirm' is empty (N-12)")
+    not_bought = answer.get("not_bought", [])
+    if not isinstance(not_bought, list):
+        err("Format: 'not_bought' must be a list")
+        not_bought = []
+    for index, entry in enumerate(not_bought, 1):
+        where = "not_bought[%d]" % index
+        if not isinstance(entry, dict):
+            err("%s: must be an object with 'item', 'payer', "
+                "'produces_reported_counts', and 'cite'" % where)
+            continue
+        for field in ("item", "payer"):
+            if not isinstance(entry.get(field), str) or not entry.get(field).strip():
+                err("%s: field '%s' is missing" % (where, field))
+        if entry.get("produces_reported_counts") not in REPORTED_COUNTS:
+            err("%s: 'produces_reported_counts' must be one of %s" % (
+                where, ", ".join(REPORTED_COUNTS)))
+        check_cites(where, entry.get("cite"), True)
+        cites = entry.get("cite")
+        if isinstance(cites, list) and "S-6.7" not in cites:
+            err("%s: a part not bought must cite S-6.7" % where)
 
     # Items: placements and unplaced items
     items = answer.get("items")
@@ -264,6 +308,24 @@ def check_answer(answer, data, version):
                     err("Results: 'Not a boundary' needs 'failed_step' F-2, F-3, or F-4")
             if value == "A boundary on paper" and not answer.get("in_practice"):
                 err("Results: 'A boundary on paper' needs 'in_practice'")
+
+    # The fact round: every question and answer
+    clarifications = answer.get("clarifications")
+    if "clarifications" in answer and not isinstance(clarifications, list):
+        err("Format: 'clarifications' must be a list")
+        clarifications = []
+    for index, entry in enumerate(clarifications or [], 1):
+        where = "clarifications[%d]" % index
+        if not isinstance(entry, dict):
+            err("%s: must be an object with 'fact', 'question', 'answer', and 'source'" % where)
+            continue
+        if entry.get("fact") not in FACTS:
+            err("%s: 'fact' must be one of %s" % (where, ", ".join(FACTS)))
+        for field in ("question", "answer"):
+            if not isinstance(entry.get(field), str) or not entry.get(field).strip():
+                err("%s: field '%s' is missing" % (where, field))
+        if entry.get("source") != "user":
+            err("%s: 'source' must be 'user'" % where)
 
     # Confirm list
     if "to_confirm" in answer and not isinstance(answer["to_confirm"], list):

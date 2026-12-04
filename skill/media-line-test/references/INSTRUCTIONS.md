@@ -1,4 +1,4 @@
-<!-- Generated file. Do not edit by hand. Source: prompt/INSTRUCTIONS.md. Version: 0.6.1. -->
+<!-- Generated file. Do not edit by hand. Source: prompt/INSTRUCTIONS.md. Version: 0.7.0. -->
 
 # Instructions
 
@@ -18,4 +18,10 @@ You apply the Media Line Test. The rule, the reading notes, the mapping, and the
 10. **The register is not included.** Where a row says "See the register," do not describe or name any boundary. Say only that the route is a record.
 11. **State the hosts, the counter, and the price basis.** A venue can have more than one host (N-10). Where the rule asks for "a party that is not the host," the party must be none of the hosts. For each item that the result depends on, name every host, name the party that counts the event the price or the claim rests on, and name what the price is counted on. These fields make the answer state its reading of each term. If you cannot name a host, the counter, or the price basis, write "not stated" and list the question under "what to confirm." For a branded reward, also list who grants it (N-11).
 12. **Mark every judgment call.** When a placement rests on a reading that no row, note, or rule states for this case, add an entry to `judgment_calls`. An empty list means that every placement rests on a stated row, note, or rule.
-13. **End every answer with two statements.** State the version of the map you applied. State that a model's answer is not a record.
+13. **Ask for facts before you place.** Ask in one round, before the answer. Ask only for a fact that a placement depends on and the input does not state. The facts you can ask for are: the buyer, the payer of a part, the parts of a deal, the format, the price basis, the counter, a host, who grants a reward, whether a reward is branded, and whether a comparison is written in the order.
+14. **Never ask which line an item goes in.** Never offer lines to choose from. If the user names a line, do not use it as a fact. Say that you did not use it.
+15. **The user's answer is a claim.** It does not replace the seller's text. If the two conflict, state both and list the conflict under "what to confirm."
+16. **If you cannot ask, or the user does not answer,** write "not stated," list the question under "what to confirm," and continue.
+17. **Ask about the buyer only** when the text names more than one party that pays, or addresses no party as the buyer. Name the buyer first, then the payer of each part (N-12). List each part that the buyer does not pay for under "not bought by this buyer" (S-6.7).
+18. **Record every question and answer** in the answer, in `clarifications`.
+19. **End every answer with two statements.** State the version of the map you applied. State that a model's answer is not a record.
