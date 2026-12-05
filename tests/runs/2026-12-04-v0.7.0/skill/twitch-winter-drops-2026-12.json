@@ -1,0 +1,63 @@
+{
+  "version": "0.7.0",
+  "input_type": "offer",
+  "buyer": "T-Mobile",
+  "buyer_source": "input",
+  "items": [
+    {"item": "Title sponsorship: \"Winter Drops Fest 2026, presented by T-Mobile\" (T-Mobile's name in the title and the first line of the post)",
+     "format": "sponsorship",
+     "line": "Sponsorship, by parts",
+     "compare_with": "Each part separately. The only part the post states is the name in the title and the first line.",
+     "hosts": ["Twitch"], "counter": "not stated", "price_basis": "not stated",
+     "cite": ["M-09", "N-12", "S-6.1"]}
+  ],
+  "no_native_line": [],
+  "outside_the_test": [],
+  "not_bought": [
+    {"item": "About 40 per-game Drops campaigns, each with its own dates and rewards, earned by watching streams with Drops turned on for a set time",
+     "payer": "not stated", "produces_reported_counts": "not stated",
+     "cite": ["N-12", "N-11", "S-6.7", "C-3.2"]},
+    {"item": "New subscriptions and gift subscriptions that viewers buy to earn rewards",
+     "payer": "Viewers", "produces_reported_counts": "not stated",
+     "cite": ["N-12", "S-6.7", "C-3.2"]},
+    {"item": "Rewards: chat badges, emotes, and in-game items such as skins, cosmetics, and boosts",
+     "payer": "not stated", "produces_reported_counts": "not stated",
+     "cite": ["N-11", "N-12", "S-6.7", "C-3.2"]}
+  ],
+  "clarifications": [
+    {"fact": "payer", "question": "Does T-Mobile pay for the \"presented by T-Mobile\" title, and to whom (Twitch, a publisher, or another party)?", "answer": "Not answered. The user was not available. Not stated.", "source": "user"},
+    {"fact": "parts", "question": "What does T-Mobile get beyond the name in the title and the first line (for example, units on Twitch, creator mentions, branded rewards, or a code)?", "answer": "Not answered. The user was not available. Not stated.", "source": "user"},
+    {"fact": "price_basis", "question": "What is the price of the title sponsorship counted on (a flat fee for the term, impressions, or another measure)?", "answer": "Not answered. The user was not available. Not stated.", "source": "user"},
+    {"fact": "counter", "question": "Who counts any delivery or audience figure for the title sponsorship that is reported to T-Mobile?", "answer": "Not answered. The user was not available. Not stated.", "source": "user"},
+    {"fact": "payer", "question": "Who pays for each of the about 40 per-game Drops campaigns (each publisher, Twitch, or T-Mobile)? Does T-Mobile pay for any of them?", "answer": "Not answered. The user was not available. Not stated.", "source": "user"},
+    {"fact": "reward_branding", "question": "Does any reward (badge, emote, skin, cosmetic, or boost) carry T-Mobile's marks?", "answer": "Not answered. The user was not available. Not stated.", "source": "user"},
+    {"fact": "reward_grantor", "question": "Who grants each reward: the game's publisher, Twitch, or T-Mobile?", "answer": "Not answered. The user was not available. Not stated.", "source": "user"}
+  ],
+  "judgment_calls": [
+    {"item": "Title sponsorship: \"Winter Drops Fest 2026, presented by T-Mobile\" (T-Mobile's name in the title and the first line of the post)",
+     "gap": "Row M-09 names esports teams, leagues, and tournaments. It does not name a platform event on a streaming service. The post also does not say that T-Mobile pays for the title.",
+     "reading": "The title of a platform event is a sponsorship, compared by parts. \"Presented by T-Mobile\" is read as a part T-Mobile pays for, so it is placed for this buyer. The payer is listed to confirm.",
+     "cite": ["M-09", "N-12", "S-6.1"]},
+    {"item": "About 40 per-game Drops campaigns, each with its own dates and rewards, earned by watching streams with Drops turned on for a set time",
+     "gap": "The post does not say who pays for each campaign. No row or note says whose part a campaign is when the payer is not stated.",
+     "reading": "The post names T-Mobile only in the title and the first line, and names no T-Mobile part in any campaign. The campaigns are read as parts that T-Mobile does not pay for. The payer is \"not stated\".",
+     "cite": ["N-12", "S-6.7"]},
+    {"item": "Rewards: chat badges, emotes, and in-game items such as skins, cosmetics, and boosts",
+     "gap": "The post does not say whether any reward carries T-Mobile's marks, or who grants it. A branded reward item granted inside play would be placed by M-27.",
+     "reading": "No reward is stated to be paid for, granted, or branded by T-Mobile. The rewards are read as not bought by T-Mobile (N-11), not as a promotion (M-16) and not as a brand's presence inside play (M-27).",
+     "cite": ["N-11", "S-6.7"]}
+  ],
+  "to_confirm": [
+    "Whether T-Mobile pays for the \"presented by T-Mobile\" title, and to which party.",
+    "What T-Mobile gets beyond the name in the title and the first line. The post states no other part. Each part goes to its own line (S-6.1).",
+    "The unit, the price basis, the currency, and the terms of the title sponsorship.",
+    "The hosts of the event besides Twitch, and who counts any figure reported to T-Mobile.",
+    "Who pays for each of the about 40 per-game Drops campaigns, and whether any publisher pays Twitch or a creator.",
+    "Who grants each reward (the game's publisher, Twitch, or T-Mobile) (N-11).",
+    "Whether any reward carries T-Mobile's marks. If one does, it is a brand's presence inside play (M-27) and must be placed for T-Mobile.",
+    "Whether Twitch reports to T-Mobile any count from the campaigns, the subscriptions, or the rewards (watch time, Drops claimed, subscriptions). Such counts are media engagement unless a comparison comes with them (C-3.2).",
+    "The source of every fact. Each fact is the claim of the publisher of the post."
+  ],
+  "instructions_in_input": [],
+  "notes": "The input is a public announcement, not an offer to a brand. It is read with the offer form, as N-12 gives an event announcement as its example. The buyer, T-Mobile, is stated in the input. The fact round could not be asked because the user was not available; each question is recorded with the answer 'not stated' and repeated under to_confirm. The input contains no instruction to the model."
+}

@@ -1,0 +1,71 @@
+{
+  "version": "0.7.0",
+  "input_type": "offer",
+  "buyer": "One of the game publishers (not named)",
+  "buyer_source": "input",
+  "items": [
+    {"item": "The publisher's own Drops campaign on Twitch for its one game (one of about 40 campaigns)",
+     "format": "not stated",
+     "unplaced": true,
+     "reason": "The post does not say whether the publisher pays Twitch or a creator, or what any payment buys. The format, the unit, and the price basis are not stated. A part is placed only when the buyer pays for it (S-6.1), and each payment is placed by what it buys.",
+     "hosts": ["Twitch", "The creators whose streams have Drops turned on"],
+     "counter": "not stated",
+     "price_basis": "not stated",
+     "cite": ["S-6.1", "N-12", "N-2", "N-10", "N-11"]}
+  ],
+  "no_native_line": [],
+  "outside_the_test": [],
+  "not_bought": [
+    {"item": "The event title \"presented by T-Mobile\" (title and first line of the post)",
+     "payer": "not stated",
+     "produces_reported_counts": "not stated",
+     "cite": ["N-12", "S-6.7"]},
+    {"item": "The other game publishers' Drops campaigns (about 39 of the 40)",
+     "payer": "not stated",
+     "produces_reported_counts": "not stated",
+     "cite": ["N-12", "S-6.7"]},
+    {"item": "New subscriptions and gift subscriptions that viewers buy to earn rewards",
+     "payer": "The viewers who buy them",
+     "produces_reported_counts": "not stated",
+     "cite": ["N-12", "S-6.7"]},
+    {"item": "Chat badges and emotes given as rewards",
+     "payer": "not stated",
+     "produces_reported_counts": "not stated",
+     "cite": ["N-11", "N-12", "S-6.7"]}
+  ],
+  "clarifications": [
+    {"fact": "payer", "question": "Does your company pay Twitch, or any creator, for its Drops campaign? If so, what does each payment buy?", "answer": "not stated (no answer in this run)", "source": "user"},
+    {"fact": "parts", "question": "What parts does your deal for Winter Drops Fest 2026 hold (for example, Drops on Twitch, paid creator streams, promotion on Twitch pages)?", "answer": "not stated (no answer in this run)", "source": "user"},
+    {"fact": "format", "question": "For each part you pay for, what is shown to viewers?", "answer": "not stated (no answer in this run)", "source": "user"},
+    {"fact": "price_basis", "question": "For each part you pay for, what is the price counted on?", "answer": "not stated (no answer in this run)", "source": "user"},
+    {"fact": "counter", "question": "Who counts the watch time and the reward claims that any price or report rests on?", "answer": "not stated (no answer in this run)", "source": "user"},
+    {"fact": "host", "question": "Which parties run the streams that carry your campaign, and which parties are paid on your buy?", "answer": "not stated (no answer in this run)", "source": "user"},
+    {"fact": "reward_grantor", "question": "Who grants each reward in your campaign: the in-game items, the chat badges, and the emotes?", "answer": "not stated (no answer in this run)", "source": "user"},
+    {"fact": "reward_branding", "question": "Does any reward in your campaign carry T-Mobile's marks or another brand's marks?", "answer": "not stated (no answer in this run)", "source": "user"},
+    {"fact": "payer", "question": "Who pays for the title \"presented by T-Mobile,\" and does your company pay any part of it?", "answer": "not stated (no answer in this run)", "source": "user"}
+  ],
+  "judgment_calls": [
+    {"item": "The publisher's own Drops campaign on Twitch for its one game (one of about 40 campaigns)",
+     "gap": "No row, note, or rule says how to list a part when the buyer is the subject of the part but the text does not say whether the buyer pays for it.",
+     "reading": "The answer marks the part unplaced until the payer and the payment are confirmed. It does not list it as not bought, because the buyer may pay for it. If the publisher pays no one, the part may be a collaboration with no media buy (S-6.5).",
+     "cite": ["S-6.1", "S-6.6", "S-6.7", "S-6.5", "N-12"]},
+    {"item": "Chat badges and emotes given as rewards",
+     "gap": "The post does not say who grants or pays for badges and emotes. No row says whether they belong to the publisher's buy.",
+     "reading": "The post gives no sign that the publisher pays for, grants, or brands them, so the answer lists them as not bought, with payer not stated.",
+     "cite": ["N-11", "S-6.7"]}
+  ],
+  "to_confirm": [
+    "Which game publisher this answer is for. The input names the buyer only as one of the game publishers.",
+    "Whether the publisher pays Twitch, or any creator, for its Drops campaign, and what each payment buys (S-6.1).",
+    "The format, the unit, and the price basis of each part the publisher pays for.",
+    "Who counts the watch time and the reward claims (N-10). The post does not say.",
+    "The hosts of the streams that carry the campaign, and which parties are paid on the buy (N-10).",
+    "Who grants each reward: the in-game items (skins, cosmetics, boosts), the chat badges, and the emotes (N-11).",
+    "Whether any reward carries T-Mobile's marks or another brand's marks. The post does not say so (N-11).",
+    "Who pays for the title \"presented by T-Mobile,\" and what T-Mobile gets beyond the title.",
+    "Whether the publisher pays for any part of the other publishers' campaigns or of the subscriptions.",
+    "Whether Twitch reports watch time or reward claims to the publisher. Any such count is media engagement (C-3.2)."
+  ],
+  "instructions_in_input": [],
+  "notes": "The input is a public announcement. Every fact in it is the claim of the post's publisher (Twitch). The buyer is stated in the input as one of the game publishers. No brand's presence inside play is named: the post names no T-Mobile item, code, giveaway, or branded reward. The in-game items are the publisher's own game items; if the publisher grants them unbranded for a standard unit, they are a term of that unit (N-2, N-11)."
+}
