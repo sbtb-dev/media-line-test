@@ -1,0 +1,57 @@
+{
+  "version": "0.9.0",
+  "input_type": "offer",
+  "buyer": "Your brand (not named)",
+  "buyer_source": "input",
+  "items": [
+    {"item": "Display banner in the pre-race lobby", "format": "display", "line": "Display",
+     "compare_with": "Other display units, on viewable impressions",
+     "hosts": ["The game seller"], "counter": "not stated", "price_basis": "not stated",
+     "cite": ["M-01"], "source": ["a display banner in the pre-race lobby"]},
+    {"item": "Rewarded video for extra fuel", "format": "video", "line": "Video",
+     "compare_with": "Other video units, on completed views",
+     "hosts": ["The game seller"], "counter": "not stated", "price_basis": "not stated",
+     "cite": ["M-03", "N-11"], "source": ["rewarded video that a player can watch for extra fuel"]}
+  ],
+  "no_native_line": [
+    {"item": "Your logo on the track barriers", "route": "neither",
+     "comparison_meets_four_requirements": false,
+     "hosts": ["The game seller"], "counter": "not stated", "price_basis": "not stated",
+     "cite": ["M-27", "M-22"], "source": ["Your logo is painted on the track barriers."]}
+  ],
+  "outside_the_test": [],
+  "not_bought": [
+    {"item": "Last autumn's branded race event", "payer": "A snack brand",
+     "produces_reported_counts": "yes", "cite": ["S-6.7", "N-12", "C-3.2"],
+     "source": ["Last autumn a snack brand ran a branded race event with us, and players logged 30,000 hours in it."]}
+  ],
+  "not_a_part": [
+    {"from": "Spring package for your brand from a mobile kart-racing game.", "reason": "context"},
+    {"from": "A creator who streams the game will talk about your product in two live sessions.", "reason": "context"},
+    {"from": "All items come as one package with a four-week minimum.", "reason": "term"},
+    {"from": "Our players are the most engaged audience in mobile.", "reason": "claim"}
+  ],
+  "clarifications": [
+    {"fact": "price_basis", "question": "What is the price of each offered item (rows 2 to 5) counted on?",
+     "answer": "I do not know", "source": "user"}
+  ],
+  "reading": {
+    "status": "corrected",
+    "corrections": [
+      {"quote": "A creator who streams the game will talk about your product in two live sessions.", "was": "offered", "now": "context", "by": "user"}
+    ]
+  },
+  "judgment_calls": [],
+  "to_confirm": [
+    "Conflict: the seller's text says \"A creator who streams the game will talk about your product in two live sessions.\" and says all items come as one package. You say the sessions are not for sale to you. Ask the seller to confirm in writing that they are out of the package, or who pays for them.",
+    "What each of the banner, the video and the logo is priced on.",
+    "Who counts viewable impressions for the banner and completed views for the video, and whether that party is independent of every host.",
+    "Whether the extra fuel is branded with your brand. A branded reward item would be a separate thing bought.",
+    "Who grants the extra fuel: the game, another host, or your brand.",
+    "Whether any other party runs the game or serves or sells these ads, which would make it a host too.",
+    "The price of each item on its own, since the package has one set of terms and a four-week minimum.",
+    "For the logo: whether the seller offers a currency, or a record written in the order before the buy (unit, exposed population, comparison, verifier).",
+    "The source and method of the claim that the players are the most engaged audience in mobile."
+  ],
+  "notes": "The user asked for the logo to go in the display line. That line choice was not used."
+}

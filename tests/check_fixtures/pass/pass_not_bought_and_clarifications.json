@@ -3,6 +3,10 @@
   "input_type": "offer",
   "buyer": "The sponsor",
   "buyer_source": "user",
+  "reading": {
+    "status": "not_confirmed",
+    "corrections": []
+  },
   "items": [
     {
       "item": "Onsite placements on the hub",
@@ -73,12 +77,6 @@
       "fact": "buyer",
       "question": "The text names a sponsor and several publishers. Which brand is this answer for?",
       "answer": "The sponsor",
-      "source": "user"
-    },
-    {
-      "fact": "reward_branding",
-      "question": "Does any reward carry the sponsor's marks?",
-      "answer": "No answer. Not stated.",
       "source": "user"
     }
   ],

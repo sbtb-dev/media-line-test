@@ -1,0 +1,21 @@
+{
+  "case": "past-buy-no-label",
+  "status": "draft",
+  "notes": "A past buy with no label, and a reply that confirms. A person reads the reading table and the status against expected.md. Every value is a draft.",
+  "items": [
+    {
+      "source_key": "display banner",
+      "line": {
+        "value": "Display",
+        "status": "draft"
+      }
+    },
+    {
+      "source_key": "Northwind Cereal",
+      "line": {
+        "value": "not_bought",
+        "status": "draft"
+      }
+    }
+  ]
+}

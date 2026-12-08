@@ -3,6 +3,10 @@
   "input_type": "offer",
   "buyer": "The brand the offer addresses as you",
   "buyer_source": "assumed",
+  "reading": {
+    "status": "not_confirmed",
+    "corrections": []
+  },
   "items": [
     {
       "item": "Onsite placements on the hub",

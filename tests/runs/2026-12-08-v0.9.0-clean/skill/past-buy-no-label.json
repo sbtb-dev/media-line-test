@@ -1,0 +1,37 @@
+{
+  "version": "0.9.0",
+  "input_type": "offer",
+  "buyer": "The brand the offer addresses as \"your brand\"",
+  "buyer_source": "input",
+  "items": [
+    {"item": "Display banner on the game's home screen", "format": "display",
+     "line": "Display", "compare_with": "Other sellers' display units, on viewable impressions",
+     "hosts": ["The seller"], "counter": "not stated", "price_basis": "not stated",
+     "cite": ["M-01", "N-2", "N-6"],
+     "source": ["You can have a display banner on the home screen of the game."]}
+  ],
+  "no_native_line": [],
+  "outside_the_test": [],
+  "not_bought": [
+    {"item": "Northwind Cereal's past rewarded video between levels", "payer": "Northwind Cereal",
+     "produces_reported_counts": "yes", "cite": ["S-6.7", "N-12", "C-3.2"],
+     "source": ["Northwind Cereal put rewarded video between our levels last summer, and its repeat visits rose by a fifth."]}
+  ],
+  "not_a_part": [
+    {"from": "This offer is for your brand.", "reason": "context"},
+    {"from": "We run a mobile puzzle game.", "reason": "context"},
+    {"from": "Players love the game.", "reason": "claim"}
+  ],
+  "clarifications": [],
+  "reading": {"status": "confirmed", "corrections": []},
+  "judgment_calls": [],
+  "to_confirm": [
+    "What the banner's price is counted on",
+    "Who counts it, and whether that party is a host",
+    "Whether any other party runs the game or serves the banner",
+    "The size and the terms of the banner",
+    "For the repeat visits claim: visits to what, who counted them, over what period, and against what comparison",
+    "Who granted the reward in Northwind Cereal's rewarded video",
+    "What supports the claim that players love the game"
+  ]
+}

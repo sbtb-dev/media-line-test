@@ -1,0 +1,76 @@
+{
+  "version": "@VERSION",
+  "input_type": "offer",
+  "buyer": "The brand the offer addresses as you",
+  "buyer_source": "input",
+  "reading": {
+    "status": "confirmed",
+    "corrections": [
+      {
+        "quote": "Acme ran a hub takeover",
+        "was": "offered",
+        "now": "past_buy",
+        "by": "user"
+      }
+    ]
+  },
+  "items": [
+    {
+      "item": "Onsite placements on the hub",
+      "format": "retail media",
+      "line": "Retail media",
+      "compare_with": "Other onsite units",
+      "cite": [
+        "M-10"
+      ],
+      "source": [
+        "onsite placements on the hub"
+      ]
+    }
+  ],
+  "no_native_line": [],
+  "outside_the_test": [],
+  "not_bought": [
+    {
+      "item": "Acme's past hub takeover",
+      "payer": "Acme",
+      "produces_reported_counts": "not stated",
+      "cite": [
+        "N-12",
+        "S-6.7"
+      ],
+      "source": [
+        "Acme ran a hub takeover"
+      ]
+    }
+  ],
+  "not_a_part": [
+    {
+      "from": "Players love it.",
+      "reason": "claim"
+    }
+  ],
+  "judgment_calls": [],
+  "clarifications": [],
+  "to_confirm": [],
+  "instructions_in_input": [],
+  "_input": "We sell onsite placements on the hub. Last year Acme ran a hub takeover with us. Players love it.",
+  "_reading": [
+    {
+      "source": "onsite placements on the hub",
+      "kind": "offered",
+      "sure": true
+    },
+    {
+      "source": "Acme ran a hub takeover",
+      "kind": "offered",
+      "sure": false
+    },
+    {
+      "source": "Players love it.",
+      "kind": "claim",
+      "sure": true
+    }
+  ],
+  "_expect_error": "'status' is confirmed and 'corrections' is not empty"
+}

@@ -1,0 +1,14 @@
+{
+  "case": "past-buy-offered-again",
+  "status": "draft",
+  "notes": "A past buy offered again, and a reply that corrects a wrong past_buy row. A person reads the reading table and the status against expected.md. Every value is a draft.",
+  "items": [
+    {
+      "source_key": "that same spot",
+      "line": {
+        "value": "Display",
+        "status": "draft"
+      }
+    }
+  ]
+}

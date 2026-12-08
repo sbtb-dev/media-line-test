@@ -1,7 +1,7 @@
 {
   "case": "overwolf-2026-11",
   "status": "draft",
-  "notes": "Only the values that the check script cannot catch are pinned. A person reads the rest against expected.md. The two case studies are past buys, so they are not bought (owner decision, 2026-12-08). The values for the challenges that Overwolf sells are drafts.",
+  "notes": "Only the values that the check script cannot catch are pinned. A person reads the rest against expected.md. The two case studies are past buys, so they are not bought (owner decision, 2026-12-08). The values for the challenges that Overwolf sells are drafts. Since 0.9.0, source_key finds the case studies and the challenges by the words of the input, because runs name the entries in different ways.",
   "items": [
     {
       "item_key": "rewarded",
@@ -14,9 +14,7 @@
     },
     {
       "item_key": "challenge",
-      "item_not": [
-        "Wendy"
-      ],
+      "source_key": "challenges",
       "line": {
         "value": "no_native_line",
         "status": "draft"
@@ -33,14 +31,14 @@
       }
     },
     {
-      "item_key": "Wendy",
+      "source_key": "Wendy's and Takis",
       "line": {
         "value": "not_bought",
         "status": "confirmed"
       }
     },
     {
-      "item_key": "Epic",
+      "source_key": "Epic Games",
       "line": {
         "value": "not_bought",
         "status": "confirmed"

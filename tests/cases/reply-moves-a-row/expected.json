@@ -1,0 +1,21 @@
+{
+  "case": "reply-moves-a-row",
+  "status": "draft",
+  "notes": "A reply that moves a row from offered to other_payer. A person reads the status, the correction, and the conflict against expected.md. Every value is a draft.",
+  "items": [
+    {
+      "source_key": "display banner",
+      "line": {
+        "value": "Display",
+        "status": "draft"
+      }
+    },
+    {
+      "source_key": "rewarded video",
+      "line": {
+        "value": "not_bought",
+        "status": "draft"
+      }
+    }
+  ]
+}

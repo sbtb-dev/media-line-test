@@ -1,4 +1,4 @@
-<!-- Generated file. Do not edit by hand. Source: forms/OFFER_FORM.md. Version: 0.8.0. -->
+<!-- Generated file. Do not edit by hand. Source: forms/OFFER_FORM.md. Version: 0.9.0. -->
 
 # Offer form
 
@@ -23,12 +23,13 @@ Rules for the form:
 - Under part 1, list every part of the text before you place. Quote the exact words of the input that each part comes from. Make one part for each thing that is paid for separately and for each format (S-6.1, N-2). Two parts can quote the same words.
 - Keep apart the parts that the seller names separately. If you merge them, or split a part that the seller names as one, mark a judgment call under part 5 and cite S-6.1 and N-2.
 - Under part 1, list the text that is not a part, with the reason: a claim, a term, context, or an instruction. Do not place a part that the text does not state.
+- Before you place, show the user your reading of the text, and ask the user to confirm or correct it (instructions 21 and 22). The user corrects what the text says, never a line. Say whether the reading was confirmed, corrected, or not confirmed.
 - A quote can hold a price that the seller states. Where you show the quote to the user, write "[amount]" in place of the price.
 - A seller's case study describes a past buy. This buyer does not buy it. List each thing that it held under part 6, with its payer or "not stated" (N-12, S-6.7). Keep its reported results with it. They are the seller's claims, and a result alone is not a part. Place what the seller offers to this buyer now. If the text offers the past buy to this buyer again, place it.
 - Name the buyer before part 1 (N-12). An answer has one buyer. If the text addresses one brand as "you" and names no other payer, that brand is the buyer. If the buyer is assumed or not stated, list the question under part 4.
 - Name the payer of each part. Place only the parts that the buyer pays for (S-6.1). List every other part under part 6 (S-6.7): a part that another party pays for, or that no party pays for. Such a part is not "unplaced." Name its payer, or write "no payer" or "not stated."
 - Money paid to the brand stays outside the test (S-6.2). Do not list it under part 6.
-- Under part 6, say whether the part produces counts that a seller reports to the buyer. Those counts are media engagement (C-3.2).
+- Under part 6, say whether the part produces counts that a seller reports to the buyer. Those counts are media engagement (C-3.2). A count or a result that the text reports for the part is such a count, also for a past buy. Then write "yes."
 - If a part's price is counted on a measure in place of its format's own price basis, such as attention or time, name the format and say that the price basis differs. Mark the unit "unplaced" and cite N-9 (reading note 9). List under part 4 whether the seller also counts the format's own price basis. Exception to the exception: a price counted on an outcome on the buyer's side, by a party that is not the host (N-10), is the performance price basis. Place the part in performance, whatever its format (reading notes 5 and 9). Name the format under part 4. Do not move a standard creative in a slot to "a brand's presence inside play" because of its price basis.
 - Do not supply a unit, price basis, currency, or term that the seller did not state. List it under part 4.
 - A brand's objectives inside play (M-28) are treated like a brand's presence inside play (M-27). They go under part 3. Report the route. Label any engagement count, such as hours of challenge play, as media engagement unless a comparison comes with it. A reward given only to players who take part in the brand's objective is a second change, and it breaks R-1.

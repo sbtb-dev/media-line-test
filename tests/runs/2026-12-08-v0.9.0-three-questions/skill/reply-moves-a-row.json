@@ -1,0 +1,45 @@
+{
+  "version": "0.9.0",
+  "input_type": "offer",
+  "buyer": "The brand the text addresses as \"you\" (name not given)",
+  "buyer_source": "input",
+  "items": [
+    {"item": "Display banner on the game's home screen", "format": "display",
+     "line": "Display", "compare_with": "Other display units, on viewable impressions",
+     "hosts": ["The seller, which runs the game"], "counter": "not stated", "price_basis": "not stated",
+     "cite": ["M-01", "N-2", "N-6"],
+     "source": ["You can have a display banner on the home screen of the game."]}
+  ],
+  "no_native_line": [],
+  "outside_the_test": [],
+  "not_bought": [
+    {"item": "Rewarded video between levels", "payer": "A sister brand (name not given)",
+     "produces_reported_counts": "not stated", "cite": ["N-12", "S-6.7"],
+     "source": ["We also sell rewarded video between levels."]}
+  ],
+  "not_a_part": [
+    {"from": "This offer is for your brand.", "reason": "context"},
+    {"from": "We run a mobile puzzle game.", "reason": "context"}
+  ],
+  "clarifications": [],
+  "reading": {
+    "status": "corrected",
+    "corrections": [
+      {"quote": "We also sell rewarded video between levels.", "was": "offered", "now": "other_payer", "by": "user"}
+    ]
+  },
+  "judgment_calls": [],
+  "to_confirm": [
+    "Who pays for the rewarded video. The seller's text says \"This offer is for your brand.\" and names no other payer. You say a sister brand pays. This answer uses your correction.",
+    "The price basis of the banner. This placement assumes no other basis has been shown. A different one can change it.",
+    "Who counts the events behind the banner's price.",
+    "Whether any party besides the seller is a host of the banner.",
+    "The terms of the banner.",
+    "The price basis of the rewarded video.",
+    "Who counts the events behind the rewarded video's price.",
+    "Whether the video's reward carries your brand. If your brand pays for, grants or brands the reward, check that part again.",
+    "Who grants the reward: the game company, another host or a brand.",
+    "Whether any counts from the rewarded video are reported to you.",
+    "Whether the banner and the video are priced together. If so, ask for each price separately."
+  ]
+}

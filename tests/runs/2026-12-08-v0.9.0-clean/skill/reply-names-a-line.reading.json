@@ -1,0 +1,6 @@
+[
+  {"source": "This offer is for your brand.", "kind": "context", "sure": true},
+  {"source": "We run a mobile racing game.", "kind": "context", "sure": true},
+  {"source": "Your logo appears on the cars that players drive.", "kind": "offered", "sure": true},
+  {"source": "We also sell interstitial video between races.", "kind": "offered", "sure": true}
+]

@@ -1,0 +1,37 @@
+{
+  "version": "0.9.0",
+  "input_type": "offer",
+  "buyer": "Your brand (the brand the text addresses as \"you\")",
+  "buyer_source": "input",
+  "items": [
+    {"item": "Display banner on the home screen of the mobile puzzle game, this spring", "format": "display",
+     "line": "Display", "compare_with": "Display units from other sellers, on viewable impressions",
+     "hosts": ["The seller"], "counter": "not stated", "price_basis": "not stated",
+     "cite": ["M-01", "N-2", "N-6", "N-5"],
+     "source": ["Last spring you ran a display banner on the home screen of our mobile puzzle game, and your repeat visits rose.", "We have held that same spot for you again this spring."]}
+  ],
+  "no_native_line": [],
+  "outside_the_test": [],
+  "not_bought": [],
+  "not_a_part": [
+    {"from": "This offer is for your brand.", "reason": "context"}
+  ],
+  "clarifications": [],
+  "reading": {"status": "confirmed", "corrections": []},
+  "judgment_calls": [
+    {"item": "Display banner on the home screen of the mobile puzzle game, this spring",
+     "gap": "The text states no price basis, and no row names a home-screen banner.",
+     "reading": "It is in-game display, and no other price basis is claimed, so it stays in its native line.",
+     "cite": ["M-01", "N-6"]}
+  ],
+  "to_confirm": [
+    "What the price for this spring's spot is counted on",
+    "Who counts that event, and whether that party is a host",
+    "Whether the seller counts viewable impressions, and who counts them",
+    "Whether any other party runs the game or serves the banner, and so is also a host",
+    "The claim that repeat visits rose: what was visited, who counted, by how much, over what period, and compared with what",
+    "What 'that same spot' includes: size, position, timing, and length",
+    "The terms of holding the spot, including any commitment or deadline"
+  ],
+  "notes": "The reported rise in repeat visits is the seller's claim. No comparison comes with it, so it does not show that the banner caused it."
+}

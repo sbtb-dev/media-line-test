@@ -6,6 +6,65 @@ This repository uses semantic versions.
 - A new mapping row is a patch.
 - Every change gets a version and a stated reason.
 
+## 0.9.0 — 2026-12-08
+
+Reason: in 0.8.0 the model states its split, and `check.py` compares the split with the input. The script does not show that the reading is right. A part can be listed as a term. A past buy can be read as an offer. Rules cannot name every wording that a seller can use.
+
+Evidence from the 0.8.0 runs (`tests/runs/2026-12-08-v0.8.0*/`):
+
+- Two runs of the Overwolf input read "Ads can be triggered by in-game moments" in two ways: a part, and a term. Both passed the check.
+- The T-Mobile run listed the words about what the sponsor gets as context. The check passed.
+- Runs recorded questions that they could not ask in `clarifications`, with `source: "user"`. Other runs left the list empty.
+
+**Design decision.** The model proposes its reading. The user confirms or corrects it. Then the model places. The user corrects what the text says. The user never chooses a line.
+
+The rule's two sentences do not change. No reading note, check, requirement, scope item, second rule, form step, or mapping row changes. No ID is added, renumbered, or reused.
+
+**Change A: the confirm step**
+
+- **Instruction 21, new. Show the reading and ask.** For an offer. A table: exact words, one kind, and a "not sure" mark. Kinds: `offered`, `other_payer`, `past_buy`, `term`, `claim`, `context`, `instruction`. It goes in the same message as the fact round.
+- **Instruction 22, new. The user corrects what the text says, never a line.**
+- **Instruction 21 ("End every answer") is now instruction 23.** For an offer, it also states the reading status.
+- **Instructions 13, 16, and 18.** `clarifications` holds only the questions that the user answered. A question that was not asked, or that got no answer, goes under "what to confirm".
+- **No more than three questions about facts** (instruction 13), and only when the answer can change where a part goes. No question repeats the table. Every other open fact goes under "what to confirm". This also changes the fact round of 0.7.0. Reason: a run on a package of seven sentences showed a nine-row table and ten questions, and the user answered about two. No script checks the limit.
+- **Unanswered questions are not listed again** in the answer that the user reads (instruction 18). Reason: the same run listed them twice.
+- **Reported counts of a past buy** (offer form): a count or a result that the text reports for a part means `produces_reported_counts` is `yes`. Reason: the same run wrote "no" for 30,000 reported hours.
+- **A removed part is listed** (instruction 22). If a correction changes a part to a term, a claim, context, or an instruction, the answer lists it under "what to confirm". `check.py` reports an error if no `to_confirm` entry holds the words of the correction. Reason: a user could remove an awkward part with little trace.
+- **Offer form:** one new form rule. **Glossary:** a new term, reading.
+- **`SKILL.md`.** Workflow step 4 now states the split and saves the reading. Step 5 is the one round of questions. Two new sections say what the two files hold and what the check of the reading shows.
+
+**Change B: answer format and check script**
+
+- **`reading`, new required field for an offer:** `status` (`confirmed`, `corrected`, or `not_confirmed`) and `corrections`. Each correction has `quote`, `was`, `now`, and `by`.
+- **`check.py ... --reading <reading-file>`.** New errors: a bad row in the reading file; an entry or a row that does not agree, with no correction; a status that does not fit the list of corrections. Without the comparison, the script prints `The answer was not compared with a proposed reading.` The exit code does not change because of this line.
+- A row and an entry agree when they share words and the kind fits the place of the entry. `outside_the_test` fits `offered` and `other_payer`.
+
+**What the new checks do not show:** that the user saw the reading, that the file was written before the question, that a confirmed reading is right, or that the user made a recorded correction. A merge or a split of rows of one kind passes without a correction. A pass fixture, `pass_reading_wrong_but_confirmed_not_caught`, records one of these limits.
+
+**Change C: tests**
+
+- **`tests/run_check_tests.py`.** The field `_reading` gives a fixture its reading file. A new fail fixture for the reading must print one error only.
+- **Check fixtures.** Every old offer fixture has the new field `reading`. Each old fail fixture prints the same errors as in 0.8.0. There are six new pass fixtures and thirteen new fail fixtures. The total goes from 46 to 65. One old pass fixture no longer records a question with no answer.
+- **Cases with a scripted reply:** `past-buy-no-label`, `past-buy-offered-again`, `reply-names-a-line`, `reply-moves-a-row`, and `reply-removes-a-part`. Every expected value is a draft.
+- **`scripts/compare_case.py`.** A new key, `source_key`: words of the input in the entry's `source`. The Overwolf expected values use it for the two case studies and the challenges. No expected value changes.
+- The release commit records no model run. The first three reply cases were run once after it: `tests/runs/2026-12-08-v0.9.0/`. Those runs led to the change to `clarifications` and to the fourth case. Four cases were then run once, outside the project: `tests/runs/2026-12-08-v0.9.0-clean/`. The owner then ran the input of `reply-removes-a-part`, which led to the limit on questions. All five cases were run once after that change: `tests/runs/2026-12-08-v0.9.0-three-questions/`.
+
+**Departures from the change prompt, and additions to it**
+
+- **`was` can be `none`.** It is for words that no row held, when the user points them out. `now` cannot be `none`, so a correction cannot remove words.
+- **More errors than the three in the prompt:** a missing or badly formed `reading`; a correction with a quote that is not in the input; a correction whose `was` is not in the reading file; and a correction that the answer does not hold. Reason: without them, a record of a change could be false.
+- **A change from a fact answer is a correction.** If the user names the buyer and rows change, the answer records them. Without this, the check would fail a correct answer.
+- **On a conflict, the answer uses the correction** and lists the conflict. The prompt said to state both, and did not say which one the answer places.
+- **A past buy with no "case study" label** has the kind `past_buy` too (instruction 21).
+- **The words about a past buy that is offered again** have the kind `offered`, with its results (instruction 21). Without this, one run could list the old buy as not bought and another could not.
+- **Five reply cases.** The prompt asked for two cases and one more reply. A folder holds one `reply.md`. The fourth case was added because no run of the first three had a correction. The fifth holds the input of the owner's run.
+- **The limit of three questions, and the two rules with it,** are not in the prompt. The owner approved them after the owner's run.
+- **Questions with no answer also stay out of `clarifications`.** The prompt named only questions that were not asked. The first runs recorded unanswered questions with `source: "user"`.
+- **The removed-part rule** was an open decision of the prompt. The owner approved it after the first runs.
+- **One more limit is stated:** that the user made a recorded correction.
+
+**Existing results that this version can change.** An offer run now stops to ask before it places. No mapping result changes. An answer from 0.8.x does not pass the check, because of the new required field. This is a minor version for that reason.
+
 ## 0.8.0 — 2026-12-08
 
 Reason: no rule said how to split an offer into items. Workflow step 5 of 0.7.0 said only "Split an offer into items." The answer did not hold the input text, so `check.py` could not compare the items with the text that the user submitted. Every check was for one item at a time. Thus an error in the split passed all checks.
