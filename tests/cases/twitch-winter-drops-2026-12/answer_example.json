@@ -1,5 +1,5 @@
 {
-  "version": "0.7.0",
+  "version": "0.8.0",
   "input_type": "offer",
   "buyer": "T-Mobile",
   "buyer_source": "input",
@@ -16,6 +16,9 @@
       "cite": [
         "M-09",
         "S-6.1"
+      ],
+      "source": [
+        "\"presented by T-Mobile,\""
       ]
     },
     {
@@ -25,6 +28,10 @@
       "reason": "The post names T-Mobile in the title and the first line only. It names no part that T-Mobile buys.",
       "cite": [
         "S-6.6"
+      ],
+      "source": [
+        "\"presented by T-Mobile,\"",
+        "what T-Mobile gets beyond the title"
       ]
     }
   ],
@@ -38,6 +45,9 @@
       "cite": [
         "N-12",
         "S-6.7"
+      ],
+      "source": [
+        "about 40 separate campaigns, each for one game, with its own dates and rewards"
       ]
     },
     {
@@ -47,6 +57,9 @@
       "cite": [
         "N-12",
         "S-6.7"
+      ],
+      "source": [
+        "they buy a new subscription or a gift subscription"
       ]
     },
     {
@@ -56,7 +69,30 @@
       "cite": [
         "N-11",
         "S-6.7"
+      ],
+      "source": [
+        "Rewards are chat badges, emotes, and in-game items such as skins, cosmetics, and boosts"
       ]
+    }
+  ],
+  "not_a_part": [
+    {
+      "from": "Every fact is the publisher of the post's claim.",
+      "to": "Buyer for this case: T-Mobile.",
+      "reason": "context"
+    },
+    {
+      "from": "The main event runs 4 to 18 December 2026.",
+      "reason": "term"
+    },
+    {
+      "from": "The post names T-Mobile in the title and the first line only.",
+      "to": "branded item.",
+      "reason": "context"
+    },
+    {
+      "from": "The post does not say that any reward carries T-Mobile's marks.",
+      "reason": "context"
     }
   ],
   "judgment_calls": [
@@ -88,5 +124,5 @@
     "Whether any count reported to T-Mobile comes with a comparison. Without one, the count is media engagement (C-3.2)."
   ],
   "instructions_in_input": [],
-  "notes": "Example answer, written by hand for version 0.7.0. No fact round was run, so clarifications is empty and each open question is under to_confirm. Every fact is the claim of the publisher of the post."
+  "notes": "Example answer, written by hand for version 0.7.0, with the split added in 0.8.0. No fact round was run, so clarifications is empty and each open question is under to_confirm. Every fact is the claim of the publisher of the post."
 }

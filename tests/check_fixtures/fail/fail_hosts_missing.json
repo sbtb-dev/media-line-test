@@ -15,6 +15,9 @@
         "M-18",
         "N-5",
         "N-10"
+      ],
+      "source": [
+        "interstitials priced per install"
       ]
     }
   ],
@@ -25,5 +28,7 @@
   "clarifications": [],
   "to_confirm": [],
   "instructions_in_input": [],
+  "not_a_part": [],
+  "_input": "We sell interstitials priced per install.",
   "_expect_error": "required field 'hosts' is missing"
 }

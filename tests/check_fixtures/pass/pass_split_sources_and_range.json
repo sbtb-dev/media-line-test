@@ -1,0 +1,51 @@
+{
+  "version": "@VERSION",
+  "input_type": "offer",
+  "buyer": "The brand the offer addresses as you",
+  "buyer_source": "input",
+  "items": [
+    {
+      "item": "In-game display",
+      "format": "display",
+      "line": "Display",
+      "compare_with": "The same unit from other sellers",
+      "cite": [
+        "M-01"
+      ],
+      "source": [
+        "in-game display"
+      ]
+    },
+    {
+      "item": "Rewarded video",
+      "format": "video",
+      "line": "Video",
+      "compare_with": "The same unit from other sellers",
+      "cite": [
+        "M-03"
+      ],
+      "source": [
+        "rewarded video"
+      ]
+    }
+  ],
+  "no_native_line": [],
+  "outside_the_test": [],
+  "not_bought": [],
+  "not_a_part": [
+    {
+      "from": "All of it comes at one price.",
+      "reason": "term"
+    },
+    {
+      "from": "Our players pay close attention.",
+      "to": "do well here.",
+      "reason": "claim"
+    }
+  ],
+  "judgment_calls": [],
+  "clarifications": [],
+  "to_confirm": [],
+  "instructions_in_input": [],
+  "_input": "# Spring package\n\nYou get in-game display and rewarded video. All of it comes at one price. Our players pay close attention. Campaigns like yours do well here.\n"
+}

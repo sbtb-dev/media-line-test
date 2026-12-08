@@ -3,8 +3,12 @@
 
 Pass fixtures must exit 0. Fail fixtures must exit 1 and print the message in their
 field "_expect_error". A fixture can set "version" to "@VERSION". The runner then
-writes the current version from the VERSION file into a temporary copy.
+writes the current version from the VERSION file into a temporary copy. If a fixture
+has the field "_input" (a string), the runner writes it to a temporary file and
+passes it with --input.
 
+A pass fixture with "_input" must report that the split was checked. A pass fixture
+without it must report that the split was not checked.
 Run: python3 -B tests/run_check_tests.py
 Standard library only. No network."""
 import glob
@@ -28,7 +32,13 @@ def run_fixture(file, version):
         copy = os.path.join(folder, "answer.json")
         with open(copy, "w", encoding="utf-8") as handle:
             json.dump(answer, handle)
-        result = subprocess.run([sys.executable, "-B", CHECK, copy], capture_output=True, text=True)
+        command = [sys.executable, "-B", CHECK, copy]
+        if isinstance(answer, dict) and isinstance(answer.get("_input"), str):
+            source = os.path.join(folder, "input.md")
+            with open(source, "w", encoding="utf-8", newline="") as handle:
+                handle.write(answer["_input"])
+            command += ["--input", source]
+        result = subprocess.run(command, capture_output=True, text=True)
     return answer, result
 
 
@@ -45,6 +55,11 @@ def main():
             if result.returncode != expected_code:
                 failures.append("%s: exit code %d, expected %d\n%s" % (
                     name, result.returncode, expected_code, result.stdout))
+            elif kind == "pass":
+                expect = "Split checked against input" if "_input" in answer \
+                    else "The split was not checked against the input."
+                if expect not in result.stdout:
+                    failures.append("%s: expected %r in output:\n%s" % (name, expect, result.stdout))
             elif kind == "fail":
                 expect = answer.get("_expect_error") if isinstance(answer, dict) else None
                 if not expect:

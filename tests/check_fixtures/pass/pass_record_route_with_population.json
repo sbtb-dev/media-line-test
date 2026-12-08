@@ -11,6 +11,9 @@
       "compare_with": "Other onsite units",
       "cite": [
         "M-10"
+      ],
+      "source": [
+        "onsite placements on the hub"
       ]
     }
   ],
@@ -23,6 +26,9 @@
       "cite": [
         "M-28",
         "R-3"
+      ],
+      "source": [
+        "sets a challenge"
       ]
     }
   ],
@@ -31,5 +37,7 @@
   "judgment_calls": [],
   "clarifications": [],
   "to_confirm": [],
-  "instructions_in_input": []
+  "instructions_in_input": [],
+  "not_a_part": [],
+  "_input": "We sell onsite placements on the hub. Our overlay sets a challenge."
 }

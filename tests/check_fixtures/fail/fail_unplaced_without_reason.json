@@ -15,7 +15,10 @@
         "The seller"
       ],
       "counter": "The seller",
-      "price_basis": "Player-minutes"
+      "price_basis": "Player-minutes",
+      "source": [
+        "sell a sign"
+      ]
     }
   ],
   "no_native_line": [],
@@ -25,5 +28,7 @@
   "clarifications": [],
   "to_confirm": [],
   "instructions_in_input": [],
+  "not_a_part": [],
+  "_input": "We sell a sign.",
   "_expect_error": "needs a reason"
 }

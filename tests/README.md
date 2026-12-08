@@ -2,8 +2,8 @@
 
 There are two kinds of test.
 
-- **F1. Tests of the check script.** They run automatically. `scripts/build.sh` runs them. To run them alone: `python3 -B tests/run_check_tests.py`. The runner runs `skill/media-line-test/scripts/check.py` on every file in [check_fixtures/](check_fixtures/). A file in `pass/` must exit 0. A file in `fail/` must exit 1 and print the message in its field `_expect_error`. The check script ignores any field whose name starts with `_`. A fixture can write `"@VERSION"` as its version. The runner then uses the current version. The repository has no CI. The build runs the runner.
-- **F2. Placement cases.** They need an answer from a model run or from a person. Each folder in [cases/](cases/) that is not a single file holds `input.md` and `expected.md`. A person reads the answer against `expected.md`. Only three cases also have `expected.json`, with the few values that the check script cannot catch: the Epic buy is not performance, the Wendy's challenge is M-28, the rewarded item cites N-11, a count by the network is not performance, and, in the Twitch case, which parts the buyer buys. The folder `overwolf-2026-11` also holds `source.md`, and `answer_example.json`, which the 0.6.0 author wrote. The folder `twitch-winter-drops-2026-12` also holds `source.md`, and `answer_example.json`, which the 0.7.0 author wrote. Compare an answer with the expected values: `python3 scripts/compare_case.py <answer.json> <expected.json>`.
+- **F1. Tests of the check script.** They run automatically. `scripts/build.sh` runs them. To run them alone: `python3 -B tests/run_check_tests.py`. The runner runs `skill/media-line-test/scripts/check.py` on every file in [check_fixtures/](check_fixtures/). A file in `pass/` must exit 0. A file in `fail/` must exit 1 and print the message in its field `_expect_error`. The check script ignores any field whose name starts with `_`. A fixture can write `"@VERSION"` as its version. The runner then uses the current version. A fixture can hold the field `_input`: the text that the answer is for, as one string. The runner writes it to a temporary file and runs `check.py <answer-file> --input <input-file>`. A pass fixture with `_input` must report that the split was checked. A pass fixture without it must report that the split was not checked. Two pass fixtures hold wrong splits on purpose: their names end in `not_caught`, and their `_note` says why the check cannot catch them. The repository has no CI. The build runs the runner.
+- **F2. Placement cases.** They need an answer from a model run or from a person. Each folder in [cases/](cases/) that is not a single file holds `input.md` and `expected.md`. A person reads the answer against `expected.md`. Only four cases also have `expected.json`, with the few values that the check script cannot catch: the Epic buy is not performance, the Wendy's challenge is M-28, the rewarded item cites N-11, a count by the network is not performance, in the Twitch case, which parts the buyer buys, and, in the prose case, the line of each part. The folder `overwolf-2026-11` also holds `source.md`, and `answer_example.json`, which the 0.6.0 author wrote. The folder `twitch-winter-drops-2026-12` also holds `source.md`, and `answer_example.json`, which the 0.7.0 author wrote. Compare an answer with the expected values: `python3 scripts/compare_case.py <answer.json> <expected.json>`. Check an answer against its input: `python3 skill/media-line-test/scripts/check.py <answer.json> --input <input file>`. For a case folder, the input file is its `input.md`. Both `answer_example.json` files pass this check.
 
 Every expected value starts as draft. The owner confirms it before it counts. The four pinned values in the `expected.json` files of the older two cases are confirmed (`"status": "confirmed"`). The values in `twitch-winter-drops-2026-12/expected.json` are drafts. The values in `expected.md` are drafts. After every release, run the skill on every F2 case and compare with `compare_case.py`. When a run flags a judgment call that recurs, add a case for it.
 
@@ -13,6 +13,13 @@ Two cases test N-12 and S-6.7: a text with more than one payer, and the parts th
 |---|---|---|
 | [twitch-winter-drops-2026-12](cases/twitch-winter-drops-2026-12/) | T-Mobile, the sponsor | Offer (a public announcement) |
 | [twitch-winter-drops-publisher-view](cases/twitch-winter-drops-publisher-view/) | One of the game publishers. A synthetic control: the same text, with another buyer. | Offer (a public announcement) |
+
+Two cases test the split (instructions 19 and 20). Their expected values are drafts.
+
+| Folder | What it tests |
+|---|---|
+| [prose-offer-parts](cases/prose-offer-parts/) | Four parts in running prose, with no list. Two of them could be merged by mistake. |
+| [two-texts-one-message](cases/two-texts-one-message/) | An offer and a proposed line in one message. Two answers, not merged. |
 
 The numbered files in [cases/](cases/) (01 to 31) are the older fixtures. Read the sections below for them.
 
@@ -31,7 +38,7 @@ These fixtures check that the [prompt](../prompt/PROMPT.md) and the [skill](../s
 1. Build the skill: `scripts/build.sh`. The folder is `skill/media-line-test/`.
 2. Start a fresh session on a host that has the skill installed. Or give a fresh subagent the path of the folder, and tell it to read only files inside it and follow `SKILL.md`.
 3. Give it only the "Input" section of a fixture. Do not give it the expected result.
-4. Record the answer, whether the check script ran, and whether it passed.
+4. Record the answer, whether the check script ran, whether it passed, and whether the split was checked against the input.
 5. Compare the answer with the "Expected result."
 
 Run the same fixtures through the prompt. A skill and a prompt of the same version must give the same result. A difference is a parity failure.

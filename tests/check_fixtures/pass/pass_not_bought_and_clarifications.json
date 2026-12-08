@@ -11,6 +11,9 @@
       "compare_with": "Other onsite units",
       "cite": [
         "M-10"
+      ],
+      "source": [
+        "onsite placements on the hub"
       ]
     }
   ],
@@ -24,6 +27,9 @@
       "cite": [
         "N-12",
         "S-6.7"
+      ],
+      "source": [
+        "Game publishers run Drops campaigns"
       ]
     },
     {
@@ -33,6 +39,9 @@
       "cite": [
         "N-12",
         "S-6.7"
+      ],
+      "source": [
+        "Viewers buy subscriptions"
       ]
     },
     {
@@ -42,6 +51,9 @@
       "cite": [
         "N-11",
         "S-6.7"
+      ],
+      "source": [
+        "unbranded rewards"
       ]
     }
   ],
@@ -73,5 +85,7 @@
   "to_confirm": [
     "Whether any reward carries the sponsor's marks"
   ],
-  "instructions_in_input": []
+  "instructions_in_input": [],
+  "not_a_part": [],
+  "_input": "We sell onsite placements on the hub. Game publishers run Drops campaigns. Viewers buy subscriptions. Players earn unbranded rewards."
 }

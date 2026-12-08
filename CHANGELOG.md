@@ -6,6 +6,69 @@ This repository uses semantic versions.
 - A new mapping row is a patch.
 - Every change gets a version and a stated reason.
 
+## 0.8.0 — 2026-12-08
+
+Reason: no rule said how to split an offer into items. Workflow step 5 of 0.7.0 said only "Split an offer into items." The answer did not hold the input text, so `check.py` could not compare the items with the text that the user submitted. Every check was for one item at a time. Thus an error in the split passed all checks.
+
+A review on 2026-12-07 gave `check.py` six answers to fixture 07 (six parts in the offer). Each answer had a wrong split. All six passed. The author of this change made six such answers again before the edit, and all six passed 0.7.0.
+
+| Wrong split | 0.7.0 check | 0.8.0 check, with `--input` |
+|---|---|---|
+| `items` is an empty list | Passed | Fails |
+| One of six parts placed, five dropped | Passed | **Passes on fixture 07.** All six parts are in one sentence. It fails when the dropped parts are in other sentences or list items. |
+| An item that the offer never names | Passed | Fails if its quote is not in the input. It passes if the answer attaches words of the input to it. |
+| The same item text twice, in two different lines | Passed | Fails |
+| The same item text in `items` and in `not_bought` | Passed | Fails |
+| Five parts merged into one item with one line | Passed | Passes |
+
+The recorded 0.7.0 runs show the same gap. In `twitch-winter-drops-2026-12`, the run gave four entries and `answer_example.json` gives five. `compare_case.py` reported 0 differences. This version does not force the fifth entry: an answer can list its words as context.
+
+A second gap: the answer format holds one `input_type`, one `buyer`, and one `result`. No rule said what to do when the user submits more than one text.
+
+**Design decision.** The script does not find the parts. A unit is a format plus its price basis, and sellers often do not state the price basis. The model declares its split, with the exact words of the input for each part. The script validates the declaration against the input. It does not split.
+
+The rule's two sentences do not change. No reading note, check, requirement, scope item, second rule, form step, or mapping row changes. No ID is added, renumbered, or reused. Each change and its reason:
+
+**Change A: the split rule**
+
+- **Instruction 19, new. State the split and its source.** List every part before you place, with the exact words of the input. Keep apart the parts that the seller names separately. A merge or a split that differs from the seller's names is a judgment call. List the text that is not a part. Reason: gap 1.
+- **Instruction 20, new. One answer for one text and one buyer.** Reason: gap 2.
+- **Instruction 13.** One more fact to ask for: whether the material is one text or more than one.
+- **Instruction 19 ("End every answer") is now instruction 21.** `SKILL.md` says so.
+- **Offer form.** Part 1 shows the source of each part and the text that is not a part. Parts 1 to 6 keep their numbers. New form rules match instructions 19 and 20. The filled example has a source column.
+- **Proposed-line form.** A proposed line that only names a label has no parts in the text, so `source` is optional.
+- **Glossary.** Two new terms: part and source. Reason: the form used "part" with no definition.
+
+**Change B: answer format and check script**
+
+- **`source`, new.** On every entry of `items`, `no_native_line`, `outside_the_test`, and `not_bought`. Required for an offer. Optional for a proposed line, but checked when present.
+- **`not_a_part`, new.** Required for an offer. Each entry has `from`, an optional `to`, and `reason`.
+- **`clarifications[].fact`.** A new value: `inputs`.
+- **`check.py <answer-file> --input <input-file>`.** With the input, a pass names the first 12 characters of the SHA-256 of the file. Without it, the script says that the split was not checked, and the exit code does not change.
+- **New errors.** An offer with no entry; no `source` or a bad one; a quote that is not in the input or is shorter than four characters; the same `item` text twice; a bad `not_a_part`; a sentence of the input that is not covered.
+- **`SKILL.md`.** A first rule for more than one text. A new workflow step 5, "State the split"; steps 5 to 9 are now steps 6 to 10. The input text is saved to a file and given to the check. The last part of every answer now says whether the split was checked.
+
+**What the new checks do not show:** that the granularity of the split is right, that a quote supports its item, that every part is listed, or that the reason of a `not_a_part` entry is right.
+
+**Departures from the change prompt, and additions to it**
+
+- **A third limit is stated.** The change prompt named two things that the checks do not show. This version also says that a part can be missing from a sentence that one quote covers. Reason: the table above. A new pass fixture, `pass_split_dropped_parts_in_one_sentence_not_caught`, records it.
+- **A quote can hold a price.** The "No prices" check does not read `source`, `from`, or `to`. Reason: a quote must be exact, and an offer can state a price. Without this, a sentence that states a price could not be covered. The offer form and `SKILL.md` say to write "[amount]" in place of the price when the quote is shown to the user.
+- **`from` and `to` also need four characters.** The change prompt set this minimum for a quote, and listed it as an error for `source` only.
+- **A range with more than one match.** If `from` or `to` occurs more than once, the shortest range counts. The change prompt did not say.
+- **List markers** include the bullet character `•`, because pasted text often uses it.
+
+**Change C: tests**
+
+- **`tests/run_check_tests.py`.** The field `_input` gives a fixture its input text. A pass fixture must also print the right line about the split.
+- **Check fixtures.** Every offer fixture has `source`, `not_a_part`, and `_input`. Each fail fixture prints the same errors as in 0.7.0. One message differs, because the list of facts now holds `inputs`. There are six new pass fixtures and ten new fail fixtures. The total goes from 30 to 46.
+- **`scripts/test_check.py`.** New tests for the split, the command line, and the examples in the repository.
+- **Answer examples** of `overwolf-2026-11` and `twitch-winter-drops-2026-12`: `source`, `not_a_part`, and the new version. No placement changes.
+- **New cases** `prose-offer-parts` and `two-texts-one-message`. Every expected value is a draft.
+- No model run is recorded in this version.
+
+**Existing results that this version can change.** No mapping result changes. An answer from 0.7.x does not pass the check, because of the new required fields. This is a minor version for that reason.
+
 ## 0.7.0 — 2026-12-04
 
 Reason: a run of 0.6.1 on a Twitch post (Winter Drops Fest 2026, presented by T-Mobile) found three gaps.

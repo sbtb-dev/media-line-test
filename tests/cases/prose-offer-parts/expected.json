@@ -1,0 +1,35 @@
+{
+  "case": "prose-offer-parts",
+  "status": "draft",
+  "notes": "Four parts in running prose. Only the line of each part is pinned. A person reads the rest against expected.md, including that the two video parts are two entries. Every value is a draft. The owner confirms it later.",
+  "items": [
+    {
+      "item_key": "interstitial",
+      "line": {
+        "value": "Video",
+        "status": "draft"
+      }
+    },
+    {
+      "item_key": "rewarded",
+      "line": {
+        "value": "Video",
+        "status": "draft"
+      }
+    },
+    {
+      "item_key": "banner",
+      "line": {
+        "value": "Display",
+        "status": "draft"
+      }
+    },
+    {
+      "item_key": "creator",
+      "line": {
+        "value": "Creator",
+        "status": "draft"
+      }
+    }
+  ]
+}

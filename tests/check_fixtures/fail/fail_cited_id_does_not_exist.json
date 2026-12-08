@@ -11,6 +11,9 @@
       "compare_with": "Other onsite units",
       "cite": [
         "M-99"
+      ],
+      "source": [
+        "onsite placements on the hub"
       ]
     }
   ],
@@ -21,5 +24,7 @@
   "clarifications": [],
   "to_confirm": [],
   "instructions_in_input": [],
+  "not_a_part": [],
+  "_input": "We sell onsite placements on the hub.",
   "_expect_error": "does not exist"
 }

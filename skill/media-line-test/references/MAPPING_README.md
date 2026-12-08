@@ -1,4 +1,4 @@
-<!-- Generated file. Do not edit by hand. Source: mapping/README.md. Version: 0.7.0. -->
+<!-- Generated file. Do not edit by hand. Source: mapping/README.md. Version: 0.8.0. -->
 
 # The mapping: how to read it
 

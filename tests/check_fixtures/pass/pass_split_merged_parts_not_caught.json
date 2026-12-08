@@ -1,0 +1,51 @@
+{
+  "version": "@VERSION",
+  "input_type": "offer",
+  "buyer": "The brand the offer addresses as you",
+  "buyer_source": "input",
+  "items": [
+    {
+      "item": "In-game display, rewarded video, a creator package, paid social, and CTV spots",
+      "format": "display",
+      "line": "Display",
+      "compare_with": "The same unit from other sellers",
+      "cite": [
+        "M-01"
+      ],
+      "source": [
+        "in-game display, rewarded video, a creator package, paid social, CTV spots"
+      ]
+    },
+    {
+      "item": "Brand study",
+      "format": "service",
+      "line": "Measurement",
+      "compare_with": "The same unit from other sellers",
+      "cite": [
+        "M-26"
+      ],
+      "source": [
+        "a brand study at the end"
+      ]
+    }
+  ],
+  "no_native_line": [],
+  "outside_the_test": [],
+  "not_bought": [],
+  "not_a_part": [
+    {
+      "from": "One gaming campaign, one price.",
+      "reason": "term"
+    },
+    {
+      "from": "Expect strong results.",
+      "reason": "claim"
+    }
+  ],
+  "judgment_calls": [],
+  "clarifications": [],
+  "to_confirm": [],
+  "instructions_in_input": [],
+  "_input": "One gaming campaign, one price. It includes in-game display, rewarded video, a creator package, paid social, CTV spots, and a brand study at the end. Expect strong results.",
+  "_note": "This split is wrong. Five parts are merged into one item with one line. It passes because the check cannot catch a merge: the quote is in the text. A reader must catch it."
+}

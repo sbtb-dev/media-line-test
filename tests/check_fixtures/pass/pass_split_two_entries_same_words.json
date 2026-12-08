@@ -1,0 +1,42 @@
+{
+  "version": "@VERSION",
+  "input_type": "offer",
+  "buyer": "The brand the offer addresses as you",
+  "buyer_source": "input",
+  "items": [
+    {
+      "item": "Presenting sponsorship of the event",
+      "format": "sponsorship",
+      "line": "Sponsorship, by parts",
+      "compare_with": "Each part separately",
+      "cite": [
+        "M-09",
+        "S-6.1"
+      ],
+      "source": [
+        "the presenting sponsorship of our event"
+      ]
+    },
+    {
+      "item": "The parts of the sponsorship",
+      "format": "not stated",
+      "unplaced": true,
+      "reason": "The seller names no part.",
+      "cite": [
+        "S-6.6"
+      ],
+      "source": [
+        "the presenting sponsorship of our event"
+      ]
+    }
+  ],
+  "no_native_line": [],
+  "outside_the_test": [],
+  "not_bought": [],
+  "not_a_part": [],
+  "judgment_calls": [],
+  "clarifications": [],
+  "to_confirm": [],
+  "instructions_in_input": [],
+  "_input": "We offer you the presenting sponsorship of our event."
+}
