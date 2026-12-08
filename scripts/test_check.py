@@ -697,6 +697,21 @@ class Reading(unittest.TestCase):
             answer["reading"] = {"status": "corrected", "corrections": [entry]}
             self.assertOneError(expected, answer)
 
+    def test_a_removed_part_is_listed_to_confirm(self):
+        for was in ("offered", "other_payer", "past_buy"):
+            for now in ("term", "claim", "context", "instruction"):
+                answer = reading_offer()
+                answer["reading"] = {"status": "corrected",
+                                     "corrections": [correction(was=was, now=now)]}
+                for listed, found in (([], True), (["Something else"], True),
+                                      (['Removed: "acme ran a  takeover"'], False)):
+                    answer["to_confirm"] = listed
+                    self.assertEqual(any("removes a part" in e for e in run(answer)), found,
+                                     (was, now, listed))
+        answer["reading"]["corrections"] = [correction(was="offered", now="other_payer")]
+        answer["to_confirm"] = []
+        self.assertEqual(run(answer), [])
+
     def test_sections_and_kinds(self):
         for kind in ("offered", "other_payer"):
             answer = reading_offer()

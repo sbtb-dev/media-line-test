@@ -77,6 +77,7 @@ NOT_CHECKED = "The split was not checked against the input."
 KINDS = ("offered", "other_payer", "past_buy") + NOT_A_PART_REASONS
 READING_STATUSES = ("confirmed", "corrected", "not_confirmed")
 NO_ROW = "none"  # the 'was' of a correction for words that no row held
+PART_KINDS = ("offered", "other_payer", "past_buy")
 SECTION_KINDS = {"items": ("offered",), "no_native_line": ("offered",),
                  "outside_the_test": ("offered", "other_payer"),
                  "not_bought": ("other_payer", "past_buy")}
@@ -310,6 +311,13 @@ def check_reading_record(answer):
             err("%s: 'now' must be one of %s" % (where, ", ".join(KINDS)))
         if entry.get("by") != "user":
             err("%s: 'by' must be 'user'" % where)
+        # A user must not take a part out of the plan with no trace.
+        if (entry.get("was") in PART_KINDS and entry.get("now") in NOT_A_PART_REASONS
+                and isinstance(quote, str)):
+            listed = answer.get("to_confirm")
+            listed = listed if isinstance(listed, list) else []
+            if not any(norm_text(quote) in norm_text(t) for t in listed if isinstance(t, str)):
+                err("%s: it removes a part, and no 'to_confirm' entry holds its quote" % where)
     return errors
 
 

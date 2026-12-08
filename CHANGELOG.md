@@ -25,7 +25,8 @@ The rule's two sentences do not change. No reading note, check, requirement, sco
 - **Instruction 21, new. Show the reading and ask.** For an offer. A table: exact words, one kind, and a "not sure" mark. Kinds: `offered`, `other_payer`, `past_buy`, `term`, `claim`, `context`, `instruction`. It goes in the same message as the fact round.
 - **Instruction 22, new. The user corrects what the text says, never a line.**
 - **Instruction 21 ("End every answer") is now instruction 23.** For an offer, it also states the reading status.
-- **Instructions 13, 16, and 18.** A question that was not asked goes under "what to confirm", not in `clarifications`.
+- **Instructions 13, 16, and 18.** `clarifications` holds only the questions that the user answered. A question that was not asked, or that got no answer, goes under "what to confirm".
+- **A removed part is listed** (instruction 22). If a correction changes a part to a term, a claim, context, or an instruction, the answer lists it under "what to confirm". `check.py` reports an error if no `to_confirm` entry holds the words of the correction. Reason: a user could remove an awkward part with little trace.
 - **Offer form:** one new form rule. **Glossary:** a new term, reading.
 - **`SKILL.md`.** Workflow step 4 now states the split and saves the reading. Step 5 is the one round of questions. Two new sections say what the two files hold and what the check of the reading shows.
 
@@ -40,10 +41,10 @@ The rule's two sentences do not change. No reading note, check, requirement, sco
 **Change C: tests**
 
 - **`tests/run_check_tests.py`.** The field `_reading` gives a fixture its reading file. A new fail fixture for the reading must print one error only.
-- **Check fixtures.** Every old offer fixture has the new field `reading`. Each old fail fixture prints the same errors as in 0.8.0. There are five new pass fixtures and twelve new fail fixtures. The total goes from 46 to 63.
-- **Cases with a scripted reply:** `past-buy-no-label`, `past-buy-offered-again`, and `reply-names-a-line`. Every expected value is a draft.
+- **Check fixtures.** Every old offer fixture has the new field `reading`. Each old fail fixture prints the same errors as in 0.8.0. There are six new pass fixtures and thirteen new fail fixtures. The total goes from 46 to 65. One old pass fixture no longer records a question with no answer.
+- **Cases with a scripted reply:** `past-buy-no-label`, `past-buy-offered-again`, `reply-names-a-line`, and `reply-moves-a-row`. Every expected value is a draft.
 - **`scripts/compare_case.py`.** A new key, `source_key`: words of the input in the entry's `source`. The Overwolf expected values use it for the two case studies and the challenges. No expected value changes.
-- The release commit records no model run. The three reply cases were run once after it: `tests/runs/2026-12-08-v0.9.0/`.
+- The release commit records no model run. The first three reply cases were run once after it: `tests/runs/2026-12-08-v0.9.0/`. Those runs led to the change to `clarifications` and to the fourth case.
 
 **Departures from the change prompt, and additions to it**
 
@@ -53,7 +54,9 @@ The rule's two sentences do not change. No reading note, check, requirement, sco
 - **On a conflict, the answer uses the correction** and lists the conflict. The prompt said to state both, and did not say which one the answer places.
 - **A past buy with no "case study" label** has the kind `past_buy` too (instruction 21).
 - **The words about a past buy that is offered again** have the kind `offered`, with its results (instruction 21). Without this, one run could list the old buy as not bought and another could not.
-- **A third reply case.** The prompt asked for two cases and one more reply. A folder holds one `reply.md`.
+- **Four reply cases.** The prompt asked for two cases and one more reply. A folder holds one `reply.md`. The fourth case was added because no run of the first three had a correction.
+- **Questions with no answer also stay out of `clarifications`.** The prompt named only questions that were not asked. The first runs recorded unanswered questions with `source: "user"`.
+- **The removed-part rule** was an open decision of the prompt. The owner approved it after the first runs.
 - **One more limit is stated:** that the user made a recorded correction.
 
 **Existing results that this version can change.** An offer run now stops to ask before it places. No mapping result changes. An answer from 0.8.x does not pass the check, because of the new required field. This is a minor version for that reason.

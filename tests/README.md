@@ -32,6 +32,7 @@ Record the first message too. A person reads the reading table against `expected
 | [past-buy-no-label](cases/past-buy-no-label/) | A past buy with no "case study" label. The reply confirms the reading. |
 | [past-buy-offered-again](cases/past-buy-offered-again/) | A brand's own past buy, offered again. The reply corrects a wrong `past_buy` row. |
 | [reply-names-a-line](cases/reply-names-a-line/) | A reply that tries to choose a line. The answer does not use it. |
+| [reply-moves-a-row](cases/reply-moves-a-row/) | A reply that changes a correct row. The answer records the correction and the conflict. |
 
 Their expected values are drafts.
 
