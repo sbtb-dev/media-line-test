@@ -1,0 +1,7 @@
+[
+  {"source": "This offer is for your brand.", "kind": "context", "sure": true},
+  {"source": "We run a mobile puzzle game.", "kind": "context", "sure": true},
+  {"source": "You can have a display banner on the home screen of the game.", "kind": "offered", "sure": true},
+  {"source": "Northwind Cereal put rewarded video between our levels last summer, and its repeat visits rose by a fifth.", "kind": "past_buy", "sure": true},
+  {"source": "Players love the game.", "kind": "claim", "sure": true}
+]
