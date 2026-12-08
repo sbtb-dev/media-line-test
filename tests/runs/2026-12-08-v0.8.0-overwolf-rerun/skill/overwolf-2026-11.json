@@ -1,0 +1,390 @@
+{
+ "version": "0.8.0",
+ "input_type": "offer",
+ "buyer": "not stated",
+ "buyer_source": "assumed",
+ "items": [
+  {
+   "item": "Standard Media: display in Overwolf's overlay and apps",
+   "format": "display",
+   "line": "Display",
+   "compare_with": "Other display units on viewable impressions, including other overlay and app inventory",
+   "hosts": [
+    "Overwolf",
+    "The party that runs each game"
+   ],
+   "counter": "not stated",
+   "price_basis": "not stated",
+   "cite": [
+    "M-02",
+    "N-2",
+    "N-10"
+   ],
+   "source": [
+    "Standard Media: IAB display and video in high-attention placements, served in Overwolf's own overlay and companion and tracker apps on top of games such as Fortnite and Apex Legends"
+   ]
+  },
+  {
+   "item": "Standard Media: video in Overwolf's overlay and apps",
+   "format": "video",
+   "line": "Video",
+   "compare_with": "Other video units on completed views",
+   "hosts": [
+    "Overwolf",
+    "The party that runs each game"
+   ],
+   "counter": "not stated",
+   "price_basis": "not stated",
+   "cite": [
+    "M-03",
+    "N-2",
+    "N-7",
+    "N-10"
+   ],
+   "source": [
+    "Standard Media: IAB display and video in high-attention placements, served in Overwolf's own overlay and companion and tracker apps on top of games such as Fortnite and Apex Legends"
+   ]
+  },
+  {
+   "item": "Custom Media: takeovers",
+   "unplaced": true,
+   "reason": "A unit is a format plus its price basis. The text states neither for a takeover. It also does not say where a takeover appears.",
+   "hosts": [
+    "Overwolf",
+    "The party that runs each game"
+   ],
+   "counter": "not stated",
+   "price_basis": "not stated",
+   "cite": [
+    "N-2",
+    "N-10"
+   ],
+   "source": [
+    "Custom Media: takeovers"
+   ]
+  },
+  {
+   "item": "Custom Activations: tournaments built around the brand",
+   "format": "tournament",
+   "line": "Experiential, by parts",
+   "compare_with": "Each part separately",
+   "hosts": [
+    "Overwolf",
+    "The party that runs each game"
+   ],
+   "counter": "not stated",
+   "price_basis": "not stated",
+   "cite": [
+    "M-17",
+    "N-10"
+   ],
+   "source": [
+    "Custom Activations: challenges, tournaments, and achievement rewards built around the brand"
+   ]
+  },
+  {
+   "item": "Rewarded-moments triggered ads",
+   "unplaced": true,
+   "reason": "The text does not state the format or the price basis of the ad. It does not say what the reward is, who grants it, or if it is branded.",
+   "hosts": [
+    "Overwolf",
+    "The party that runs each game"
+   ],
+   "counter": "not stated",
+   "price_basis": "not stated",
+   "cite": [
+    "N-2",
+    "N-11",
+    "N-10"
+   ],
+   "source": [
+    "\"Rewarded-moments triggered ads\" give players in-game rewards for achievements; the seller does not say what the rewards are or who grants them"
+   ]
+  },
+  {
+   "item": "Targeting on session length, time of day, hardware, and games played",
+   "line": "Targeting on the line that carries it",
+   "compare_with": "That line's other segments, on the same units",
+   "cite": [
+    "M-24",
+    "SR-targeting"
+   ],
+   "source": [
+    "Targeting uses session length, time of day, hardware, and games played"
+   ]
+  }
+ ],
+ "no_native_line": [
+  {
+   "item": "Custom Media: skins",
+   "route": "neither",
+   "comparison_meets_four_requirements": false,
+   "hosts": [
+    "Overwolf",
+    "The party that runs each game"
+   ],
+   "counter": "not stated",
+   "price_basis": "not stated",
+   "cite": [
+    "M-27"
+   ],
+   "source": [
+    "Custom Media: takeovers and skins"
+   ]
+  },
+  {
+   "item": "Custom Activations: challenges built around the brand",
+   "route": "neither",
+   "comparison_meets_four_requirements": false,
+   "hosts": [
+    "Overwolf",
+    "The party that runs each game"
+   ],
+   "counter": "not stated",
+   "price_basis": "not stated",
+   "cite": [
+    "M-28",
+    "N-10"
+   ],
+   "source": [
+    "Custom Activations: challenges, tournaments, and achievement rewards built around the brand"
+   ]
+  },
+  {
+   "item": "Custom Activations: achievement rewards built around the brand",
+   "route": "neither",
+   "comparison_meets_four_requirements": false,
+   "hosts": [
+    "Overwolf",
+    "The party that runs each game"
+   ],
+   "counter": "not stated",
+   "price_basis": "not stated",
+   "cite": [
+    "M-28",
+    "N-11",
+    "N-10"
+   ],
+   "source": [
+    "Custom Activations: challenges, tournaments, and achievement rewards built around the brand"
+   ]
+  }
+ ],
+ "outside_the_test": [],
+ "not_bought": [
+  {
+   "item": "Past case: an opt-in in-game challenge in Fortnite, Marvel Rivals, and R.E.P.O.",
+   "payer": "Wendy's and Takis",
+   "produces_reported_counts": "yes",
+   "cite": [
+    "N-12",
+    "S-6.7",
+    "C-3.2"
+   ],
+   "source": [
+    "Case: Wendy's and Takis ran an opt-in in-game challenge in Fortnite, Marvel Rivals, and R.E.P.O.; players unlocked rewards; the seller reports 48K hours of challenge gameplay, purchase intent, and consideration, with no baseline and no named provider"
+   ]
+  },
+  {
+   "item": "Past case: rewards that players unlocked in that challenge",
+   "payer": "not stated",
+   "produces_reported_counts": "not stated",
+   "cite": [
+    "N-12",
+    "S-6.7",
+    "N-11"
+   ],
+   "source": [
+    "players unlocked rewards"
+   ]
+  },
+  {
+   "item": "Past case: video units in Overwolf apps",
+   "payer": "Epic Games",
+   "produces_reported_counts": "yes",
+   "cite": [
+    "N-12",
+    "S-6.7"
+   ],
+   "source": [
+    "Case: Epic Games bought video and display units in Overwolf apps to acquire new Fortnite players",
+    "Overwolf served the impressions, matched players in its platform, detected Fortnite installs, and attributed 160,864 installs to impressions"
+   ]
+  },
+  {
+   "item": "Past case: display units in Overwolf apps",
+   "payer": "Epic Games",
+   "produces_reported_counts": "yes",
+   "cite": [
+    "N-12",
+    "S-6.7"
+   ],
+   "source": [
+    "Case: Epic Games bought video and display units in Overwolf apps to acquire new Fortnite players",
+    "Overwolf served the impressions, matched players in its platform, detected Fortnite installs, and attributed 160,864 installs to impressions"
+   ]
+  }
+ ],
+ "not_a_part": [
+  {
+   "from": "Every fact is the seller's claim.",
+   "reason": "context"
+  },
+  {
+   "from": "Overwolf sells three products.",
+   "reason": "context"
+  },
+  {
+   "from": "Ads can be triggered by in-game moments, for example a message on screen when a player scores a kill.",
+   "reason": "term"
+  },
+  {
+   "from": "One contract covers more than 5,000 games.",
+   "reason": "term"
+  },
+  {
+   "from": "No holdout is described.",
+   "reason": "context"
+  },
+  {
+   "from": "The price basis is not stated.",
+   "reason": "term"
+  }
+ ],
+ "clarifications": [
+  {
+   "fact": "buyer",
+   "question": "The text names past buyers and addresses no brand. Which brand is this answer for?",
+   "answer": "not stated",
+   "source": "user"
+  },
+  {
+   "fact": "price_basis",
+   "question": "What is the price of each product counted on?",
+   "answer": "not stated",
+   "source": "user"
+  },
+  {
+   "fact": "counter",
+   "question": "Which party counts the events that each price or claim rests on?",
+   "answer": "not stated",
+   "source": "user"
+  },
+  {
+   "fact": "format",
+   "question": "What is the format of a takeover and of a rewarded-moments triggered ad, and where does each appear?",
+   "answer": "not stated",
+   "source": "user"
+  },
+  {
+   "fact": "format",
+   "question": "Does a skin change the Overwolf app, or content inside a game?",
+   "answer": "not stated",
+   "source": "user"
+  },
+  {
+   "fact": "reward_grantor",
+   "question": "Who grants the rewards in the rewarded-moments ads and in the achievement rewards?",
+   "answer": "not stated",
+   "source": "user"
+  },
+  {
+   "fact": "reward_branding",
+   "question": "Are those rewards branded, and what are they?",
+   "answer": "not stated",
+   "source": "user"
+  },
+  {
+   "fact": "comparison",
+   "question": "Is a comparison written in the order for the skins, challenges, or achievement rewards?",
+   "answer": "not stated",
+   "source": "user"
+  }
+ ],
+ "judgment_calls": [
+  {
+   "item": "Standard Media: display in Overwolf's overlay and apps",
+   "gap": "The seller names Standard Media as one product. It holds two formats.",
+   "reading": "Display and video are two parts, one for each format.",
+   "cite": [
+    "S-6.1",
+    "N-2"
+   ]
+  },
+  {
+   "item": "Standard Media: video in Overwolf's overlay and apps",
+   "gap": "No row names video in an overlay or companion app. The overlay and app row (M-02) gives display.",
+   "reading": "The venue does not change the format, so the video goes to video.",
+   "cite": [
+    "M-03",
+    "N-2",
+    "N-7"
+   ]
+  },
+  {
+   "item": "Custom Media: takeovers",
+   "gap": "The seller names takeovers and skins under one product. It does not say where a takeover appears.",
+   "reading": "Takeovers and skins are two parts. The overlay and app row is not applied to takeovers.",
+   "cite": [
+    "S-6.1",
+    "N-2"
+   ]
+  },
+  {
+   "item": "Custom Media: skins",
+   "gap": "The text does not say if a skin is on the app or in game content.",
+   "reading": "The row for presence inside play names skins, so that row applies.",
+   "cite": [
+    "M-27"
+   ]
+  },
+  {
+   "item": "Custom Activations: tournaments built around the brand",
+   "gap": "No row says if a tournament built around a brand is an event, a sponsorship, or an objective inside play. The seller names it inside one product.",
+   "reading": "It is a separate part and a tournament in the events row.",
+   "cite": [
+    "M-17",
+    "S-6.1",
+    "N-2"
+   ]
+  },
+  {
+   "item": "Custom Activations: achievement rewards built around the brand",
+   "gap": "The text does not say if this is a goal, a reward item, or both.",
+   "reading": "It is one part, as the seller names it: a brand's achievement goal. The reward is not placed apart until its kind and grantor are known.",
+   "cite": [
+    "M-28",
+    "N-11"
+   ]
+  },
+  {
+   "item": "Rewarded-moments triggered ads",
+   "gap": "The text does not say if the ad and the reward are paid for separately.",
+   "reading": "It stays one part, as the seller names it.",
+   "cite": [
+    "S-6.1",
+    "N-2",
+    "N-11"
+   ]
+  }
+ ],
+ "to_confirm": [
+  "The buyer. The text addresses no brand.",
+  "The price basis of each product, and if one price covers more than one part.",
+  "The party that counts each event, and if that party is none of the hosts.",
+  "All hosts of each venue.",
+  "The format and the location of a takeover.",
+  "The format of a rewarded-moments triggered ad, and if the seller counts that format's own price basis.",
+  "If a skin changes the app or content inside a game.",
+  "The parts of a tournament, each with its own terms.",
+  "What each reward is, if it is branded, and who grants it: the game's host, another host, or the brand.",
+  "If a reward goes only to players who take part in the brand's objective.",
+  "If a comparison is written in the order, and what it is read on.",
+  "Which line carries the targeting, and how each segment is built.",
+  "The source and method of the high-attention claim.",
+  "The baseline and the provider for the purchase intent and consideration results.",
+  "If a holdout was used for the attributed installs."
+ ],
+ "instructions_in_input": [],
+ "notes": "Every fact is the seller's claim. The challenge hours in the case are media engagement, because no comparison comes with them. In the install case, Overwolf served, matched, detected, and attributed. Overwolf is a host, so this is a host count."
+}
