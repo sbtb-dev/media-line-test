@@ -1,0 +1,226 @@
+{
+ "version": "0.8.0",
+ "input_type": "offer",
+ "buyer": "One of the game publishers (not named)",
+ "buyer_source": "input",
+ "items": [
+  {
+   "item": "The buyer's own Drops campaign for its game",
+   "unplaced": true,
+   "reason": "The text does not say that the buyer pays for the campaign, what a payment buys, the unit, or the price basis.",
+   "hosts": [
+    "Twitch"
+   ],
+   "counter": "not stated",
+   "price_basis": "not stated",
+   "cite": [
+    "S-6.1",
+    "N-12"
+   ],
+   "source": [
+    "each for one game, with its own dates and rewards"
+   ]
+  },
+  {
+   "item": "Chat badge rewards in the buyer's campaign",
+   "unplaced": true,
+   "reason": "The text does not say that the buyer pays for, grants, or brands this reward.",
+   "hosts": [
+    "Twitch"
+   ],
+   "counter": "not stated",
+   "price_basis": "not stated",
+   "cite": [
+    "S-6.1",
+    "N-11"
+   ],
+   "source": [
+    "Rewards are chat badges, emotes, and in-game items"
+   ]
+  },
+  {
+   "item": "Emote rewards in the buyer's campaign",
+   "unplaced": true,
+   "reason": "The text does not say that the buyer pays for, grants, or brands this reward.",
+   "hosts": [
+    "Twitch"
+   ],
+   "counter": "not stated",
+   "price_basis": "not stated",
+   "cite": [
+    "S-6.1",
+    "N-11"
+   ],
+   "source": [
+    "chat badges, emotes"
+   ]
+  },
+  {
+   "item": "In-game item rewards in the buyer's campaign",
+   "unplaced": true,
+   "reason": "The text does not say that the buyer pays for, grants, or brands this reward.",
+   "hosts": [
+    "not stated"
+   ],
+   "counter": "not stated",
+   "price_basis": "not stated",
+   "cite": [
+    "S-6.1",
+    "N-11"
+   ],
+   "source": [
+    "in-game items such as skins, cosmetics, and boosts"
+   ]
+  }
+ ],
+ "no_native_line": [],
+ "outside_the_test": [],
+ "not_bought": [
+  {
+   "item": "The T-Mobile presenting title on the event",
+   "payer": "T-Mobile",
+   "produces_reported_counts": "not stated",
+   "cite": [
+    "N-12",
+    "S-6.7"
+   ],
+   "source": [
+    "\"presented by T-Mobile,\""
+   ]
+  },
+  {
+   "item": "The campaigns for the other games",
+   "payer": "not stated",
+   "produces_reported_counts": "not stated",
+   "cite": [
+    "N-12",
+    "S-6.7"
+   ],
+   "source": [
+    "about 40 separate campaigns, each for one game"
+   ]
+  },
+  {
+   "item": "New subscriptions that viewers buy",
+   "payer": "Viewers",
+   "produces_reported_counts": "not stated",
+   "cite": [
+    "N-12",
+    "S-6.7"
+   ],
+   "source": [
+    "they buy a new subscription"
+   ]
+  },
+  {
+   "item": "Gift subscriptions that viewers buy",
+   "payer": "Viewers",
+   "produces_reported_counts": "not stated",
+   "cite": [
+    "N-12",
+    "S-6.7"
+   ],
+   "source": [
+    "a gift subscription"
+   ]
+  }
+ ],
+ "not_a_part": [
+  {
+   "from": "This is the text of the case",
+   "to": "Buyer for this case: one of the game publishers.",
+   "reason": "context"
+  },
+  {
+   "from": "The main event runs 4 to 18 December 2026.",
+   "reason": "term"
+  },
+  {
+   "from": "The post names T-Mobile in the title",
+   "to": "giveaway, or branded item.",
+   "reason": "context"
+  },
+  {
+   "from": "they watch streams that have Drops turned on for a set time",
+   "reason": "term"
+  },
+  {
+   "from": "The post does not say that any reward",
+   "to": "what T-Mobile gets beyond the title.",
+   "reason": "context"
+  }
+ ],
+ "clarifications": [],
+ "judgment_calls": [
+  {
+   "item": "The buyer's own Drops campaign for its game",
+   "gap": "No rule says where a part goes when the text does not say who pays. The text also does not say that the buyer has a campaign.",
+   "reading": "The buyer has one campaign for its game. It is unplaced, not 'not bought', because the buyer's payment is neither stated nor ruled out.",
+   "cite": [
+    "S-6.1",
+    "N-12",
+    "S-6.7"
+   ]
+  },
+  {
+   "item": "Chat badge rewards in the buyer's campaign",
+   "gap": "N-11 does not say what to do when payment, grant, and branding are all not stated. The text lists reward types for the event, not for each campaign.",
+   "reading": "The buyer's campaign can hold this reward type. The reward is unplaced. It is not read as a brand's presence inside play (M-27).",
+   "cite": [
+    "N-11",
+    "S-6.1"
+   ]
+  },
+  {
+   "item": "Emote rewards in the buyer's campaign",
+   "gap": "The same gaps as for chat badges.",
+   "reading": "The reward is unplaced.",
+   "cite": [
+    "N-11",
+    "S-6.1"
+   ]
+  },
+  {
+   "item": "In-game item rewards in the buyer's campaign",
+   "gap": "No rule says if a publisher's own item in its own game is a brand's presence inside play. Payment, grant, and branding are not stated.",
+   "reading": "The reward is unplaced. It is not read as M-27.",
+   "cite": [
+    "N-11",
+    "S-6.1",
+    "S-6.4"
+   ]
+  },
+  {
+   "item": "The T-Mobile presenting title on the event",
+   "gap": "The text states no payment by T-Mobile.",
+   "reading": "'Presented by' means that T-Mobile is the party for this title. T-Mobile is named as payer, as a claim to confirm.",
+   "cite": [
+    "N-12",
+    "S-6.7"
+   ]
+  },
+  {
+   "item": "The campaigns for the other games",
+   "gap": "The text does not say if anyone pays for these campaigns.",
+   "reading": "The buyer does not pay for a campaign for another publisher's game. The campaigns are one group, because the text names them as one group.",
+   "cite": [
+    "S-6.7",
+    "S-6.1",
+    "N-2"
+   ]
+  }
+ ],
+ "to_confirm": [
+  "Which game publisher is the buyer, and which game and campaign are its own",
+  "Whether the buyer pays Twitch for the campaign. If it does, what each payment buys, with the unit and the price basis",
+  "Whether the buyer pays any creator. If it does, whether the creator performs the buyer's message",
+  "Who the hosts are, including whether the creators who stream are hosts",
+  "Who counts watch time, reward claims, and subscriptions, and whether Twitch reports these counts to the buyer",
+  "Who grants each reward: the host of the game, another host, or the brand",
+  "Whether each reward carries the marks of the buyer, T-Mobile, or another brand",
+  "The dates and rewards of the buyer's campaign",
+  "Whether T-Mobile pays for the title, what it gets, and whether it pays for any part of the buyer's campaign",
+  "Who pays for the campaigns for the other games"
+ ],
+ "notes": "Every fact in the post is a claim. The post is a public announcement, not an offer to a brand."
+}

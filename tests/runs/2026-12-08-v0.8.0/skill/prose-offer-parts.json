@@ -1,0 +1,59 @@
+{
+  "version": "0.8.0",
+  "input_type": "offer",
+  "buyer": "The brand that the text addresses as \"you\" (not named)",
+  "buyer_source": "input",
+  "items": [
+    {"item": "Interstitial video between levels", "format": "video",
+     "line": "Video", "compare_with": "Other video units, on completed views",
+     "hosts": ["The seller"], "counter": "not stated", "price_basis": "not stated",
+     "cite": ["M-03", "N-2"],
+     "source": ["during the spring season you can have interstitial video that plays between levels"]},
+    {"item": "Rewarded video for an extra life", "format": "video",
+     "line": "Video", "compare_with": "Other video units, on completed views. The reward is a term, compared in this line.",
+     "hosts": ["The seller"], "counter": "not stated", "price_basis": "not stated",
+     "cite": ["M-03", "N-11", "N-2"],
+     "source": ["You can also have rewarded video, which a player chooses to watch for an extra life."]},
+    {"item": "Display banner on the home screen of the game", "format": "display",
+     "line": "Display", "compare_with": "Other display units, on viewable impressions",
+     "hosts": ["The seller"], "counter": "not stated", "price_basis": "not stated",
+     "cite": ["M-01", "M-02", "N-2"],
+     "source": ["A display banner of yours sits on the home screen of the game"]},
+    {"item": "A creator talks about the product in one live session", "format": "creator mention",
+     "line": "Creator", "compare_with": "The creator line's units",
+     "hosts": ["The seller", "The creator"], "counter": "not stated", "price_basis": "not stated",
+     "cite": ["M-07", "SR-performs-message"],
+     "source": ["a creator who streams the game will talk about your product in one live session"]}
+  ],
+  "no_native_line": [],
+  "outside_the_test": [],
+  "not_bought": [],
+  "not_a_part": [
+    {"from": "This package is for your brand.", "reason": "context"},
+    {"from": "We run a mobile word game", "reason": "context"},
+    {"from": "All of this comes at one price.", "reason": "term"},
+    {"from": "Brands that buy the package see higher purchase intent.", "reason": "claim"}
+  ],
+  "clarifications": [],
+  "judgment_calls": [
+    {"item": "Rewarded video for an extra life",
+     "gap": "The text does not say if the extra life is branded, or who grants it or pays for it. N-11 calls an unbranded reward for rewarded video a term. N-11 also lists a reward that the buyer does not pay for, grant, or brand as not bought (S-6.7).",
+     "reading": "The extra life is an unbranded reward. It is a term of the rewarded video, not a separate part.",
+     "cite": ["N-11", "N-2", "S-6.7"]}
+  ],
+  "to_confirm": [
+    "The price basis of each of the four parts. The text states none.",
+    "The price of each part. The text states one price for all of them.",
+    "Who counts each part, and whether that party is none of the hosts.",
+    "Whether the extra life carries your brand. A branded reward item granted inside play is a separate thing bought (N-11, M-27).",
+    "Who grants the extra life: the host of the game, another host, or your brand.",
+    "Whether you pay for the extra life.",
+    "The platform of the live session, and whether it or another party is also a host.",
+    "Whether the creator performs your message in the live session, as the text indicates, and whether any brand graphic is also inserted without that performance.",
+    "Whether the spring season applies to all four parts, and its dates.",
+    "The source and method of the purchase intent claim. What would this number be with no brand?",
+    "Whether a comparison is written in the order before the buy, and whether it meets R-1 to R-4."
+  ],
+  "instructions_in_input": [],
+  "notes": "The facts come from the seller and are claims. The purchase intent claim has no stated comparison, so it does not show an effect of the brand (N-5, C-3.2)."
+}

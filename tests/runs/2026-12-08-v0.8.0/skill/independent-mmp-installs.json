@@ -1,0 +1,35 @@
+{
+  "version": "0.8.0",
+  "input_type": "offer",
+  "buyer": "not stated",
+  "buyer_source": "assumed",
+  "items": [
+    {"item": "Interstitials priced per install", "format": "Interstitial (display or video not stated)",
+     "line": "Performance", "compare_with": "Other units priced per install or action",
+     "hosts": ["The network"], "counter": "A named mobile measurement partner (name not given)",
+     "price_basis": "Installs", "cite": ["M-18", "N-5", "N-9", "N-10"],
+     "source": ["The same network sells the same interstitials priced per install",
+                "A named mobile measurement partner, which the network does not own and which is not paid on the buy, counts the installs"]}
+  ],
+  "no_native_line": [],
+  "outside_the_test": [],
+  "not_bought": [],
+  "not_a_part": [],
+  "clarifications": [
+    {"fact": "buyer", "question": "The text addresses no brand as the buyer. Which brand is this answer for?",
+     "answer": "not stated", "source": "user"},
+    {"fact": "host", "question": "Who runs the apps or games where the interstitials appear? Does the measurement partner run any of them, or serve or sell the ad?",
+     "answer": "not stated", "source": "user"}
+  ],
+  "judgment_calls": [],
+  "to_confirm": [
+    "The buyer. The text names no brand. The answer assumes the brand that buys these interstitials from the network.",
+    "Every host: who runs the apps or games where the interstitials appear. Confirm that the measurement partner runs none of them and does not serve or sell the ad.",
+    "The name of the measurement partner. Confirm the seller's claim that the network does not own it and that it is not paid on the buy.",
+    "The format of the interstitials: display or video.",
+    "The name of the network, and which interstitials these are and where they run. The text says 'the same' but does not identify them.",
+    "The definition of an install and the rules that assign an install to this buy."
+  ],
+  "instructions_in_input": [],
+  "notes": "An install count supports a price for installs. It does not show that the brand caused the installs."
+}

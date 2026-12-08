@@ -65,7 +65,7 @@ The rule's two sentences do not change. No reading note, check, requirement, sco
 - **`scripts/test_check.py`.** New tests for the split, the command line, and the examples in the repository.
 - **Answer examples** of `overwolf-2026-11` and `twitch-winter-drops-2026-12`: `source`, `not_a_part`, and the new version. No placement changes.
 - **New cases** `prose-offer-parts` and `two-texts-one-message`. Every expected value is a draft.
-- No model run is recorded in this version.
+- The release commit records no model run. A later commit records the runs in `tests/runs/2026-12-08-v0.8.0/`.
 
 **Existing results that this version can change.** No mapping result changes. An answer from 0.7.x does not pass the check, because of the new required fields. This is a minor version for that reason.
 
