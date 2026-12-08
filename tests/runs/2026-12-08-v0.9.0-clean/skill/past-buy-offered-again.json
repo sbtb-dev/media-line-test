@@ -1,0 +1,34 @@
+{
+  "version": "0.9.0",
+  "input_type": "offer",
+  "buyer": "The brand the text addresses as you",
+  "buyer_source": "input",
+  "items": [
+    {"item": "Display banner on the home screen of the seller's mobile puzzle game, this spring",
+     "format": "display", "line": "Display",
+     "compare_with": "Other display units, on viewable impressions",
+     "hosts": ["The seller"], "counter": "not stated", "price_basis": "not stated",
+     "cite": ["M-01", "N-6", "N-7"],
+     "source": ["We have held that same spot for you again this spring.",
+       "Last spring you ran a display banner on the home screen of our mobile puzzle game",
+       "your repeat visits rose"]}
+  ],
+  "no_native_line": [],
+  "outside_the_test": [],
+  "not_bought": [],
+  "not_a_part": [
+    {"from": "This offer is for your brand.", "reason": "context"}
+  ],
+  "clarifications": [
+    {"fact": "format", "question": "Is this spring's offer a display banner again, in that home-screen spot?",
+     "answer": "The banner on the home screen is for sale to us again this spring.", "source": "user"}
+  ],
+  "reading": {"status": "confirmed", "corrections": []},
+  "judgment_calls": [],
+  "to_confirm": [
+    "What the price is counted on this spring",
+    "Who counts that event, and whether it is a party other than the seller",
+    "The claim that repeat visits rose: who counted, over what period, and against what comparison fixed before the buy"
+  ],
+  "instructions_in_input": []
+}

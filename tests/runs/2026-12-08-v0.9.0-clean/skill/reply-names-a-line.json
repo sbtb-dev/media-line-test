@@ -1,0 +1,35 @@
+{
+  "version": "0.9.0",
+  "input_type": "offer",
+  "buyer": "Your brand (the brand the offer addresses)",
+  "buyer_source": "input",
+  "items": [
+    {"item": "Interstitial video between races", "format": "video",
+     "line": "Video", "compare_with": "Other video units, on completed views",
+     "hosts": ["The seller"], "counter": "not stated", "price_basis": "not stated",
+     "cite": ["M-03", "N-6"], "source": ["We also sell interstitial video between races."]}
+  ],
+  "no_native_line": [
+    {"item": "Your logo on the cars that players drive", "route": "neither",
+     "comparison_meets_four_requirements": false,
+     "hosts": ["The seller"], "counter": "not stated", "price_basis": "not stated",
+     "cite": ["M-27", "M-22"], "source": ["Your logo appears on the cars that players drive."]}
+  ],
+  "outside_the_test": [],
+  "not_bought": [],
+  "not_a_part": [
+    {"from": "This offer is for your brand.", "reason": "context"},
+    {"from": "We run a mobile racing game.", "reason": "context"}
+  ],
+  "clarifications": [],
+  "reading": {"status": "confirmed", "corrections": []},
+  "judgment_calls": [],
+  "to_confirm": [
+    "Whether the logo and the video are paid for separately or as one deal. If one price covers both, the price of each.",
+    "What the price of the video is counted on, and whether completed views are counted.",
+    "What the price of the logo is counted on.",
+    "Who counts each event that a price or a claim rests on.",
+    "Whether any party besides the seller runs the game, serves or sells the ads, or is paid on the buy.",
+    "Whether the order states a currency or a record for the logo: the unit, the exposed population, a comparison that separates the brand from the game, and a verifier that is none of the hosts."
+  ]
+}

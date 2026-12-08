@@ -1,0 +1,41 @@
+{
+  "version": "0.9.0",
+  "input_type": "offer",
+  "buyer": "Your brand",
+  "buyer_source": "input",
+  "items": [
+    {"item": "Display banner on the game's home screen", "format": "display",
+     "line": "Display", "compare_with": "Other display units, on viewable impressions",
+     "hosts": ["The seller"], "counter": "not stated", "price_basis": "not stated",
+     "cite": ["M-01"], "source": ["You can have a display banner on the home screen of the game."]}
+  ],
+  "no_native_line": [],
+  "outside_the_test": [],
+  "not_bought": [
+    {"item": "Rewarded video between levels", "payer": "A sister brand",
+     "produces_reported_counts": "not stated", "cite": ["N-12", "S-6.7"],
+     "source": ["We also sell rewarded video between levels."]}
+  ],
+  "not_a_part": [
+    {"from": "This offer is for your brand.", "reason": "context"},
+    {"from": "We run a mobile puzzle game.", "reason": "context"}
+  ],
+  "clarifications": [],
+  "reading": {
+    "status": "corrected",
+    "corrections": [
+      {"quote": "We also sell rewarded video between levels.", "was": "offered", "now": "other_payer", "by": "user"}
+    ]
+  },
+  "judgment_calls": [],
+  "to_confirm": [
+    "Who pays for the rewarded video. The seller's text says 'This offer is for your brand' and 'We also sell rewarded video between levels'. You say a sister brand pays for it, not you.",
+    "The price basis of the banner, and whether it is counted on viewable impressions",
+    "Who counts the event that the banner's price rests on",
+    "Whether any party besides the seller serves or sells the banner, or is paid on the buy",
+    "Who grants the reward for the rewarded video",
+    "Whether the reward is branded with your brand, and whether you pay for it or grant it",
+    "Whether any counts from the rewarded video are reported to you",
+    "Whether one price covers both the banner and the video"
+  ]
+}
