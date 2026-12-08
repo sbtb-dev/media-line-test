@@ -72,7 +72,7 @@ The rule's two sentences do not change. No reading note, check, requirement, sco
 - **Overwolf case studies.** The owner decided that a past buy in a seller's case study is not bought by this buyer (N-12, S-6.7). The 0.8.0 run read it this way. The expected result and the answer example placed the two cases. Now both are under `not_bought`. The example has a new entry for the challenges that Overwolf sells, and no brand study entry, because the text sells none.
 - **New case `overlay-counted-installs`.** The Epic case study was the Overwolf test of N-10, and it is no longer placed. This case tests the same point with an offer. It has not had a model run.
 - **`scripts/compare_case.py`.** It checked only the first entry that held a key, and "line is not performance" passed on a part with no line. Two confirmed Overwolf values passed that way. It now checks every matching entry, a new field `item_not` leaves an entry out, and `line_not` on a part not bought is a difference.
-- **Open.** No instruction names a seller's case study. Another run can read it in a different way.
+- **Case studies.** Instruction 19, the offer form, and workflow step 5 now say that a past buy in a seller's case study is not bought, and that a reported result alone is not a part. Reason: no text said so, and another run could read it in a different way. No number or ID changes. The nine recorded runs of 2026-12-08 were made before this change.
 
 **Existing results that this version can change.** The expected result of the Overwolf case changes (Change D). No mapping result changes. An answer from 0.7.x does not pass the check, because of the new required fields. This is a minor version for that reason.
 
