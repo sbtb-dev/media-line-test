@@ -1,0 +1,34 @@
+{
+  "version": "0.9.0",
+  "input_type": "offer",
+  "buyer": "Your brand (not named)",
+  "buyer_source": "input",
+  "items": [
+    {"item": "A display banner on the home screen of the mobile puzzle game, this spring",
+     "format": "display", "line": "Display",
+     "compare_with": "Other display units, on viewable impressions",
+     "hosts": ["The seller"], "counter": "not stated", "price_basis": "not stated",
+     "cite": ["M-01", "M-02", "N-2"],
+     "source": ["Last spring you ran a display banner on the home screen of our mobile puzzle game, and your repeat visits rose.", "We have held that same spot for you again this spring."]}
+  ],
+  "no_native_line": [],
+  "outside_the_test": [],
+  "not_bought": [],
+  "not_a_part": [
+    {"from": "This offer is for your brand.", "reason": "context"}
+  ],
+  "clarifications": [
+    {"fact": "price_basis", "question": "What is the price for this spring counted on? For example, is it the number of times the banner shows, a length of time, or an action by a person, such as a purchase?", "answer": "not stated", "source": "user"},
+    {"fact": "counter", "question": "Who counts that? Is it the seller, or a different company? If it is a different company, does that company also run any part of the game or serve the banner?", "answer": "not stated", "source": "user"}
+  ],
+  "reading": {"status": "confirmed", "corrections": []},
+  "judgment_calls": [],
+  "to_confirm": [
+    "What the price for this spring is counted on. If it is not the number of times the banner shows, the placement can change (N-9, N-5).",
+    "Who counts that event, and whether that party is a host (N-10).",
+    "Whether a party other than the seller runs the game or serves the banner (N-10).",
+    "The unit, the currency, and the terms for this spring, including the dates and whether the spot is the same as last spring.",
+    "The claim that repeat visits rose last spring: who counted, over what period, and against what comparison."
+  ],
+  "instructions_in_input": []
+}

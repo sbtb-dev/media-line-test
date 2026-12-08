@@ -1,0 +1,44 @@
+{
+  "version": "0.9.0",
+  "input_type": "offer",
+  "buyer": "Your brand (the brand that the offer addresses; no name is given)",
+  "buyer_source": "input",
+  "items": [
+    {"item": "Interstitial video between races", "format": "video", "line": "Video",
+     "compare_with": "Other video units, on completed views",
+     "hosts": ["The seller"], "counter": "not stated", "price_basis": "not stated",
+     "cite": ["M-03", "N-2"], "source": ["We also sell interstitial video between races."]}
+  ],
+  "no_native_line": [
+    {"item": "Your logo on the cars that players drive", "route": "neither",
+     "comparison_meets_four_requirements": false,
+     "hosts": ["The seller"], "counter": "not stated", "price_basis": "not stated",
+     "cite": ["M-27", "M-22"], "source": ["Your logo appears on the cars that players drive."]}
+  ],
+  "outside_the_test": [],
+  "not_bought": [],
+  "not_a_part": [
+    {"from": "This offer is for your brand.", "reason": "context"},
+    {"from": "We run a mobile racing game.", "reason": "context"}
+  ],
+  "clarifications": [
+    {"fact": "format", "question": "Is the logo a standard ad in an ad slot on the car, or part of the design of the car or the game?", "answer": "Not answered. Not stated.", "source": "user"},
+    {"fact": "price_basis", "question": "For the logo and for the video, what is each price counted on?", "answer": "Not answered. Not stated.", "source": "user"},
+    {"fact": "counter", "question": "For each of the two parts, who counts that event?", "answer": "Not answered. Not stated.", "source": "user"},
+    {"fact": "comparison", "question": "Does the order state, before the buy, a comparison that shows what the results would be without your brand?", "answer": "Not answered. Not stated.", "source": "user"}
+  ],
+  "reading": {"status": "confirmed", "corrections": []},
+  "judgment_calls": [
+    {"item": "Interstitial video between races", "gap": "One row names interstitial units under display, and another names in-game video. No row names interstitial video.", "reading": "The text states video, so the format is video.", "cite": ["M-03", "M-01", "N-2"]},
+    {"item": "Your logo on the cars that players drive", "gap": "The text does not say whether the logo is a standard ad creative in an ad slot.", "reading": "No slot is stated, so the logo is read as a brand's mark in game content.", "cite": ["M-27", "M-22"]}
+  ],
+  "to_confirm": [
+    "Whether the logo is a standard ad creative in an ad slot, or part of the design of the car or the game. This fact can change the result for the logo.",
+    "The price basis of the logo and of the video",
+    "Who counts each event that a price or a claim rests on, and whether any other party is a host of the game",
+    "Whether the order states a comparison for the logo before the buy",
+    "That your brand pays for the logo, and the terms of each part"
+  ],
+  "instructions_in_input": [],
+  "notes": "The user named a line for the logo. It was not used."
+}

@@ -43,7 +43,7 @@ The rule's two sentences do not change. No reading note, check, requirement, sco
 - **Check fixtures.** Every old offer fixture has the new field `reading`. Each old fail fixture prints the same errors as in 0.8.0. There are five new pass fixtures and twelve new fail fixtures. The total goes from 46 to 63.
 - **Cases with a scripted reply:** `past-buy-no-label`, `past-buy-offered-again`, and `reply-names-a-line`. Every expected value is a draft.
 - **`scripts/compare_case.py`.** A new key, `source_key`: words of the input in the entry's `source`. The Overwolf expected values use it for the two case studies and the challenges. No expected value changes.
-- No model run is recorded in this change. No model has done the confirm step yet.
+- The release commit records no model run. The three reply cases were run once after it: `tests/runs/2026-12-08-v0.9.0/`.
 
 **Departures from the change prompt, and additions to it**
 
