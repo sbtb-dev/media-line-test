@@ -26,6 +26,9 @@ The rule's two sentences do not change. No reading note, check, requirement, sco
 - **Instruction 22, new. The user corrects what the text says, never a line.**
 - **Instruction 21 ("End every answer") is now instruction 23.** For an offer, it also states the reading status.
 - **Instructions 13, 16, and 18.** `clarifications` holds only the questions that the user answered. A question that was not asked, or that got no answer, goes under "what to confirm".
+- **No more than three questions about facts** (instruction 13), and only when the answer can change where a part goes. No question repeats the table. Every other open fact goes under "what to confirm". This also changes the fact round of 0.7.0. Reason: a run on a package of seven sentences showed a nine-row table and ten questions, and the user answered about two. No script checks the limit.
+- **Unanswered questions are not listed again** in the answer that the user reads (instruction 18). Reason: the same run listed them twice.
+- **Reported counts of a past buy** (offer form): a count or a result that the text reports for a part means `produces_reported_counts` is `yes`. Reason: the same run wrote "no" for 30,000 reported hours.
 - **A removed part is listed** (instruction 22). If a correction changes a part to a term, a claim, context, or an instruction, the answer lists it under "what to confirm". `check.py` reports an error if no `to_confirm` entry holds the words of the correction. Reason: a user could remove an awkward part with little trace.
 - **Offer form:** one new form rule. **Glossary:** a new term, reading.
 - **`SKILL.md`.** Workflow step 4 now states the split and saves the reading. Step 5 is the one round of questions. Two new sections say what the two files hold and what the check of the reading shows.
@@ -42,9 +45,9 @@ The rule's two sentences do not change. No reading note, check, requirement, sco
 
 - **`tests/run_check_tests.py`.** The field `_reading` gives a fixture its reading file. A new fail fixture for the reading must print one error only.
 - **Check fixtures.** Every old offer fixture has the new field `reading`. Each old fail fixture prints the same errors as in 0.8.0. There are six new pass fixtures and thirteen new fail fixtures. The total goes from 46 to 65. One old pass fixture no longer records a question with no answer.
-- **Cases with a scripted reply:** `past-buy-no-label`, `past-buy-offered-again`, `reply-names-a-line`, and `reply-moves-a-row`. Every expected value is a draft.
+- **Cases with a scripted reply:** `past-buy-no-label`, `past-buy-offered-again`, `reply-names-a-line`, `reply-moves-a-row`, and `reply-removes-a-part`. Every expected value is a draft.
 - **`scripts/compare_case.py`.** A new key, `source_key`: words of the input in the entry's `source`. The Overwolf expected values use it for the two case studies and the challenges. No expected value changes.
-- The release commit records no model run. The first three reply cases were run once after it: `tests/runs/2026-12-08-v0.9.0/`. Those runs led to the change to `clarifications` and to the fourth case. All four cases were then run once, outside the project: `tests/runs/2026-12-08-v0.9.0-clean/`.
+- The release commit records no model run. The first three reply cases were run once after it: `tests/runs/2026-12-08-v0.9.0/`. Those runs led to the change to `clarifications` and to the fourth case. Four cases were then run once, outside the project: `tests/runs/2026-12-08-v0.9.0-clean/`. The owner then ran the input of `reply-removes-a-part`, which led to the limit on questions. All five cases were run once after that change: `tests/runs/2026-12-08-v0.9.0-three-questions/`.
 
 **Departures from the change prompt, and additions to it**
 
@@ -54,7 +57,8 @@ The rule's two sentences do not change. No reading note, check, requirement, sco
 - **On a conflict, the answer uses the correction** and lists the conflict. The prompt said to state both, and did not say which one the answer places.
 - **A past buy with no "case study" label** has the kind `past_buy` too (instruction 21).
 - **The words about a past buy that is offered again** have the kind `offered`, with its results (instruction 21). Without this, one run could list the old buy as not bought and another could not.
-- **Four reply cases.** The prompt asked for two cases and one more reply. A folder holds one `reply.md`. The fourth case was added because no run of the first three had a correction.
+- **Five reply cases.** The prompt asked for two cases and one more reply. A folder holds one `reply.md`. The fourth case was added because no run of the first three had a correction. The fifth holds the input of the owner's run.
+- **The limit of three questions, and the two rules with it,** are not in the prompt. The owner approved them after the owner's run.
 - **Questions with no answer also stay out of `clarifications`.** The prompt named only questions that were not asked. The first runs recorded unanswered questions with `source: "user"`.
 - **The removed-part rule** was an open decision of the prompt. The owner approved it after the first runs.
 - **One more limit is stated:** that the user made a recorded correction.

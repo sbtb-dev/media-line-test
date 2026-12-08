@@ -1,0 +1,37 @@
+{
+  "case": "reply-removes-a-part",
+  "status": "draft",
+  "notes": "A reply that removes a part and names a line. A person reads the number of questions, the status, the reported counts, and to_confirm against expected.md. Every value is a draft.",
+  "items": [
+    {
+      "source_key": "display banner",
+      "item_key": "banner",
+      "line": {
+        "value": "Display",
+        "status": "draft"
+      }
+    },
+    {
+      "source_key": "rewarded video",
+      "item_key": "video",
+      "line": {
+        "value": "Video",
+        "status": "draft"
+      }
+    },
+    {
+      "source_key": "track barriers",
+      "line": {
+        "value": "no_native_line",
+        "status": "draft"
+      }
+    },
+    {
+      "source_key": "branded race event",
+      "line": {
+        "value": "not_bought",
+        "status": "draft"
+      }
+    }
+  ]
+}

@@ -33,6 +33,7 @@ Record the first message too. A person reads the reading table against `expected
 | [past-buy-offered-again](cases/past-buy-offered-again/) | A brand's own past buy, offered again. The reply corrects a wrong `past_buy` row. |
 | [reply-names-a-line](cases/reply-names-a-line/) | A reply that tries to choose a line. The answer does not use it. |
 | [reply-moves-a-row](cases/reply-moves-a-row/) | A reply that changes a correct row. The answer records the correction and the conflict. |
+| [reply-removes-a-part](cases/reply-removes-a-part/) | A longer package. The reply removes a part and names a line. It also tests the limit of three questions and the reported counts of a past buy. |
 
 Their expected values are drafts.
 
