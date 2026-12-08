@@ -4,8 +4,10 @@
 Standard library only. These tests are not part of the skill folder."""
 import contextlib
 import copy
+import hashlib
 import io
 import importlib.util
+import json
 import os
 import sys
 import tempfile
@@ -30,7 +32,9 @@ def offer():
         "buyer": "The brand the offer addresses as you",
         "buyer_source": "input",
         "items": [{"item": "Onsite placements", "format": "retail media", "line": "Retail media",
-                   "compare_with": "Other onsite units", "cite": ["M-10"]}],
+                   "compare_with": "Other onsite units", "cite": ["M-10"],
+                   "source": ["onsite placements"]}],
+        "not_a_part": [],
         "no_native_line": [],
         "outside_the_test": [],
         "not_bought": [],
@@ -61,7 +65,7 @@ def note_nine():
     answer["items"] = [{"item": "A sign billed per player-minute", "format": "display", "unplaced": True,
                         "reason": "The price basis differs from the display price basis.",
                         "hosts": ["The seller"], "counter": "The seller", "price_basis": "Player-minutes",
-                        "cite": ["N-9"]}]
+                        "cite": ["N-9"], "source": ["billed per player-minute"]}]
     answer["to_confirm"] = ["Whether the seller also counts viewable impressions"]
     return answer
 
@@ -92,8 +96,10 @@ class ValidAnswers(unittest.TestCase):
     def test_no_native_line_and_outside_the_test(self):
         answer = offer()
         answer["no_native_line"] = [{"item": "A logo", "route": "neither",
-                                     "comparison_meets_four_requirements": False, "cite": ["M-27"]}]
-        answer["outside_the_test"] = [{"item": "A fee paid to the brand", "cite": ["S-6.2"]}]
+                                     "comparison_meets_four_requirements": False, "cite": ["M-27"],
+                                     "source": ["a logo"]}]
+        answer["outside_the_test"] = [{"item": "A fee paid to the brand", "cite": ["S-6.2"],
+                                       "source": ["a fee paid to you"]}]
         self.assertEqual(run(answer), [])
 
     def test_ignored_instruction(self):
@@ -232,7 +238,7 @@ class FailingAnswers(unittest.TestCase):
 def performance_item():
     return {"item": "Interstitials priced per install", "format": "display", "line": "Performance",
             "compare_with": "Other units priced on installs", "hosts": ["The network", "The publisher"],
-            "counter": "A measurement partner", "price_basis": "Installs", "cite": ["M-18", "N-5", "N-10"]}
+            "counter": "A measurement partner", "price_basis": "Installs", "cite": ["M-18", "N-5", "N-10"], "source": ["priced per install"]}
 
 
 class HostsAndJudgmentCalls(unittest.TestCase):
@@ -311,7 +317,8 @@ class HostsAndJudgmentCalls(unittest.TestCase):
 
 def not_bought_entry():
     return {"item": "Drops campaigns run by game publishers", "payer": "The game publishers",
-            "produces_reported_counts": "not stated", "cite": ["N-12", "S-6.7"]}
+            "produces_reported_counts": "not stated", "cite": ["N-12", "S-6.7"],
+            "source": ["Drops campaigns"]}
 
 
 def clarification():
@@ -406,6 +413,282 @@ class BuyerAndFactRound(unittest.TestCase):
         answer = offer()
         answer["clarifications"] = [dict(clarification(), source="seller")]
         self.assertError(answer, "clarifications[1]: 'source' must be 'user'")
+
+
+SPLIT_TEXT = ("# Our hub\n\nWe sell onsite placements. We also sell creator\nvideo. "
+              "Players love it.\n")
+
+
+def split_offer():
+    answer = offer()
+    answer["items"].append({"item": "Creator video", "format": "creator", "line": "Creator",
+                            "compare_with": "The creator line's units", "cite": ["M-07"],
+                            "source": ["creator video"]})
+    answer["not_a_part"] = [{"from": "Players love it.", "reason": "claim"}]
+    return answer
+
+
+class Split(unittest.TestCase):
+    def check(self, answer, text=SPLIT_TEXT):
+        return check.check_answer(answer, DATA, VERSION, text)
+
+    def assertError(self, answer, expected, text=SPLIT_TEXT):
+        errors = self.check(answer, text)
+        self.assertTrue(any(expected in e for e in errors), "%r not in %r" % (expected, errors))
+
+    def sentences(self, raw):
+        text, spans = check.split_input(raw)
+        return [text[a:b] for a, b in spans]
+
+    def test_a_good_split_passes(self):
+        self.assertEqual(self.check(split_offer()), [])
+
+    def test_offer_with_no_entry(self):
+        answer = split_offer()
+        answer["items"] = []
+        self.assertError(answer, "Split: an offer has no entry in")
+
+    def test_source_missing_or_not_a_list_of_strings(self):
+        answer = split_offer()
+        del answer["items"][1]["source"]
+        self.assertError(answer, "items[2]: required field 'source' is missing")
+        for bad in ([], "creator video", [1], None):
+            answer = split_offer()
+            answer["items"][1]["source"] = bad
+            self.assertError(answer, "items[2]: 'source' must be a non-empty list of strings")
+
+    def test_source_required_in_every_section(self):
+        for section, entry in (("no_native_line", {"item": "A logo", "route": "neither",
+                                                   "comparison_meets_four_requirements": False,
+                                                   "cite": ["M-27"]}),
+                               ("outside_the_test", {"item": "A fee", "cite": ["S-6.2"]}),
+                               ("not_bought", {"item": "A reward", "payer": "no payer",
+                                               "produces_reported_counts": "no", "cite": ["S-6.7"]})):
+            answer = split_offer()
+            answer[section] = [entry]
+            self.assertError(answer, "%s[1]: required field 'source' is missing" % section)
+
+    def test_quote_not_in_input_or_too_short(self):
+        for quote in ("a podcast read", "reator video", "creator vide"):
+            answer = split_offer()
+            answer["items"][1]["source"] = ["creator video", quote]
+            self.assertError(answer, "items[2]: source quote is not in the input: %r" % quote)
+        for quote in ("We ", "  a  ", ""):
+            answer = split_offer()
+            answer["items"][1]["source"] = ["creator video", quote]
+            self.assertError(answer, "items[2]: source quote is shorter than four characters")
+
+    def test_same_item_text_twice(self):
+        answer = split_offer()
+        answer["not_bought"] = [dict(not_bought_entry(), item=" creator VIDEO ", source=["creator video"])]
+        self.assertError(answer, "not_bought[1]: the same item text is also at items[2]")
+
+    def test_not_a_part_errors(self):
+        answer = split_offer()
+        del answer["not_a_part"]
+        self.assertError(answer, "Split: required field 'not_a_part' is missing")
+        cases = (
+            ("none", "Format: 'not_a_part' must be a list"),
+            (["x"], "not_a_part[1]: must be an object"),
+            ([{"reason": "claim"}], "not_a_part[1]: field 'from' is missing"),
+            ([{"from": "Players love it.", "reason": "boast"}], "'reason' must be one of"),
+            ([{"from": "Players hate it.", "reason": "claim"}], "'from' is not in the input"),
+            ([{"from": "it.", "reason": "claim"}], "'from' is shorter than four characters"),
+            ([{"from": "Players", "to": "hate it.", "reason": "claim"}], "'to' is not in the input"),
+            ([{"from": "Players", "to": "", "reason": "claim"}], "'to' must be a non-empty string"),
+            ([{"from": "Players love it.", "to": "We sell", "reason": "claim"}],
+             "'to' does not come after 'from'"),
+            ([{"from": "Players love", "to": "love it.", "reason": "claim"}],
+             "'to' does not come after 'from'"),
+        )
+        for value, expected in cases:
+            answer = split_offer()
+            answer["not_a_part"] = value
+            self.assertError(answer, expected)
+
+    def test_sentence_not_covered(self):
+        answer = split_offer()
+        answer["not_a_part"] = []
+        self.assertEqual(self.check(answer), [
+            "Coverage: no 'source' or 'not_a_part' covers this sentence of the input: players love it."])
+
+    def test_long_sentence_is_cut(self):
+        errors = self.check(split_offer(), SPLIT_TEXT + "\n" + "word " * 60)
+        self.assertEqual(len(errors), 1)
+        self.assertEqual(len(errors[0].split("input: ")[1]), 120)
+
+    def test_a_range_covers_every_sentence_in_it(self):
+        text = SPLIT_TEXT + "We started long ago. We are large."
+        answer = split_offer()
+        answer["not_a_part"] = [{"from": "Players love it.", "to": "We are large.", "reason": "claim"}]
+        self.assertEqual(self.check(answer, text), [])
+
+    def test_a_range_takes_the_shortest_match(self):
+        text = "Note this. We sell onsite placements. Note this. That is all."
+        answer = offer()
+        answer["not_a_part"] = [{"from": "Note this.", "to": "That is all.", "reason": "context"}]
+        self.assertEqual(self.check(answer, text), [
+            "Coverage: no 'source' or 'not_a_part' covers this sentence of the input: note this."])
+
+    def test_every_occurrence_of_a_source_counts(self):
+        text = "Onsite placements. Onsite placements."
+        self.assertEqual(self.check(offer(), text), [])
+
+    def test_proposed_line(self):
+        answer = proposed_line()
+        self.assertEqual(self.check(answer, "A text that nothing quotes. A second one."), [])
+        answer["items"][0]["source"] = ["gaming line"]
+        self.assertError(answer, "items[1]: source quote is not in the input")
+        answer["items"][0]["source"] = []
+        self.assertError(answer, "'source' must be a non-empty list of strings")
+
+    def test_without_input_the_text_checks_are_skipped(self):
+        answer = split_offer()
+        answer["items"][1]["source"] = ["not in any text"]
+        answer["not_a_part"] = [{"from": "later words", "to": "earlier words", "reason": "claim"}]
+        self.assertEqual(run(answer), [])
+        answer["items"][1]["source"] = ["abc"]
+        self.assertTrue(any("shorter than four" in e for e in run(answer)))
+
+    def test_fact_inputs(self):
+        answer = split_offer()
+        answer["clarifications"] = [dict(clarification(), fact="inputs")]
+        self.assertEqual(self.check(answer), [])
+
+    def test_a_quote_can_hold_a_price_and_other_fields_cannot(self):
+        text = "We sell onsite placements. All of it for $5,000."
+        answer = offer()
+        answer["items"][0]["source"] = ["onsite placements", "for $5,000"]
+        answer["not_a_part"] = [{"from": "All of it for $5,000.", "reason": "term"}]
+        self.assertEqual(self.check(answer, text), [])
+        answer["notes"] = "All of it for $5,000."
+        self.assertError(answer, "No prices", text)
+
+    def test_normalisation(self):
+        self.assertEqual(check.norm_text("  The \u201cBest\u201d  seller\u2019s\n\tHub "),
+                         'the "best" seller\'s hub')
+        for line in ("> Rewarded video", "## Rewarded video", "- Rewarded video", "* Rewarded video",
+                     "\u2022 Rewarded video", "12. Rewarded video", "> - Rewarded video"):
+            self.assertEqual(check.norm_text(line), "rewarded video", line)
+        for line in ("1.5 million players", "#1 in games", "**bold** claim", "2026. A year"):
+            self.assertEqual(check.norm_text(line), line.lower(), line)
+
+    def test_curly_quotes_and_line_breaks_in_a_quote(self):
+        text = "We sell the seller\u2019s \u201consite\nplacements\u201d today."
+        answer = offer()
+        answer["items"][0]["source"] = ['seller\'s "onsite placements"']
+        self.assertEqual(self.check(answer, text), [])
+        answer["items"][0]["source"] = ["onsite\n> placements"]
+        self.assertEqual(self.check(answer, text), [])
+
+    def test_sentence_split(self):
+        self.assertEqual(self.sentences("It has 1.5 million players. Why? Buy now! The end"),
+                         ["it has 1.5 million players.", "why?", "buy now!", "the end"])
+        self.assertEqual(self.sentences("We sell:\n- display\n- video,\n  rewarded\n1. audio"),
+                         ["we sell:", "display", "video, rewarded", "audio"])
+        self.assertEqual(self.sentences("# A heading. Two\nBody line\n## Another\n\n2026.\n\nA\n\nB"),
+                         ["body line", "a", "b"])
+        self.assertEqual(self.sentences("> One line\n> goes on.\n>\n> Two."),
+                         ["one line goes on.", "two."])
+
+    def test_a_heading_can_be_quoted(self):
+        answer = offer()
+        answer["items"][0]["source"] = ["Our hub"]
+        self.assertEqual(self.check(answer, "# Our hub\n"), [])
+
+
+class CommandLine(unittest.TestCase):
+    def run_main(self, answer, text=None, extra=()):
+        with tempfile.TemporaryDirectory() as folder:
+            path = os.path.join(folder, "answer.json")
+            with open(path, "w", encoding="utf-8") as handle:
+                json.dump(answer, handle)
+            args = ["check.py", path]
+            if text is not None:
+                source = os.path.join(folder, "input.md")
+                with open(source, "wb") as handle:
+                    handle.write(text.encode("utf-8"))
+                args += ["--input", source]
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                code = check.main(args + list(extra))
+        return code, out.getvalue().splitlines()
+
+    def test_pass_with_input_names_the_hash(self):
+        digest = hashlib.sha256(SPLIT_TEXT.encode("utf-8")).hexdigest()[:12]
+        self.assertEqual(self.run_main(split_offer(), SPLIT_TEXT),
+                         (0, ["Check passed. Split checked against input %s." % digest]))
+
+    def test_without_input_says_so_and_keeps_the_exit_code(self):
+        self.assertEqual(self.run_main(split_offer()),
+                         (0, ["Check passed.", "The split was not checked against the input."]))
+        answer = split_offer()
+        answer["version"] = "0.0.1"
+        code, lines = self.run_main(answer)
+        self.assertEqual(code, 1)
+        self.assertEqual(lines[-1], "The split was not checked against the input.")
+
+    def test_input_file_cannot_be_read(self):
+        code, lines = self.run_main(split_offer(), extra=["--input", "/no/such/file"])
+        self.assertEqual(code, 1)
+        self.assertTrue(lines[0].startswith("Input: cannot read"), lines)
+
+    def test_input_flag_with_no_file(self):
+        code, lines = self.run_main(split_offer(), extra=["--input"])
+        self.assertEqual(code, 2)
+
+
+class Examples(unittest.TestCase):
+    """The examples in the repository pass the check against their own input."""
+
+    def read(self, *parts):
+        with open(os.path.join(ROOT, *parts), encoding="utf-8") as handle:
+            return handle.read()
+
+    def test_case_answer_examples(self):
+        for case in ("overwolf-2026-11", "twitch-winter-drops-2026-12"):
+            answer = json.loads(self.read("tests", "cases", case, "answer_example.json"))
+            text = self.read("tests", "cases", case, "input.md")
+            self.assertEqual(check.check_answer(answer, DATA, VERSION, text), [], case)
+
+    def test_skill_example(self):
+        skill = self.read("skill", "media-line-test", "SKILL.md")
+        section = skill.split("## Answer format")[1]
+        text = section.split("```text\n")[1].split("```")[0]
+        answer = json.loads(section.split("```json\n")[1].split("```")[0])
+        self.assertEqual(check.check_answer(answer, DATA, VERSION, text), [])
+
+
+compare_spec = importlib.util.spec_from_file_location(
+    "compare_case", os.path.join(ROOT, "scripts", "compare_case.py"))
+compare_case = importlib.util.module_from_spec(compare_spec)
+compare_spec.loader.exec_module(compare_case)
+
+
+class CompareCase(unittest.TestCase):
+    ANSWER = {"items": [{"item": "A challenge product", "line": "Display"}],
+              "not_bought": [{"item": "Past challenge by Wendy's"}]}
+
+    def differences(self, **spec):
+        return compare_case.compare(self.ANSWER, {"items": [spec]})[1]
+
+    def test_every_matching_entry_is_checked(self):
+        self.assertEqual(self.differences(item_key="challenge", line="Display"), 1)
+
+    def test_item_not_leaves_out_an_entry(self):
+        self.assertEqual(self.differences(item_key="challenge", item_not=["wendy"], line="Display"), 0)
+        self.assertEqual(self.differences(item_key="Wendy", item_not=["past"]), 1)
+
+    def test_line_not_cannot_pass_on_a_part_not_bought(self):
+        self.assertEqual(self.differences(item_key="Wendy", line_not=["Performance"]), 1)
+
+    def test_answer_examples_match_their_expected_values(self):
+        for case in ("overwolf-2026-11", "twitch-winter-drops-2026-12"):
+            loaded = []
+            for name in ("answer_example.json", "expected.json"):
+                with open(os.path.join(ROOT, "tests", "cases", case, name), encoding="utf-8") as handle:
+                    loaded.append(json.load(handle))
+            self.assertEqual(compare_case.compare(*loaded)[1], 0, case)
 
 
 class DataFile(unittest.TestCase):

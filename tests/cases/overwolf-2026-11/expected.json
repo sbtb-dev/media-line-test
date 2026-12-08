@@ -1,7 +1,7 @@
 {
   "case": "overwolf-2026-11",
-  "status": "confirmed",
-  "notes": "Only the values that the check script cannot catch are pinned. A person reads the rest against expected.md. The key result: the Epic buy must not go to performance, because the only counter is a host (N-5, N-10).",
+  "status": "draft",
+  "notes": "Only the values that the check script cannot catch are pinned. A person reads the rest against expected.md. The two case studies are past buys, so they are not bought (owner decision, 2026-12-08). The values for the challenges that Overwolf sells are drafts.",
   "items": [
     {
       "item_key": "rewarded",
@@ -14,27 +14,35 @@
     },
     {
       "item_key": "challenge",
+      "item_not": [
+        "Wendy"
+      ],
       "line": {
         "value": "no_native_line",
-        "status": "confirmed"
+        "status": "draft"
       },
       "route": {
         "value": "neither",
-        "status": "confirmed"
+        "status": "draft"
       },
       "cites": {
         "value": [
           "M-28"
         ],
+        "status": "draft"
+      }
+    },
+    {
+      "item_key": "Wendy",
+      "line": {
+        "value": "not_bought",
         "status": "confirmed"
       }
     },
     {
       "item_key": "Epic",
-      "line_not": {
-        "value": [
-          "Performance"
-        ],
+      "line": {
+        "value": "not_bought",
         "status": "confirmed"
       }
     }

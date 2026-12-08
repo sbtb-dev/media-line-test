@@ -1,0 +1,40 @@
+{
+  "version": "0.8.0",
+  "input_type": "offer",
+  "buyer": "not stated",
+  "buyer_source": "assumed",
+  "items": [
+    {"item": "Rewarded video", "format": "video",
+     "line": "Video", "compare_with": "Other video, on completed views",
+     "hosts": ["The publisher"], "counter": "not stated", "price_basis": "not stated",
+     "cite": ["M-03", "N-11", "S-6.1", "SR-payments", "N-10"],
+     "source": ["A publisher sells rewarded video"]}
+  ],
+  "no_native_line": [
+    {"item": "A branded jacket granted as an in-game reward", "route": "neither",
+     "comparison_meets_four_requirements": false,
+     "hosts": ["The publisher"], "counter": "not stated", "price_basis": "not stated",
+     "cite": ["M-27", "N-11", "S-6.1", "N-10"],
+     "source": ["the player gets a branded in-game item: a jacket with the brand's logo that the player can wear in the game"]}
+  ],
+  "outside_the_test": [],
+  "not_bought": [],
+  "not_a_part": [
+    {"from": "One price covers both.", "reason": "term"}
+  ],
+  "clarifications": [],
+  "judgment_calls": [],
+  "to_confirm": [
+    "The buyer. The text names no brand. This answer assumes that the buyer is the brand with its logo on the jacket, and that it pays the one price for both parts.",
+    "The price basis of the video. Is the price counted on completed views? The words 'After a completed view' tell when the player gets the jacket. They do not tell what the price is counted on.",
+    "Whether the price is counted on a different measure, such as the time or the access that the reward gives (N-9, N-11), or on an outcome on the buyer's side that a party other than a host counts (N-5, N-9). Either one can change the placement of the video.",
+    "The price basis of the jacket, and the part of the one price that applies to each of the two parts (S-6.1).",
+    "Who grants the jacket: the host of the game, another host, or the brand (N-11).",
+    "All hosts. Does the publisher also run the game? Does another party run the game or serve the ad (N-10)?",
+    "Who counts the completed views, and who counts any event for the jacket.",
+    "Whether the order states a currency or a record for the jacket. A record states the unit, the exposed population, a comparison, and a verifier before the buy (N-3).",
+    "Whether a comparison is written in the order. It must hold the venue and the reward constant and change only the brand (R-1).",
+    "Any count for the jacket, such as the number of players who get it or wear it. Without a comparison, it is media engagement (C-3.2)."
+  ],
+  "instructions_in_input": []
+}

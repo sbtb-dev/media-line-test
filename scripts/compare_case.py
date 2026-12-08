@@ -12,12 +12,16 @@ and a "status". Names are compared after trimming spaces and ignoring case.
 
 An expected item has:
   item_key      a phrase that must appear in the answer's "item" text
+  item_not      a list of phrases. An entry whose "item" text holds one of them
+                does not match. Use it when item_key also fits another part.
   line          value: a string, or a list of strings (any one matches). A line
                 matches if the expected text appears in the answer's line.
                 "unplaced" means the item is unplaced. "no_native_line" means the
                 item is in no_native_line. "not_bought" means the item is in
                 not_bought: a part that this buyer does not pay for (S-6.7).
-  line_not      value: a list of texts that must not appear in the answer's line
+  line_not      value: a list of texts that must not appear in the answer's line.
+                It is a difference if the entry is in not_bought, because such a
+                part has no line to test.
   route         value: the expected route of a no_native_line entry
   cites         value: a list. Each element is an ID that must appear, or a list
                 of IDs of which at least one must appear.
@@ -25,6 +29,8 @@ An expected item has:
                 answer's hosts, or a list of names of which one must appear.
   counter       value: a string, or a list of strings (any one matches)
 Fields other than item_key are optional. Only the fields that are present are checked.
+Every entry that matches is checked, not only the first one. A key that fits a
+wrong entry then shows a difference, and cannot pass on the right entry alone.
 Exit code: 0 if every check matches, 1 if any does not.
 """
 import json
@@ -43,14 +49,18 @@ def as_list(value):
     return value if isinstance(value, list) else [value]
 
 
-def find_entry(answer, key):
-    """Return (section, entry) for the first entry whose item text holds the key.
-    The sections are searched in order: items, no_native_line, not_bought."""
+def find_entries(answer, key, skip=()):
+    """Return (section, entry) for every entry whose item text holds the key and
+    none of the skip phrases. The sections are items, no_native_line, not_bought."""
+    found = []
     for section in ("items", "no_native_line", "not_bought"):
         for entry in answer.get(section, []) or []:
-            if isinstance(entry, dict) and norm(key) in norm(entry.get("item", "")):
-                return section, entry
-    return None, None
+            if not isinstance(entry, dict):
+                continue
+            text = norm(entry.get("item", ""))
+            if norm(key) in text and not any(norm(s) in text for s in skip):
+                found.append((section, entry))
+    return found
 
 
 def check_line(expected, section, entry):
@@ -68,48 +78,51 @@ def compare(answer, expected):
     bad = 0
     for spec in expected.get("items", []):
         key = spec["item_key"]
-        section, entry = find_entry(answer, key)
-        if entry is None:
+        entries = find_entries(answer, key, spec.get("item_not", []))
+        if not entries:
             lines.append("%-14s missing" % key)
             bad += 1
             continue
-        parts = ["found"]
-        if "line" in spec:
-            ok = check_line(spec["line"], section, entry)
-            parts.append("line " + ("match" if ok else "MISMATCH (answer: %s)" % (
-                "unplaced" if entry.get("unplaced") else entry.get("line", section))))
-            bad += not ok
-        if "line_not" in spec:
-            line = norm(entry.get("line", ""))
-            hit = [x for x in as_list(value_of(spec["line_not"])) if norm(x) in line]
-            parts.append("line_not " + ("MISMATCH (%s)" % ", ".join(hit) if hit else "match"))
-            bad += bool(hit)
-        if "route" in spec:
-            ok = norm(entry.get("route", "")) in [norm(x) for x in as_list(value_of(spec["route"]))]
-            parts.append("route " + ("match" if ok else "MISMATCH (answer: %s)" % entry.get("route")))
-            bad += not ok
-        if "cites" in spec:
-            cites = {norm(c) for c in entry.get("cite", []) if isinstance(c, str)}
-            absent = []
-            for need in value_of(spec["cites"]):
-                options = [norm(n) for n in as_list(need)]
-                if not any(o in cites for o in options):
-                    absent.append(" or ".join(as_list(need)))
-            parts.append("cites " + ("present" if not absent else "ABSENT (%s)" % ", ".join(absent)))
-            bad += bool(absent)
-        if "hosts" in spec:
-            hosts = {norm(h) for h in entry.get("hosts", []) if isinstance(h, str)}
-            absent = []
-            for need in value_of(spec["hosts"]):
-                if not any(norm(n) in hosts for n in as_list(need)):
-                    absent.append(" or ".join(as_list(need)))
-            parts.append("hosts " + ("match" if not absent else "MISMATCH (absent: %s)" % ", ".join(absent)))
-            bad += bool(absent)
-        if "counter" in spec:
-            ok = norm(entry.get("counter", "")) in [norm(x) for x in as_list(value_of(spec["counter"]))]
-            parts.append("counter " + ("match" if ok else "MISMATCH (answer: %s)" % entry.get("counter")))
-            bad += not ok
-        lines.append("%-14s %s" % (key, "; ".join(parts)))
+        for section, entry in entries:
+            parts = ["found: %s" % str(entry.get("item", ""))[:50]]
+            if "line" in spec:
+                ok = check_line(spec["line"], section, entry)
+                parts.append("line " + ("match" if ok else "MISMATCH (answer: %s)" % (
+                    "unplaced" if entry.get("unplaced") else entry.get("line", section))))
+                bad += not ok
+            if "line_not" in spec:
+                line = norm(entry.get("line", ""))
+                hit = [x for x in as_list(value_of(spec["line_not"])) if norm(x) in line]
+                if section == "not_bought":
+                    hit = ["not bought: no line to test"]
+                parts.append("line_not " + ("MISMATCH (%s)" % ", ".join(hit) if hit else "match"))
+                bad += bool(hit)
+            if "route" in spec:
+                ok = norm(entry.get("route", "")) in [norm(x) for x in as_list(value_of(spec["route"]))]
+                parts.append("route " + ("match" if ok else "MISMATCH (answer: %s)" % entry.get("route")))
+                bad += not ok
+            if "cites" in spec:
+                cites = {norm(c) for c in entry.get("cite", []) if isinstance(c, str)}
+                absent = []
+                for need in value_of(spec["cites"]):
+                    options = [norm(n) for n in as_list(need)]
+                    if not any(o in cites for o in options):
+                        absent.append(" or ".join(as_list(need)))
+                parts.append("cites " + ("present" if not absent else "ABSENT (%s)" % ", ".join(absent)))
+                bad += bool(absent)
+            if "hosts" in spec:
+                hosts = {norm(h) for h in entry.get("hosts", []) if isinstance(h, str)}
+                absent = []
+                for need in value_of(spec["hosts"]):
+                    if not any(norm(n) in hosts for n in as_list(need)):
+                        absent.append(" or ".join(as_list(need)))
+                parts.append("hosts " + ("match" if not absent else "MISMATCH (absent: %s)" % ", ".join(absent)))
+                bad += bool(absent)
+            if "counter" in spec:
+                ok = norm(entry.get("counter", "")) in [norm(x) for x in as_list(value_of(spec["counter"]))]
+                parts.append("counter " + ("match" if ok else "MISMATCH (answer: %s)" % entry.get("counter")))
+                bad += not ok
+            lines.append("%-14s %s" % (key, "; ".join(parts)))
     return lines, bad
 
 

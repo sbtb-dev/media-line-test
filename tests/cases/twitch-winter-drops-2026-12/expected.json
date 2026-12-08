@@ -5,6 +5,9 @@
   "items": [
     {
       "item_key": "sponsorship",
+      "item_not": [
+        "parts of"
+      ],
       "line": {
         "value": "Sponsorship",
         "status": "draft"

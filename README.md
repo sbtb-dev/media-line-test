@@ -24,7 +24,7 @@ This repository, at a tagged version, is the only authoritative text of the line
 
 The license lets anyone change the text if they give credit and say what they changed. This statement covers the text of the rule, the notes, the mapping, and the forms. It makes no claim about any boundary's merit.
 
-To cite: name the version tag and the commit, for example "the Media Line Test, applied to gaming media, v0.7.0". The tag names the version. The commit shows the exact text.
+To cite: name the version tag and the commit, for example "the Media Line Test, applied to gaming media, v0.8.0". The tag names the version. The commit shows the exact text.
 
 Formerly the planner's line test. Citations of versions up to 0.6.0 use that name.
 

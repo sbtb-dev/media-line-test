@@ -11,6 +11,9 @@
       "compare_with": "Other onsite units",
       "cite": [
         "M-10"
+      ],
+      "source": [
+        "onsite placements on the hub"
       ]
     }
   ],
@@ -23,6 +26,9 @@
       "produces_reported_counts": "not stated",
       "cite": [
         "N-12"
+      ],
+      "source": [
+        "Game publishers run Drops campaigns"
       ]
     }
   ],
@@ -30,5 +36,7 @@
   "clarifications": [],
   "to_confirm": [],
   "instructions_in_input": [],
+  "not_a_part": [],
+  "_input": "We sell onsite placements on the hub. Game publishers run Drops campaigns.",
   "_expect_error": "not_bought[1]: a part not bought must cite S-6.7"
 }

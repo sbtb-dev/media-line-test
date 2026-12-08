@@ -1,0 +1,25 @@
+{
+  "version": "@VERSION",
+  "input_type": "proposed_line",
+  "items": [
+    {
+      "item": "In-game display",
+      "format": "display",
+      "line": "Display",
+      "compare_with": "Other display units",
+      "cite": [
+        "M-01"
+      ]
+    }
+  ],
+  "result": {
+    "value": "Placed",
+    "cite": [
+      "F-1"
+    ]
+  },
+  "judgment_calls": [],
+  "clarifications": [],
+  "to_confirm": [],
+  "_input": "Every plan needs a gaming line."
+}

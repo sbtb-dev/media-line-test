@@ -1,4 +1,4 @@
-<!-- Generated file. Do not edit by hand. Source: forms/OFFER_FORM.md. Version: 0.7.0. -->
+<!-- Generated file. Do not edit by hand. Source: forms/OFFER_FORM.md. Version: 0.8.0. -->
 
 # Offer form
 
@@ -8,7 +8,7 @@ Use this form for any item or market move that is sold on a label. Fill it in fr
 
 | Part | What it says |
 |---|---|
-| **1. What it is** | The parts in the offer, item by item |
+| **1. What it is** | The parts in the offer, item by item, each with the words of the input that it comes from. Then the text that is not a part, with the reason: a claim, a term, context, or an instruction. |
 | **2. Where each part goes** | Its line and what to compare it with. Cite the ID of the mapping row, the reading note, or the scope item. Each payment goes to its own line. Any attention claim is compared in that line. |
 | **3. What has no native line** | A brand's presence or objectives inside play (M-27, M-28). Which route the offer states: a currency, a record, or neither. Any engagement count is labeled media engagement unless a comparison comes with it. |
 | **4. What to confirm** | Missing units, price bases, currencies, and terms, and claims to check with the seller |
@@ -19,6 +19,12 @@ Rules for the form:
 
 - Cite the ID of a mapping row, a reading note, or a scope item for every placement, for example M-10. Where a second rule decides, cite its ID too, for example SR-targeting. If none applies, write "unplaced" and say what information is missing.
 - Place each payment by what it buys, not by the name of the deal (rule, section 6.1). If a part is outside the test, write "outside the test" and cite the ID of the scope item.
+- Fill the form once for one text and one buyer. If the user submits more than one text, give one answer for each. Do not merge them, and do not compare them. If you cannot tell whether the material is one text or more, ask before you place.
+- Under part 1, list every part of the text before you place. Quote the exact words of the input that each part comes from. Make one part for each thing that is paid for separately and for each format (S-6.1, N-2). Two parts can quote the same words.
+- Keep apart the parts that the seller names separately. If you merge them, or split a part that the seller names as one, mark a judgment call under part 5 and cite S-6.1 and N-2.
+- Under part 1, list the text that is not a part, with the reason: a claim, a term, context, or an instruction. Do not place a part that the text does not state.
+- A quote can hold a price that the seller states. Where you show the quote to the user, write "[amount]" in place of the price.
+- A seller's case study describes a past buy. This buyer does not buy it. List each thing that it held under part 6, with its payer or "not stated" (N-12, S-6.7). Keep its reported results with it. They are the seller's claims, and a result alone is not a part. Place what the seller offers to this buyer now. If the text offers the past buy to this buyer again, place it.
 - Name the buyer before part 1 (N-12). An answer has one buyer. If the text addresses one brand as "you" and names no other payer, that brand is the buyer. If the buyer is assumed or not stated, list the question under part 4.
 - Name the payer of each part. Place only the parts that the buyer pays for (S-6.1). List every other part under part 6 (S-6.7): a part that another party pays for, or that no party pays for. Such a part is not "unplaced." Name its payer, or write "no payer" or "not stated."
 - Money paid to the brand stays outside the test (S-6.2). Do not list it under part 6.
@@ -41,14 +47,16 @@ The offer below is generic. It is written in a seller's voice, and every fact in
 
 **1. What it is**
 
-| # | Part |
-|---|---|
-| 1 | Onsite placements on the hub |
-| 2 | Creator content |
-| 3 | Social amplification |
-| 4 | Sweepstakes |
-| 5 | In-store events |
-| 6 | Targeting on gamer profiles |
+| # | Part | Source (the words of the input) |
+|---|---|---|
+| 1 | Onsite placements on the hub | "onsite placements on the hub pages" |
+| 2 | Creator content | "creator content" |
+| 3 | Social amplification | "social amplification" |
+| 4 | Sweepstakes | "sweepstakes" |
+| 5 | In-store events | "in-store events" |
+| 6 | Targeting on gamer profiles | "targeting on gamer profiles" |
+
+Text that is not a part: "A retailer's gaming hub." (context).
 
 **2. Where each part goes**
 

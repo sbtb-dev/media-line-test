@@ -1,0 +1,32 @@
+{
+  "version": "0.8.0",
+  "input_type": "offer",
+  "buyer": "The brand that the text addresses as \"you\" (not named)",
+  "buyer_source": "input",
+  "items": [
+    {"item": "Display ads in the companion app's overlay, priced per install",
+     "format": "display", "unplaced": true,
+     "reason": "The price is counted on installs, which is not the price basis of display. The app counts the installs, and the app is a host, so the performance exception does not apply. The text states no currency and no record for this unit.",
+     "hosts": ["The companion app", "The company that runs the game"],
+     "counter": "The companion app",
+     "price_basis": "Installs",
+     "cite": ["N-9", "N-10", "N-5", "N-3"],
+     "source": ["The app sells you display ads in its overlay, priced per install.", "The app detects the installs and counts them itself."]}
+  ],
+  "no_native_line": [],
+  "outside_the_test": [],
+  "not_bought": [],
+  "not_a_part": [
+    {"from": "A companion app runs on top of a game that another company runs.", "reason": "context"},
+    {"from": "No mobile measurement partner is named.", "reason": "context"}
+  ],
+  "clarifications": [],
+  "judgment_calls": [],
+  "to_confirm": [
+    "Whether a party that is neither the companion app nor the company that runs the game counts the installs.",
+    "Whether the seller also counts viewable impressions, the price basis of display.",
+    "Whether the order states a record before the buy: the unit, the exposed population, a comparison, and a verifier that is not a host.",
+    "How the seller defines an install, how the app detects it, and whether other sellers can count the same event the same way.",
+    "The currency and the terms of the buy."
+  ]
+}

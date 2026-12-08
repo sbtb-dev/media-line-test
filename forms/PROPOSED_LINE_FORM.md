@@ -4,6 +4,8 @@ Use this form for anyone who describes a line. The line can use an existing labe
 
 A proposed line needs no buyer, but apply reading note 12 (N-12) if the text names payments by more than one party.
 
+A proposed line that only names a label has no parts in the text. Its units come from the mapping (F-1). The `source` field is then optional.
+
 Work the steps in order. Stop at the first step that gives a result.
 
 | Step | Question |

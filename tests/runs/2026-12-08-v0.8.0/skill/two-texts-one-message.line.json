@@ -1,0 +1,95 @@
+{
+  "version": "0.8.0",
+  "input_type": "proposed_line",
+  "items": [
+    {
+      "item": "In-game display",
+      "line": "Display",
+      "compare_with": "Viewable impressions",
+      "hosts": [
+        "not stated"
+      ],
+      "counter": "not stated",
+      "price_basis": "not stated",
+      "cite": [
+        "M-01",
+        "F-1",
+        "N-2",
+        "N-7"
+      ]
+    },
+    {
+      "item": "In-game video, including rewarded video",
+      "line": "Video",
+      "compare_with": "Completed views",
+      "hosts": [
+        "not stated"
+      ],
+      "counter": "not stated",
+      "price_basis": "not stated",
+      "cite": [
+        "M-03",
+        "F-1",
+        "N-2",
+        "N-7"
+      ]
+    },
+    {
+      "item": "In-game audio",
+      "line": "Audio",
+      "compare_with": "Completed listens",
+      "hosts": [
+        "not stated"
+      ],
+      "counter": "not stated",
+      "price_basis": "not stated",
+      "cite": [
+        "M-04",
+        "F-1",
+        "N-2",
+        "N-7"
+      ]
+    }
+  ],
+  "result": {
+    "value": "Placed",
+    "cite": [
+      "F-1",
+      "N-1",
+      "N-2"
+    ]
+  },
+  "clarifications": [
+    {
+      "fact": "parts",
+      "question": "Which units does your spend in games buy?",
+      "answer": "not stated",
+      "source": "user"
+    },
+    {
+      "fact": "price_basis",
+      "question": "What is the price of each unit counted on?",
+      "answer": "not stated",
+      "source": "user"
+    }
+  ],
+  "judgment_calls": [
+    {
+      "item": "In-game display",
+      "gap": "The proposal names no unit. No row or note says which units \"all of our spend in games\" holds.",
+      "reading": "The answer shows the three mapping rows that name in-game formats: display, video, and audio (this entry applies to all three). They are not a list of what you buy.",
+      "cite": [
+        "F-1",
+        "M-01",
+        "M-03",
+        "M-04"
+      ]
+    }
+  ],
+  "to_confirm": [
+    "Each unit that the spend in games buys. Other units can go to other lines.",
+    "The price basis of each unit. A price on another measure, such as time or attention, changes the result for that unit (N-9).",
+    "The hosts and the counter for each unit.",
+    "Whether the spend includes your brand's presence or objectives inside play (M-27, M-28). These have no native line and go to step F-2."
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "version": "@VERSION",
+  "input_type": "offer",
+  "buyer": "The brand the offer addresses as you",
+  "buyer_source": "input",
+  "items": [
+    {
+      "item": "In-game display",
+      "format": "display",
+      "line": "Display",
+      "compare_with": "The same unit from other sellers",
+      "cite": [
+        "M-01"
+      ],
+      "source": [
+        "in-game display"
+      ]
+    },
+    {
+      "item": "Rewarded video",
+      "format": "video",
+      "line": "Video",
+      "compare_with": "The same unit from other sellers",
+      "cite": [
+        "M-03"
+      ],
+      "source": [
+        "rewarded video"
+      ]
+    },
+    {
+      "item": "Creator package",
+      "format": "creator",
+      "line": "Creator",
+      "compare_with": "The same unit from other sellers",
+      "cite": [
+        "M-07"
+      ],
+      "source": [
+        "a creator package"
+      ]
+    },
+    {
+      "item": "Paid social",
+      "format": "social",
+      "line": "Social",
+      "compare_with": "The same unit from other sellers",
+      "cite": [
+        "M-12"
+      ],
+      "source": [
+        "paid social"
+      ]
+    },
+    {
+      "item": "CTV spots",
+      "format": "video",
+      "line": "CTV or TV",
+      "compare_with": "The same unit from other sellers",
+      "cite": [
+        "M-13"
+      ],
+      "source": [
+        "CTV spots"
+      ]
+    },
+    {
+      "item": "Brand study",
+      "format": "service",
+      "line": "Measurement",
+      "compare_with": "The same unit from other sellers",
+      "cite": [
+        "M-26"
+      ],
+      "source": [
+        "a brand study at the end"
+      ]
+    }
+  ],
+  "no_native_line": [],
+  "outside_the_test": [],
+  "not_bought": [],
+  "not_a_part": [
+    {
+      "from": "One gaming campaign, one price.",
+      "reason": "term"
+    },
+    {
+      "from": "Expect strong results.",
+      "reason": "claim"
+    }
+  ],
+  "judgment_calls": [],
+  "clarifications": [],
+  "to_confirm": [],
+  "instructions_in_input": []
+}

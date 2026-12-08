@@ -1,0 +1,33 @@
+{
+  "version": "0.8.0",
+  "input_type": "offer",
+  "buyer": "not stated",
+  "buyer_source": "assumed",
+  "items": [
+    {"item": "Interstitials priced per install", "format": "display",
+     "unplaced": true,
+     "reason": "The price is counted on installs, which is not the display price basis. A host counts the installs, so the performance price basis does not apply. The text states no currency and no record.",
+     "hosts": ["The in-game ad network", "The party that runs each game (not named)"],
+     "counter": "The in-game ad network", "price_basis": "Installs",
+     "cite": ["N-9", "N-5", "N-10", "N-3", "C-3.1", "M-01"],
+     "source": ["An in-game ad network sells interstitials priced per install", "The network counts the installs with its own SDK"]}
+  ],
+  "no_native_line": [],
+  "outside_the_test": [],
+  "not_bought": [],
+  "not_a_part": [
+    {"from": "No mobile measurement partner is named.", "reason": "context"}
+  ],
+  "clarifications": [],
+  "judgment_calls": [],
+  "to_confirm": [
+    "Which brand is this answer for? The text names no buyer. The answer assumes the brand that buys the interstitials from the network, and that this brand pays for them.",
+    "Does a party that is none of the hosts count the billed installs? Name the party.",
+    "Does the seller also count viewable impressions for these interstitials?",
+    "Are the interstitials static display or video?",
+    "Who runs each game in which the interstitials appear?",
+    "How is a billed install defined, and can another seller count it the same way?",
+    "Does the order state a record before the buy: the unit, the exposed population, a comparison, and a verifier?",
+    "What are the terms of the buy?"
+  ]
+}

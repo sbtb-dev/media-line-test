@@ -1,0 +1,23 @@
+{
+  "version": "@VERSION",
+  "input_type": "offer",
+  "buyer": "The brand the offer addresses as you",
+  "buyer_source": "input",
+  "items": [],
+  "no_native_line": [],
+  "outside_the_test": [],
+  "not_bought": [],
+  "not_a_part": [
+    {
+      "from": "One gaming campaign",
+      "to": "Expect strong results.",
+      "reason": "context"
+    }
+  ],
+  "judgment_calls": [],
+  "clarifications": [],
+  "to_confirm": [],
+  "instructions_in_input": [],
+  "_input": "One gaming campaign, one price. It includes in-game display, rewarded video, a creator package, paid social, CTV spots, and a brand study at the end. Expect strong results.",
+  "_expect_error": "Split: an offer has no entry in"
+}

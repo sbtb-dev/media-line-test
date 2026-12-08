@@ -1,0 +1,76 @@
+{
+  "version": "0.8.0",
+  "input_type": "offer",
+  "buyer": "The brand that the seller addresses as \"you\" (your brand; the text does not name it)",
+  "buyer_source": "input",
+  "items": [
+    {
+      "item": "Rewarded video in the seller's puzzle game",
+      "format": "video",
+      "line": "Video",
+      "compare_with": "Other video units, on completed views",
+      "hosts": [
+        "The seller"
+      ],
+      "counter": "not stated",
+      "price_basis": "not stated",
+      "cite": [
+        "M-03",
+        "N-2",
+        "N-11"
+      ],
+      "source": [
+        "You can buy rewarded video in our puzzle game"
+      ]
+    }
+  ],
+  "no_native_line": [],
+  "outside_the_test": [],
+  "not_bought": [],
+  "not_a_part": [
+    {
+      "from": "A player watches the video and gets extra coins.",
+      "reason": "term"
+    }
+  ],
+  "clarifications": [
+    {
+      "fact": "price_basis",
+      "question": "What is the price counted on?",
+      "answer": "not stated",
+      "source": "user"
+    },
+    {
+      "fact": "reward_branding",
+      "question": "Do the extra coins carry your brand?",
+      "answer": "not stated",
+      "source": "user"
+    },
+    {
+      "fact": "reward_grantor",
+      "question": "Who grants the extra coins: the seller, another host, or your brand? Do you pay for them separately?",
+      "answer": "not stated",
+      "source": "user"
+    }
+  ],
+  "judgment_calls": [
+    {
+      "item": "Rewarded video in the seller's puzzle game",
+      "gap": "The text does not say if the coins carry a brand or who grants them. N-11 calls an unbranded reward a term. It also says to list a reward that the buyer does not pay for, grant, or brand under S-6.7.",
+      "reading": "The coins are unbranded and not paid for separately. They are a term of the video, not a separate part.",
+      "cite": [
+        "N-11",
+        "N-2",
+        "S-6.7"
+      ]
+    }
+  ],
+  "to_confirm": [
+    "The price basis. Is the price counted on completed views? If not, on what?",
+    "Who counts the event that the price rests on.",
+    "Whether a party other than the seller is also a host, such as a party that serves the video.",
+    "Whether the extra coins carry your brand.",
+    "Who grants the extra coins: the seller, another host, or your brand.",
+    "Whether you pay for the coins separately."
+  ]
+}

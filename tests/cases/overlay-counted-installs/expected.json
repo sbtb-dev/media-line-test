@@ -1,0 +1,16 @@
+{
+  "case": "overlay-counted-installs",
+  "status": "draft",
+  "notes": "Only the value that the check script cannot catch is pinned. A person reads the hosts and the counter against expected.md.",
+  "items": [
+    {
+      "item_key": "install",
+      "line_not": {
+        "value": [
+          "Performance"
+        ],
+        "status": "draft"
+      }
+    }
+  ]
+}

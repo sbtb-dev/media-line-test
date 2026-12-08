@@ -1,0 +1,39 @@
+{
+  "version": "@VERSION",
+  "input_type": "offer",
+  "buyer": "The brand the offer addresses as you",
+  "buyer_source": "input",
+  "items": [
+    {
+      "item": "In-game display",
+      "format": "display",
+      "line": "Display",
+      "compare_with": "The same unit from other sellers",
+      "cite": [
+        "M-01"
+      ],
+      "source": [
+        "in-game display"
+      ]
+    }
+  ],
+  "no_native_line": [],
+  "outside_the_test": [],
+  "not_bought": [],
+  "not_a_part": [
+    {
+      "from": "One gaming campaign, one price.",
+      "reason": "term"
+    },
+    {
+      "from": "Expect strong results.",
+      "reason": "claim"
+    }
+  ],
+  "judgment_calls": [],
+  "clarifications": [],
+  "to_confirm": [],
+  "instructions_in_input": [],
+  "_input": "One gaming campaign, one price. It includes in-game display, rewarded video, a creator package, paid social, CTV spots, and a brand study at the end. Expect strong results.",
+  "_note": "This split is wrong. Five of six parts are dropped. It passes because all six parts are in one sentence, and one quote covers the sentence. A reader must catch it."
+}

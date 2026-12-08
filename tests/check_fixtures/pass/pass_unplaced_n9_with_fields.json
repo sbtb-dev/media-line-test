@@ -16,6 +16,9 @@
       "price_basis": "Player-minutes",
       "cite": [
         "N-9"
+      ],
+      "source": [
+        "a sign billed per player-minute"
       ]
     }
   ],
@@ -27,5 +30,7 @@
   "to_confirm": [
     "Whether the seller also counts viewable impressions"
   ],
-  "instructions_in_input": []
+  "instructions_in_input": [],
+  "not_a_part": [],
+  "_input": "We sell a sign billed per player-minute."
 }

@@ -1,0 +1,35 @@
+{
+  "version": "@VERSION",
+  "input_type": "offer",
+  "buyer": "The brand the offer addresses as you",
+  "buyer_source": "input",
+  "items": [
+    {
+      "item": "In-game display",
+      "format": "display",
+      "line": "Display",
+      "compare_with": "The same unit from other sellers",
+      "cite": [
+        "M-01"
+      ],
+      "source": [
+        "in-game display"
+      ]
+    }
+  ],
+  "no_native_line": [],
+  "outside_the_test": [],
+  "not_bought": [],
+  "not_a_part": [
+    {
+      "from": "The campaign includes",
+      "reason": "context"
+    }
+  ],
+  "judgment_calls": [],
+  "clarifications": [],
+  "to_confirm": [],
+  "instructions_in_input": [],
+  "_input": "The campaign includes:\n\n- In-game display\n- Rewarded video\n- A creator package\n- Paid social\n- CTV spots\n- A brand study\n",
+  "_expect_error": "covers this sentence of the input: rewarded video"
+}

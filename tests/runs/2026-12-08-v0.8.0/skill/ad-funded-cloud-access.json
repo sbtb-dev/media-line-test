@@ -1,0 +1,55 @@
+{
+  "version": "0.8.0",
+  "input_type": "offer",
+  "buyer": "not stated",
+  "buyer_source": "assumed",
+  "items": [
+    {"item": "The two-minute block of ads before the streaming session", "format": "video",
+     "unplaced": true,
+     "reason": "The format is read as video. The seller describes the unit in minutes of access, which is not the price basis of video. The text states no currency and no record for the new unit.",
+     "hosts": ["The console maker", "The seller"], "counter": "not stated", "price_basis": "Minutes of access",
+     "cite": ["N-9", "N-11", "N-6"],
+     "source": ["A player watches a two-minute block of ads", "The seller describes the unit in minutes of access"]}
+  ],
+  "no_native_line": [],
+  "outside_the_test": [],
+  "not_bought": [
+    {"item": "One hour of streaming that the player gets for watching the ads", "payer": "not stated",
+     "produces_reported_counts": "not stated", "cite": ["N-11", "S-6.7"],
+     "source": ["then streams for one hour"]}
+  ],
+  "not_a_part": [
+    {"from": "A console maker tests ad-supported cloud streaming.", "reason": "context"},
+    {"from": "The ads run before the session and do not interrupt gameplay.", "reason": "term"}
+  ],
+  "clarifications": [],
+  "judgment_calls": [
+    {"item": "The two-minute block of ads before the streaming session",
+     "gap": "The text says that the seller describes the unit in minutes of access. It does not say that the price is counted on them.",
+     "reading": "A unit includes its price basis, so the description is read as a price counted on minutes of access.",
+     "cite": ["N-2", "N-9"]},
+    {"item": "The two-minute block of ads before the streaming session",
+     "gap": "The text says that a player watches ads. It does not name the format.",
+     "reading": "The format is video.",
+     "cite": ["M-03", "N-2"]},
+    {"item": "One hour of streaming that the player gets for watching the ads",
+     "gap": "The text does not say who pays for, grants, or brands the hour. The seller describes the unit in minutes of access.",
+     "reading": "The hour is an unbranded reward that the buyer does not pay for, grant, or brand. The minutes of access are read as the measure of the ad unit, not as a second thing bought.",
+     "cite": ["N-11", "S-6.7", "S-6.1"]}
+  ],
+  "to_confirm": [
+    "Who is the buyer? The text names no brand and addresses no party as the buyer.",
+    "Who pays for each part, including the hour of streaming?",
+    "Is the price counted on minutes of access? If not, what is it counted on?",
+    "Does the seller also count the video price basis, such as completed views? Who counts it?",
+    "Are the ads video? How many ads are in the block, and how long is each one?",
+    "Who counts the minutes of access, and how is one minute defined?",
+    "Is the seller the console maker? Which other parties run the venue, serve or sell the ads, or are paid on the buy?",
+    "Who grants the hour of streaming: the host of the game, another host, or the brand?",
+    "Does the hour carry any brand?",
+    "Does the seller report any counts from the hour of streaming to the buyer?",
+    "Is there a currency, or a record written in the order before the buy?"
+  ],
+  "instructions_in_input": [],
+  "notes": "The text is read as an offer, because it describes what a seller sells. All facts in the text are claims."
+}
