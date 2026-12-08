@@ -2,6 +2,10 @@
   "version": "@VERSION",
   "input_type": "offer",
   "buyer_source": "input",
+  "reading": {
+    "status": "not_confirmed",
+    "corrections": []
+  },
   "items": [
     {
       "item": "Onsite placements on the hub",

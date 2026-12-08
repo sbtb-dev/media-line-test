@@ -5,7 +5,13 @@ Pass fixtures must exit 0. Fail fixtures must exit 1 and print the message in th
 field "_expect_error". A fixture can set "version" to "@VERSION". The runner then
 writes the current version from the VERSION file into a temporary copy. If a fixture
 has the field "_input" (a string), the runner writes it to a temporary file and
-passes it with --input.
+passes it with --input. The field "_reading" (the rows of a proposed reading) goes
+to a second file and is passed with --reading.
+
+A fail fixture whose name starts with "fail_reading_" must print one error only.
+
+A pass fixture with "_reading" must report that the answer was compared with it. A
+pass fixture without it must report that the answer was not compared.
 
 A pass fixture with "_input" must report that the split was checked. A pass fixture
 without it must report that the split was not checked.
@@ -38,6 +44,11 @@ def run_fixture(file, version):
             with open(source, "w", encoding="utf-8", newline="") as handle:
                 handle.write(answer["_input"])
             command += ["--input", source]
+        if isinstance(answer, dict) and "_reading" in answer:
+            reading = os.path.join(folder, "reading.json")
+            with open(reading, "w", encoding="utf-8") as handle:
+                json.dump(answer["_reading"], handle)
+            command += ["--reading", reading]
         result = subprocess.run(command, capture_output=True, text=True)
     return answer, result
 
@@ -60,6 +71,10 @@ def main():
                     else "The split was not checked against the input."
                 if expect not in result.stdout:
                     failures.append("%s: expected %r in output:\n%s" % (name, expect, result.stdout))
+                compared = "Compared with proposed reading" if "_reading" in answer \
+                    else "The answer was not compared with a proposed reading."
+                if compared not in result.stdout:
+                    failures.append("%s: expected %r in output:\n%s" % (name, compared, result.stdout))
             elif kind == "fail":
                 expect = answer.get("_expect_error") if isinstance(answer, dict) else None
                 if not expect:
@@ -67,6 +82,10 @@ def main():
                 elif expect not in result.stdout:
                     failures.append("%s: expected message %r not in output:\n%s" % (
                         name, expect, result.stdout))
+                elif os.path.basename(file).startswith("fail_reading_") \
+                        and "\n1 error(s)." not in result.stdout:
+                    failures.append("%s: must fail for its own reason only:\n%s" % (
+                        name, result.stdout))
     if count == 0:
         failures.append("no fixtures found in %s" % FIXTURES)
     for failure in failures:

@@ -3,6 +3,10 @@
   "input_type": "offer",
   "buyer": "The brand the offer addresses as you",
   "buyer_source": "input",
+  "reading": {
+    "status": "not_confirmed",
+    "corrections": []
+  },
   "items": [
     {
       "item": "In-game display, rewarded video, a creator package, paid social, and CTV spots",

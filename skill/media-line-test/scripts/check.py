@@ -1,11 +1,17 @@
 #!/usr/bin/env python3
 """Check one answer from the Media Line Test skill.
 
-Usage: python3 scripts/check.py <answer-file> --input <input-file>
+Usage: python3 scripts/check.py <answer-file> --input <input-file> --reading <reading-file>
 
 The input file holds the text that the user submitted, with nothing added or
 removed. Without --input, the script skips the checks that need the text, and
 says that the split was not checked.
+
+The reading file holds the reading that was proposed before the question: a JSON
+list of rows, each with "source", "kind", and "sure". With --input and
+--reading, the script compares the answer of an offer with the reading and the
+recorded corrections. Without them, it says that the answer was not compared
+with a proposed reading.
 
 Standard library only. No network. Python 3.9 or later.
 Prints one line per error. Exit code 0 if there are none, 1 if there are any.
@@ -20,6 +26,14 @@ They do not show that:
   part that shares a sentence with another part can be missing;
 - the reason of a not_a_part entry is right.
 These stay judgment calls for a reader.
+
+The reading checks compare the answer with a file. They do not show that:
+- the user saw the reading;
+- the file was written before the question;
+- a confirmed reading is right;
+- the user made a recorded correction.
+A row and an entry agree when they share words and their kinds fit. So a merge or
+a split of rows of one kind passes.
 
 A field whose name starts with "_" is ignored.
 """
@@ -57,6 +71,16 @@ NOT_A_PART_REASONS = ("claim", "term", "context", "instruction")
 MIN_QUOTE = 4
 SENTENCE_SHOWN = 120
 NOT_CHECKED = "The split was not checked against the input."
+
+# The reading that the user confirms or corrects, and the kinds that fit each
+# section of the answer. A not_a_part entry fits the kind that is its reason.
+KINDS = ("offered", "other_payer", "past_buy") + NOT_A_PART_REASONS
+READING_STATUSES = ("confirmed", "corrected", "not_confirmed")
+NO_ROW = "none"  # the 'was' of a correction for words that no row held
+SECTION_KINDS = {"items": ("offered",), "no_native_line": ("offered",),
+                 "outside_the_test": ("offered", "other_payer"),
+                 "not_bought": ("other_payer", "past_buy")}
+NOT_COMPARED = "The answer was not compared with a proposed reading."
 
 
 def norm(text):
@@ -218,12 +242,11 @@ def check_split(answer, input_text):
         ends = quote_spans(where, "'to'", last)
         if not starts or not ends:
             continue
-        # If the quotes occur more than once, the shortest range counts.
-        ranges = [(a, d) for a, b in starts for c, d in ends if c >= b]
-        if not ranges:
+        span = shortest_range(starts, ends)
+        if span is None:
             err("%s: 'to' does not come after 'from' in the input" % where)
             continue
-        covered.append(min(ranges, key=lambda r: (r[1] - r[0], r[0])))
+        covered.append(span)
 
     for start, end in sentences:
         if not any(a < end and start < b for a, b in covered):
@@ -232,11 +255,174 @@ def check_split(answer, input_text):
     return errors
 
 
+def shortest_range(starts, ends):
+    """The span from a 'from' quote to a 'to' quote that comes after it. If the
+    quotes occur more than once, the shortest range counts."""
+    ranges = [(a, d) for a, b in starts for c, d in ends if c >= b]
+    return min(ranges, key=lambda r: (r[1] - r[0], r[0])) if ranges else None
+
+
+def spans_of(text, quote):
+    """Where a quote is in the input. Empty if it is not a usable quote."""
+    if not isinstance(quote, str) or len(norm_text(quote)) < MIN_QUOTE:
+        return []
+    return find_quote(text, norm_text(quote))
+
+
+def overlap(first, second):
+    return any(a < d and c < b for a, b in first for c, d in second)
+
+
+def check_reading_record(answer):
+    """The field 'reading' of the answer. It is required for an offer."""
+    errors = []
+    err = errors.append
+    if "reading" not in answer:
+        if answer.get("input_type") == "offer":
+            err("Reading: required field 'reading' is missing")
+        return errors
+    record = answer["reading"]
+    if not isinstance(record, dict):
+        err("Reading: 'reading' must be an object with 'status' and 'corrections'")
+        return errors
+    status = record.get("status")
+    if status not in READING_STATUSES:
+        err("Reading: 'status' must be one of %s" % ", ".join(READING_STATUSES))
+    corrections = record.get("corrections")
+    if not isinstance(corrections, list):
+        err("Reading: 'corrections' must be a list")
+        return errors
+    if status == "corrected" and not corrections:
+        err("Reading: 'status' is corrected and 'corrections' is empty")
+    elif status in READING_STATUSES and status != "corrected" and corrections:
+        err("Reading: 'status' is %s and 'corrections' is not empty" % status)
+    for index, entry in enumerate(corrections, 1):
+        where = "reading.corrections[%d]" % index
+        if not isinstance(entry, dict):
+            err("%s: must be an object with 'quote', 'was', 'now', and 'by'" % where)
+            continue
+        quote = entry.get("quote")
+        if not isinstance(quote, str) or len(norm_text(quote)) < MIN_QUOTE:
+            err("%s: 'quote' must be a string of four characters or more" % where)
+        if entry.get("was") not in KINDS + (NO_ROW,):
+            err("%s: 'was' must be one of %s" % (where, ", ".join(KINDS + (NO_ROW,))))
+        if entry.get("now") not in KINDS:
+            err("%s: 'now' must be one of %s" % (where, ", ".join(KINDS)))
+        if entry.get("by") != "user":
+            err("%s: 'by' must be 'user'" % where)
+    return errors
+
+
+def read_rows(rows, text):
+    """The errors of the reading file, and (number, kind, spans, words) per row.
+    text is None when no input file was given."""
+    if not isinstance(rows, list):
+        return ["Reading file: it must be a JSON list of rows"], []
+    errors = []
+    good = []
+    for number, row in enumerate(rows, 1):
+        where = "reading file row %d" % number
+        if not isinstance(row, dict):
+            errors.append("%s: must be an object with 'source', 'kind', and 'sure'" % where)
+            continue
+        kind, quote = row.get("kind"), row.get("source")
+        if kind not in KINDS:
+            errors.append("%s: 'kind' must be one of %s" % (where, ", ".join(KINDS)))
+        if not isinstance(row.get("sure"), bool):
+            errors.append("%s: 'sure' must be true or false" % where)
+        spans = []
+        if not isinstance(quote, str) or len(norm_text(quote)) < MIN_QUOTE:
+            errors.append("%s: 'source' must be a string of four characters or more" % where)
+        elif text is not None:
+            spans = spans_of(text, quote)
+            if not spans:
+                errors.append("%s: 'source' is not in the input: %r" % (where, quote))
+        good.append((number, kind, spans, quote))
+    return errors, good
+
+
+def answer_places(answer, text):
+    """(where, kinds, spans) for each part and each not_a_part entry that has
+    words in the input. The split checks report the entries that have none."""
+    places = []
+    for section in SECTIONS:
+        values = answer.get(section)
+        for index, entry in enumerate(values if isinstance(values, list) else [], 1):
+            if isinstance(entry, dict) and isinstance(entry.get("source"), list):
+                spans = [s for quote in entry["source"] for s in spans_of(text, quote)]
+                places.append(("%s[%d]" % (section, index), SECTION_KINDS[section], spans))
+    values = answer.get("not_a_part")
+    for index, entry in enumerate(values if isinstance(values, list) else [], 1):
+        if not isinstance(entry, dict) or entry.get("reason") not in NOT_A_PART_REASONS:
+            continue
+        spans = spans_of(text, entry.get("from"))
+        if "to" in entry:
+            span = shortest_range(spans, spans_of(text, entry["to"]))
+            spans = [span] if span else []
+        places.append(("not_a_part[%d]" % index, (entry["reason"],), spans))
+    return [place for place in places if place[2]]
+
+
+def check_reading(answer, input_text, rows):
+    """Compare an offer with the reading file. rows is the parsed file, or None.
+    Return the errors, and whether the comparison was made."""
+    text = split_input(input_text)[0] if input_text is not None else None
+    errors, good = read_rows(rows, text) if rows is not None else ([], [])
+    record = answer.get("reading")
+    entries = record.get("corrections") if isinstance(record, dict) else None
+    corrections = []  # (where, was, now, spans)
+    for index, entry in enumerate(entries if isinstance(entries, list) else [], 1):
+        if text is None or not isinstance(entry, dict):
+            continue
+        where = "reading.corrections[%d]" % index
+        quote = entry.get("quote")
+        spans = spans_of(text, quote)
+        if not spans:
+            if isinstance(quote, str) and len(norm_text(quote)) >= MIN_QUOTE:
+                errors.append("%s: 'quote' is not in the input: %r" % (where, quote))
+        elif entry.get("was") in KINDS + (NO_ROW,) and entry.get("now") in KINDS:
+            corrections.append((where, entry["was"], entry["now"], spans))
+    # A bad row or quote would give a second, false disagreement. Stop here.
+    if errors or rows is None or text is None or answer.get("input_type") != "offer":
+        return errors, False
+
+    places = answer_places(answer, text)
+    reported = set()  # rows already named in the error of an entry
+    for where, kinds, spans in places:
+        near = [row for row in good if overlap(row[2], spans)]
+        if any(row[1] in kinds for row in near):
+            continue
+        if any(now in kinds and overlap(c, spans) for _, _, now, c in corrections):
+            continue
+        reported.update(row[0] for row in near)
+        said = ", ".join(sorted({row[1] for row in near})) or "no row"
+        errors.append("Reading: %s does not agree with the reading file (it says %s for these "
+                      "words), and no correction records the change" % (where, said))
+    for number, kind, spans, quote in good:
+        if number in reported:
+            continue
+        if any(kind in kinds and overlap(spans, p) for _, kinds, p in places):
+            continue
+        if any(was == kind and overlap(c, spans) for _, was, _, c in corrections):
+            continue
+        errors.append("Reading: reading file row %d is %s, the answer has no entry that agrees, "
+                      "and no correction records the change: %r" % (number, kind, quote))
+    # Each correction must name a row that was proposed, and the answer must hold it.
+    for where, was, now, spans in corrections:
+        if was != NO_ROW and not any(r[1] == was and overlap(r[2], spans) for r in good):
+            errors.append("%s: the reading file has no %s row for this quote" % (where, was))
+        if not any(now in kinds and overlap(p, spans) for _, kinds, p in places):
+            errors.append("%s: the answer has no %s entry for this quote" % (where, now))
+    return errors, True
+
+
 def is_input_quote(path, offer):
     """True for a field that quotes the input. A quote can hold a seller's price."""
     if re.match(r"^answer\.(?:%s)\[\d+\]\.source\[\d+\]$" % "|".join(SECTIONS), path):
         return True
-    return offer and re.match(r"^answer\.not_a_part\[\d+\]\.(?:from|to)$", path) is not None
+    return offer and re.match(
+        r"^answer\.(?:not_a_part\[\d+\]\.(?:from|to)|reading\.corrections\[\d+\]\.quote)$",
+        path) is not None
 
 
 # A currency symbol, or a currency code, next to a number.
@@ -528,6 +714,7 @@ def check_answer(answer, data, version, input_text=None):
 
     # The split, and its source in the input
     errors.extend(check_split(answer, input_text))
+    errors.extend(check_reading_record(answer))
 
     # Confirm list
     if "to_confirm" in answer and not isinstance(answer["to_confirm"], list):
@@ -578,15 +765,18 @@ def walk(node, path="answer"):
 
 def main(argv):
     args = list(argv[1:])
-    input_file = None
-    if "--input" in args:
-        at = args.index("--input")
-        if at + 1 < len(args):
-            input_file = args[at + 1]
-            del args[at:at + 2]
+    files = {"--input": None, "--reading": None}
+    for flag in files:
+        if flag in args:
+            at = args.index(flag)
+            if at + 1 < len(args) and not args[at + 1].startswith("--"):
+                files[flag] = args[at + 1]
+                del args[at:at + 2]
     if len(args) != 1 or args[0].startswith("--"):
-        print("usage: python3 scripts/check.py <answer-file> --input <input-file>")
+        print("usage: python3 scripts/check.py <answer-file> --input <input-file> "
+              "--reading <reading-file>")
         return 2
+    input_file, reading_file = files["--input"], files["--reading"]
     try:
         with open(args[0], encoding="utf-8") as handle:
             answer = json.load(handle)
@@ -603,7 +793,23 @@ def main(argv):
             print("Input: cannot read the input file as UTF-8 text (%s)" % problem)
             return 1
         digest = hashlib.sha256(raw).hexdigest()[:12]
+    rows = reading_digest = None
+    if reading_file is not None:
+        try:
+            with open(reading_file, "rb") as handle:
+                raw = handle.read()
+            rows = json.loads(raw.decode("utf-8-sig"))
+            if rows is None:
+                raise ValueError("it holds null")
+        except (OSError, ValueError) as problem:
+            print("Reading file: cannot read it as JSON (%s)" % problem)
+            return 1
+        reading_digest = hashlib.sha256(raw).hexdigest()[:12]
     errors = check_answer(answer, load_data(), skill_version(), input_text)
+    compared = False
+    if isinstance(answer, dict):
+        more, compared = check_reading(answer, input_text, rows)
+        errors += more
     for message in errors:
         print(message)
     if errors:
@@ -614,6 +820,10 @@ def main(argv):
         print("Check passed.")
     if input_file is None:
         print(NOT_CHECKED)
+    if not compared:
+        print(NOT_COMPARED)
+    elif not errors:
+        print("Compared with proposed reading %s." % reading_digest)
     return 1 if errors else 0
 
 

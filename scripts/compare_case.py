@@ -12,6 +12,9 @@ and a "status". Names are compared after trimming spaces and ignoring case.
 
 An expected item has:
   item_key      a phrase that must appear in the answer's "item" text
+  source_key    a phrase of the input that must appear in one of the entry's
+                "source" quotes. Use it in place of item_key where a run can
+                name the entry in many ways. With both, both must hold.
   item_not      a list of phrases. An entry whose "item" text holds one of them
                 does not match. Use it when item_key also fits another part.
   line          value: a string, or a list of strings (any one matches). A line
@@ -28,13 +31,16 @@ An expected item has:
   hosts         value: a list. Each element is a name that must appear in the
                 answer's hosts, or a list of names of which one must appear.
   counter       value: a string, or a list of strings (any one matches)
-Fields other than item_key are optional. Only the fields that are present are checked.
+An item needs item_key, source_key, or both. Other fields are optional. Only the fields that are present are checked.
 Every entry that matches is checked, not only the first one. A key that fits a
 wrong entry then shows a difference, and cannot pass on the right entry alone.
 Exit code: 0 if every check matches, 1 if any does not.
 """
 import json
 import sys
+
+
+STRAIGHT_QUOTES = str.maketrans("\u2018\u2019\u201c\u201d", "''\"\"")
 
 
 def norm(text):
@@ -49,16 +55,27 @@ def as_list(value):
     return value if isinstance(value, list) else [value]
 
 
-def find_entries(answer, key, skip=()):
+def plain(text):
+    """A quote, with one space for each run of white space, straight quotation
+    marks, and no case."""
+    return " ".join(str(text).translate(STRAIGHT_QUOTES).split()).casefold()
+
+
+def find_entries(answer, key=None, skip=(), source_key=None):
     """Return (section, entry) for every entry whose item text holds the key and
-    none of the skip phrases. The sections are items, no_native_line, not_bought."""
+    none of the skip phrases, and whose source holds the source key. A key that is
+    None is not tested. The sections are items, no_native_line, not_bought."""
     found = []
     for section in ("items", "no_native_line", "not_bought"):
         for entry in answer.get(section, []) or []:
             if not isinstance(entry, dict):
                 continue
             text = norm(entry.get("item", ""))
-            if norm(key) in text and not any(norm(s) in text for s in skip):
+            quotes = entry.get("source")
+            in_source = source_key is None or (isinstance(quotes, list) and any(
+                plain(source_key) in plain(q) for q in quotes))
+            if (key is None or norm(key) in text) and in_source \
+                    and not any(norm(s) in text for s in skip):
                 found.append((section, entry))
     return found
 
@@ -77,8 +94,9 @@ def compare(answer, expected):
     lines = []
     bad = 0
     for spec in expected.get("items", []):
-        key = spec["item_key"]
-        entries = find_entries(answer, key, spec.get("item_not", []))
+        key = spec.get("item_key") or spec["source_key"]
+        entries = find_entries(answer, spec.get("item_key"), spec.get("item_not", []),
+                               spec.get("source_key"))
         if not entries:
             lines.append("%-14s missing" % key)
             bad += 1

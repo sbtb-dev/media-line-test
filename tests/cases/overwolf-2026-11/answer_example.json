@@ -1,5 +1,5 @@
 {
-  "version": "0.8.0",
+  "version": "0.9.0",
   "input_type": "offer",
   "buyer": "not stated",
   "buyer_source": "assumed",
@@ -254,6 +254,7 @@
       ]
     }
   ],
+  "reading": {"status": "not_confirmed", "corrections": []},
   "clarifications": [],
   "to_confirm": [
     "Which brand this answer is written for. The offer names none (N-12).",

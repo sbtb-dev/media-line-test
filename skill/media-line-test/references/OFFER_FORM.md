@@ -1,4 +1,4 @@
-<!-- Generated file. Do not edit by hand. Source: forms/OFFER_FORM.md. Version: 0.8.0. -->
+<!-- Generated file. Do not edit by hand. Source: forms/OFFER_FORM.md. Version: 0.9.0. -->
 
 # Offer form
 
@@ -23,6 +23,7 @@ Rules for the form:
 - Under part 1, list every part of the text before you place. Quote the exact words of the input that each part comes from. Make one part for each thing that is paid for separately and for each format (S-6.1, N-2). Two parts can quote the same words.
 - Keep apart the parts that the seller names separately. If you merge them, or split a part that the seller names as one, mark a judgment call under part 5 and cite S-6.1 and N-2.
 - Under part 1, list the text that is not a part, with the reason: a claim, a term, context, or an instruction. Do not place a part that the text does not state.
+- Before you place, show the user your reading of the text, and ask the user to confirm or correct it (instructions 21 and 22). The user corrects what the text says, never a line. Say whether the reading was confirmed, corrected, or not confirmed.
 - A quote can hold a price that the seller states. Where you show the quote to the user, write "[amount]" in place of the price.
 - A seller's case study describes a past buy. This buyer does not buy it. List each thing that it held under part 6, with its payer or "not stated" (N-12, S-6.7). Keep its reported results with it. They are the seller's claims, and a result alone is not a part. Place what the seller offers to this buyer now. If the text offers the past buy to this buyer again, place it.
 - Name the buyer before part 1 (N-12). An answer has one buyer. If the text addresses one brand as "you" and names no other payer, that brand is the buyer. If the buyer is assumed or not stated, list the question under part 4.

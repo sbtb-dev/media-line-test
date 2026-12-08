@@ -19,6 +19,7 @@ Terms are used the same way in every file.
 | **payer** | The party that pays for a part. One text can hold parts with different payers. |
 | **part** | A thing in a text that some party pays for or gets, before it has a line. |
 | **source** | The exact words of the input that a part comes from. |
+| **reading** | The list of what the text holds, before any part has a line. Each row has exact words of the input and a kind. The user confirms or corrects it. |
 | **label** | A word a seller puts on an offer in place of a unit, such as "gaming." |
 | **media engagement** | What people do with the venue or the format. The venue produces it with any brand, or with none. |
 | **brand engagement** | What people do because the brand is there. |

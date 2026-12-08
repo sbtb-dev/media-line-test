@@ -3,6 +3,10 @@
   "input_type": "offer",
   "buyer": "The sponsor",
   "buyer_source": "user",
+  "reading": {
+    "status": "not_confirmed",
+    "corrections": []
+  },
   "items": [
     {
       "item": "Onsite placements on the hub",

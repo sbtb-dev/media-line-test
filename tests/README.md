@@ -2,8 +2,8 @@
 
 There are two kinds of test.
 
-- **F1. Tests of the check script.** They run automatically. `scripts/build.sh` runs them. To run them alone: `python3 -B tests/run_check_tests.py`. The runner runs `skill/media-line-test/scripts/check.py` on every file in [check_fixtures/](check_fixtures/). A file in `pass/` must exit 0. A file in `fail/` must exit 1 and print the message in its field `_expect_error`. The check script ignores any field whose name starts with `_`. A fixture can write `"@VERSION"` as its version. The runner then uses the current version. A fixture can hold the field `_input`: the text that the answer is for, as one string. The runner writes it to a temporary file and runs `check.py <answer-file> --input <input-file>`. A pass fixture with `_input` must report that the split was checked. A pass fixture without it must report that the split was not checked. Two pass fixtures hold wrong splits on purpose: their names end in `not_caught`, and their `_note` says why the check cannot catch them. The repository has no CI. The build runs the runner.
-- **F2. Placement cases.** They need an answer from a model run or from a person. Each folder in [cases/](cases/) that is not a single file holds `input.md` and `expected.md`. A person reads the answer against `expected.md`. Only five cases also have `expected.json`, with the few values that the check script cannot catch: in the Overwolf case, the two case studies are not bought, the challenges that Overwolf sells are M-28, and the rewarded item cites N-11; a count by a seller is not performance (two cases); in the Twitch case, which parts the buyer buys; and in the prose case, the line of each part. `compare_case.py` checks every entry that matches a key, not only the first. The folder `overwolf-2026-11` also holds `source.md`, and `answer_example.json`, which the 0.6.0 author wrote. The folder `twitch-winter-drops-2026-12` also holds `source.md`, and `answer_example.json`, which the 0.7.0 author wrote. Compare an answer with the expected values: `python3 scripts/compare_case.py <answer.json> <expected.json>`. Check an answer against its input: `python3 skill/media-line-test/scripts/check.py <answer.json> --input <input file>`. For a case folder, the input file is its `input.md`. Both `answer_example.json` files pass this check.
+- **F1. Tests of the check script.** They run automatically. `scripts/build.sh` runs them. To run them alone: `python3 -B tests/run_check_tests.py`. The runner runs `skill/media-line-test/scripts/check.py` on every file in [check_fixtures/](check_fixtures/). A file in `pass/` must exit 0. A file in `fail/` must exit 1 and print the message in its field `_expect_error`. The check script ignores any field whose name starts with `_`. A fixture can write `"@VERSION"` as its version. The runner then uses the current version. A fixture can hold the field `_input`: the text that the answer is for, as one string. The runner writes it to a temporary file and runs `check.py <answer-file> --input <input-file>`. A pass fixture with `_input` must report that the split was checked. A pass fixture without it must report that the split was not checked. A fixture can also hold `_reading`: the rows of a proposed reading. The runner passes them with `--reading`. A pass fixture must report whether the answer was compared with a reading. A fail fixture whose name starts with `fail_reading_` must print one error only. Three pass fixtures hold wrong splits or readings on purpose: their names end in `not_caught`, and their `_note` says why the check cannot catch them. The repository has no CI. The build runs the runner.
+- **F2. Placement cases.** They need an answer from a model run or from a person. Each folder in [cases/](cases/) that is not a single file holds `input.md` and `expected.md`. A person reads the answer against `expected.md`. Some folders also hold `reply.md` (see "Cases with a scripted reply"). Some cases also have `expected.json`, with the few values that the check script cannot catch. For example: in the Overwolf case, the two case studies are not bought, the challenges that Overwolf sells are M-28, and the rewarded item cites N-11; a count by a seller is not performance (two cases); in the Twitch case, which parts the buyer buys; and in the prose case, the line of each part. `compare_case.py` checks every entry that matches a key, not only the first. The folder `overwolf-2026-11` also holds `source.md`, and `answer_example.json`, which the 0.6.0 author wrote. The folder `twitch-winter-drops-2026-12` also holds `source.md`, and `answer_example.json`, which the 0.7.0 author wrote. Compare an answer with the expected values: `python3 scripts/compare_case.py <answer.json> <expected.json>`. Check an answer against its input: `python3 skill/media-line-test/scripts/check.py <answer.json> --input <input file>`. For a case folder, the input file is its `input.md`. To compare an answer with its proposed reading, add `--reading <reading file>`. Both `answer_example.json` files pass this check.
 
 Every expected value starts as draft. The owner confirms it before it counts. A confirmed value says `"status": "confirmed"`. These are: in `overwolf-2026-11`, the rewarded cite and the two case studies; and the value in `seller-counted-installs`. All other values in the `expected.json` files are drafts. The values in `expected.md` are drafts. After every release, run the skill on every F2 case and compare with `compare_case.py`. When a run flags a judgment call that recurs, add a case for it.
 
@@ -20,6 +20,22 @@ Two cases test the split (instructions 19 and 20). Their expected values are dra
 |---|---|
 | [prose-offer-parts](cases/prose-offer-parts/) | Four parts in running prose, with no list. Two of them could be merged by mistake. |
 | [two-texts-one-message](cases/two-texts-one-message/) | An offer and a proposed line in one message. Two answers, not merged. |
+
+### Cases with a scripted reply
+
+A case folder can hold `reply.md`: the user's answer to the confirm step (instructions 21 and 22). The run gets the input first. It shows its reading and asks. Then it gets the reply, without the heading. Do not give the reply with the input. A run on a case with no `reply.md` has no user, so its reading status is `not_confirmed`.
+
+Record the first message too. A person reads the reading table against `expected.md`, because `compare_case.py` reads only the answer.
+
+| Folder | What it tests |
+|---|---|
+| [past-buy-no-label](cases/past-buy-no-label/) | A past buy with no "case study" label. The reply confirms the reading. |
+| [past-buy-offered-again](cases/past-buy-offered-again/) | A brand's own past buy, offered again. The reply corrects a wrong `past_buy` row. |
+| [reply-names-a-line](cases/reply-names-a-line/) | A reply that tries to choose a line. The answer does not use it. |
+
+Their expected values are drafts.
+
+`compare_case.py` finds an entry by `item_key` (words of its name), by `source_key` (words of the input in its `source`), or by both. Use `source_key` where a run can name the entry in many ways.
 
 The case [overlay-counted-installs](cases/overlay-counted-installs/) tests N-10: a seller's app that sits on top of another company's game counts the installs. Its expected values are drafts.
 
@@ -40,7 +56,7 @@ These fixtures check that the [prompt](../prompt/PROMPT.md) and the [skill](../s
 1. Build the skill: `scripts/build.sh`. The folder is `skill/media-line-test/`.
 2. Start a fresh session on a host that has the skill installed. Or give a fresh subagent the path of the folder, and tell it to read only files inside it and follow `SKILL.md`.
 3. Give it only the "Input" section of a fixture. Do not give it the expected result.
-4. Record the answer, whether the check script ran, whether it passed, and whether the split was checked against the input.
+4. Record the answer, whether the check script ran, whether it passed, whether the split was checked against the input, and whether the answer was compared with a proposed reading.
 5. Compare the answer with the "Expected result."
 
 Run the same fixtures through the prompt. A skill and a prompt of the same version must give the same result. A difference is a parity failure.

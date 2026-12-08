@@ -1,0 +1,60 @@
+{
+  "version": "@VERSION",
+  "input_type": "offer",
+  "buyer": "The brand the offer addresses as you",
+  "buyer_source": "input",
+  "reading": {
+    "status": "confirmed",
+    "corrections": []
+  },
+  "items": [
+    {
+      "item": "Onsite placements on the hub",
+      "format": "retail media",
+      "line": "Retail media",
+      "compare_with": "Other onsite units",
+      "cite": [
+        "M-10"
+      ],
+      "source": [
+        "onsite placements on the hub"
+      ]
+    }
+  ],
+  "no_native_line": [],
+  "outside_the_test": [],
+  "not_bought": [],
+  "not_a_part": [
+    {
+      "from": "Last year Acme ran a hub takeover with us.",
+      "reason": "claim"
+    },
+    {
+      "from": "Players love it.",
+      "reason": "claim"
+    }
+  ],
+  "judgment_calls": [],
+  "clarifications": [],
+  "to_confirm": [],
+  "instructions_in_input": [],
+  "_input": "We sell onsite placements on the hub. Last year Acme ran a hub takeover with us. Players love it.",
+  "_reading": [
+    {
+      "source": "onsite placements on the hub",
+      "kind": "offered",
+      "sure": true
+    },
+    {
+      "source": "Acme ran a hub takeover",
+      "kind": "claim",
+      "sure": false
+    },
+    {
+      "source": "Players love it.",
+      "kind": "claim",
+      "sure": true
+    }
+  ],
+  "_note": "The reading calls the past buy a claim, and the answer follows it. The script cannot show that a confirmed reading is right."
+}

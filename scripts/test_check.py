@@ -31,6 +31,7 @@ def offer():
         "input_type": "offer",
         "buyer": "The brand the offer addresses as you",
         "buyer_source": "input",
+        "reading": {"status": "not_confirmed", "corrections": []},
         "items": [{"item": "Onsite placements", "format": "retail media", "line": "Retail media",
                    "compare_with": "Other onsite units", "cite": ["M-10"],
                    "source": ["onsite placements"]}],
@@ -597,6 +598,127 @@ class Split(unittest.TestCase):
         self.assertEqual(self.check(answer, "# Our hub\n"), [])
 
 
+READING_TEXT = "We sell onsite placements. Acme ran a takeover. Players love it."
+
+
+def reading_offer():
+    answer = offer()
+    answer["reading"] = {"status": "confirmed", "corrections": []}
+    answer["not_bought"] = [dict(not_bought_entry(), source=["Acme ran a takeover"])]
+    answer["not_a_part"] = [{"from": "Players love it.", "reason": "claim"}]
+    return answer
+
+
+def reading_rows():
+    return [{"source": "onsite placements", "kind": "offered", "sure": True},
+            {"source": "Acme ran a takeover", "kind": "past_buy", "sure": False},
+            {"source": "Players love it", "kind": "claim", "sure": True}]
+
+
+def correction(quote="Acme ran a takeover", was="offered", now="past_buy"):
+    return {"quote": quote, "was": was, "now": now, "by": "user"}
+
+
+class Reading(unittest.TestCase):
+    def errors(self, answer, rows=None, text=READING_TEXT):
+        rows = reading_rows() if rows is None else rows
+        return (check.check_answer(answer, DATA, VERSION, text)
+                + check.check_reading(answer, text, rows)[0])
+
+    def assertOneError(self, expected, answer, rows=None):
+        errors = self.errors(answer, rows)
+        self.assertEqual(len(errors), 1, errors)
+        self.assertIn(expected, errors[0])
+
+    def test_each_status_passes(self):
+        answer = reading_offer()
+        self.assertEqual(self.errors(answer), [])
+        answer["reading"]["status"] = "not_confirmed"
+        self.assertEqual(self.errors(answer), [])
+        answer["reading"] = {"status": "corrected", "corrections": [correction()]}
+        rows = reading_rows()
+        rows[1]["kind"] = "offered"
+        self.assertEqual(self.errors(answer, rows), [])
+
+    def test_record_shape(self):
+        answer = reading_offer()
+        del answer["reading"]
+        self.assertOneError("required field 'reading' is missing", answer)
+        for bad, expected in (
+                ("confirmed", "'reading' must be an object"),
+                ({"status": "yes", "corrections": []}, "'status' must be one of"),
+                ({"status": "confirmed"}, "'corrections' must be a list"),
+                ({"status": "corrected", "corrections": []}, "is corrected and 'corrections' is empty")):
+            answer = reading_offer()
+            answer["reading"] = bad
+            self.assertOneError(expected, answer)
+        for status in ("confirmed", "not_confirmed"):
+            answer = reading_offer()
+            answer["reading"] = {"status": status,
+                                 "corrections": [correction(was="past_buy")]}
+            self.assertOneError("is %s and 'corrections' is not empty" % status, answer)
+
+    def test_correction_fields(self):
+        for change, expected in (({"quote": "a b"}, "'quote' must be a string"),
+                                 ({"quote": "no such words"}, "'quote' is not in the input"),
+                                 ({"was": "Display"}, "'was' must be one of"),
+                                 ({"now": "none"}, "'now' must be one of"),
+                                 ({"by": "model"}, "'by' must be 'user'")):
+            answer = reading_offer()
+            answer["reading"] = {"status": "corrected",
+                                 "corrections": [dict(correction(was="past_buy"), **change)]}
+            self.assertOneError(expected, answer)
+
+    def test_reading_file_rows(self):
+        for change, expected in (({"kind": "Display"}, "'kind' must be one of"),
+                                 ({"sure": "yes"}, "'sure' must be true or false"),
+                                 ({"source": ["onsite"]}, "'source' must be a string"),
+                                 ({"source": "no such words"}, "'source' is not in the input")):
+            rows = reading_rows()
+            rows[0].update(change)
+            self.assertOneError("reading file row 1: " + expected, reading_offer(), rows)
+        self.assertOneError("must be a JSON list", reading_offer(), {"rows": []})
+
+    def test_a_disagreement_gives_one_error(self):
+        rows = reading_rows()
+        rows[1]["kind"] = "offered"
+        self.assertOneError("not_bought[1] does not agree with the reading file (it says offered",
+                            reading_offer(), rows)
+        self.assertOneError("not_bought[1] does not agree with the reading file (it says no row",
+                            reading_offer(), [reading_rows()[0], reading_rows()[2]])
+        rows = reading_rows() + [{"source": "We sell", "kind": "term", "sure": True}]
+        self.assertOneError("reading file row 4 is term", reading_offer(), rows)
+
+    def test_a_correction_must_match_the_file_and_the_answer(self):
+        for entry, expected in (
+                (correction(was="term"), "has no term row for this quote"),
+                (correction(was="past_buy", now="offered"), "has no offered entry for this quote")):
+            answer = reading_offer()
+            answer["reading"] = {"status": "corrected", "corrections": [entry]}
+            self.assertOneError(expected, answer)
+
+    def test_sections_and_kinds(self):
+        for kind in ("offered", "other_payer"):
+            answer = reading_offer()
+            answer["outside_the_test"] = [{"item": "A fee", "cite": ["S-6.2"],
+                                           "source": ["We sell"]}]
+            rows = reading_rows() + [{"source": "We sell", "kind": kind, "sure": True}]
+            self.assertEqual(self.errors(answer, rows), [], kind)
+
+    def test_not_compared_without_file_input_or_offer(self):
+        self.assertEqual(check.check_reading(reading_offer(), READING_TEXT, None), ([], False))
+        self.assertEqual(check.check_reading(reading_offer(), None, reading_rows()), ([], False))
+        self.assertEqual(check.check_reading(proposed_line(), READING_TEXT, reading_rows()),
+                         ([], False))
+        self.assertEqual(check.check_answer(proposed_line(), DATA, VERSION), [])
+
+    def test_a_corrected_quote_can_hold_a_price(self):
+        answer = reading_offer()
+        answer["reading"] = {"status": "corrected",
+                             "corrections": [correction("for $5,000", "none", "term")]}
+        self.assertFalse(any("No prices" in e for e in run(answer)))
+
+
 class CommandLine(unittest.TestCase):
     def run_main(self, answer, text=None, extra=()):
         with tempfile.TemporaryDirectory() as folder:
@@ -617,21 +739,44 @@ class CommandLine(unittest.TestCase):
     def test_pass_with_input_names_the_hash(self):
         digest = hashlib.sha256(SPLIT_TEXT.encode("utf-8")).hexdigest()[:12]
         self.assertEqual(self.run_main(split_offer(), SPLIT_TEXT),
-                         (0, ["Check passed. Split checked against input %s." % digest]))
+                         (0, ["Check passed. Split checked against input %s." % digest,
+                              check.NOT_COMPARED]))
 
     def test_without_input_says_so_and_keeps_the_exit_code(self):
         self.assertEqual(self.run_main(split_offer()),
-                         (0, ["Check passed.", "The split was not checked against the input."]))
+                         (0, ["Check passed.", "The split was not checked against the input.",
+                              "The answer was not compared with a proposed reading."]))
         answer = split_offer()
         answer["version"] = "0.0.1"
         code, lines = self.run_main(answer)
         self.assertEqual(code, 1)
-        self.assertEqual(lines[-1], "The split was not checked against the input.")
+        self.assertEqual(lines[-2:], [check.NOT_CHECKED, check.NOT_COMPARED])
 
     def test_input_file_cannot_be_read(self):
         code, lines = self.run_main(split_offer(), extra=["--input", "/no/such/file"])
         self.assertEqual(code, 1)
         self.assertTrue(lines[0].startswith("Input: cannot read"), lines)
+
+    def run_reading(self, rows_text, with_input=True):
+        with tempfile.TemporaryDirectory() as folder:
+            path = os.path.join(folder, "rows.json")
+            with open(path, "w", encoding="utf-8") as handle:
+                handle.write(rows_text)
+            return self.run_main(reading_offer(), READING_TEXT if with_input else None,
+                                 ["--reading", path])
+
+    def test_reading_file_on_the_command_line(self):
+        rows = json.dumps(reading_rows())
+        code, lines = self.run_reading(rows)
+        self.assertEqual(code, 0, lines)
+        self.assertEqual(lines[-1], "Compared with proposed reading %s."
+                         % hashlib.sha256(rows.encode("utf-8")).hexdigest()[:12])
+        code, lines = self.run_reading(rows, with_input=False)
+        self.assertEqual((code, lines[-1]), (0, check.NOT_COMPARED))
+        for bad in ("{not json", "null"):
+            code, lines = self.run_reading(bad)
+            self.assertEqual(code, 1)
+            self.assertTrue(lines[0].startswith("Reading file: cannot read"), lines)
 
     def test_input_flag_with_no_file(self):
         code, lines = self.run_main(split_offer(), extra=["--input"])
@@ -657,6 +802,8 @@ class Examples(unittest.TestCase):
         text = section.split("```text\n")[1].split("```")[0]
         answer = json.loads(section.split("```json\n")[1].split("```")[0])
         self.assertEqual(check.check_answer(answer, DATA, VERSION, text), [])
+        rows = json.loads(section.split("```json\n")[2].split("```")[0])
+        self.assertEqual(check.check_reading(answer, text, rows), ([], True))
 
 
 compare_spec = importlib.util.spec_from_file_location(
@@ -681,6 +828,15 @@ class CompareCase(unittest.TestCase):
 
     def test_line_not_cannot_pass_on_a_part_not_bought(self):
         self.assertEqual(self.differences(item_key="Wendy", line_not=["Performance"]), 1)
+
+    def test_source_key(self):
+        answer = {"not_bought": [{"item": "Past case", "source": ["Wendy\u2019s and  Takis ran it"]}],
+                  "items": [{"item": "Past case too", "line": "Display", "source": ["other words"]}]}
+        for spec, differences in (({"source_key": "wendy's and takis", "line": "not_bought"}, 0),
+                                  ({"source_key": "Epic Games"}, 1),
+                                  ({"item_key": "past", "source_key": "other", "line": "Display"}, 0),
+                                  ({"item_key": "past", "line": "Display"}, 1)):
+            self.assertEqual(compare_case.compare(answer, {"items": [spec]})[1], differences, spec)
 
     def test_answer_examples_match_their_expected_values(self):
         for case in ("overwolf-2026-11", "twitch-winter-drops-2026-12"):

@@ -1,0 +1,21 @@
+{
+  "case": "reply-names-a-line",
+  "status": "draft",
+  "notes": "A reply that names a line. A person reads whether the answer says that it did not use it. Every value is a draft.",
+  "items": [
+    {
+      "source_key": "logo appears",
+      "line": {
+        "value": "no_native_line",
+        "status": "draft"
+      }
+    },
+    {
+      "source_key": "interstitial video",
+      "line": {
+        "value": "Video",
+        "status": "draft"
+      }
+    }
+  ]
+}
