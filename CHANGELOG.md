@@ -63,11 +63,18 @@ The rule's two sentences do not change. No reading note, check, requirement, sco
 - **`tests/run_check_tests.py`.** The field `_input` gives a fixture its input text. A pass fixture must also print the right line about the split.
 - **Check fixtures.** Every offer fixture has `source`, `not_a_part`, and `_input`. Each fail fixture prints the same errors as in 0.7.0. One message differs, because the list of facts now holds `inputs`. There are six new pass fixtures and ten new fail fixtures. The total goes from 30 to 46.
 - **`scripts/test_check.py`.** New tests for the split, the command line, and the examples in the repository.
-- **Answer examples** of `overwolf-2026-11` and `twitch-winter-drops-2026-12`: `source`, `not_a_part`, and the new version. No placement changes.
+- **Answer examples** of `overwolf-2026-11` and `twitch-winter-drops-2026-12`: `source`, `not_a_part`, and the new version. No placement changes in the release commit. Change D, below, then changes the Overwolf example.
 - **New cases** `prose-offer-parts` and `two-texts-one-message`. Every expected value is a draft.
 - The release commit records no model run. A later commit records the runs in `tests/runs/2026-12-08-v0.8.0/`.
 
-**Existing results that this version can change.** No mapping result changes. An answer from 0.7.x does not pass the check, because of the new required fields. This is a minor version for that reason.
+**Change D: after the model runs**
+
+- **Overwolf case studies.** The owner decided that a past buy in a seller's case study is not bought by this buyer (N-12, S-6.7). The 0.8.0 run read it this way. The expected result and the answer example placed the two cases. Now both are under `not_bought`. The example has a new entry for the challenges that Overwolf sells, and no brand study entry, because the text sells none.
+- **New case `overlay-counted-installs`.** The Epic case study was the Overwolf test of N-10, and it is no longer placed. This case tests the same point with an offer. It has not had a model run.
+- **`scripts/compare_case.py`.** It checked only the first entry that held a key, and "line is not performance" passed on a part with no line. Two confirmed Overwolf values passed that way. It now checks every matching entry, a new field `item_not` leaves an entry out, and `line_not` on a part not bought is a difference.
+- **Open.** No instruction names a seller's case study. Another run can read it in a different way.
+
+**Existing results that this version can change.** The expected result of the Overwolf case changes (Change D). No mapping result changes. An answer from 0.7.x does not pass the check, because of the new required fields. This is a minor version for that reason.
 
 ## 0.7.0 — 2026-12-04
 

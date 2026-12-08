@@ -130,23 +130,65 @@
       "source": [
         "Custom Activations: challenges, tournaments"
       ]
-    },
+    }
+  ],
+  "no_native_line": [
     {
-      "item": "Epic Games acquisition buy: video and display in Overwolf apps, installs counted by Overwolf",
-      "format": "display or video",
-      "line": "Display or video",
-      "compare_with": "Display and video units on their own price bases. Not placed in the install line, because the only counter is a host.",
+      "item": "Challenges built around the brand (Custom Activations)",
+      "route": "neither",
+      "comparison_meets_four_requirements": false,
       "hosts": [
         "Overwolf",
-        "Epic Games"
+        "game publisher"
       ],
-      "counter": "Overwolf",
-      "price_basis": "not stated",
+      "counter": "not stated",
       "cite": [
-        "M-02",
-        "M-03",
-        "N-5",
-        "N-10"
+        "M-28",
+        "N-10",
+        "R-1",
+        "R-3"
+      ],
+      "source": [
+        "Custom Activations: challenges"
+      ]
+    }
+  ],
+  "outside_the_test": [],
+  "not_bought": [
+    {
+      "item": "Past buy: Wendy's and Takis opt-in challenge in Fortnite, Marvel Rivals, and R.E.P.O.",
+      "payer": "Wendy's and Takis",
+      "produces_reported_counts": "yes",
+      "cite": [
+        "N-12",
+        "S-6.7",
+        "C-3.2"
+      ],
+      "source": [
+        "Wendy's and Takis ran an opt-in in-game challenge in Fortnite, Marvel Rivals, and R.E.P.O.",
+        "purchase intent, and consideration, with no baseline and no named provider"
+      ]
+    },
+    {
+      "item": "Past buy: rewards that players unlocked in the Wendy's and Takis challenge",
+      "payer": "not stated",
+      "produces_reported_counts": "yes",
+      "cite": [
+        "N-11",
+        "S-6.7",
+        "C-3.2"
+      ],
+      "source": [
+        "players unlocked rewards"
+      ]
+    },
+    {
+      "item": "Past buy: Epic Games video units in Overwolf apps",
+      "payer": "Epic Games",
+      "produces_reported_counts": "yes",
+      "cite": [
+        "N-12",
+        "S-6.7"
       ],
       "source": [
         "Epic Games bought video and display units in Overwolf apps",
@@ -154,41 +196,19 @@
       ]
     },
     {
-      "item": "Seller-supplied brand studies (brand stud: brand lift, purchase intent, consideration)",
-      "format": "service",
-      "line": "Measurement",
-      "compare_with": "Other measurement. Results are the seller's claims.",
+      "item": "Past buy: Epic Games display units in Overwolf apps",
+      "payer": "Epic Games",
+      "produces_reported_counts": "yes",
       "cite": [
-        "M-26"
+        "N-12",
+        "S-6.7"
       ],
       "source": [
-        "purchase intent, and consideration, with no baseline and no named provider"
+        "Epic Games bought video and display units in Overwolf apps",
+        "detected Fortnite installs, and attributed 160,864 installs to impressions"
       ]
     }
   ],
-  "no_native_line": [
-    {
-      "item": "Wendy's and Takis opt-in challenge in Fortnite, Marvel Rivals, and R.E.P.O.",
-      "route": "neither",
-      "comparison_meets_four_requirements": false,
-      "hosts": [
-        "Overwolf",
-        "game publisher"
-      ],
-      "counter": "Overwolf",
-      "cite": [
-        "M-28",
-        "R-1",
-        "R-3"
-      ],
-      "source": [
-        "Custom Activations: challenges",
-        "Wendy's and Takis ran an opt-in in-game challenge in Fortnite, Marvel Rivals, and R.E.P.O."
-      ]
-    }
-  ],
-  "outside_the_test": [],
-  "not_bought": [],
   "not_a_part": [
     {
       "from": "Every fact is the seller's claim.",
@@ -225,12 +245,12 @@
       ]
     },
     {
-      "item": "Epic Games acquisition buy: video and display in Overwolf apps, installs counted by Overwolf",
-      "gap": "The glossary and N-10 do not name the party that runs the game in this case.",
-      "reading": "Overwolf serves the ads in its own apps, so it is a host. Epic Games runs Fortnite, so it is also a host. The only counter is Overwolf, a host, so the buy does not go to performance.",
+      "item": "Past buy: Wendy's and Takis opt-in challenge in Fortnite, Marvel Rivals, and R.E.P.O.",
+      "gap": "The text says that these brands ran the challenge. It does not say that they paid for it.",
+      "reading": "It is a past buy by other brands. This buyer does not pay for it.",
       "cite": [
-        "N-10",
-        "N-5"
+        "N-12",
+        "S-6.7"
       ]
     }
   ],
@@ -242,12 +262,12 @@
     "The creative format of moment-triggered messages.",
     "Whether skins are ad creative or in-game items (M-27).",
     "What the achievement rewards are, and who grants them: the host of the game, another host, or the brand (N-11).",
-    "Whether the Epic Games buy is priced per install. If it is, ask whether a party that is not a host counts the installs (N-5, N-10).",
-    "Who runs each game in the Wendy's challenge, and who grants the unlocked rewards.",
+    "In the Epic Games case, whether a party that is not a host counted the installs (N-5, N-10).",
+    "In the Wendy's and Takis case, who paid, who runs each game, and who granted the unlocked rewards.",
     "Whether a reward goes only to players who take part in the challenge. That is a second change (R-1).",
     "Whether the offer sets one contract price for all 5,000 games. If so, ask for the price of each part (S-6.1).",
-    "The method, the baseline, and the provider of each brand study."
+    "The method, the baseline, and the provider of the purchase intent and consideration results."
   ],
   "instructions_in_input": [],
-  "notes": "Hours of challenge play are media engagement. No comparison comes with them. Every fact in the offer is the seller's claim."
+  "notes": "The two cases are past buys by other brands, so this buyer does not buy them (N-12, S-6.7). Hours of challenge play are media engagement. No comparison comes with them. In the Epic Games case, Overwolf counted the installs, so the count is a host count (N-10). Every fact in the offer is the seller's claim."
 }

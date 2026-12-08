@@ -659,6 +659,38 @@ class Examples(unittest.TestCase):
         self.assertEqual(check.check_answer(answer, DATA, VERSION, text), [])
 
 
+compare_spec = importlib.util.spec_from_file_location(
+    "compare_case", os.path.join(ROOT, "scripts", "compare_case.py"))
+compare_case = importlib.util.module_from_spec(compare_spec)
+compare_spec.loader.exec_module(compare_case)
+
+
+class CompareCase(unittest.TestCase):
+    ANSWER = {"items": [{"item": "A challenge product", "line": "Display"}],
+              "not_bought": [{"item": "Past challenge by Wendy's"}]}
+
+    def differences(self, **spec):
+        return compare_case.compare(self.ANSWER, {"items": [spec]})[1]
+
+    def test_every_matching_entry_is_checked(self):
+        self.assertEqual(self.differences(item_key="challenge", line="Display"), 1)
+
+    def test_item_not_leaves_out_an_entry(self):
+        self.assertEqual(self.differences(item_key="challenge", item_not=["wendy"], line="Display"), 0)
+        self.assertEqual(self.differences(item_key="Wendy", item_not=["past"]), 1)
+
+    def test_line_not_cannot_pass_on_a_part_not_bought(self):
+        self.assertEqual(self.differences(item_key="Wendy", line_not=["Performance"]), 1)
+
+    def test_answer_examples_match_their_expected_values(self):
+        for case in ("overwolf-2026-11", "twitch-winter-drops-2026-12"):
+            loaded = []
+            for name in ("answer_example.json", "expected.json"):
+                with open(os.path.join(ROOT, "tests", "cases", case, name), encoding="utf-8") as handle:
+                    loaded.append(json.load(handle))
+            self.assertEqual(compare_case.compare(*loaded)[1], 0, case)
+
+
 class DataFile(unittest.TestCase):
     def test_every_row_has_every_field(self):
         for row in DATA["rows"]:
