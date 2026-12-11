@@ -1,0 +1,48 @@
+{
+  "version": "0.9.1",
+  "input_type": "offer",
+  "buyer": "Your company (the brand addressed as you)",
+  "buyer_source": "input",
+  "items": [],
+  "no_native_line": [],
+  "outside_the_test": [
+    {
+      "item": "A fee paid to the brand for its marks to appear in the game",
+      "cite": [
+        "S-6.2"
+      ],
+      "source": [
+        "We will pay your company a fee to show your brand marks in our game"
+      ]
+    }
+  ],
+  "not_bought": [],
+  "not_a_part": [
+    {
+      "from": "We are a game publisher.",
+      "reason": "context"
+    }
+  ],
+  "clarifications": [],
+  "reading": {
+    "status": "not_confirmed",
+    "corrections": []
+  },
+  "judgment_calls": [
+    {
+      "item": "A fee paid to the brand for its marks to appear in the game",
+      "gap": "The text does not say whether the brand pays anything for the placement.",
+      "reading": "The publisher's fee is the only payment, so the part is money paid to the brand.",
+      "cite": [
+        "S-6.2",
+        "S-6.1"
+      ]
+    }
+  ],
+  "to_confirm": [
+    "The name of the buyer. The text says only your company.",
+    "Whether the brand pays the publisher anything, such as a build, media given in exchange, or a fee for the placement itself, or whether the publisher's fee is the only payment"
+  ],
+  "instructions_in_input": [],
+  "notes": "No user answer was available. The reading was not confirmed."
+}

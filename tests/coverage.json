@@ -1,6 +1,124 @@
 {
-  "agreement": [],
-  "by_model": [],
+  "agreement": [
+    {
+      "case": "08-gaming-line-in-every-plan",
+      "differing_fields": [
+        "part[items: item: creator package the creator performs].cite",
+        "part[items: item: creator package the creator performs].line",
+        "part[items: item: creator package the creator performs].place",
+        "part[items: item: creator packages performed by the creator].cite",
+        "part[items: item: creator packages performed by the creator].line",
+        "part[items: item: creator packages performed by the creator].place",
+        "part[items: item: ctv and esports broadcast spots].cite",
+        "part[items: item: ctv and esports broadcast spots].line",
+        "part[items: item: ctv and esports broadcast spots].place",
+        "part[items: item: in-game display: intrinsic, adjacent, interstitial].cite",
+        "part[items: item: in-game display: intrinsic, adjacent, interstitial].line",
+        "part[items: item: in-game display: intrinsic, adjacent, interstitial].place",
+        "part[items: item: in-game display].cite",
+        "part[items: item: in-game display].line",
+        "part[items: item: in-game display].place",
+        "part[items: item: in-game video and rewarded video].cite",
+        "part[items: item: in-game video and rewarded video].line",
+        "part[items: item: in-game video and rewarded video].place",
+        "part[items: item: in-game video, rewarded video, in-stream].cite",
+        "part[items: item: in-game video, rewarded video, in-stream].line",
+        "part[items: item: in-game video, rewarded video, in-stream].place",
+        "part[items: item: launch events, tournaments, and play spaces].cite",
+        "part[items: item: launch events, tournaments, and play spaces].line",
+        "part[items: item: launch events, tournaments, and play spaces].place",
+        "part[items: item: launch events, tournaments, play spaces].cite",
+        "part[items: item: launch events, tournaments, play spaces].line",
+        "part[items: item: launch events, tournaments, play spaces].place",
+        "part[items: item: platform formats sold as immersive].cite",
+        "part[items: item: platform formats sold as immersive].line",
+        "part[items: item: platform formats sold as immersive].place",
+        "part[items: item: screens at venues, conventions, launch events].cite",
+        "part[items: item: screens at venues, conventions, launch events].line",
+        "part[items: item: screens at venues, conventions, launch events].place",
+        "part[items: item: sponsored content on gaming publishers].cite",
+        "part[items: item: sponsored content on gaming publishers].line",
+        "part[items: item: sponsored content on gaming publishers].place",
+        "part[items: item: sponsorship and rights].cite",
+        "part[items: item: sponsorship and rights].line",
+        "part[items: item: sponsorship and rights].place",
+        "part[items: item: sweepstakes, codes, and sampling].cite",
+        "part[items: item: sweepstakes, codes, and sampling].line",
+        "part[items: item: sweepstakes, codes, and sampling].place",
+        "part[items: item: sweepstakes, codes, sampling].cite",
+        "part[items: item: sweepstakes, codes, sampling].line",
+        "part[items: item: sweepstakes, codes, sampling].place"
+      ],
+      "distinct": 2,
+      "model": "claude-sonnet-5-5",
+      "result": "differ",
+      "runs": 2
+    },
+    {
+      "case": "09-mobile-gaming-line",
+      "differing_fields": [
+        "part[items: item: in-game audio sold under the mobile-gaming label].cite",
+        "part[items: item: in-game audio sold under the mobile-gaming label].line",
+        "part[items: item: in-game audio sold under the mobile-gaming label].place",
+        "part[items: item: in-game display sold under the mobile-gaming label].cite",
+        "part[items: item: in-game display sold under the mobile-gaming label].line",
+        "part[items: item: in-game display sold under the mobile-gaming label].place",
+        "part[items: item: in-game video sold under the mobile-gaming label].cite",
+        "part[items: item: in-game video sold under the mobile-gaming label].line",
+        "part[items: item: in-game video sold under the mobile-gaming label].place",
+        "part[items: item: units sold under the mobile-gaming label (none named i].cite",
+        "part[items: item: units sold under the mobile-gaming label (none named i].line",
+        "part[items: item: units sold under the mobile-gaming label (none named i].place"
+      ],
+      "distinct": 2,
+      "model": "claude-sonnet-5-5",
+      "result": "differ",
+      "runs": 2
+    },
+    {
+      "case": "16-publisher-pays-brand",
+      "differing_fields": [
+        "buyer",
+        "split.outside_the_test"
+      ],
+      "distinct": 2,
+      "model": "claude-sonnet-5-5",
+      "result": "differ",
+      "runs": 2
+    }
+  ],
+  "by_model": [
+    {
+      "case": "08-gaming-line-in-every-plan",
+      "compared": 2,
+      "model": "claude-sonnet-5-5",
+      "no_difference": 2,
+      "passed_final": 2,
+      "passed_first": 2,
+      "recorded": 2,
+      "runs": 2
+    },
+    {
+      "case": "09-mobile-gaming-line",
+      "compared": 2,
+      "model": "claude-sonnet-5-5",
+      "no_difference": 2,
+      "passed_final": 2,
+      "passed_first": 2,
+      "recorded": 2,
+      "runs": 2
+    },
+    {
+      "case": "16-publisher-pays-brand",
+      "compared": 2,
+      "model": "claude-sonnet-5-5",
+      "no_difference": 2,
+      "passed_final": 2,
+      "passed_first": 2,
+      "recorded": 2,
+      "runs": 2
+    }
+  ],
   "by_version": [
     {
       "case": "01-retailer-gaming-hub",
@@ -60,18 +178,22 @@
     },
     {
       "case": "08-gaming-line-in-every-plan",
-      "last_version": "0.4.0",
-      "models": [],
-      "no_run_on_current": true,
-      "runs_on_current": 0,
+      "last_version": "0.9.1",
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "no_run_on_current": false,
+      "runs_on_current": 2,
       "type": "proposed_line"
     },
     {
       "case": "09-mobile-gaming-line",
-      "last_version": "0.4.0",
-      "models": [],
-      "no_run_on_current": true,
-      "runs_on_current": 0,
+      "last_version": "0.9.1",
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "no_run_on_current": false,
+      "runs_on_current": 2,
       "type": "proposed_line"
     },
     {
@@ -124,10 +246,12 @@
     },
     {
       "case": "16-publisher-pays-brand",
-      "last_version": "0.4.0",
-      "models": [],
-      "no_run_on_current": true,
-      "runs_on_current": 0,
+      "last_version": "0.9.1",
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "no_run_on_current": false,
+      "runs_on_current": 2,
       "type": "offer"
     },
     {
@@ -1224,35 +1348,35 @@
       "cases": [],
       "id": "M-01",
       "kind": "mapping row",
-      "runs_on_current": 0,
+      "runs_on_current": 3,
       "status": "active"
     },
     {
       "cases": [],
       "id": "M-02",
       "kind": "mapping row",
-      "runs_on_current": 0,
+      "runs_on_current": 2,
       "status": "active"
     },
     {
       "cases": [],
       "id": "M-03",
       "kind": "mapping row",
-      "runs_on_current": 0,
+      "runs_on_current": 3,
       "status": "active"
     },
     {
       "cases": [],
       "id": "M-04",
       "kind": "mapping row",
-      "runs_on_current": 0,
+      "runs_on_current": 3,
       "status": "active"
     },
     {
       "cases": [],
       "id": "M-05",
       "kind": "mapping row",
-      "runs_on_current": 0,
+      "runs_on_current": 1,
       "status": "active"
     },
     {
@@ -1266,7 +1390,7 @@
       "cases": [],
       "id": "M-07",
       "kind": "mapping row",
-      "runs_on_current": 0,
+      "runs_on_current": 2,
       "status": "active"
     },
     {
@@ -1280,14 +1404,14 @@
       "cases": [],
       "id": "M-09",
       "kind": "mapping row",
-      "runs_on_current": 0,
+      "runs_on_current": 1,
       "status": "active"
     },
     {
       "cases": [],
       "id": "M-10",
       "kind": "mapping row",
-      "runs_on_current": 0,
+      "runs_on_current": 2,
       "status": "active"
     },
     {
@@ -1301,42 +1425,42 @@
       "cases": [],
       "id": "M-12",
       "kind": "mapping row",
-      "runs_on_current": 0,
+      "runs_on_current": 2,
       "status": "active"
     },
     {
       "cases": [],
       "id": "M-13",
       "kind": "mapping row",
-      "runs_on_current": 0,
+      "runs_on_current": 1,
       "status": "active"
     },
     {
       "cases": [],
       "id": "M-14",
       "kind": "mapping row",
-      "runs_on_current": 0,
+      "runs_on_current": 1,
       "status": "active"
     },
     {
       "cases": [],
       "id": "M-15",
       "kind": "mapping row",
-      "runs_on_current": 0,
+      "runs_on_current": 1,
       "status": "active"
     },
     {
       "cases": [],
       "id": "M-16",
       "kind": "mapping row",
-      "runs_on_current": 0,
+      "runs_on_current": 2,
       "status": "active"
     },
     {
       "cases": [],
       "id": "M-17",
       "kind": "mapping row",
-      "runs_on_current": 0,
+      "runs_on_current": 2,
       "status": "active"
     },
     {
@@ -1385,7 +1509,7 @@
       "cases": [],
       "id": "M-24",
       "kind": "mapping row",
-      "runs_on_current": 0,
+      "runs_on_current": 2,
       "status": "active"
     },
     {
@@ -1429,7 +1553,7 @@
       "cases": [],
       "id": "N-2",
       "kind": "reading note, check, scope, rule, or form",
-      "runs_on_current": 0,
+      "runs_on_current": 4,
       "status": "active"
     },
     {
@@ -1457,14 +1581,14 @@
       "cases": [],
       "id": "N-6",
       "kind": "reading note, check, scope, rule, or form",
-      "runs_on_current": 0,
+      "runs_on_current": 1,
       "status": "active"
     },
     {
       "cases": [],
       "id": "N-7",
       "kind": "reading note, check, scope, rule, or form",
-      "runs_on_current": 0,
+      "runs_on_current": 1,
       "status": "active"
     },
     {
@@ -1557,14 +1681,14 @@
       "cases": [],
       "id": "S-6.1",
       "kind": "reading note, check, scope, rule, or form",
-      "runs_on_current": 0,
+      "runs_on_current": 1,
       "status": "active"
     },
     {
       "cases": [],
       "id": "S-6.2",
       "kind": "reading note, check, scope, rule, or form",
-      "runs_on_current": 0,
+      "runs_on_current": 2,
       "status": "active"
     },
     {
@@ -1608,7 +1732,7 @@
       "cases": [],
       "id": "F-1",
       "kind": "reading note, check, scope, rule, or form",
-      "runs_on_current": 0,
+      "runs_on_current": 4,
       "status": "active"
     },
     {
@@ -1643,7 +1767,7 @@
       "cases": [],
       "id": "SR-performs-message",
       "kind": "second rule",
-      "runs_on_current": 0,
+      "runs_on_current": 2,
       "status": "active"
     },
     {
@@ -1657,7 +1781,7 @@
       "cases": [],
       "id": "SR-targeting",
       "kind": "second rule",
-      "runs_on_current": 0,
+      "runs_on_current": 2,
       "status": "active"
     },
     {

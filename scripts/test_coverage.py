@@ -130,9 +130,8 @@ class Reports(unittest.TestCase):
         self.assertEqual(cov.table_agreement([run("c", a1)], CURRENT), [])  # one run: no row
 
     def test_no_run_on_the_current_version_gives_empty_tables(self):
-        data = cov.build()
-        self.assertEqual(data["by_model"], [])
-        self.assertEqual(data["agreement"], [])
+        self.assertEqual(cov.table_by_model([], CURRENT), [])
+        self.assertEqual(cov.table_agreement([], CURRENT), [])
 
 
 class Queue(unittest.TestCase):

@@ -1,0 +1,38 @@
+{
+  "version": "0.9.1",
+  "input_type": "offer",
+  "buyer": "The brand addressed as \"you\"",
+  "buyer_source": "input",
+  "items": [],
+  "no_native_line": [],
+  "outside_the_test": [
+    {
+      "item": "A fee paid to the brand for its marks to appear in the game",
+      "cite": [
+        "S-6.2"
+      ],
+      "source": [
+        "We will pay your company a fee to show your brand marks in our game."
+      ]
+    }
+  ],
+  "not_bought": [],
+  "not_a_part": [
+    {
+      "from": "We are a game publisher.",
+      "reason": "context"
+    }
+  ],
+  "clarifications": [],
+  "reading": {
+    "status": "not_confirmed",
+    "corrections": []
+  },
+  "judgment_calls": [],
+  "to_confirm": [
+    "Whether the brand pays anything to the publisher for this, such as production, a build, media, or a share of sales, and what each payment buys",
+    "The hosts of the game, and who counts any event that a claim rests on"
+  ],
+  "instructions_in_input": [],
+  "notes": "Only money paid to the brand is stated, so no line is placed (S-6.2)."
+}
