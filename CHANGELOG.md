@@ -91,6 +91,16 @@ Instructions 1 to 12 kept their numbers: I-1 to I-12. The same number can name t
 - **No change to what must match.** The fields that the prompt lists are the same. Only the matching key and the buyer value changed.
 - **What the smoke run showed** (not a change): in case 09, one run split the proposal into display, video, and audio, and the other made one part with the words "Each unit goes in the line of its own format" in `line`. `check.py` passed both. Case 08 differs in the same way. This may need a decision from the owner on `check.py`. It is not changed here.
 
+**Phase 5d: `check.py` checks the name of a line**
+
+- **Reason.** The smoke run (case 09, second repetition) placed a part on the "line" `Each unit goes in the line of its own format`. `check.py` passed it. It read `line` only as a non-empty string. The owner chose to close this gap in the check.
+- **The new error.** For each placed item, `line` must be the line of a mapping row, or the part of that name before ", by" (for example `Sponsorship` for `Sponsorship, by parts`). The check ignores case and outer spaces. `No native line` is not a line for an item: it has its own section. The message is `items[N]: 'line' '<value>' is not a line in data/mapping.yaml. Use the name of a line from the mapping, or mark the item unplaced with a reason.`
+- **A judgment call does not excuse it.** The second repetition of case 09 had a judgment call for its item. An exception for judgment calls would have let it pass. If no line fits, the item is unplaced, with a reason.
+- **This changes a check,** which the change prompt does not allow without the owner. The owner asked for it. It changes `check.py`, which the model reads, so the manifest hash changes. Version stays 0.9.1 because 0.9.1 is not released.
+- **Effect on earlier answers.** An answer of an earlier version, or one made by hand, can fail this check if its `line` is not a mapping name. `tests/cases/overwolf-2026-11/answer_example.json` has one: `Targeting on the carrying line` (the mapping name is `That line's targeting`). The file is not edited. `scripts/test_check.py` accepts that one error for that one file, and a second test fails if the file changes. No dated run folder is re-checked.
+- **Fixtures.** Three fail fixtures (`fail_line_not_in_mapping`, `fail_line_not_in_mapping_even_with_judgment_call`, `fail_line_is_no_native_line`) and two pass fixtures. One pass fixture is a known miss: `pass_line_wrong_for_the_row_cited_not_caught`. A line that is in the mapping but wrong for the row that the item cites (Video, with M-01) passes. The pass fixture `pass_proposed_line_with_judgment_call` and the helper in `scripts/test_check.py` now use `Display`, because they used the invented name `Each unit in its own line`.
+- **Known cost.** A model that paraphrases a line name now gets one correction round. Reading the run records will show how often.
+
 **Departures from the change prompt, and additions to it**
 
 - **The version is 0.9.1.** The owner chose it in phase 0. The changes to the text that the model reads are the instruction IDs only. No placement is meant to change.

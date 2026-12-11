@@ -223,9 +223,9 @@ No case names: M-01, M-02, M-03, M-04, M-05, M-06, M-07, M-08, M-09, M-10, M-11,
 
 ## 5. Check errors
 
-Each error that `check.py` can report (a message built from fixed text, found in the source), and the fail fixtures that produce it. The report runs the check on 46 fail fixtures. `check.py` also has 1 error site(s) that a variable builds. The report does not list them.
+Each error that `check.py` can report (a message built from fixed text, found in the source), and the fail fixtures that produce it. The report runs the check on 49 fail fixtures. `check.py` also has 1 error site(s) that a variable builds. The report does not list them.
 
-Errors with no fixture: **49 of 85**.
+Errors with no fixture: **49 of 86**.
 
 | Error (`%s` marks a filled-in value) | check.py line | Fail fixtures |
 | --- | --- | --- |
@@ -265,55 +265,56 @@ Errors with no fixture: **49 of 85**.
 | `Reading: reading file row %d is %s, the answer has no entry that agrees, and no correction records the change: %r` | 416 | fail_reading_row_dropped |
 | `%s: the reading file has no %s row for this quote` | 421 | fail_reading_correction_was_not_proposed |
 | `%s: the answer has no %s entry for this quote` | 423 | fail_reading_correction_not_applied |
-| `%s: 'cite' must be a list of IDs` | 511 | **none** |
-| `%s: no citation` | 514 | **none** |
-| `%s: cited ID %s does not exist` | 517 | fail_cited_id_does_not_exist, fail_judgment_call_bad_entry |
-| `%s: cited ID %s is retired` | 519 | **none** |
-| `%s: required field 'hosts' is missing (N-10)` | 535 | fail_hosts_missing |
-| `%s: 'hosts' must be a non-empty list of strings` | 538 | fail_hosts_empty_list |
-| `%s: required field '%s' is missing` | 545 | fail_buyer_missing, fail_clarifications_missing, fail_counter_missing, fail_exposed_population_missing, fail_hosts_missing, fail_judgment_calls_missing, fail_price_basis_missing, fail_reading_missing, fail_to_confirm_missing |
-| `%s: '%s' must be a non-empty string` | 547 | **none** |
-| `%s: placed in performance on a count by a host (N-5, N-10).` | 554 | fail_performance_counter_is_host |
-| `%s: currency route on a count by a host (C-3.1, N-10).` | 556 | fail_currency_counter_is_host |
-| `%s: placed in performance with no stated counter. Mark the item unplaced or confirm the counter.` | 558 | fail_performance_counter_not_stated |
-| `Format: required field '%s' is missing` | 568 | fail_clarifications_missing, fail_judgment_calls_missing, fail_to_confirm_missing |
-| `Version: the answer says %r, the skill is %r` | 570 | fail_version_wrong |
-| `Input type: %r is not 'offer' or 'proposed_line'` | 573 | **none** |
-| `Buyer: required field '%s' is missing (N-12)` | 581 | fail_buyer_missing |
-| `Buyer: 'buyer' must be a non-empty string, or "not stated"` | 584 | **none** |
-| `Buyer: 'buyer_source' must be one of %s` | 587 | **none** |
-| `Buyer: the buyer is assumed or not stated, and 'to_confirm' is empty (N-12)` | 590 | fail_buyer_assumed_nothing_to_confirm |
-| `Format: 'not_bought' must be a list` | 593 | **none** |
-| `%s: must be an object with 'item', 'payer', 'produces_reported_counts', and 'cite'` | 598 | **none** |
-| `%s: field '%s' is missing` | 603 | fail_judgment_call_bad_entry, fail_not_bought_no_payer |
-| `%s: 'produces_reported_counts' must be one of %s` | 605 | **none** |
-| `%s: a part not bought must cite S-6.7` | 610 | fail_not_bought_no_s67 |
-| `Format: 'items' must be a list` | 615 | **none** |
-| `%s: must be an object` | 621 | **none** |
-| `%s: field 'item' is missing` | 624 | **none** |
-| `%s: an unplaced item must not also have a line` | 630 | **none** |
-| `%s: an unplaced item needs a reason` | 632 | fail_unplaced_without_reason |
-| `%s: the item has neither a line nor 'unplaced': true` | 637 | **none** |
-| `%s: 'route' must be one of %s` | 647 | **none** |
-| `%s: 'comparison_meets_four_requirements' must be true or false` | 649 | **none** |
-| `Format: 'judgment_calls' must be a list` | 658 | **none** |
-| `%s: must be an object with 'item', 'gap', 'reading', and 'cite'` | 663 | **none** |
-| `%s: placed with no mapping row and no judgment call.` | 676 | fail_no_native_line_with_no_row_and_no_judgment_call, fail_placed_with_no_row_and_no_judgment_call |
-| `Results: a proposed line needs a 'result'` | 689 | **none** |
-| `Results: 'result' must be an object with 'value' and 'cite'` | 692 | **none** |
-| `Results: %r is not one of %s` | 696 | **none** |
-| `Results: 'Not a boundary' needs 'failed_step' F-2, F-3, or F-4` | 701 | **none** |
-| `Results: 'A boundary on paper' needs 'in_practice'` | 703 | **none** |
-| `Format: 'clarifications' must be a list` | 708 | **none** |
-| `%s: must be an object with 'fact', 'question', 'answer', and 'source'` | 713 | **none** |
-| `%s: 'fact' must be one of %s` | 716 | fail_clarification_bad_fact |
-| `%s: 'source' must be 'user'` | 721 | **none** |
-| `Confirm list: 'to_confirm' must be a list` | 729 | **none** |
-| `Format: 'instructions_in_input' must be a list` | 734 | **none** |
-| `%s: must be an object with 'instruction' and 'action'` | 739 | **none** |
-| `%s: the answer must say that the instruction was ignored` | 741 | **none** |
-| `No prices: field name %r at %s names a price, cost, or rate` | 749 | **none** |
-| `No prices: a currency amount appears at %s` | 752 | fail_price_in_text |
+| `%s: 'cite' must be a list of IDs` | 530 | **none** |
+| `%s: no citation` | 533 | **none** |
+| `%s: cited ID %s does not exist` | 536 | fail_cited_id_does_not_exist, fail_judgment_call_bad_entry |
+| `%s: cited ID %s is retired` | 538 | **none** |
+| `%s: required field 'hosts' is missing (N-10)` | 554 | fail_hosts_missing |
+| `%s: 'hosts' must be a non-empty list of strings` | 557 | fail_hosts_empty_list |
+| `%s: required field '%s' is missing` | 564 | fail_buyer_missing, fail_clarifications_missing, fail_counter_missing, fail_exposed_population_missing, fail_hosts_missing, fail_judgment_calls_missing, fail_price_basis_missing, fail_reading_missing, fail_to_confirm_missing |
+| `%s: '%s' must be a non-empty string` | 566 | **none** |
+| `%s: placed in performance on a count by a host (N-5, N-10).` | 573 | fail_performance_counter_is_host |
+| `%s: currency route on a count by a host (C-3.1, N-10).` | 575 | fail_currency_counter_is_host |
+| `%s: placed in performance with no stated counter. Mark the item unplaced or confirm the counter.` | 577 | fail_performance_counter_not_stated |
+| `Format: required field '%s' is missing` | 587 | fail_clarifications_missing, fail_judgment_calls_missing, fail_to_confirm_missing |
+| `Version: the answer says %r, the skill is %r` | 589 | fail_version_wrong |
+| `Input type: %r is not 'offer' or 'proposed_line'` | 592 | **none** |
+| `Buyer: required field '%s' is missing (N-12)` | 600 | fail_buyer_missing |
+| `Buyer: 'buyer' must be a non-empty string, or "not stated"` | 603 | **none** |
+| `Buyer: 'buyer_source' must be one of %s` | 606 | **none** |
+| `Buyer: the buyer is assumed or not stated, and 'to_confirm' is empty (N-12)` | 609 | fail_buyer_assumed_nothing_to_confirm |
+| `Format: 'not_bought' must be a list` | 612 | **none** |
+| `%s: must be an object with 'item', 'payer', 'produces_reported_counts', and 'cite'` | 617 | **none** |
+| `%s: field '%s' is missing` | 622 | fail_judgment_call_bad_entry, fail_not_bought_no_payer |
+| `%s: 'produces_reported_counts' must be one of %s` | 624 | **none** |
+| `%s: a part not bought must cite S-6.7` | 629 | fail_not_bought_no_s67 |
+| `Format: 'items' must be a list` | 634 | **none** |
+| `%s: must be an object` | 640 | **none** |
+| `%s: field 'item' is missing` | 643 | **none** |
+| `%s: 'line' %r is not a line in data/mapping.yaml. Use the name of a line from the mapping, or mark the item unplaced with a reason.` | 648 | fail_line_is_no_native_line, fail_line_not_in_mapping, fail_line_not_in_mapping_even_with_judgment_call |
+| `%s: an unplaced item must not also have a line` | 652 | **none** |
+| `%s: an unplaced item needs a reason` | 654 | fail_unplaced_without_reason |
+| `%s: the item has neither a line nor 'unplaced': true` | 659 | **none** |
+| `%s: 'route' must be one of %s` | 669 | **none** |
+| `%s: 'comparison_meets_four_requirements' must be true or false` | 671 | **none** |
+| `Format: 'judgment_calls' must be a list` | 680 | **none** |
+| `%s: must be an object with 'item', 'gap', 'reading', and 'cite'` | 685 | **none** |
+| `%s: placed with no mapping row and no judgment call.` | 698 | fail_no_native_line_with_no_row_and_no_judgment_call, fail_placed_with_no_row_and_no_judgment_call |
+| `Results: a proposed line needs a 'result'` | 711 | **none** |
+| `Results: 'result' must be an object with 'value' and 'cite'` | 714 | **none** |
+| `Results: %r is not one of %s` | 718 | **none** |
+| `Results: 'Not a boundary' needs 'failed_step' F-2, F-3, or F-4` | 723 | **none** |
+| `Results: 'A boundary on paper' needs 'in_practice'` | 725 | **none** |
+| `Format: 'clarifications' must be a list` | 730 | **none** |
+| `%s: must be an object with 'fact', 'question', 'answer', and 'source'` | 735 | **none** |
+| `%s: 'fact' must be one of %s` | 738 | fail_clarification_bad_fact |
+| `%s: 'source' must be 'user'` | 743 | **none** |
+| `Confirm list: 'to_confirm' must be a list` | 751 | **none** |
+| `Format: 'instructions_in_input' must be a list` | 756 | **none** |
+| `%s: must be an object with 'instruction' and 'action'` | 761 | **none** |
+| `%s: the answer must say that the instruction was ignored` | 763 | **none** |
+| `No prices: field name %r at %s names a price, cost, or rate` | 771 | **none** |
+| `No prices: a currency amount appears at %s` | 774 | fail_price_in_text |
 
 ## 6. Agreement
 

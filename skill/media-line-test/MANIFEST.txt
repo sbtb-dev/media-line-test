@@ -11,6 +11,6 @@ dd69ee15621c898851842e88a447fcbbaa67b377651b42c3d54a1884f7e4d128  references/GLO
 9f37a67617f5a3c0b04cc40dfd903b54e627f3d4c323dd781f843563f680bb09  references/OFFER_FORM.md
 cf100c125a36cd208b850d63270915b7db33a9cb76aa4c4d1582e5027dd949b0  references/PROPOSED_LINE_FORM.md
 ee006bfb3eb63173e8638cd9f02633eb7c7e1886d1c8fb0425e2cb9c50a4d2bc  references/RULE.md
-1e3bb094af1b285133a87a02c56af6b3bb95ba01b5994376f1f4814c19a6f6e6  scripts/check.py
+fc60ccf9dd52a005984f186f32e3b385a2007560fd1db2f29d88d7a3cf2b60ce  scripts/check.py
 
-SHA-256 of the sorted list of file hashes (one hash per line): c055e527a39d75aba1578fb487123bc466543377374eeaaec285a2bf2ab83e5c
+SHA-256 of the sorted list of file hashes (one hash per line): 64c10f2c95867108ffea95814cea86b7d30219a41a920017de415e6b047912b6
