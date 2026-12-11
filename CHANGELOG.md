@@ -6,7 +6,7 @@ This repository uses semantic versions.
 - A new mapping row is a patch.
 - Every change gets a version and a stated reason.
 
-## 0.9.1 — Unreleased
+## 0.9.1 — 2026-12-11
 
 Reason: seven weaknesses block a 1.0.0 release (no CI, moving instruction numbers, drafts, few runs, one vendor, three unchecked rules, no freeze policy). 0.9.1 builds the tools that remove them. It does not release 1.0.0. No rule, note, check, requirement, scope item, second rule, form step, or mapping row changes. No placement result changes.
 
@@ -15,6 +15,35 @@ Reason: seven weaknesses block a 1.0.0 release (no CI, moving instruction number
 - **`.github/workflows/ci.yml`, new.** On each push and pull request, with Python 3.9 and the newest stable Python, it runs `scripts/build.sh`. It then fails if `git status --porcelain` shows a changed or new file. Reason: this shows that the generated files in a commit match their sources.
 - **No secret, no model call, `contents: read` only.** Reason: a push must not be able to spend money.
 - **`tests/README.md` and the pull-request template** no longer say that the repository has no CI.
+
+**Phase 2: fixed instruction IDs (W2)**
+
+- **Each instruction has an ID, `I-1` to `I-23`,** equal to its number in 0.9.0. The numbered list stays. Each item starts with its ID in square brackets. Reason: the numbers moved twice (19, then 21, then 23). A record that cites "instruction 21" is wrong after the next change. An ID does not move.
+- **The rules are the rules for all IDs:** never reused, never renumbered, and a new instruction gets the next unused number. A removed instruction is marked "retired" in `data/instructions.yaml`.
+- **`data/instructions.yaml`, new.** It lists the IDs and titles. It is separate from `data/mapping.yaml` on purpose: `check.py` reads only the mapping file, so an answer cannot cite an I-ID and pass, and the check does not change.
+- **The build** now reads the new file. It checks that the file and the list in `prompt/INSTRUCTIONS.md` match, both ways. `ID_TOKEN` also finds I-IDs. A file that cites an I-ID that does not exist fails the build. `SKILL.md` and `tests/README.md` join the scanned files.
+- **Every "instruction N"** in `prompt/INSTRUCTIONS.md`, `forms/OFFER_FORM.md`, `SKILL.md`, and `tests/README.md` is now the ID. `mapping/README.md` (section 7) and `CONTRIBUTING.md` describe the new ID type.
+- **The manifest hash changes.** The text that the model reads changes (the IDs in the instructions, the form, and `SKILL.md`). No instruction changes in meaning. Reason for the version 0.9.1, and not 0.10.0: no rule, note, or placement changes. Runs of 0.9.0 are not runs of this build.
+
+- **`scripts/test_check.py`.** The test of the two `answer_example.json` files now sets their version to the current one before it checks them. Reason: those files are not edited, and they name 0.9.0. The test checks the format only.
+
+**Old numbers and new IDs.** Records of 0.7.0, 0.8.0, and 0.9.0 use the numbers of their time. Dated run folders and the files in `tests/cases/` keep them. Use this table to read them.
+
+| Instruction | 0.7.0 | 0.8.0 | 0.9.0 and later | ID |
+|---|---|---|---|---|
+| Ask for facts before you place | 13 | 13 | 13 | I-13 |
+| Never ask which line | 14 | 14 | 14 | I-14 |
+| The user's answer is a claim | 15 | 15 | 15 | I-15 |
+| If you cannot ask | 16 | 16 | 16 | I-16 |
+| Ask about the buyer only | 17 | 17 | 17 | I-17 |
+| Record each question that the user answered | 18 | 18 | 18 | I-18 |
+| State the split and its source | not present | 19 | 19 | I-19 |
+| One answer for one text and one buyer | not present | 20 | 20 | I-20 |
+| Show the reading and ask | not present | not present | 21 | I-21 |
+| The user corrects what the text says | not present | not present | 22 | I-22 |
+| End every answer with these statements | 19 | 21 | 23 | I-23 |
+
+Instructions 1 to 12 kept their numbers: I-1 to I-12. The same number can name two instructions in two versions. For example, "instruction 19" is the end statement in 0.7.0 and the split in 0.8.0 and later. Read the version of the record first.
 
 ## 0.9.0 — 2026-12-08
 

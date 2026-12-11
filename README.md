@@ -24,7 +24,7 @@ This repository, at a tagged version, is the only authoritative text of the line
 
 The license lets anyone change the text if they give credit and say what they changed. This statement covers the text of the rule, the notes, the mapping, and the forms. It makes no claim about any boundary's merit.
 
-To cite: name the version tag and the commit, for example "the Media Line Test, applied to gaming media, v0.9.0". The tag names the version. The commit shows the exact text.
+To cite: name the version tag and the commit, for example "the Media Line Test, applied to gaming media, v0.9.1". The tag names the version. The commit shows the exact text.
 
 Formerly the planner's line test. Citations of versions up to 0.6.0 use that name.
 
@@ -59,7 +59,8 @@ media-line-test/
 │   ├── README.md
 │   └── MAPPING.md
 ├── data/
-│   └── mapping.yaml
+│   ├── mapping.yaml
+│   └── instructions.yaml
 ├── forms/
 │   ├── OFFER_FORM.md
 │   └── PROPOSED_LINE_FORM.md
@@ -95,7 +96,7 @@ media-line-test/
 - [**WHY.md**](WHY.md) explains the problem: the high-attention claim.
 - [**line-test/**](line-test/) holds the rule, the reading notes, and the checks ([RULE.md](line-test/RULE.md)). It also holds worked cases ([APPLIED.md](line-test/APPLIED.md)).
 - [**mapping/**](mapping/) holds the test's results for items sold as gaming. [README.md](mapping/README.md) gives the scope, the support labels, the second rules, and the IDs. [MAPPING.md](mapping/MAPPING.md) holds the table. The table is generated from `data/mapping.yaml`. Do not edit it by hand.
-- [**data/**](data/) holds `mapping.yaml`. It is the source of the mapping table and lists every ID that an answer can cite.
+- [**data/**](data/) holds `mapping.yaml`. It is the source of the mapping table and lists every ID that an answer can cite. `instructions.yaml` lists the instruction IDs (I-1 to I-23).
 - [**forms/**](forms/) holds two forms. One is for an offer. One is for a proposed line.
 - [**register/**](register/) lists boundaries that state a route under the test.
 - [**prompt/**](prompt/) holds a paste-ready prompt that applies both forms in any LLM. `PROMPT.md` is built from the source files by [scripts/build.sh](scripts/build.sh). Do not edit it by hand.

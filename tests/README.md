@@ -14,7 +14,7 @@ Two cases test N-12 and S-6.7: a text with more than one payer, and the parts th
 | [twitch-winter-drops-2026-12](cases/twitch-winter-drops-2026-12/) | T-Mobile, the sponsor | Offer (a public announcement) |
 | [twitch-winter-drops-publisher-view](cases/twitch-winter-drops-publisher-view/) | One of the game publishers. A synthetic control: the same text, with another buyer. | Offer (a public announcement) |
 
-Two cases test the split (instructions 19 and 20). Their expected values are drafts.
+Two cases test the split (I-19 and I-20). Their expected values are drafts.
 
 | Folder | What it tests |
 |---|---|
@@ -23,7 +23,7 @@ Two cases test the split (instructions 19 and 20). Their expected values are dra
 
 ### Cases with a scripted reply
 
-A case folder can hold `reply.md`: the user's answer to the confirm step (instructions 21 and 22). The run gets the input first. It shows its reading and asks. Then it gets the reply, without the heading. Do not give the reply with the input. A run on a case with no `reply.md` has no user, so its reading status is `not_confirmed`.
+A case folder can hold `reply.md`: the user's answer to the confirm step (I-21 and I-22). The run gets the input first. It shows its reading and asks. Then it gets the reply, without the heading. Do not give the reply with the input. A run on a case with no `reply.md` has no user, so its reading status is `not_confirmed`.
 
 Record the first message too. A person reads the reading table against `expected.md`, because `compare_case.py` reads only the answer.
 

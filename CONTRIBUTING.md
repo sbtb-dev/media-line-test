@@ -35,9 +35,10 @@ Use the issue template "Propose a boundary." See the [register README](register/
 
 ## IDs
 
-Every mapping row, reading note, check, requirement, scope item, second rule, and form step has an ID. See the [mapping README](mapping/README.md), section 7.
+Every mapping row, reading note, check, requirement, scope item, second rule, form step, and instruction has an ID. See the [mapping README](mapping/README.md), section 7.
 
 - An ID is never reused. If a row is removed, mark it "retired" in `data/mapping.yaml`. Do not give its ID to another row.
 - An ID does not change meaning. If a row's result changes, the row keeps its ID. Record the change in `CHANGELOG.md`.
 - Do not renumber anything. A new row gets the next unused number.
 - A new row gets its ID when the change is merged.
+- An instruction in `prompt/INSTRUCTIONS.md` has an ID, `I-1` and so on, listed in `data/instructions.yaml`. A removed instruction stays in that file, marked "retired". A new instruction gets the next unused number. Cite an instruction by its ID ("I-13"), never by its place in the list.

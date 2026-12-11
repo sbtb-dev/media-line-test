@@ -2,7 +2,7 @@
 """Build everything that is generated from the source files.
 
 Run it through scripts/build.sh. Steps, in order:
-1. Check data/mapping.yaml against the source files.
+1. Check data/mapping.yaml and data/instructions.yaml against the source files.
 2. Render the mapping table in mapping/MAPPING.md.
 3. Build prompt/PROMPT.md.
 4. Copy the source files into skill/media-line-test/ (references/ and data/).
@@ -52,11 +52,11 @@ REFERENCES = [
 ]
 # Files that may cite IDs. Every ID in them must exist in the data file.
 ID_SCAN_FILES = [
-    "README.md", "CONTRIBUTING.md", "GLOSSARY.md", "prompt/INSTRUCTIONS.md",
+    "skill/media-line-test/SKILL.md", "tests/README.md", "README.md", "CONTRIBUTING.md", "GLOSSARY.md", "prompt/INSTRUCTIONS.md",
     "line-test/RULE.md", "line-test/APPLIED.md", "mapping/README.md",
     "mapping/MAPPING.md", "forms/OFFER_FORM.md", "forms/PROPOSED_LINE_FORM.md",
 ]
-ID_TOKEN = re.compile(r"\b(M-\d{2}|N-\d+|C-\d\.\d|R-\d|S-\d\.\d|SR-[a-z]+(?:-[a-z]+)*|F-\d)\b")
+ID_TOKEN = re.compile(r"\b(M-\d{2}|N-\d+|C-\d\.\d|R-\d|S-\d\.\d|SR-[a-z]+(?:-[a-z]+)*|F-\d|I-\d+)\b")
 
 
 class BuildError(Exception):
@@ -126,8 +126,31 @@ def validate(check, data, version):
         for sr in row.get("second_rules", []):
             if sr not in sr_ids:
                 problems.append("row %s: unknown second rule %s" % (row["id"], sr))
-    active = {e["id"] for e in data["rows"] + data["others"] if e.get("status") == "active"}
-    retired = {e["id"] for e in data["rows"] + data["others"] if e.get("status") == "retired"}
+    # Instruction IDs have their own data file. check.py does not read it.
+    instructions = check.load_data(path("data/instructions.yaml"))["others"]
+    instruction_ids = [e.get("id") for e in instructions]
+    for entry in instructions:
+        for field in ("id", "title", "status"):
+            if field not in entry:
+                problems.append("instruction %s: field '%s' is missing" % (entry.get("id", "?"), field))
+        if not re.match(r"^I-\d+$", str(entry.get("id"))):
+            problems.append("instruction id %r is not of the form I-1" % entry.get("id"))
+        if entry.get("status") not in ("active", "retired"):
+            problems.append("instruction %s: status must be 'active' or 'retired'" % entry.get("id"))
+    for dup in sorted({i for i in instruction_ids if instruction_ids.count(i) > 1}):
+        problems.append("duplicate ID %s" % dup)
+    in_instructions = re.findall(r"^\d+\. \[(I-\d+)\]", read("prompt/INSTRUCTIONS.md"), re.M)
+    active_i = {e["id"] for e in instructions if e.get("status") == "active"}
+    for dup in sorted({i for i in in_instructions if in_instructions.count(i) > 1}):
+        problems.append("prompt/INSTRUCTIONS.md lists %s twice" % dup)
+    for missing in sorted(set(in_instructions) - active_i):
+        problems.append("INSTRUCTIONS.md has ID %s that is not active in data/instructions.yaml" % missing)
+    for missing in sorted(active_i - set(in_instructions)):
+        problems.append("ID %s is in data/instructions.yaml but not in INSTRUCTIONS.md" % missing)
+    active = {e["id"] for e in data["rows"] + data["others"] + instructions
+              if e.get("status") == "active"}
+    retired = {e["id"] for e in data["rows"] + data["others"] + instructions
+               if e.get("status") == "retired"}
 
     # The IDs in the source files must match the data file, both ways.
     def found(rel, pattern):

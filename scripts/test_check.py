@@ -809,6 +809,9 @@ class Examples(unittest.TestCase):
         for case in ("overwolf-2026-11", "twitch-winter-drops-2026-12"):
             answer = json.loads(self.read("tests", "cases", case, "answer_example.json"))
             text = self.read("tests", "cases", case, "input.md")
+            # The files in tests/cases/ are not edited. They keep the version of their
+            # time. Only the format is tested here, so use the current version.
+            answer["version"] = VERSION
             self.assertEqual(check.check_answer(answer, DATA, VERSION, text), [], case)
 
     def test_skill_example(self):
