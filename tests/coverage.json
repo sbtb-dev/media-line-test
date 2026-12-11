@@ -13,6 +13,8 @@
       ],
       "distinct": 2,
       "model": "claude-sonnet-5-5",
+      "parts": 12,
+      "parts_agree": 10,
       "result": "differ",
       "runs": 2
     },
@@ -38,6 +40,8 @@
       ],
       "distinct": 2,
       "model": "claude-sonnet-5-5",
+      "parts": 16,
+      "parts_agree": 11,
       "result": "differ",
       "runs": 2
     },
@@ -60,6 +64,8 @@
       ],
       "distinct": 2,
       "model": "claude-sonnet-5-5",
+      "parts": 5,
+      "parts_agree": 1,
       "result": "differ",
       "runs": 2
     },
@@ -82,6 +88,8 @@
       ],
       "distinct": 2,
       "model": "claude-sonnet-5-5",
+      "parts": 5,
+      "parts_agree": 1,
       "result": "differ",
       "runs": 2
     },
@@ -93,6 +101,8 @@
       ],
       "distinct": 2,
       "model": "claude-sonnet-5-5",
+      "parts": 1,
+      "parts_agree": 1,
       "result": "differ",
       "runs": 2
     },
@@ -104,6 +114,8 @@
       ],
       "distinct": 2,
       "model": "claude-sonnet-5-5",
+      "parts": 2,
+      "parts_agree": 0,
       "result": "differ",
       "runs": 2
     }

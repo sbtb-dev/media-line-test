@@ -40,6 +40,15 @@ tests/cases/<case>/expected.json pins ("judgment_calls": [{source_key, gap_words
 must be flagged: a run that does not flag it has a difference. A judgment call that
 no case pins is not a difference. It is listed, with the number of runs that flagged it.
 
+Part agreement (a looser measure, in addition to the strict one above). A part is an
+entry that any run listed, or, for a proposed line, the result. A part agrees if every
+run lists it, in the same section, with the same placement: placed or unplaced, the
+line of a placed item, and the route of a no_native_line entry. For the result of a
+proposed line, result.value and failed_step must be the same. The measure is the share
+of parts that agree. A part that one run lists and another does not is a part that does
+not agree. A part that moves between sections counts twice. The text of item, the
+cites, the buyer, the reading, and the quotes of not_a_part are not read.
+
 Exit code: 0 if every group agrees, 1 if a group has a difference or is refused,
 2 for a usage error.
 
@@ -197,6 +206,35 @@ def differing_fields(signatures):
     return out
 
 
+def part_signatures(answer):
+    """Return {part name: placement} for the part agreement measure. The placement is
+    plain data that two runs can compare."""
+    parts = {}
+    for (section, key), entry in keyed_entries(answer).items():
+        placement = {"place": "unplaced" if entry.get("unplaced") is True else "placed"}
+        if section == "items" and placement["place"] == "placed":
+            placement["line"] = norm(entry.get("line", ""))
+        if section == "no_native_line":
+            placement["route"] = norm(entry.get("route", ""))
+        parts["%s: %s" % (section, key)] = placement
+    result = answer.get("result")
+    if isinstance(result, dict):
+        parts["result"] = {"value": norm(result.get("value", "")), "failed_step": norm(result.get("failed_step", ""))}
+    return parts
+
+
+def part_agreement(answers):
+    """Return {parts, agree, share, disagree}: the parts that any run lists, how many
+    agree in every run, the share, and the names of the parts that do not agree."""
+    sigs = [part_signatures(a) for a in answers]
+    names = sorted({name for s in sigs for name in s})
+    disagree = [n for n in names if any(n not in s for s in sigs)
+                or any(s[n] != sigs[0][n] for s in sigs[1:])]
+    total = len(names)
+    return {"parts": total, "agree": total - len(disagree),
+            "share": (total - len(disagree)) / total if total else 1.0, "disagree": disagree}
+
+
 def compare_answers(answers, pins=None):
     """Compare a list of answers. Return a dict with: runs, distinct, differences
     (field -> values), pinned (the pins that each run did not flag), and unpinned
@@ -220,7 +258,8 @@ def compare_answers(answers, pins=None):
             if name not in pinned_names:
                 counts[name] = counts.get(name, 0) + 1
     return {"runs": len(answers), "distinct": distinct, "differences": differences,
-            "pinned_not_flagged": pinned, "unpinned_judgment_calls": counts}
+            "pinned_not_flagged": pinned, "unpinned_judgment_calls": counts,
+            "part_agreement": part_agreement(answers)}
 
 
 # -- run folders -----------------------------------------------------------------
@@ -295,6 +334,8 @@ def report(groups, cases_dir):
             continue
         result = compare_answers([r["answer"] for r in runs], find_pins(cases_dir, case))
         lines.append("- Runs: %d. Distinct results: %d." % (result["runs"], result["distinct"]))
+        pa = result["part_agreement"]
+        lines.append("- Parts that agree: %d of %d (%d%%)." % (pa["agree"], pa["parts"], round(100 * pa["share"])))
         if result["differences"]:
             code = 1
             for name, values in result["differences"].items():

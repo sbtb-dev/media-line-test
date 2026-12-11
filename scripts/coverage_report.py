@@ -375,6 +375,7 @@ def table_agreement(runs, current):
                                               compare_runs.find_pins(os.path.join(ROOT, "tests", "cases"), case))
         rows.append({"case": case, "model": model, "build": build, "runs": result["runs"],
                      "distinct": result["distinct"],
+                     "parts": result["part_agreement"]["parts"], "parts_agree": result["part_agreement"]["agree"],
                      "differing_fields": sorted(result["differences"]),
                      "result": "agree" if not result["differences"] else "differ"})
     return rows
@@ -451,10 +452,19 @@ def render(data):
     out += ["", "## 6. Agreement", "",
             "Cases and models with two or more harness runs on %s and on the same build (the first 8 characters of the manifest hash), compared by `scripts/compare_runs.py`." % cur, ""]
     if data["agreement"]:
-        out += [md_row(["Case", "Model", "Build", "Runs", "Distinct results", "Result", "Fields that differ"]), md_row(["---"] * 7)]
+        out += [md_row(["Case", "Model", "Build", "Runs", "Distinct results", "Result", "Parts that agree", "Fields that differ"]),
+                md_row(["---"] * 8)]
         for r in data["agreement"]:
+            parts = "%d of %d" % (r["parts_agree"], r["parts"]) if "parts" in r else "-"
             out.append(md_row([r["case"], r["model"], r["build"], r["runs"], r.get("distinct", "-"), r["result"],
-                               ", ".join(r.get("differing_fields", [])) or "-"]))
+                               parts, ", ".join(r.get("differing_fields", [])) or "-"]))
+        total = sum(r.get("parts", 0) for r in data["agreement"])
+        agree = sum(r.get("parts_agree", 0) for r in data["agreement"])
+        out += ["", "Parts that agree, all rows above: **%d of %d**%s." % (
+            agree, total, " (%d%%)" % round(100 * agree / total) if total else ""), "",
+            "A part is an entry that any run lists, or the result of a proposed line. It agrees if every run lists it with the "
+            "same placement (see the header of `scripts/compare_runs.py`). The strict column, \"Result\", needs every compared "
+            "field to match. Condition 4 of [STABILITY.md](../STABILITY.md) gates on the share of parts."]
     else:
         out.append("No case and model has two or more runs on %s." % cur)
     return "\n".join(out) + "\n"

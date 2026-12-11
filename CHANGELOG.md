@@ -108,6 +108,15 @@ Instructions 1 to 12 kept their numbers: I-1 to I-12. The same number can name t
 - **Change.** `scripts/coverage_report.py` groups the runs by case, model, and the first 8 characters of the manifest hash. The table has a new column, "Build". A build with one run has no row. A test uses a temporary folder with three stamps.
 - **Runs.** `tests/runs/2026-12-11-v0.9.1-smoke/` (build `c055e527`) and `tests/runs/2026-12-11-v0.9.1-smoke-2/` (build `50ea2abe`, with the line check and the sentence in `SKILL.md`). Each has 6 case runs.
 
+**Phase 6: a second measure of agreement, and the numbers of `STABILITY.md`**
+
+- **Reason.** The strict measure (every compared field matches in every run) cannot gate 1.0.0. One extra part or one different quote makes a whole group differ, and each new run adds a chance to differ. In the two smoke runs, 0 of 6 groups agreed. The owner asked for a second measure.
+- **Part agreement.** `scripts/compare_runs.py` has `part_agreement()`. A part is an entry that any run lists, or the result of a proposed line. It agrees if every run lists it with the same section, the same placement (placed or unplaced), the same line, and the same route. A part that one run lacks does not agree. The coverage report (Table 6) has a column "Parts that agree" and a total, and `compare_runs.py` prints the same for each group. On the two smoke runs: 24 of 41 parts (59%).
+- **Known limit.** A part is named by its quote. If two runs quote different words for the same part, the measure counts two parts that do not agree. A part that moves between sections counts twice. Test: `test_the_quote_of_a_part_is_its_name_not_caught`.
+- **The strict measure stays** in the table, as "Result". It does not gate.
+- **`STABILITY.md`.** The owner set the numbers on 2026-12-11, and the file shows them: a quiet period of 14 days; 3 runs for each case and model; the model `claude-sonnet-5-5`, with no second vendor because the adapters for other vendors are stubs; agreement of 80% of parts, with 3 runs for each group; 100% of the values that a case uses to compare, and 80% of all values, confirmed; 95% of runs pass the check; no demand for a fixture for every error, or for a case for every ID; a new mapping row is a minor change; a change that makes a 1.x answer fail a later 1.x check is a major change. Claude wrote the values into the file and did not choose them. No value was set to `confirmed`.
+- **No change** to the rule, a note, a check, an instruction, or the text that the model reads. The manifest hash does not change.
+
 **Departures from the change prompt, and additions to it**
 
 - **The version is 0.9.1.** The owner chose it in phase 0. The changes to the text that the model reads are the instruction IDs only. No placement is meant to change.

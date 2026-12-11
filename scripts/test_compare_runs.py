@@ -37,6 +37,73 @@ def proposed():
             "result": {"value": "Placed", "cite": ["F-1"]}, "judgment_calls": []}
 
 
+class PartAgreement(unittest.TestCase):
+    def test_same_answers_agree_in_every_part(self):
+        pa = cr.part_agreement([base_answer(), copy.deepcopy(base_answer())])
+        self.assertEqual(pa["agree"], pa["parts"])
+        self.assertEqual(pa["share"], 1.0)
+        self.assertEqual(pa["disagree"], [])
+
+    def test_text_and_order_do_not_matter(self):
+        a = base_answer()
+        b = copy.deepcopy(a)
+        b["items"].reverse()
+        b["items"][0]["item"] = "other words"
+        b["items"][0]["compare_with"] = "other words"
+        self.assertEqual(cr.part_agreement([a, b])["share"], 1.0)
+
+    def test_a_different_line_is_one_part_that_does_not_agree(self):
+        a = base_answer()
+        b = copy.deepcopy(a)
+        b["items"][0]["line"] = "Video"
+        pa = cr.part_agreement([a, b])
+        self.assertEqual(pa["parts"] - pa["agree"], 1)
+        self.assertLess(pa["share"], 1.0)
+
+    def test_a_part_that_one_run_lacks_does_not_agree(self):
+        a = base_answer()
+        b = copy.deepcopy(a)
+        removed = b["items"].pop()
+        pa = cr.part_agreement([a, b])
+        self.assertEqual(pa["parts"] - pa["agree"], 1)
+        self.assertTrue(any(removed["source"][0].lower() in name for name in pa["disagree"]))
+
+    def test_placed_against_unplaced_does_not_agree(self):
+        a = base_answer()
+        b = copy.deepcopy(a)
+        b["items"][0]["unplaced"] = True
+        self.assertEqual(cr.part_agreement([a, b])["parts"] - cr.part_agreement([a, b])["agree"], 1)
+
+    def test_the_result_of_a_proposed_line_is_a_part(self):
+        a, b = proposed(), proposed()
+        self.assertEqual(cr.part_agreement([a, b])["share"], 1.0)
+        b["result"]["value"] = "Not a boundary"
+        b["result"]["failed_step"] = "F-2"
+        pa = cr.part_agreement([a, b])
+        self.assertIn("result", pa["disagree"])
+
+    def test_the_case_09_shape(self):
+        # Three items placed in one run, one unplaced item in the other: the result
+        # agrees, the items do not.
+        a = {"items": [{"item": "d", "line": "Display"}, {"item": "v", "line": "Video"}],
+             "result": {"value": "Placed"}}
+        b = {"items": [{"item": "units", "unplaced": True, "reason": "x"}], "result": {"value": "Placed"}}
+        pa = cr.part_agreement([a, b])
+        self.assertEqual((pa["agree"], pa["parts"]), (1, 4))
+        self.assertNotIn("result", pa["disagree"])
+
+    def test_the_quote_of_a_part_is_its_name_not_caught(self):
+        # Known limit: a part is named by its quote. Two runs that quote different words
+        # for the same part give two parts that do not agree, not one that agrees.
+        a = {"outside_the_test": [{"item": "fee", "source": ["we will pay a fee"]}]}
+        b = {"outside_the_test": [{"item": "fee", "source": ["a fee to show your marks"]}]}
+        self.assertEqual(cr.part_agreement([a, b])["agree"], 0)
+
+    def test_compare_answers_carries_the_measure(self):
+        result = cr.compare_answers([base_answer(), copy.deepcopy(base_answer())])
+        self.assertEqual(result["part_agreement"]["share"], 1.0)
+
+
 class Signature(unittest.TestCase):
     def differs(self, change, answer=None):
         a = answer or base_answer()

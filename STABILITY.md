@@ -1,6 +1,6 @@
 # Stability: a proposal for 1.0.0
 
-**This file is a proposal for the owner.** It sets no version. Version 1.0.0 is not released and has no release-candidate tag. Every number in this file is marked **owner to set**. The owner decides each one.
+**This file is a proposal.** It sets no version. Version 1.0.0 is not released and has no release-candidate tag. The owner set the numbers on 2026-12-11 (marked **Set by the owner**). Claude wrote them into this file. Claude did not choose them. Where the owner has not set a value, the file says **owner to set**.
 
 The aim: after 1.0.0, a user can rely on the same result from the same text. Three minor versions in five days (0.7.0, 0.8.0, 0.9.0) show why this needs a written rule.
 
@@ -25,7 +25,7 @@ A frozen item changes only in a new major version, or in a minor version with th
 
 - A change to the rule, a note, a check, a requirement, a scope item, or a second rule.
 - A change to a mapping row's line, unit, or comparison basis.
-- **A new mapping row.** Before 1.0.0, a new row is a patch (see `CHANGELOG.md`). A new row can move an item that had no row, so it can alter a placement. Proposed for 1.0.0: a new row is a minor change. **Owner to set:** yes or no.
+- **A new mapping row.** Before 1.0.0, a new row is a patch (see `CHANGELOG.md`). A new row can move an item that had no row, so it can alter a placement. For 1.0.0, a new row is a minor change. **Set by the owner:** yes.
 - A change to a form step, an instruction, or a step of `SKILL.md`.
 - A change to the answer format or to an error of `check.py`.
 - A change to a definition in `GLOSSARY.md` that changes how a term is read.
@@ -46,14 +46,14 @@ Each condition has a number that the owner sets. Each links to the table of the 
 
 | # | Condition | Number | Shown by |
 |---|---|---|---|
-| 1 | **A quiet period.** No change that can alter a placement (section 2) for this many days before the release. | **Owner to set:** __ days | No table. The changelog shows it. |
-| 2 | **Every case run on the release build.** Each case has at least this many runs on the version that is released, on each listed model. | **Owner to set:** __ runs | [Table 1, cases by version](tests/COVERAGE.md#1-cases-by-version): no case is marked "NO RUN ON CURRENT VERSION". [Table 2](tests/COVERAGE.md#2-cases-by-model) gives the runs for each model. |
-| 3 | **The listed models.** The models on which the runs are made. Each is a model from a different vendor, or the owner says why not. | **Owner to list:** __ | [Table 2, cases by model](tests/COVERAGE.md#2-cases-by-model) |
-| 4 | **The agreement rate.** For each case and listed model with at least this many runs, the share of groups that the run comparison reports as "agree". | **Owner to set:** __ runs for each group, __ % of groups | [Table 6, agreement](tests/COVERAGE.md#6-agreement) |
-| 5 | **The share of confirmed values.** The share of expected values that the owner has confirmed. | **Owner to set:** __ % | [Table 3, expected values](tests/COVERAGE.md#3-expected-values) |
-| 6 | **The check passes.** The share of runs that pass `check.py` after the one correction round. | **Owner to set:** __ % | [Table 2, cases by model](tests/COVERAGE.md#2-cases-by-model) |
-| 7 | **Every check error has a fixture.** Optional. Each error that `check.py` can report has a fail fixture, or the owner accepts the gap. | **Owner to set:** yes or no | [Table 5, check errors](tests/COVERAGE.md#5-check-errors) |
-| 8 | **Every ID is named by a case.** Optional. Each active ID is named by the expected values of at least one case, or the owner accepts the gap. | **Owner to set:** yes or no | [Table 4, IDs](tests/COVERAGE.md#4-ids) |
+| 1 | **A quiet period.** No change that can alter a placement (section 2) for this many days before the release. | **Set by the owner:** 14 days | No table. The changelog shows it. |
+| 2 | **Every case run on the release build.** Each case has at least this many runs on the version that is released, on each listed model. | **Set by the owner:** 3 runs for each case and listed model | [Table 1, cases by version](tests/COVERAGE.md#1-cases-by-version): no case is marked "NO RUN ON CURRENT VERSION". [Table 2](tests/COVERAGE.md#2-cases-by-model) gives the runs for each model. |
+| 3 | **The listed models.** The models on which the runs are made. Each is a model from a different vendor, or the owner says why not. | **Set by the owner:** `claude-sonnet-5-5`. No second vendor, because the `openai` and `google` adapters are stubs (`harness/README.md`). The owner may add `claude-opus-5-5`. | [Table 2, cases by model](tests/COVERAGE.md#2-cases-by-model) |
+| 4 | **The agreement rate.** For each case and listed model with at least this many runs on the release build, the share of parts that agree in every run (see the header of `scripts/compare_runs.py`: a part agrees if every run lists it with the same section, placement, line, and route. For a proposed line, the result is a part). The total over all groups counts. The strict measure, "Result" in the table (every compared field matches), is reported, but it does not gate. Reason: one extra part or one different quote makes a whole group differ, so the strict measure falls as runs are added. | **Set by the owner:** 3 runs for each group, 80 % of parts | [Table 6, agreement](tests/COVERAGE.md#6-agreement), the line "Parts that agree" |
+| 5 | **The share of confirmed values.** The share of expected values that the owner has confirmed. | **Set by the owner:** 100 % of the values that a case uses to compare, and at least 80 % of all values | [Table 3, expected values](tests/COVERAGE.md#3-expected-values) |
+| 6 | **The check passes.** The share of runs that pass `check.py` after the one correction round. | **Set by the owner:** 95 % | [Table 2, cases by model](tests/COVERAGE.md#2-cases-by-model) |
+| 7 | **Every check error has a fixture.** Optional. Each error that `check.py` can report has a fail fixture, or the owner accepts the gap. | **Set by the owner:** no, the gap is accepted. A new or changed error needs a fixture. | [Table 5, check errors](tests/COVERAGE.md#5-check-errors) |
+| 8 | **Every ID is named by a case.** Optional. Each active ID is named by the expected values of at least one case, or the owner accepts the gap. | **Set by the owner:** no | [Table 4, IDs](tests/COVERAGE.md#4-ids) |
 
 A model's answer is not a record. A run that agrees with a draft value does not show that the value is right. The owner confirms values with the worksheet [tests/CONFIRM_QUEUE.md](tests/CONFIRM_QUEUE.md).
 
@@ -64,8 +64,8 @@ A change to the answer format or to an error of `check.py` can make an answer fr
 - Do not edit an old answer or a dated record to make it pass.
 - The changelog says so in the entry of the change: which errors are new, and which answers they affect.
 - A record names the version that it ran on. Use the check of that version to test it.
-- After 1.0.0, a change that makes an answer of 1.x fail the check of a later 1.x version is a major change. **Owner to set:** yes or no.
+- After 1.0.0, a change that makes an answer of 1.x fail the check of a later 1.x version is a major change. **Set by the owner:** yes.
 
 ## 5. What this file does not do
 
-It does not set the version to 1.0.0. It does not choose any number. It does not show that any placement is right.
+It does not set the version to 1.0.0. It does not show that any placement is right.
