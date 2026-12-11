@@ -127,7 +127,28 @@ class Reports(unittest.TestCase):
         import compare_runs
         self.assertEqual(compare_runs.compare_answers([a1, a2])["differences"], {})
         self.assertTrue(compare_runs.compare_answers([a1, a3])["differences"])
-        self.assertEqual(cov.table_agreement([run("c", a1)], CURRENT), [])  # one run: no row
+
+    def test_table_6_groups_runs_by_build(self):
+        import tempfile
+        a1 = {"items": [{"item": "x", "line": "Display", "source": ["aaaa"]}]}
+        a2 = {"items": [{"item": "x", "line": "Video", "source": ["aaaa"]}]}
+        old_root = cov.ROOT
+        with tempfile.TemporaryDirectory() as root:
+            for folder, build in (("f1", "aaaaaaaa1"), ("f2", "aaaaaaaa1"), ("f3", "bbbbbbbb2")):
+                os.makedirs(os.path.join(root, "tests", "runs", folder))
+                with open(os.path.join(root, "tests", "runs", folder, "stamp.json"), "w") as handle:
+                    json.dump({"manifest_hash": build, "protocol_hash": "p", "vendor": "v",
+                               "model_requested": "m1", "sampling": {}}, handle)
+            cov.ROOT = root
+            try:
+                rows = cov.table_agreement([run("c", a1, folder="f1"), run("c", a2, folder="f2"),
+                                            run("c", a1, folder="f3")], CURRENT)
+            finally:
+                cov.ROOT = old_root
+        # Runs of two builds are not mixed. The two runs of build aaaaaaaa differ. The
+        # run of the other build is alone, so it has no row.
+        self.assertEqual(len(rows), 1)
+        self.assertEqual((rows[0]["build"], rows[0]["runs"], rows[0]["result"]), ("aaaaaaaa", 2, "differ"))
 
     def test_no_run_on_the_current_version_gives_empty_tables(self):
         self.assertEqual(cov.table_by_model([], CURRENT), [])

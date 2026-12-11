@@ -347,30 +347,34 @@ def table_errors(version):
 # -- table 6 ---------------------------------------------------------------------
 
 def table_agreement(runs, current):
+    """Group the harness runs by case, model, and build (the manifest hash). Only runs
+    of the same build can agree: a change of the build changes what the model reads."""
     groups = {}
     for run in runs:
         if run["version"] != current or not run["harness"]:
             continue
+        with open(os.path.join(ROOT, "tests", "runs", run["folder"], "stamp.json"), encoding="utf-8") as handle:
+            stamp = json.load(handle)
+        build = str(stamp.get("manifest_hash", "not recorded"))[:8]
         for entry in run["entries"]:
             if entry.get("answer") is None:
                 continue
-            groups.setdefault((entry["case"], run["models"][0]), []).append((run, entry))
+            groups.setdefault((entry["case"], run["models"][0], build), []).append((run, stamp, entry))
     rows = []
-    for (case, model), members in sorted(groups.items()):
+    for (case, model, build), members in sorted(groups.items()):
         if len(members) < 2:
             continue
-        stamps = []
-        for run, entry in members:
-            with open(os.path.join(ROOT, "tests", "runs", run["folder"], "stamp.json"), encoding="utf-8") as handle:
-                stamp = json.load(handle)
-            stamps.append({"stamp": stamp, "key_fields": entry["record"].get("key_fields", {})})
+        stamps = [{"stamp": stamp, "key_fields": entry["record"].get("key_fields", {})}
+                  for _, stamp, entry in members]
         bad = compare_runs.stamp_differences(stamps)
         if bad:
-            rows.append({"case": case, "model": model, "runs": len(members), "result": "refused: stamps differ in " + ", ".join(bad)})
+            rows.append({"case": case, "model": model, "build": build, "runs": len(members),
+                         "result": "refused: stamps differ in " + ", ".join(bad)})
             continue
-        result = compare_runs.compare_answers([e["answer"] for _, e in members],
+        result = compare_runs.compare_answers([e["answer"] for _, _, e in members],
                                               compare_runs.find_pins(os.path.join(ROOT, "tests", "cases"), case))
-        rows.append({"case": case, "model": model, "runs": result["runs"], "distinct": result["distinct"],
+        rows.append({"case": case, "model": model, "build": build, "runs": result["runs"],
+                     "distinct": result["distinct"],
                      "differing_fields": sorted(result["differences"]),
                      "result": "agree" if not result["differences"] else "differ"})
     return rows
@@ -445,11 +449,11 @@ def render(data):
         out.append(md_row(["`%s`" % r["error"].replace("`", "'"), r["line"], ", ".join(r["fixtures"]) or "**none**"]))
 
     out += ["", "## 6. Agreement", "",
-            "Cases and models with two or more harness runs on %s, compared by `scripts/compare_runs.py`." % cur, ""]
+            "Cases and models with two or more harness runs on %s and on the same build (the first 8 characters of the manifest hash), compared by `scripts/compare_runs.py`." % cur, ""]
     if data["agreement"]:
-        out += [md_row(["Case", "Model", "Runs", "Distinct results", "Result", "Fields that differ"]), md_row(["---"] * 6)]
+        out += [md_row(["Case", "Model", "Build", "Runs", "Distinct results", "Result", "Fields that differ"]), md_row(["---"] * 7)]
         for r in data["agreement"]:
-            out.append(md_row([r["case"], r["model"], r["runs"], r.get("distinct", "-"), r["result"],
+            out.append(md_row([r["case"], r["model"], r["build"], r["runs"], r.get("distinct", "-"), r["result"],
                                ", ".join(r.get("differing_fields", [])) or "-"]))
     else:
         out.append("No case and model has two or more runs on %s." % cur)

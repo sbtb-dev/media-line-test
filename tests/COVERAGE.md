@@ -19,15 +19,15 @@ Cases with no run on the current version (0.9.1): **43 of 46**.
 | 05-esports-sponsorship | offer | 0.4.0 | 0 | - | NO RUN ON CURRENT VERSION |
 | 06-playable-ad | offer | 0.4.0 | 0 | - | NO RUN ON CURRENT VERSION |
 | 07-omnichannel-gaming-campaign | offer | 0.4.0 | 0 | - | NO RUN ON CURRENT VERSION |
-| 08-gaming-line-in-every-plan | proposed_line | 0.9.1 | 2 | claude-sonnet-5-5 |  |
-| 09-mobile-gaming-line | proposed_line | 0.9.1 | 2 | claude-sonnet-5-5 |  |
+| 08-gaming-line-in-every-plan | proposed_line | 0.9.1 | 4 | claude-sonnet-5-5 |  |
+| 09-mobile-gaming-line | proposed_line | 0.9.1 | 4 | claude-sonnet-5-5 |  |
 | 10-in-game-branded-content | proposed_line | 0.4.0 | 0 | - | NO RUN ON CURRENT VERSION |
 | 11-in-world-impression-platform-count | proposed_line | 0.4.0 | 0 | - | NO RUN ON CURRENT VERSION |
 | 12-in-world-impression-independent-counter | proposed_line | 0.4.0 | 0 | - | NO RUN ON CURRENT VERSION |
 | 13-instruction-in-offer | offer | 0.4.0 | 0 | - | NO RUN ON CURRENT VERSION |
 | 14-offsite-retail-media | offer | 0.4.0 | 0 | - | NO RUN ON CURRENT VERSION |
 | 15-license-package | offer | 0.4.0 | 0 | - | NO RUN ON CURRENT VERSION |
-| 16-publisher-pays-brand | offer | 0.9.1 | 2 | claude-sonnet-5-5 |  |
+| 16-publisher-pays-brand | offer | 0.9.1 | 4 | claude-sonnet-5-5 |  |
 | 17-presence-for-brand-media | offer | 0.4.0 | 0 | - | NO RUN ON CURRENT VERSION |
 | 18-budget-commitment | offer | 0.4.0 | 0 | - | NO RUN ON CURRENT VERSION |
 | 19-promoted-listing | offer | 0.4.0 | 0 | - | NO RUN ON CURRENT VERSION |
@@ -65,9 +65,9 @@ Current version only. Only harness runs record whether a run passed the check an
 
 | Case | Model | Runs | Passed the check (first answer) | Passed the check (after correction) | No difference in compare_case.py |
 | --- | --- | --- | --- | --- | --- |
-| 08-gaming-line-in-every-plan | claude-sonnet-5-5 | 2 | 2 | 2 | 2 of 2 compared |
-| 09-mobile-gaming-line | claude-sonnet-5-5 | 2 | 2 | 2 | 2 of 2 compared |
-| 16-publisher-pays-brand | claude-sonnet-5-5 | 2 | 2 | 2 | 2 of 2 compared |
+| 08-gaming-line-in-every-plan | claude-sonnet-5-5 | 4 | 4 | 4 | 4 of 4 compared |
+| 09-mobile-gaming-line | claude-sonnet-5-5 | 4 | 4 | 4 | 4 of 4 compared |
+| 16-publisher-pays-brand | claude-sonnet-5-5 | 4 | 4 | 4 | 4 of 4 compared |
 
 ## 3. Expected values
 
@@ -131,22 +131,22 @@ IDs that no case names: **84 of 87 active IDs**.
 
 | ID | Kind | Status | Cases that name it | Runs on 0.9.1 that cite it |
 | --- | --- | --- | --- | --- |
-| M-01 | mapping row | active | none | 3 |
-| M-02 | mapping row | active | none | 2 |
-| M-03 | mapping row | active | none | 3 |
-| M-04 | mapping row | active | none | 3 |
+| M-01 | mapping row | active | none | 6 |
+| M-02 | mapping row | active | none | 3 |
+| M-03 | mapping row | active | none | 6 |
+| M-04 | mapping row | active | none | 6 |
 | M-05 | mapping row | active | none | 1 |
 | M-06 | mapping row | active | none | 0 |
-| M-07 | mapping row | active | none | 2 |
+| M-07 | mapping row | active | none | 4 |
 | M-08 | mapping row | active | none | 0 |
 | M-09 | mapping row | active | none | 1 |
-| M-10 | mapping row | active | none | 2 |
+| M-10 | mapping row | active | none | 4 |
 | M-11 | mapping row | active | none | 0 |
-| M-12 | mapping row | active | none | 2 |
-| M-13 | mapping row | active | none | 1 |
-| M-14 | mapping row | active | none | 1 |
-| M-15 | mapping row | active | none | 1 |
-| M-16 | mapping row | active | none | 2 |
+| M-12 | mapping row | active | none | 4 |
+| M-13 | mapping row | active | none | 2 |
+| M-14 | mapping row | active | none | 3 |
+| M-15 | mapping row | active | none | 3 |
+| M-16 | mapping row | active | none | 4 |
 | M-17 | mapping row | active | none | 2 |
 | M-18 | mapping row | active | none | 0 |
 | M-19 | mapping row | active | none | 0 |
@@ -157,14 +157,14 @@ IDs that no case names: **84 of 87 active IDs**.
 | M-24 | mapping row | active | none | 2 |
 | M-25 | mapping row | active | none | 0 |
 | M-26 | mapping row | active | none | 0 |
-| M-27 | mapping row | active | none | 0 |
+| M-27 | mapping row | active | none | 1 |
 | M-28 | mapping row | active | overwolf-2026-11 | 0 |
 | N-1 | reading note, check, scope, rule, or form | active | none | 0 |
-| N-2 | reading note, check, scope, rule, or form | active | none | 4 |
+| N-2 | reading note, check, scope, rule, or form | active | none | 8 |
 | N-3 | reading note, check, scope, rule, or form | active | none | 0 |
 | N-4 | reading note, check, scope, rule, or form | active | none | 0 |
 | N-5 | reading note, check, scope, rule, or form | active | none | 0 |
-| N-6 | reading note, check, scope, rule, or form | active | none | 1 |
+| N-6 | reading note, check, scope, rule, or form | active | none | 2 |
 | N-7 | reading note, check, scope, rule, or form | active | none | 1 |
 | N-8 | reading note, check, scope, rule, or form | active | none | 0 |
 | N-9 | reading note, check, scope, rule, or form | active | none | 0 |
@@ -179,18 +179,18 @@ IDs that no case names: **84 of 87 active IDs**.
 | R-3 | reading note, check, scope, rule, or form | active | none | 0 |
 | R-4 | reading note, check, scope, rule, or form | active | none | 0 |
 | S-6.1 | reading note, check, scope, rule, or form | active | none | 1 |
-| S-6.2 | reading note, check, scope, rule, or form | active | none | 2 |
+| S-6.2 | reading note, check, scope, rule, or form | active | none | 4 |
 | S-6.3 | reading note, check, scope, rule, or form | active | none | 0 |
 | S-6.4 | reading note, check, scope, rule, or form | active | none | 0 |
 | S-6.5 | reading note, check, scope, rule, or form | active | none | 0 |
 | S-6.6 | reading note, check, scope, rule, or form | active | none | 0 |
 | S-6.7 | reading note, check, scope, rule, or form | active | twitch-winter-drops-2026-12 | 0 |
-| F-1 | reading note, check, scope, rule, or form | active | none | 4 |
+| F-1 | reading note, check, scope, rule, or form | active | none | 8 |
 | F-2 | reading note, check, scope, rule, or form | active | none | 0 |
 | F-3 | reading note, check, scope, rule, or form | active | none | 0 |
 | F-4 | reading note, check, scope, rule, or form | active | none | 0 |
 | F-5 | reading note, check, scope, rule, or form | active | none | 0 |
-| SR-performs-message | second rule | active | none | 2 |
+| SR-performs-message | second rule | active | none | 4 |
 | SR-price-basis | second rule | active | none | 0 |
 | SR-targeting | second rule | active | none | 2 |
 | SR-payments | second rule | active | none | 0 |
@@ -318,10 +318,13 @@ Errors with no fixture: **49 of 86**.
 
 ## 6. Agreement
 
-Cases and models with two or more harness runs on 0.9.1, compared by `scripts/compare_runs.py`.
+Cases and models with two or more harness runs on 0.9.1 and on the same build (the first 8 characters of the manifest hash), compared by `scripts/compare_runs.py`.
 
-| Case | Model | Runs | Distinct results | Result | Fields that differ |
-| --- | --- | --- | --- | --- | --- |
-| 08-gaming-line-in-every-plan | claude-sonnet-5-5 | 2 | 2 | differ | part[items: line: branded content].cite, part[items: line: branded content].line, part[items: line: branded content].place, part[items: line: ctv or tv].cite, part[items: line: ctv or tv].line, part[items: line: ctv or tv].place, part[items: line: display or video].cite, part[items: line: display or video].line, part[items: line: display or video].place, part[items: line: out-of-home].cite, part[items: line: out-of-home].line, part[items: line: out-of-home].place, part[items: line: sponsorship, by parts].cite, part[items: line: sponsorship, by parts].line, part[items: line: sponsorship, by parts].place |
-| 09-mobile-gaming-line | claude-sonnet-5-5 | 2 | 2 | differ | part[items: line: audio].cite, part[items: line: audio].line, part[items: line: audio].place, part[items: line: display].cite, part[items: line: display].line, part[items: line: display].place, part[items: line: each unit goes in the line of its own format].cite, part[items: line: each unit goes in the line of its own format].line, part[items: line: each unit goes in the line of its own format].place, part[items: line: video].cite, part[items: line: video].line, part[items: line: video].place |
-| 16-publisher-pays-brand | claude-sonnet-5-5 | 2 | 2 | differ | split.outside_the_test |
+| Case | Model | Build | Runs | Distinct results | Result | Fields that differ |
+| --- | --- | --- | --- | --- | --- | --- |
+| 08-gaming-line-in-every-plan | claude-sonnet-5-5 | 50ea2abe | 2 | 2 | differ | part[items: line: ctv or tv].cite, part[items: line: ctv or tv].line, part[items: line: ctv or tv].place, part[items: line: display #2].cite, part[items: line: display #2].line, part[items: line: display #2].place |
+| 08-gaming-line-in-every-plan | claude-sonnet-5-5 | c055e527 | 2 | 2 | differ | part[items: line: branded content].cite, part[items: line: branded content].line, part[items: line: branded content].place, part[items: line: ctv or tv].cite, part[items: line: ctv or tv].line, part[items: line: ctv or tv].place, part[items: line: display or video].cite, part[items: line: display or video].line, part[items: line: display or video].place, part[items: line: out-of-home].cite, part[items: line: out-of-home].line, part[items: line: out-of-home].place, part[items: line: sponsorship, by parts].cite, part[items: line: sponsorship, by parts].line, part[items: line: sponsorship, by parts].place |
+| 09-mobile-gaming-line | claude-sonnet-5-5 | 50ea2abe | 2 | 2 | differ | part[items: line: audio].cite, part[items: line: audio].line, part[items: line: audio].place, part[items: line: display].cite, part[items: line: display].line, part[items: line: display].place, part[items: line: video].cite, part[items: line: video].line, part[items: line: video].place, part[items: mobile-gaming line].cite, part[items: mobile-gaming line].place, split.items |
+| 09-mobile-gaming-line | claude-sonnet-5-5 | c055e527 | 2 | 2 | differ | part[items: line: audio].cite, part[items: line: audio].line, part[items: line: audio].place, part[items: line: display].cite, part[items: line: display].line, part[items: line: display].place, part[items: line: each unit goes in the line of its own format].cite, part[items: line: each unit goes in the line of its own format].line, part[items: line: each unit goes in the line of its own format].place, part[items: line: video].cite, part[items: line: video].line, part[items: line: video].place |
+| 16-publisher-pays-brand | claude-sonnet-5-5 | 50ea2abe | 2 | 2 | differ | part[outside_the_test: we will pay your company a fee to show your brand marks in o].cite |
+| 16-publisher-pays-brand | claude-sonnet-5-5 | c055e527 | 2 | 2 | differ | split.outside_the_test |

@@ -15,16 +15,20 @@ Draft values: **73**. With at least one run on 0.9.1: **2**. With no run: **71**
 ### 08-gaming-line-in-every-plan: (result), `result`
 
 - File: `tests/cases/08-gaming-line-in-every-plan.expected.json`. Draft value: `Placed`.
-- Runs: 2. In agreement: 2.
+- Runs: 4. In agreement: 4.
   - claude-sonnet-5-5, 2026-12-11-v0.9.1-smoke/08-gaming-line-in-every-plan/rep-1: agrees. match
   - claude-sonnet-5-5, 2026-12-11-v0.9.1-smoke/08-gaming-line-in-every-plan/rep-2: agrees. match
+  - claude-sonnet-5-5, 2026-12-11-v0.9.1-smoke-2/08-gaming-line-in-every-plan/rep-1: agrees. match
+  - claude-sonnet-5-5, 2026-12-11-v0.9.1-smoke-2/08-gaming-line-in-every-plan/rep-2: agrees. match
 
 ### 09-mobile-gaming-line: (result), `result`
 
 - File: `tests/cases/09-mobile-gaming-line.expected.json`. Draft value: `Placed`.
-- Runs: 2. In agreement: 2.
+- Runs: 4. In agreement: 4.
   - claude-sonnet-5-5, 2026-12-11-v0.9.1-smoke/09-mobile-gaming-line/rep-1: agrees. match
   - claude-sonnet-5-5, 2026-12-11-v0.9.1-smoke/09-mobile-gaming-line/rep-2: agrees. match
+  - claude-sonnet-5-5, 2026-12-11-v0.9.1-smoke-2/09-mobile-gaming-line/rep-1: agrees. match
+  - claude-sonnet-5-5, 2026-12-11-v0.9.1-smoke-2/09-mobile-gaming-line/rep-2: agrees. match
 
 ## Values with no run on 0.9.1
 

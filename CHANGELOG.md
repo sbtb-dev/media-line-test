@@ -102,6 +102,12 @@ Instructions 1 to 12 kept their numbers: I-1 to I-12. The same number can name t
 - **`SKILL.md`, step 6.** One sentence: the `line` of a placed item is the name of a line in `data/mapping.yaml`, as the row writes it, and an item with no fitting line name is unplaced with a reason. It adds no rule. It says what the new error asks for, so that the model does not need a correction round. It changes text that the model reads.
 - **Known cost.** A model that paraphrases a line name now gets one correction round. Reading the run records will show how often.
 
+**Phase 5e: the Agreement table groups runs by build**
+
+- **Reason.** After the second smoke run, the table held runs of two builds (two manifest hashes) in one group, and refused all of them. A change to `check.py` or `SKILL.md` changes what the model reads, so runs of different builds must not be compared.
+- **Change.** `scripts/coverage_report.py` groups the runs by case, model, and the first 8 characters of the manifest hash. The table has a new column, "Build". A build with one run has no row. A test uses a temporary folder with three stamps.
+- **Runs.** `tests/runs/2026-12-11-v0.9.1-smoke/` (build `c055e527`) and `tests/runs/2026-12-11-v0.9.1-smoke-2/` (build `50ea2abe`, with the line check and the sentence in `SKILL.md`). Each has 6 case runs.
+
 **Departures from the change prompt, and additions to it**
 
 - **The version is 0.9.1.** The owner chose it in phase 0. The changes to the text that the model reads are the instruction IDs only. No placement is meant to change.
