@@ -45,6 +45,17 @@ Reason: seven weaknesses block a 1.0.0 release (no CI, moving instruction number
 
 Instructions 1 to 12 kept their numbers: I-1 to I-12. The same number can name two instructions in two versions. For example, "instruction 19" is the end statement in 0.7.0 and the split in 0.8.0 and later. Read the version of the record first.
 
+**Phase 3: the model harness (W4, W5)**
+
+- **`harness/`, new.** It runs the skill against a model through an API. It builds the context from the skill folder, saves the input file and the reading file, sends the reply of the case (or one sentence that says no user is present), runs `check.py`, and sends the errors once. It writes a record of each case run. Reason: few cases have a run on the current version, and a run by hand is slow. See `harness/README.md`.
+- **A third path.** A harness run is a third path, beside the skill in a host and the pasted prompt. It does not show that the other two paths give the same answer. `harness/README.md` and each `RESULTS.md` that the harness writes say so.
+- **The protocol text** (`harness/protocol.md`) adds no rule and no example. Its hash is in every run.
+- **Adapters.** One abstract adapter, a registry, `fake` and `anthropic` written, `openai` and `google` as stubs. The core holds no vendor name. The `anthropic` adapter uses `urllib` and follows the vendor's API reference as read on 2026-12-11. No model identifier and no API version is in the code.
+- **Guards.** A dry run by default. Hard limits on calls, calls for each case run (3), output tokens, input size, a token budget, an optional money budget (rates in a local file), a ledger across runs, time, retries (2), failures in a row, and concurrency (default 1). A truncated answer is a recorded failure. A refused value is recorded and stops the run. The key is read from an environment variable and is in no record.
+- **Resume.** A run key holds the manifest hash, the protocol hash, the vendor, the model, the sampling values, the case, the input hash, the reply hash, and the repetition. A file is never overwritten.
+- **Tests** (`harness/tests/`, 86 tests) cover each guard (a test at the limit and a test below it), resume, the key, a truncated answer, no JSON block, two JSON blocks, the parser of the 31 numbered cases, and the order of the saved files. The build runs them (step 9). They make no network call.
+- **No run was made.** The harness has not called any model.
+
 ## 0.9.0 — 2026-12-08
 
 Reason: in 0.8.0 the model states its split, and `check.py` compares the split with the input. The script does not show that the reading is right. A part can be listed as a term. A past buy can be read as an offer. Rules cannot name every wording that a seller can use.

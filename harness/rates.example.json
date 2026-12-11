@@ -1,0 +1,7 @@
+{
+  "_note": "Copy to harness/local/rates.json and fill in. Git ignores that folder. Put no rates in the repository.",
+  "input_per_mtok": 0,
+  "output_per_mtok": 0,
+  "cache_read_per_mtok": 0,
+  "cache_write_per_mtok": 0
+}

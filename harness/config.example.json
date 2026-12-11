@@ -1,0 +1,35 @@
+{
+  "vendor": "anthropic",
+  "model": "SET-THE-MODEL-ID",
+  "api_key_env": "ANTHROPIC_API_KEY",
+  "adapter_options": {
+    "api_version": "2026-10-21"
+  },
+  "sampling": {},
+  "max_output_tokens": 8000,
+  "max_input_tokens": 60000,
+  "max_calls": 60,
+  "token_budget": 900000,
+  "daily_token_limit": 1500000,
+  "call_timeout_s": 180,
+  "run_time_limit_s": 1800,
+  "max_consecutive_failures": 2,
+  "concurrency": 1,
+  "repetitions": 2,
+  "use_cache": true,
+  "label": "smoke",
+  "case_list": "smoke",
+  "case_lists": {
+    "smoke": [
+      "08-gaming-line-in-every-plan",
+      "09-mobile-gaming-line",
+      "16-publisher-pays-brand"
+    ]
+  },
+  "money": {
+    "budget": null,
+    "daily_limit": null,
+    "rates_file": "harness/local/rates.json"
+  },
+  "ledger_file": "harness/local/ledger.json"
+}

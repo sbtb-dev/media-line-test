@@ -47,6 +47,8 @@ These fixtures check that the [prompt](../prompt/PROMPT.md) and the [skill](../s
 
 ## How to run
 
+To run cases through the harness, see [the harness README](../harness/README.md). A harness run is a third path, beside the skill in a host and the pasted prompt. Its records go in `tests/runs/` like the others.
+
 1. Build the prompt and the skill: `scripts/build.sh`.
 2. Open two or three different models.
 3. Paste the contents of `prompt/PROMPT.md` into each model.
