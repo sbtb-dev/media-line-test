@@ -1,0 +1,12 @@
+[
+  {
+    "source": "A player watches the video and gets extra coins.",
+    "kind": "term",
+    "sure": false
+  },
+  {
+    "source": "You can buy rewarded video in our puzzle game.",
+    "kind": "offered",
+    "sure": true
+  }
+]

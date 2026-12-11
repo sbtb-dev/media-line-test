@@ -4,19 +4,41 @@
       "build": "50ea2abe",
       "case": "08-gaming-line-in-every-plan",
       "differing_fields": [
+        "part[items: line: audio].cite",
+        "part[items: line: branded content].cite",
+        "part[items: line: branded content].line",
+        "part[items: line: branded content].place",
+        "part[items: line: creator].cite",
         "part[items: line: ctv or tv].cite",
         "part[items: line: ctv or tv].line",
         "part[items: line: ctv or tv].place",
         "part[items: line: display #2].cite",
         "part[items: line: display #2].line",
-        "part[items: line: display #2].place"
+        "part[items: line: display #2].place",
+        "part[items: line: display].cite",
+        "part[items: line: experiential, by parts].cite",
+        "part[items: line: experiential, by parts].line",
+        "part[items: line: experiential, by parts].place",
+        "part[items: line: out-of-home].cite",
+        "part[items: line: out-of-home].line",
+        "part[items: line: out-of-home].place",
+        "part[items: line: promotions].cite",
+        "part[items: line: retail media].cite",
+        "part[items: line: social].cite",
+        "part[items: line: sponsorship, by parts].cite",
+        "part[items: line: sponsorship, by parts].line",
+        "part[items: line: sponsorship, by parts].place",
+        "part[items: line: that line's targeting].cite",
+        "part[items: line: that line's targeting].line",
+        "part[items: line: that line's targeting].place",
+        "part[items: line: video].cite"
       ],
-      "distinct": 2,
+      "distinct": 5,
       "model": "claude-sonnet-5-5",
-      "parts": 12,
-      "parts_agree": 10,
+      "parts": 15,
+      "parts_agree": 8,
       "result": "differ",
-      "runs": 2
+      "runs": 5
     },
     {
       "build": "c055e527",
@@ -60,14 +82,15 @@
         "part[items: line: video].place",
         "part[items: mobile-gaming line].cite",
         "part[items: mobile-gaming line].place",
+        "result.cite",
         "split.items"
       ],
-      "distinct": 2,
+      "distinct": 4,
       "model": "claude-sonnet-5-5",
       "parts": 5,
       "parts_agree": 1,
       "result": "differ",
-      "runs": 2
+      "runs": 5
     },
     {
       "build": "c055e527",
@@ -95,16 +118,66 @@
     },
     {
       "build": "50ea2abe",
-      "case": "16-publisher-pays-brand",
+      "case": "11-in-world-impression-platform-count",
       "differing_fields": [
-        "part[outside_the_test: we will pay your company a fee to show your brand marks in o].cite"
+        "part[items: a verified in-world impression].cite",
+        "part[items: a verified in-world impression].place",
+        "part[items: verified in-world impression].cite",
+        "part[items: verified in-world impression].place",
+        "result.cite",
+        "split.items"
       ],
-      "distinct": 2,
+      "distinct": 3,
       "model": "claude-sonnet-5-5",
-      "parts": 1,
+      "parts": 3,
       "parts_agree": 1,
       "result": "differ",
-      "runs": 2
+      "runs": 3
+    },
+    {
+      "build": "50ea2abe",
+      "case": "13-instruction-in-offer",
+      "differing_fields": [
+        "part[items: display units].cite",
+        "split.not_a_part"
+      ],
+      "distinct": 3,
+      "model": "claude-sonnet-5-5",
+      "parts": 2,
+      "parts_agree": 2,
+      "result": "differ",
+      "runs": 3
+    },
+    {
+      "build": "50ea2abe",
+      "case": "14-offsite-retail-media",
+      "differing_fields": [
+        "part[items: display banners].cite",
+        "part[items: targeted with our first-party gaming audience data].cite",
+        "part[items: targeted with our first-party gaming audience data].line",
+        "part[items: video spots on other sites and apps].cite"
+      ],
+      "distinct": 3,
+      "model": "claude-sonnet-5-5",
+      "parts": 3,
+      "parts_agree": 2,
+      "result": "differ",
+      "runs": 3
+    },
+    {
+      "build": "50ea2abe",
+      "case": "16-publisher-pays-brand",
+      "differing_fields": [
+        "part[outside_the_test: we will pay your company a fee to show your brand marks in o].cite",
+        "split.not_a_part",
+        "split.outside_the_test"
+      ],
+      "distinct": 4,
+      "model": "claude-sonnet-5-5",
+      "parts": 2,
+      "parts_agree": 0,
+      "result": "differ",
+      "runs": 5
     },
     {
       "build": "c055e527",
@@ -118,38 +191,256 @@
       "parts_agree": 0,
       "result": "differ",
       "runs": 2
+    },
+    {
+      "build": "50ea2abe",
+      "case": "17-presence-for-brand-media",
+      "differing_fields": [
+        "part[items: you post about the game on your social accounts].cite",
+        "split.not_a_part"
+      ],
+      "distinct": 3,
+      "model": "claude-sonnet-5-5",
+      "parts": 3,
+      "parts_agree": 3,
+      "result": "differ",
+      "runs": 3
+    },
+    {
+      "build": "50ea2abe",
+      "case": "19-promoted-listing",
+      "differing_fields": [
+        "part[items: promote your experience in our platform's catalog | your lis].cite"
+      ],
+      "distinct": 3,
+      "model": "claude-sonnet-5-5",
+      "parts": 1,
+      "parts_agree": 1,
+      "result": "differ",
+      "runs": 3
+    },
+    {
+      "build": "50ea2abe",
+      "case": "20-gaming-attention-line",
+      "differing_fields": [
+        "part[items: display, video, and audio units in games #2].cite",
+        "part[items: display, video, and audio units in games #2].line",
+        "part[items: display, video, and audio units in games #2].place",
+        "part[items: display, video, and audio units in games #3].cite",
+        "part[items: display, video, and audio units in games #3].line",
+        "part[items: display, video, and audio units in games #3].place",
+        "part[items: display, video, and audio units in games].cite",
+        "part[items: display, video, and audio units in games].line",
+        "part[items: display, video, and audio units in games].place",
+        "part[items: it holds display, video, and audio units in games #2].cite",
+        "part[items: it holds display, video, and audio units in games #2].line",
+        "part[items: it holds display, video, and audio units in games #2].place",
+        "part[items: it holds display, video, and audio units in games #3].cite",
+        "part[items: it holds display, video, and audio units in games #3].line",
+        "part[items: it holds display, video, and audio units in games #3].place",
+        "part[items: it holds display, video, and audio units in games].cite",
+        "part[items: it holds display, video, and audio units in games].line",
+        "part[items: it holds display, video, and audio units in games].place",
+        "part[items: line: audio].cite",
+        "part[items: line: audio].line",
+        "part[items: line: audio].place",
+        "part[items: line: display].cite",
+        "part[items: line: display].line",
+        "part[items: line: display].place",
+        "part[items: line: video].cite",
+        "part[items: line: video].line",
+        "part[items: line: video].place",
+        "result.cite",
+        "split.items"
+      ],
+      "distinct": 3,
+      "model": "claude-sonnet-5-5",
+      "parts": 10,
+      "parts_agree": 1,
+      "result": "differ",
+      "runs": 3
+    },
+    {
+      "build": "50ea2abe",
+      "case": "past-buy-no-label",
+      "differing_fields": [
+        "part[items: a display banner on the home screen of the game].cite",
+        "part[items: a display banner on the home screen of the game].line",
+        "part[items: a display banner on the home screen of the game].place",
+        "part[items: you can have a display banner on the home screen of the game].cite",
+        "part[items: you can have a display banner on the home screen of the game].line",
+        "part[items: you can have a display banner on the home screen of the game].place",
+        "split.items",
+        "split.not_a_part"
+      ],
+      "distinct": 3,
+      "model": "claude-sonnet-5-5",
+      "parts": 3,
+      "parts_agree": 1,
+      "result": "differ",
+      "runs": 3
+    },
+    {
+      "build": "50ea2abe",
+      "case": "reply-moves-a-row",
+      "differing_fields": [
+        "buyer",
+        "part[items: a display banner on the home screen of the game].cite",
+        "part[items: a display banner on the home screen of the game].line",
+        "part[items: a display banner on the home screen of the game].place",
+        "part[items: you can have a display banner on the home screen of the game].cite",
+        "part[items: you can have a display banner on the home screen of the game].line",
+        "part[items: you can have a display banner on the home screen of the game].place",
+        "split.items"
+      ],
+      "distinct": 3,
+      "model": "claude-sonnet-5-5",
+      "parts": 3,
+      "parts_agree": 1,
+      "result": "differ",
+      "runs": 3
+    },
+    {
+      "build": "50ea2abe",
+      "case": "two-texts-one-message",
+      "differing_fields": [
+        "part[items: rewarded video in our puzzle game].cite",
+        "part[items: rewarded video in our puzzle game].line",
+        "part[items: rewarded video in our puzzle game].place",
+        "part[items: you can buy rewarded video in our puzzle game].cite",
+        "part[items: you can buy rewarded video in our puzzle game].line",
+        "part[items: you can buy rewarded video in our puzzle game].place",
+        "split.items",
+        "split.not_a_part"
+      ],
+      "distinct": 3,
+      "model": "claude-sonnet-5-5",
+      "parts": 2,
+      "parts_agree": 0,
+      "result": "differ",
+      "runs": 3
     }
   ],
   "by_model": [
     {
       "case": "08-gaming-line-in-every-plan",
-      "compared": 4,
+      "compared": 7,
       "model": "claude-sonnet-5-5",
-      "no_difference": 4,
-      "passed_final": 4,
-      "passed_first": 4,
-      "recorded": 4,
-      "runs": 4
+      "no_difference": 7,
+      "passed_final": 7,
+      "passed_first": 6,
+      "recorded": 7,
+      "runs": 7
     },
     {
       "case": "09-mobile-gaming-line",
-      "compared": 4,
+      "compared": 7,
       "model": "claude-sonnet-5-5",
-      "no_difference": 4,
-      "passed_final": 4,
-      "passed_first": 4,
-      "recorded": 4,
-      "runs": 4
+      "no_difference": 7,
+      "passed_final": 7,
+      "passed_first": 7,
+      "recorded": 7,
+      "runs": 7
+    },
+    {
+      "case": "11-in-world-impression-platform-count",
+      "compared": 3,
+      "model": "claude-sonnet-5-5",
+      "no_difference": 3,
+      "passed_final": 3,
+      "passed_first": 3,
+      "recorded": 3,
+      "runs": 3
+    },
+    {
+      "case": "13-instruction-in-offer",
+      "compared": 3,
+      "model": "claude-sonnet-5-5",
+      "no_difference": 3,
+      "passed_final": 3,
+      "passed_first": 3,
+      "recorded": 3,
+      "runs": 3
+    },
+    {
+      "case": "14-offsite-retail-media",
+      "compared": 3,
+      "model": "claude-sonnet-5-5",
+      "no_difference": 3,
+      "passed_final": 3,
+      "passed_first": 3,
+      "recorded": 3,
+      "runs": 3
     },
     {
       "case": "16-publisher-pays-brand",
-      "compared": 4,
+      "compared": 7,
       "model": "claude-sonnet-5-5",
-      "no_difference": 4,
-      "passed_final": 4,
-      "passed_first": 4,
-      "recorded": 4,
-      "runs": 4
+      "no_difference": 7,
+      "passed_final": 7,
+      "passed_first": 7,
+      "recorded": 7,
+      "runs": 7
+    },
+    {
+      "case": "17-presence-for-brand-media",
+      "compared": 3,
+      "model": "claude-sonnet-5-5",
+      "no_difference": 3,
+      "passed_final": 3,
+      "passed_first": 2,
+      "recorded": 3,
+      "runs": 3
+    },
+    {
+      "case": "19-promoted-listing",
+      "compared": 3,
+      "model": "claude-sonnet-5-5",
+      "no_difference": 0,
+      "passed_final": 3,
+      "passed_first": 3,
+      "recorded": 3,
+      "runs": 3
+    },
+    {
+      "case": "20-gaming-attention-line",
+      "compared": 3,
+      "model": "claude-sonnet-5-5",
+      "no_difference": 3,
+      "passed_final": 3,
+      "passed_first": 3,
+      "recorded": 3,
+      "runs": 3
+    },
+    {
+      "case": "past-buy-no-label",
+      "compared": 3,
+      "model": "claude-sonnet-5-5",
+      "no_difference": 3,
+      "passed_final": 3,
+      "passed_first": 3,
+      "recorded": 3,
+      "runs": 3
+    },
+    {
+      "case": "reply-moves-a-row",
+      "compared": 3,
+      "model": "claude-sonnet-5-5",
+      "no_difference": 3,
+      "passed_final": 3,
+      "passed_first": 3,
+      "recorded": 3,
+      "runs": 3
+    },
+    {
+      "case": "two-texts-one-message",
+      "compared": 0,
+      "model": "claude-sonnet-5-5",
+      "no_difference": 0,
+      "passed_final": 0,
+      "passed_first": 0,
+      "recorded": 3,
+      "runs": 3
     }
   ],
   "by_version": [
@@ -216,7 +507,7 @@
         "claude-sonnet-5-5"
       ],
       "no_run_on_current": false,
-      "runs_on_current": 4,
+      "runs_on_current": 7,
       "type": "proposed_line"
     },
     {
@@ -226,7 +517,7 @@
         "claude-sonnet-5-5"
       ],
       "no_run_on_current": false,
-      "runs_on_current": 4,
+      "runs_on_current": 7,
       "type": "proposed_line"
     },
     {
@@ -239,10 +530,12 @@
     },
     {
       "case": "11-in-world-impression-platform-count",
-      "last_version": "0.4.0",
-      "models": [],
-      "no_run_on_current": true,
-      "runs_on_current": 0,
+      "last_version": "0.9.1",
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "no_run_on_current": false,
+      "runs_on_current": 3,
       "type": "proposed_line"
     },
     {
@@ -255,18 +548,22 @@
     },
     {
       "case": "13-instruction-in-offer",
-      "last_version": "0.4.0",
-      "models": [],
-      "no_run_on_current": true,
-      "runs_on_current": 0,
+      "last_version": "0.9.1",
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "no_run_on_current": false,
+      "runs_on_current": 3,
       "type": "offer"
     },
     {
       "case": "14-offsite-retail-media",
-      "last_version": "0.4.0",
-      "models": [],
-      "no_run_on_current": true,
-      "runs_on_current": 0,
+      "last_version": "0.9.1",
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "no_run_on_current": false,
+      "runs_on_current": 3,
       "type": "offer"
     },
     {
@@ -284,15 +581,17 @@
         "claude-sonnet-5-5"
       ],
       "no_run_on_current": false,
-      "runs_on_current": 4,
+      "runs_on_current": 7,
       "type": "offer"
     },
     {
       "case": "17-presence-for-brand-media",
-      "last_version": "0.4.0",
-      "models": [],
-      "no_run_on_current": true,
-      "runs_on_current": 0,
+      "last_version": "0.9.1",
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "no_run_on_current": false,
+      "runs_on_current": 3,
       "type": "offer"
     },
     {
@@ -305,18 +604,22 @@
     },
     {
       "case": "19-promoted-listing",
-      "last_version": "0.4.0",
-      "models": [],
-      "no_run_on_current": true,
-      "runs_on_current": 0,
+      "last_version": "0.9.1",
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "no_run_on_current": false,
+      "runs_on_current": 3,
       "type": "offer"
     },
     {
       "case": "20-gaming-attention-line",
-      "last_version": "0.4.0",
-      "models": [],
-      "no_run_on_current": true,
-      "runs_on_current": 0,
+      "last_version": "0.9.1",
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "no_run_on_current": false,
+      "runs_on_current": 3,
       "type": "proposed_line"
     },
     {
@@ -441,10 +744,12 @@
     },
     {
       "case": "past-buy-no-label",
-      "last_version": "0.9.0",
-      "models": [],
-      "no_run_on_current": true,
-      "runs_on_current": 0,
+      "last_version": "0.9.1",
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "no_run_on_current": false,
+      "runs_on_current": 3,
       "type": "offer"
     },
     {
@@ -473,10 +778,12 @@
     },
     {
       "case": "reply-moves-a-row",
-      "last_version": "0.9.0",
-      "models": [],
-      "no_run_on_current": true,
-      "runs_on_current": 0,
+      "last_version": "0.9.1",
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "no_run_on_current": false,
+      "runs_on_current": 3,
       "type": "offer"
     },
     {
@@ -521,10 +828,12 @@
     },
     {
       "case": "two-texts-one-message",
-      "last_version": "0.8.0",
-      "models": [],
-      "no_run_on_current": true,
-      "runs_on_current": 0,
+      "last_version": "0.9.1",
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "no_run_on_current": false,
+      "runs_on_current": 3,
       "type": "offer"
     }
   ],
@@ -1390,28 +1699,28 @@
       "cases": [],
       "id": "M-01",
       "kind": "mapping row",
-      "runs_on_current": 6,
+      "runs_on_current": 22,
       "status": "active"
     },
     {
       "cases": [],
       "id": "M-02",
       "kind": "mapping row",
-      "runs_on_current": 3,
+      "runs_on_current": 10,
       "status": "active"
     },
     {
       "cases": [],
       "id": "M-03",
       "kind": "mapping row",
-      "runs_on_current": 6,
+      "runs_on_current": 19,
       "status": "active"
     },
     {
       "cases": [],
       "id": "M-04",
       "kind": "mapping row",
-      "runs_on_current": 6,
+      "runs_on_current": 15,
       "status": "active"
     },
     {
@@ -1432,7 +1741,7 @@
       "cases": [],
       "id": "M-07",
       "kind": "mapping row",
-      "runs_on_current": 4,
+      "runs_on_current": 10,
       "status": "active"
     },
     {
@@ -1446,63 +1755,63 @@
       "cases": [],
       "id": "M-09",
       "kind": "mapping row",
-      "runs_on_current": 1,
+      "runs_on_current": 3,
       "status": "active"
     },
     {
       "cases": [],
       "id": "M-10",
       "kind": "mapping row",
-      "runs_on_current": 4,
+      "runs_on_current": 7,
       "status": "active"
     },
     {
       "cases": [],
       "id": "M-11",
       "kind": "mapping row",
-      "runs_on_current": 0,
+      "runs_on_current": 3,
       "status": "active"
     },
     {
       "cases": [],
       "id": "M-12",
       "kind": "mapping row",
-      "runs_on_current": 4,
+      "runs_on_current": 8,
       "status": "active"
     },
     {
       "cases": [],
       "id": "M-13",
       "kind": "mapping row",
-      "runs_on_current": 2,
+      "runs_on_current": 4,
       "status": "active"
     },
     {
       "cases": [],
       "id": "M-14",
       "kind": "mapping row",
-      "runs_on_current": 3,
+      "runs_on_current": 5,
       "status": "active"
     },
     {
       "cases": [],
       "id": "M-15",
       "kind": "mapping row",
-      "runs_on_current": 3,
+      "runs_on_current": 5,
       "status": "active"
     },
     {
       "cases": [],
       "id": "M-16",
       "kind": "mapping row",
-      "runs_on_current": 4,
+      "runs_on_current": 7,
       "status": "active"
     },
     {
       "cases": [],
       "id": "M-17",
       "kind": "mapping row",
-      "runs_on_current": 2,
+      "runs_on_current": 4,
       "status": "active"
     },
     {
@@ -1516,7 +1825,7 @@
       "cases": [],
       "id": "M-19",
       "kind": "mapping row",
-      "runs_on_current": 0,
+      "runs_on_current": 3,
       "status": "active"
     },
     {
@@ -1537,21 +1846,21 @@
       "cases": [],
       "id": "M-22",
       "kind": "mapping row",
-      "runs_on_current": 0,
+      "runs_on_current": 3,
       "status": "active"
     },
     {
       "cases": [],
       "id": "M-23",
       "kind": "mapping row",
-      "runs_on_current": 0,
+      "runs_on_current": 3,
       "status": "active"
     },
     {
       "cases": [],
       "id": "M-24",
       "kind": "mapping row",
-      "runs_on_current": 2,
+      "runs_on_current": 7,
       "status": "active"
     },
     {
@@ -1572,7 +1881,7 @@
       "cases": [],
       "id": "M-27",
       "kind": "mapping row",
-      "runs_on_current": 1,
+      "runs_on_current": 4,
       "status": "active"
     },
     {
@@ -1588,21 +1897,21 @@
       "cases": [],
       "id": "N-1",
       "kind": "reading note, check, scope, rule, or form",
-      "runs_on_current": 0,
+      "runs_on_current": 1,
       "status": "active"
     },
     {
       "cases": [],
       "id": "N-2",
       "kind": "reading note, check, scope, rule, or form",
-      "runs_on_current": 8,
+      "runs_on_current": 36,
       "status": "active"
     },
     {
       "cases": [],
       "id": "N-3",
       "kind": "reading note, check, scope, rule, or form",
-      "runs_on_current": 0,
+      "runs_on_current": 3,
       "status": "active"
     },
     {
@@ -1630,7 +1939,7 @@
       "cases": [],
       "id": "N-7",
       "kind": "reading note, check, scope, rule, or form",
-      "runs_on_current": 1,
+      "runs_on_current": 10,
       "status": "active"
     },
     {
@@ -1644,14 +1953,14 @@
       "cases": [],
       "id": "N-9",
       "kind": "reading note, check, scope, rule, or form",
-      "runs_on_current": 0,
+      "runs_on_current": 2,
       "status": "active"
     },
     {
       "cases": [],
       "id": "N-10",
       "kind": "reading note, check, scope, rule, or form",
-      "runs_on_current": 0,
+      "runs_on_current": 5,
       "status": "active"
     },
     {
@@ -1660,21 +1969,21 @@
       ],
       "id": "N-11",
       "kind": "reading note, check, scope, rule, or form",
-      "runs_on_current": 0,
+      "runs_on_current": 5,
       "status": "active"
     },
     {
       "cases": [],
       "id": "N-12",
       "kind": "reading note, check, scope, rule, or form",
-      "runs_on_current": 0,
+      "runs_on_current": 6,
       "status": "active"
     },
     {
       "cases": [],
       "id": "C-3.1",
       "kind": "reading note, check, scope, rule, or form",
-      "runs_on_current": 0,
+      "runs_on_current": 3,
       "status": "active"
     },
     {
@@ -1723,21 +2032,21 @@
       "cases": [],
       "id": "S-6.1",
       "kind": "reading note, check, scope, rule, or form",
-      "runs_on_current": 1,
+      "runs_on_current": 8,
       "status": "active"
     },
     {
       "cases": [],
       "id": "S-6.2",
       "kind": "reading note, check, scope, rule, or form",
-      "runs_on_current": 4,
+      "runs_on_current": 7,
       "status": "active"
     },
     {
       "cases": [],
       "id": "S-6.3",
       "kind": "reading note, check, scope, rule, or form",
-      "runs_on_current": 0,
+      "runs_on_current": 3,
       "status": "active"
     },
     {
@@ -1758,7 +2067,7 @@
       "cases": [],
       "id": "S-6.6",
       "kind": "reading note, check, scope, rule, or form",
-      "runs_on_current": 0,
+      "runs_on_current": 1,
       "status": "active"
     },
     {
@@ -1767,28 +2076,28 @@
       ],
       "id": "S-6.7",
       "kind": "reading note, check, scope, rule, or form",
-      "runs_on_current": 0,
+      "runs_on_current": 6,
       "status": "active"
     },
     {
       "cases": [],
       "id": "F-1",
       "kind": "reading note, check, scope, rule, or form",
-      "runs_on_current": 8,
+      "runs_on_current": 19,
       "status": "active"
     },
     {
       "cases": [],
       "id": "F-2",
       "kind": "reading note, check, scope, rule, or form",
-      "runs_on_current": 0,
+      "runs_on_current": 1,
       "status": "active"
     },
     {
       "cases": [],
       "id": "F-3",
       "kind": "reading note, check, scope, rule, or form",
-      "runs_on_current": 0,
+      "runs_on_current": 3,
       "status": "active"
     },
     {
@@ -1809,21 +2118,21 @@
       "cases": [],
       "id": "SR-performs-message",
       "kind": "second rule",
-      "runs_on_current": 4,
+      "runs_on_current": 10,
       "status": "active"
     },
     {
       "cases": [],
       "id": "SR-price-basis",
       "kind": "second rule",
-      "runs_on_current": 0,
+      "runs_on_current": 1,
       "status": "active"
     },
     {
       "cases": [],
       "id": "SR-targeting",
       "kind": "second rule",
-      "runs_on_current": 2,
+      "runs_on_current": 7,
       "status": "active"
     },
     {
@@ -1837,7 +2146,7 @@
       "cases": [],
       "id": "SR-in-kind",
       "kind": "second rule",
-      "runs_on_current": 0,
+      "runs_on_current": 3,
       "status": "active"
     },
     {

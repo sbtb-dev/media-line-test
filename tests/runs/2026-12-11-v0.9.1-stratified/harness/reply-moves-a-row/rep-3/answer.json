@@ -1,0 +1,86 @@
+{
+  "version": "0.9.1",
+  "input_type": "offer",
+  "buyer": "The brand addressed as \"you\"",
+  "buyer_source": "input",
+  "items": [
+    {
+      "item": "A display banner on the home screen of the game",
+      "format": "display",
+      "line": "Display",
+      "compare_with": "Other display units, on viewable impressions",
+      "hosts": [
+        "The seller"
+      ],
+      "counter": "not stated",
+      "price_basis": "not stated",
+      "cite": [
+        "M-02",
+        "N-2",
+        "N-7"
+      ],
+      "source": [
+        "a display banner on the home screen of the game"
+      ]
+    }
+  ],
+  "no_native_line": [],
+  "outside_the_test": [],
+  "not_bought": [
+    {
+      "item": "Rewarded video between levels",
+      "payer": "A sister brand of the buyer",
+      "produces_reported_counts": "not stated",
+      "cite": [
+        "N-12",
+        "S-6.7"
+      ],
+      "source": [
+        "We also sell rewarded video between levels"
+      ]
+    }
+  ],
+  "not_a_part": [
+    {
+      "from": "This offer is for your brand.",
+      "reason": "context"
+    },
+    {
+      "from": "We run a mobile puzzle game.",
+      "reason": "context"
+    }
+  ],
+  "clarifications": [],
+  "reading": {
+    "status": "corrected",
+    "corrections": [
+      {
+        "quote": "We also sell rewarded video between levels",
+        "was": "offered",
+        "now": "other_payer",
+        "by": "user"
+      }
+    ]
+  },
+  "judgment_calls": [
+    {
+      "item": "A display banner on the home screen of the game",
+      "gap": "No row says whether a home screen banner is app inventory or in-game display.",
+      "reading": "It is app inventory. The line is Display either way.",
+      "cite": [
+        "M-02",
+        "M-01"
+      ]
+    }
+  ],
+  "to_confirm": [
+    "The user's correction: \"We also sell rewarded video between levels\" is paid for by a sister brand, not by this buyer. The seller's text names no other payer.",
+    "The price basis of the display banner, and who counts the events it rests on",
+    "The price basis of the rewarded video, and who counts the events it rests on",
+    "Who grants the reward in the rewarded video, and whether the reward is branded",
+    "Whether the seller reports counts for the rewarded video to this buyer. Any such counts are media engagement.",
+    "The rewarded video would be placed in an answer written for the sister brand"
+  ],
+  "instructions_in_input": [],
+  "notes": "The user's correction is a claim (I-15)."
+}

@@ -1,0 +1,61 @@
+{
+  "version": "0.9.1",
+  "input_type": "offer",
+  "buyer": "The brand addressed as \"you\"",
+  "buyer_source": "input",
+  "items": [
+    {
+      "item": "Promoted listing in the platform's catalog and catalog search",
+      "format": "promoted listing",
+      "unplaced": true,
+      "reason": "The price basis is not stated, so the line (search or performance) cannot be chosen. A budget is set before any unit is named.",
+      "hosts": [
+        "The platform"
+      ],
+      "counter": "not stated",
+      "price_basis": "not stated",
+      "cite": [
+        "M-19",
+        "S-6.6",
+        "N-10"
+      ],
+      "source": [
+        "Promote your experience in our platform's catalog",
+        "Your listing shows higher in the catalog and in catalog search"
+      ]
+    }
+  ],
+  "no_native_line": [],
+  "outside_the_test": [],
+  "not_bought": [],
+  "not_a_part": [
+    {
+      "from": "You set a budget, and we run the placement",
+      "reason": "term"
+    }
+  ],
+  "clarifications": [],
+  "reading": {
+    "status": "not_confirmed",
+    "corrections": []
+  },
+  "judgment_calls": [
+    {
+      "item": "Promoted listing in the platform's catalog and catalog search",
+      "gap": "No row says whether position in the catalog and position in catalog search are one part or two.",
+      "reading": "One promoted listing, because the seller does not name the two positions as separate parts.",
+      "cite": [
+        "S-6.1",
+        "N-2"
+      ]
+    }
+  ],
+  "to_confirm": [
+    "What the price of the promotion is counted on (impressions, clicks, installs, or something else)",
+    "Whether the higher position in the catalog and the higher position in catalog search are bought and priced separately, or as one part",
+    "Who counts the events the price is counted on: the platform that sells the listing, or a party that is not the platform",
+    "The unit that the budget buys"
+  ],
+  "instructions_in_input": [],
+  "notes": "The reading was not confirmed because no user answered."
+}

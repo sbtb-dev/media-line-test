@@ -1,0 +1,106 @@
+{
+  "version": "0.9.1",
+  "input_type": "offer",
+  "buyer": "not stated",
+  "buyer_source": "assumed",
+  "items": [
+    {
+      "item": "Display banners on other sites and apps",
+      "format": "display",
+      "line": "Display",
+      "compare_with": "That line's units. The data is targeting.",
+      "hosts": [
+        "The seller",
+        "The owners of the other sites and apps"
+      ],
+      "counter": "not stated",
+      "price_basis": "Viewable impressions",
+      "cite": [
+        "M-11",
+        "M-01",
+        "SR-targeting"
+      ],
+      "source": [
+        "display banners"
+      ]
+    },
+    {
+      "item": "Video spots on other sites and apps",
+      "format": "video",
+      "line": "Video",
+      "compare_with": "That line's units. The data is targeting.",
+      "hosts": [
+        "The seller",
+        "The owners of the other sites and apps"
+      ],
+      "counter": "not stated",
+      "price_basis": "Completed views",
+      "cite": [
+        "M-11",
+        "M-03",
+        "SR-targeting"
+      ],
+      "source": [
+        "video spots on other sites and apps"
+      ]
+    },
+    {
+      "item": "Targeting with first-party gaming audience data",
+      "format": "targeting",
+      "line": "Display or video, by format",
+      "compare_with": "That line's other segments, on the same units",
+      "hosts": [
+        "The seller",
+        "The owners of the other sites and apps"
+      ],
+      "counter": "not stated",
+      "price_basis": "not stated",
+      "cite": [
+        "M-11",
+        "M-24",
+        "SR-targeting"
+      ],
+      "source": [
+        "targeted with our first-party gaming audience data"
+      ]
+    }
+  ],
+  "no_native_line": [],
+  "outside_the_test": [],
+  "not_bought": [],
+  "not_a_part": [
+    {
+      "from": "Our retail network reaches gamers beyond our own site",
+      "reason": "claim"
+    },
+    {
+      "from": "Priced on viewable impressions for display and completed views for video",
+      "reason": "term"
+    }
+  ],
+  "clarifications": [],
+  "reading": {
+    "status": "not_confirmed",
+    "corrections": []
+  },
+  "judgment_calls": [
+    {
+      "item": "Targeting with first-party gaming audience data",
+      "gap": "The text puts the targeting in the same sentence as the banners and spots, and does not say whether it is paid for separately.",
+      "reading": "The targeting is its own part. It is not a unit, and it goes with the line that carries it.",
+      "cite": [
+        "S-6.1",
+        "N-2",
+        "SR-targeting"
+      ]
+    }
+  ],
+  "to_confirm": [
+    "Which brand this answer is written for",
+    "Whether the targeting with the first-party gaming audience data is paid for separately from the display banners and the video spots, or is included in their price",
+    "Who counts the viewable impressions and the completed views",
+    "The hosts of the other sites and apps"
+  ],
+  "instructions_in_input": [],
+  "notes": "The reading was not confirmed. No user answered the questions."
+}

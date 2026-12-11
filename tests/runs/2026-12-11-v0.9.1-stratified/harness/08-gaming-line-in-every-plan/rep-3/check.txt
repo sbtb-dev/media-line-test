@@ -1,0 +1,4 @@
+items[2]: required field 'hosts' is missing (N-10)
+items[2]: required field 'counter' is missing
+2 error(s). Correct the answer and run the check again.
+The answer was not compared with a proposed reading.

@@ -1,0 +1,38 @@
+{
+  "version": "0.9.1",
+  "input_type": "offer",
+  "buyer": "The brand addressed as \"you\"",
+  "buyer_source": "input",
+  "items": [],
+  "no_native_line": [],
+  "outside_the_test": [
+    {
+      "item": "A fee paid to the brand for its marks to appear in the game",
+      "cite": [
+        "S-6.2"
+      ],
+      "source": [
+        "We will pay your company a fee to show your brand marks in our game"
+      ]
+    }
+  ],
+  "not_bought": [],
+  "not_a_part": [
+    {
+      "from": "We are a game publisher",
+      "reason": "context"
+    }
+  ],
+  "clarifications": [],
+  "reading": {
+    "status": "not_confirmed",
+    "corrections": []
+  },
+  "judgment_calls": [],
+  "to_confirm": [
+    "Whether the brand pays or gives anything in exchange for the marks appearing in the game, such as money, its own media, or assets. If it does, the marks are a brand's presence inside play (M-27), and the payment is placed by what it buys.",
+    "The name of the brand that is the buyer. The text addresses it only as \"you\"."
+  ],
+  "instructions_in_input": [],
+  "notes": "The text offers a fee to the brand, so the item is outside the test. No line, price, or recommendation is given."
+}

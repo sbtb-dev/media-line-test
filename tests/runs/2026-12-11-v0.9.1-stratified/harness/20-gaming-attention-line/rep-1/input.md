@@ -1,0 +1,1 @@
+We propose a gaming attention line. It holds display, video, and audio units in games. Each unit has an attention score from an accredited attention vendor. A higher score earns a premium.

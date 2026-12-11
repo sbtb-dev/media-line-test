@@ -1,0 +1,5 @@
+Reading: not_a_part[1] does not agree with the reading file (it says no row for these words), and no correction records the change
+Reading: not_a_part[2] does not agree with the reading file (it says no row for these words), and no correction records the change
+Reading: not_a_part[4] does not agree with the reading file (it says no row for these words), and no correction records the change
+Reading: not_a_part[5] does not agree with the reading file (it says no row for these words), and no correction records the change
+4 error(s). Correct the answer and run the check again.

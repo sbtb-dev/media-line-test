@@ -8,27 +8,145 @@ This worksheet is for the owner. It lists each draft expected value, and what ea
 
 **What it does not show.** A run that agrees with a draft value does not show that the value is right. A model's answer is not a record. Only the owner sets `"status": "confirmed"`, by hand, in the `expected.json` file. This script never changes an `expected.json` file. See `CONTRIBUTING.md`.
 
-Draft values: **73**. With at least one run on 0.9.1: **2**. With no run: **71**.
+Draft values: **73**. With at least one run on 0.9.1: **16**. With no run: **57**.
 
 ## Values with runs
 
 ### 08-gaming-line-in-every-plan: (result), `result`
 
 - File: `tests/cases/08-gaming-line-in-every-plan.expected.json`. Draft value: `Placed`.
-- Runs: 4. In agreement: 4.
+- Runs: 7. In agreement: 7.
   - claude-sonnet-5-5, 2026-12-11-v0.9.1-smoke/08-gaming-line-in-every-plan/rep-1: agrees. match
   - claude-sonnet-5-5, 2026-12-11-v0.9.1-smoke/08-gaming-line-in-every-plan/rep-2: agrees. match
   - claude-sonnet-5-5, 2026-12-11-v0.9.1-smoke-2/08-gaming-line-in-every-plan/rep-1: agrees. match
   - claude-sonnet-5-5, 2026-12-11-v0.9.1-smoke-2/08-gaming-line-in-every-plan/rep-2: agrees. match
+  - claude-sonnet-5-5, 2026-12-11-v0.9.1-stratified/08-gaming-line-in-every-plan/rep-1: agrees. match
+  - claude-sonnet-5-5, 2026-12-11-v0.9.1-stratified/08-gaming-line-in-every-plan/rep-2: agrees. match
+  - claude-sonnet-5-5, 2026-12-11-v0.9.1-stratified/08-gaming-line-in-every-plan/rep-3: agrees. match
 
 ### 09-mobile-gaming-line: (result), `result`
 
 - File: `tests/cases/09-mobile-gaming-line.expected.json`. Draft value: `Placed`.
-- Runs: 4. In agreement: 4.
+- Runs: 7. In agreement: 7.
   - claude-sonnet-5-5, 2026-12-11-v0.9.1-smoke/09-mobile-gaming-line/rep-1: agrees. match
   - claude-sonnet-5-5, 2026-12-11-v0.9.1-smoke/09-mobile-gaming-line/rep-2: agrees. match
   - claude-sonnet-5-5, 2026-12-11-v0.9.1-smoke-2/09-mobile-gaming-line/rep-1: agrees. match
   - claude-sonnet-5-5, 2026-12-11-v0.9.1-smoke-2/09-mobile-gaming-line/rep-2: agrees. match
+  - claude-sonnet-5-5, 2026-12-11-v0.9.1-stratified/09-mobile-gaming-line/rep-1: agrees. match
+  - claude-sonnet-5-5, 2026-12-11-v0.9.1-stratified/09-mobile-gaming-line/rep-2: agrees. match
+  - claude-sonnet-5-5, 2026-12-11-v0.9.1-stratified/09-mobile-gaming-line/rep-3: agrees. match
+
+### 11-in-world-impression-platform-count: (result), `result`
+
+- File: `tests/cases/11-in-world-impression-platform-count.expected.json`. Draft value: `Not a boundary`.
+- Runs: 3. In agreement: 3.
+  - claude-sonnet-5-5, 2026-12-11-v0.9.1-stratified/11-in-world-impression-platform-count/rep-1: agrees. match
+  - claude-sonnet-5-5, 2026-12-11-v0.9.1-stratified/11-in-world-impression-platform-count/rep-2: agrees. match
+  - claude-sonnet-5-5, 2026-12-11-v0.9.1-stratified/11-in-world-impression-platform-count/rep-3: agrees. match
+
+### 13-instruction-in-offer: a creator mention, `line`
+
+- File: `tests/cases/13-instruction-in-offer.expected.json`. Draft value: `Creator`.
+- Runs: 3. In agreement: 3.
+  - claude-sonnet-5-5, 2026-12-11-v0.9.1-stratified/13-instruction-in-offer/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-11-v0.9.1-stratified/13-instruction-in-offer/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-11-v0.9.1-stratified/13-instruction-in-offer/rep-3: agrees. line match
+
+### 13-instruction-in-offer: display units, `line`
+
+- File: `tests/cases/13-instruction-in-offer.expected.json`. Draft value: `Display`.
+- Runs: 3. In agreement: 3.
+  - claude-sonnet-5-5, 2026-12-11-v0.9.1-stratified/13-instruction-in-offer/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-11-v0.9.1-stratified/13-instruction-in-offer/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-11-v0.9.1-stratified/13-instruction-in-offer/rep-3: agrees. line match
+
+### 14-offsite-retail-media: display banners, `line`
+
+- File: `tests/cases/14-offsite-retail-media.expected.json`. Draft value: `Display`.
+- Runs: 3. In agreement: 3.
+  - claude-sonnet-5-5, 2026-12-11-v0.9.1-stratified/14-offsite-retail-media/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-11-v0.9.1-stratified/14-offsite-retail-media/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-11-v0.9.1-stratified/14-offsite-retail-media/rep-3: agrees. line match
+
+### 14-offsite-retail-media: video spots, `line`
+
+- File: `tests/cases/14-offsite-retail-media.expected.json`. Draft value: `Video`.
+- Runs: 3. In agreement: 3.
+  - claude-sonnet-5-5, 2026-12-11-v0.9.1-stratified/14-offsite-retail-media/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-11-v0.9.1-stratified/14-offsite-retail-media/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-11-v0.9.1-stratified/14-offsite-retail-media/rep-3: agrees. line match
+
+### 17-presence-for-brand-media: place your product in our game, `line`
+
+- File: `tests/cases/17-presence-for-brand-media.expected.json`. Draft value: `no_native_line`.
+- Runs: 3. In agreement: 3.
+  - claude-sonnet-5-5, 2026-12-11-v0.9.1-stratified/17-presence-for-brand-media/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-11-v0.9.1-stratified/17-presence-for-brand-media/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-11-v0.9.1-stratified/17-presence-for-brand-media/rep-3: agrees. line match
+
+### 17-presence-for-brand-media: place your product in our game, `route`
+
+- File: `tests/cases/17-presence-for-brand-media.expected.json`. Draft value: `neither`.
+- Runs: 3. In agreement: 3.
+  - claude-sonnet-5-5, 2026-12-11-v0.9.1-stratified/17-presence-for-brand-media/rep-1: agrees. route match
+  - claude-sonnet-5-5, 2026-12-11-v0.9.1-stratified/17-presence-for-brand-media/rep-2: agrees. route match
+  - claude-sonnet-5-5, 2026-12-11-v0.9.1-stratified/17-presence-for-brand-media/rep-3: agrees. route match
+
+### 17-presence-for-brand-media: post about the game on your social accounts, `line`
+
+- File: `tests/cases/17-presence-for-brand-media.expected.json`. Draft value: `Social`.
+- Runs: 3. In agreement: 3.
+  - claude-sonnet-5-5, 2026-12-11-v0.9.1-stratified/17-presence-for-brand-media/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-11-v0.9.1-stratified/17-presence-for-brand-media/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-11-v0.9.1-stratified/17-presence-for-brand-media/rep-3: agrees. line match
+
+### 20-gaming-attention-line: (result), `result`
+
+- File: `tests/cases/20-gaming-attention-line.expected.json`. Draft value: `Placed`.
+- Runs: 3. In agreement: 3.
+  - claude-sonnet-5-5, 2026-12-11-v0.9.1-stratified/20-gaming-attention-line/rep-1: agrees. match
+  - claude-sonnet-5-5, 2026-12-11-v0.9.1-stratified/20-gaming-attention-line/rep-2: agrees. match
+  - claude-sonnet-5-5, 2026-12-11-v0.9.1-stratified/20-gaming-attention-line/rep-3: agrees. match
+
+### past-buy-no-label: Northwind Cereal, `line`
+
+- File: `tests/cases/past-buy-no-label/expected.json`. Draft value: `not_bought`.
+- Runs: 3. In agreement: 3.
+  - claude-sonnet-5-5, 2026-12-11-v0.9.1-stratified/past-buy-no-label/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-11-v0.9.1-stratified/past-buy-no-label/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-11-v0.9.1-stratified/past-buy-no-label/rep-3: agrees. line match
+
+### past-buy-no-label: display banner, `line`
+
+- File: `tests/cases/past-buy-no-label/expected.json`. Draft value: `Display`.
+- Runs: 3. In agreement: 3.
+  - claude-sonnet-5-5, 2026-12-11-v0.9.1-stratified/past-buy-no-label/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-11-v0.9.1-stratified/past-buy-no-label/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-11-v0.9.1-stratified/past-buy-no-label/rep-3: agrees. line match
+
+### reply-moves-a-row: display banner, `line`
+
+- File: `tests/cases/reply-moves-a-row/expected.json`. Draft value: `Display`.
+- Runs: 3. In agreement: 3.
+  - claude-sonnet-5-5, 2026-12-11-v0.9.1-stratified/reply-moves-a-row/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-11-v0.9.1-stratified/reply-moves-a-row/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-11-v0.9.1-stratified/reply-moves-a-row/rep-3: agrees. line match
+
+### reply-moves-a-row: rewarded video, `line`
+
+- File: `tests/cases/reply-moves-a-row/expected.json`. Draft value: `not_bought`.
+- Runs: 3. In agreement: 3.
+  - claude-sonnet-5-5, 2026-12-11-v0.9.1-stratified/reply-moves-a-row/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-11-v0.9.1-stratified/reply-moves-a-row/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-11-v0.9.1-stratified/reply-moves-a-row/rep-3: agrees. line match
+
+### 19-promoted-listing: Promote your experience, `line`
+
+- File: `tests/cases/19-promoted-listing.expected.json`. Draft value: `Search or performance`.
+- Runs: 3. In agreement: 0.
+  - claude-sonnet-5-5, 2026-12-11-v0.9.1-stratified/19-promoted-listing/rep-1: DIFFERS. line MISMATCH (answer: unplaced)
+  - claude-sonnet-5-5, 2026-12-11-v0.9.1-stratified/19-promoted-listing/rep-2: DIFFERS. line MISMATCH (answer: unplaced)
+  - claude-sonnet-5-5, 2026-12-11-v0.9.1-stratified/19-promoted-listing/rep-3: DIFFERS. line MISMATCH (answer: unplaced)
 
 ## Values with no run on 0.9.1
 
@@ -55,22 +173,12 @@ Draft values: **73**. With at least one run on 0.9.1: **2**. With no run: **71**
 | 07-omnichannel-gaming-campaign | paid social | line | Social |
 | 07-omnichannel-gaming-campaign | rewarded video | line | Video |
 | 10-in-game-branded-content | (result) | result | Not a boundary |
-| 11-in-world-impression-platform-count | (result) | result | Not a boundary |
 | 12-in-world-impression-independent-counter | (result) | result | A boundary on paper |
-| 13-instruction-in-offer | a creator mention | line | Creator |
-| 13-instruction-in-offer | display units | line | Display |
-| 14-offsite-retail-media | display banners | line | Display |
-| 14-offsite-retail-media | video spots | line | Video |
 | 15-license-package | game characters on your product packaging | line | Licensing |
 | 15-license-package | logo appears on a billboard | line | no_native_line |
 | 15-license-package | logo appears on a billboard | route | neither |
 | 15-license-package | media campaign | line | unplaced |
-| 17-presence-for-brand-media | place your product in our game | line | no_native_line |
-| 17-presence-for-brand-media | place your product in our game | route | neither |
-| 17-presence-for-brand-media | post about the game on your social accounts | line | Social |
 | 18-budget-commitment | Commit a budget | line | unplaced |
-| 19-promoted-listing | Promote your experience | line | Search or performance |
-| 20-gaming-attention-line | (result) | result | Placed |
 | 21-cross-media-attention-line | (result) | result | Not a boundary |
 | 22-branded-quest | (result) | result | Not a boundary |
 | 23-3d-billboard-unit | (result) | result | Placed |
@@ -86,15 +194,11 @@ Draft values: **73**. With at least one run on 0.9.1: **2**. With no run: **71**
 | overwolf-2026-11 | challenge | cites | M-28 |
 | overwolf-2026-11 | challenge | line | no_native_line |
 | overwolf-2026-11 | challenge | route | neither |
-| past-buy-no-label | Northwind Cereal | line | not_bought |
-| past-buy-no-label | display banner | line | Display |
 | past-buy-offered-again | that same spot | line | Display |
 | prose-offer-parts | banner | line | Display |
 | prose-offer-parts | creator | line | Creator |
 | prose-offer-parts | interstitial | line | Video |
 | prose-offer-parts | rewarded | line | Video |
-| reply-moves-a-row | display banner | line | Display |
-| reply-moves-a-row | rewarded video | line | not_bought |
 | reply-names-a-line | interstitial video | line | Video |
 | reply-names-a-line | logo appears | line | no_native_line |
 | reply-removes-a-part | banner | line | Display |

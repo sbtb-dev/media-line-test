@@ -1,0 +1,62 @@
+{
+  "version": "0.9.1",
+  "input_type": "offer",
+  "buyer": "The brand addressed as \"you\"",
+  "buyer_source": "input",
+  "items": [
+    {
+      "item": "Rewarded video in the puzzle game",
+      "format": "video",
+      "line": "Video",
+      "compare_with": "Completed views",
+      "hosts": [
+        "The seller"
+      ],
+      "counter": "not stated",
+      "price_basis": "not stated",
+      "cite": [
+        "M-03",
+        "N-2",
+        "N-11"
+      ],
+      "source": [
+        "You can buy rewarded video in our puzzle game"
+      ]
+    }
+  ],
+  "no_native_line": [],
+  "outside_the_test": [],
+  "not_bought": [],
+  "not_a_part": [
+    {
+      "from": "A player watches the video and gets extra coins",
+      "reason": "term"
+    }
+  ],
+  "clarifications": [],
+  "reading": {
+    "status": "not_confirmed",
+    "corrections": []
+  },
+  "judgment_calls": [
+    {
+      "item": "Rewarded video in the puzzle game",
+      "gap": "The text does not say whether the extra coins are branded or who grants them.",
+      "reading": "The coins are an unbranded reward given for a standard unit, so they are a term and do not change the unit.",
+      "cite": [
+        "N-11",
+        "N-2"
+      ]
+    }
+  ],
+  "to_confirm": [
+    "The name of the buyer brand addressed as \"you\"",
+    "What the price of the rewarded video is counted on",
+    "Who counts the event that the price rests on",
+    "Whether the seller also counts completed views",
+    "Who grants the extra coins: the seller, another party that runs the game, or the brand",
+    "Whether the extra coins carry the brand's mark"
+  ],
+  "instructions_in_input": [],
+  "notes": "The user did not answer. The reading was used as written."
+}

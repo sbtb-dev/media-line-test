@@ -1,0 +1,2 @@
+Check passed. Split checked against input e472818c6790.
+Compared with proposed reading ac78f063d665.

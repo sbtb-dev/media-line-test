@@ -1,0 +1,62 @@
+{
+  "version": "0.9.1",
+  "input_type": "offer",
+  "buyer": "The brand addressed as \"you\"",
+  "buyer_source": "input",
+  "items": [
+    {
+      "item": "A promoted listing in the platform's catalog and in catalog search",
+      "format": "promoted listing",
+      "unplaced": true,
+      "reason": "M-19 places a promoted listing in a platform's own catalog by its price basis (search or performance). The text does not state the price basis, so the line cannot be chosen.",
+      "hosts": [
+        "The seller"
+      ],
+      "counter": "not stated",
+      "price_basis": "not stated",
+      "cite": [
+        "M-19",
+        "N-2"
+      ],
+      "source": [
+        "Promote your experience in our platform's catalog",
+        "Your listing shows higher in the catalog and in catalog search"
+      ]
+    }
+  ],
+  "no_native_line": [],
+  "outside_the_test": [],
+  "not_bought": [],
+  "not_a_part": [
+    {
+      "from": "You set a budget, and we run the placement",
+      "reason": "term"
+    }
+  ],
+  "clarifications": [],
+  "reading": {
+    "status": "not_confirmed",
+    "corrections": []
+  },
+  "judgment_calls": [
+    {
+      "item": "A promoted listing in the platform's catalog and in catalog search",
+      "gap": "No row says whether the catalog placement and the catalog search placement are one part or two.",
+      "reading": "One part. The seller names one listing and one budget, so the answer does not split it.",
+      "cite": [
+        "S-6.1",
+        "N-2",
+        "M-19"
+      ]
+    }
+  ],
+  "to_confirm": [
+    "The price basis of the promoted listing (what the price is counted on)",
+    "Who counts the event that the price rests on, and whether that party is none of the hosts",
+    "Whether the catalog placement and the catalog search placement are paid for separately",
+    "The hosts of the venue: the platform that runs the catalog, and any other party",
+    "Whether the catalog lists games or experiences, as M-19 requires"
+  ],
+  "instructions_in_input": [],
+  "notes": "No user answered the fact questions, so none are recorded in clarifications. The claim that the listing shows higher is the seller's claim and is compared within the line once it is placed."
+}
