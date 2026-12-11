@@ -6,6 +6,16 @@ This repository uses semantic versions.
 - A new mapping row is a patch.
 - Every change gets a version and a stated reason.
 
+## 0.9.1 — Unreleased
+
+Reason: seven weaknesses block a 1.0.0 release (no CI, moving instruction numbers, drafts, few runs, one vendor, three unchecked rules, no freeze policy). 0.9.1 builds the tools that remove them. It does not release 1.0.0. No rule, note, check, requirement, scope item, second rule, form step, or mapping row changes. No placement result changes.
+
+**Phase 1: CI**
+
+- **`.github/workflows/ci.yml`, new.** On each push and pull request, with Python 3.9 and the newest stable Python, it runs `scripts/build.sh`. It then fails if `git status --porcelain` shows a changed or new file. Reason: this shows that the generated files in a commit match their sources.
+- **No secret, no model call, `contents: read` only.** Reason: a push must not be able to spend money.
+- **`tests/README.md` and the pull-request template** no longer say that the repository has no CI.
+
 ## 0.9.0 — 2026-12-08
 
 Reason: in 0.8.0 the model states its split, and `check.py` compares the split with the input. The script does not show that the reading is right. A part can be listed as a term. A past buy can be read as an offer. Rules cannot name every wording that a seller can use.
