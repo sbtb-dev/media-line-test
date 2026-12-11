@@ -65,7 +65,22 @@ def folder_name(now, version, label):
     return "%s-v%s-%s" % (now.strftime("%Y-%m-%d"), version, label)
 
 
-def main(argv=None, adapter_factory=None, now=None, root=None):
+def run_credential_command(command):
+    """Run the command that prints the credential. Return its output. The output goes
+    only to memory: it is not printed, and it is in no error message."""
+    import subprocess
+    try:
+        result = subprocess.run(command, capture_output=True, text=True, timeout=60)
+    except (OSError, subprocess.SubprocessError):
+        raise config_mod.ConfigError("cannot run the credential command %r" % command[0])
+    secret = result.stdout.strip()
+    if result.returncode != 0 or not secret:
+        raise config_mod.ConfigError("the credential command %r gave no credential (exit code %d)"
+                                     % (command[0], result.returncode))
+    return secret
+
+
+def main(argv=None, adapter_factory=None, now=None, root=None, credential_runner=None):
     root = root or ROOT
     args = parse_args(argv if argv is not None else sys.argv[1:])
     now = now or (lambda: datetime.datetime.now(datetime.timezone.utc))
@@ -98,7 +113,9 @@ def main(argv=None, adapter_factory=None, now=None, root=None):
 
         if adapter_factory is None:
             key = os.environ.get(cfg.api_key_env) if cfg.api_key_env else None
-            if args.execute and cfg.vendor != "fake" and not key:
+            if args.execute and cfg.credential_command:
+                key = (credential_runner or run_credential_command)(cfg.credential_command)
+            elif args.execute and cfg.vendor != "fake" and not key:
                 raise config_mod.ConfigError("the environment variable %r holds no key" % cfg.api_key_env)
             if args.execute and cfg.model.startswith("SET-"):
                 raise config_mod.ConfigError("set the model identifier: it is a placeholder")

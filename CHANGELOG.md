@@ -75,6 +75,14 @@ Instructions 1 to 12 kept their numbers: I-1 to I-12. The same number can name t
 - **`CONTRIBUTING.md` and the pull-request template** list the new generated files, and say that only the owner confirms a value.
 - **Tests.** `scripts/test_coverage.py` (18 tests). The build runs both scripts before the tests.
 
+**Phase 5b: sign-in token for the harness**
+
+- **`adapter_options.auth_scheme`.** `"x-api-key"` (the default) or `"bearer"`. With `"bearer"`, the `anthropic` adapter sends `Authorization: Bearer <token>` and no `x-api-key`. Source: the vendor's reference, which says that raw HTTP with a sign-in token uses the Bearer header.
+- **`credential_command`.** A new config field: a command, as a list, that prints the credential. The harness runs it once, with `--execute` only. It uses no shell. A dry run never runs it. The output stays in memory. No file, log, or error message holds it. A failed command gives an error with the exit code and no output. The core holds no vendor name: the config names the command (for the owner: `ant auth print-credentials --access-token`).
+- **Config rule.** Set `api_key_env` or `credential_command`, not both.
+- **No refresh.** A sign-in token expires. If it expires in a run, the call fails with an `auth` error and the run stops. Run the command again with `--resume`.
+- **Tests.** Five in `harness/tests/test_anthropic_adapter.py` and four in `harness/tests/test_harness.py`.
+
 **Departures from the change prompt, and additions to it**
 
 - **The version is 0.9.1.** The owner chose it in phase 0. The changes to the text that the model reads are the instruction IDs only. No placement is meant to change.
@@ -86,6 +94,7 @@ Instructions 1 to 12 kept their numbers: I-1 to I-12. The same number can name t
 - **The first-message check runs on every harness run,** offers and proposed lines. The prompt says each offer run. The rules of I-13 and I-14 apply to both. The rule about the reading applies only where a reading exists.
 - **`compare_case.py` reads a `result` value** (for a proposed line), in addition to `judgment_calls`. Reason: the draft values of the proposed-line cases (08 to 12, 20 to 23, 25, 27 to 30) are results. Without it, they could not be checked.
 - **The protocol text says where the confirm request goes:** the questions list does not hold it. The owner agreed in phase 0.
+- **A sign-in token in place of a key.** The owner asked for it after phase 5 (see Phase 5b). The prompt named an environment variable for the key only.
 - **The harness counts a retry as a call** against `max_calls`. The prompt did not say.
 - **`compare_runs.py` compares final answers by default** (the corrected answer, if there is one). `--first` compares the first answers.
 - **No pinned judgment call was added.** The new field exists only in tests.

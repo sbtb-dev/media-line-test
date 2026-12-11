@@ -600,6 +600,59 @@ class Cli(unittest.TestCase):
         self.assertIn("Highest number of tokens", text)
         self.assertEqual(calls, [])
 
+    def test_credential_command_runs_only_with_execute(self):
+        w = World(self)
+        self.setup_cli(w, api_key_env=None, credential_command=["some", "command"])
+        ran = []
+        runner = lambda command: ran.append(command) or "TOKEN-VALUE"
+        import io
+        import contextlib
+        with contextlib.redirect_stdout(io.StringIO()):
+            code = cli.main(["--config", w.cfg_path, "--list", "all", "--runs-dir", w.runs],
+                            root=w.root, credential_runner=runner)
+        self.assertEqual(code, 0)
+        self.assertEqual(ran, [])
+
+    def test_credential_command_output_goes_to_the_adapter_and_to_no_record(self):
+        from harness import adapters
+        w = World(self)
+        self.setup_cli(w, api_key_env=None, credential_command=["some", "command"])
+        seen = {}
+
+        class Capture(FakeAdapter):
+            def __init__(self, options, key, model):
+                seen["key"] = key
+                FakeAdapter.__init__(self, options, key, model, script=w.good)
+        old = cli.get_adapter_class
+        cli.get_adapter_class = lambda vendor: Capture
+        try:
+            code = cli.main(["--config", w.cfg_path, "--list", "all", "--runs-dir", w.runs, "--execute"],
+                            root=w.root, credential_runner=lambda command: "SECRET-SIGN-IN-TOKEN")
+        finally:
+            cli.get_adapter_class = old
+        self.assertEqual(code, 0)
+        self.assertEqual(seen["key"], "SECRET-SIGN-IN-TOKEN")
+        for folder, _, files in os.walk(w.runs):
+            for name in files:
+                with open(os.path.join(folder, name), encoding="utf-8") as handle:
+                    self.assertNotIn("SECRET-SIGN-IN-TOKEN", handle.read(), name)
+
+    def test_credential_command_failure_is_a_config_error_with_no_output_shown(self):
+        import sys
+        script = "import sys; print('LEAKED-OUTPUT'); sys.exit(3)"
+        with self.assertRaises(config_mod.ConfigError) as ctx:
+            cli.run_credential_command([sys.executable, "-c", script])
+        self.assertNotIn("LEAKED-OUTPUT", str(ctx.exception))
+        with self.assertRaises(config_mod.ConfigError):
+            cli.run_credential_command(["no-such-command-for-the-harness-test"])
+        self.assertEqual(cli.run_credential_command([sys.executable, "-c", "print(' tok \\n')"]), "tok")
+
+    def test_config_refuses_a_key_variable_and_a_command_together(self):
+        with self.assertRaises(config_mod.ConfigError):
+            base_config(credential_command=["x"])
+        with self.assertRaises(config_mod.ConfigError):
+            base_config(api_key_env=None, credential_command="not a list")
+
     def test_execute_with_the_fake_adapter_writes_the_records(self):
         w = World(self)
         self.setup_cli(w)

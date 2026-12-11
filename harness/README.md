@@ -45,6 +45,8 @@ Exit codes: `0` done. `2` a config or usage error. `3` a limit stopped the run. 
 
 The key is read from the environment variable that `api_key_env` names. A key in the config is an error.
 
+A sign-in token is the other way. Leave `api_key_env` out. Set `credential_command` to a command, as a list, that prints the token. Set `adapter_options.auth_scheme` to `"bearer"`. The harness runs the command once, with `--execute` only, and keeps the output in memory. It never writes the token. The token expires. If it expires in a run, the run stops with an `auth` error. Run the command again and use `--resume`.
+
 ## Guards
 
 Every limit is hard. The config must set each one. The harness has no default that allows a large run.

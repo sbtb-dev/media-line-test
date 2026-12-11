@@ -3,7 +3,8 @@
   "model": "SET-THE-MODEL-ID",
   "api_key_env": "ANTHROPIC_API_KEY",
   "adapter_options": {
-    "api_version": "2026-10-21"
+    "api_version": "2026-10-21",
+    "auth_scheme": "x-api-key"
   },
   "sampling": {},
   "max_output_tokens": 8000,

@@ -110,6 +110,39 @@ class Request(unittest.TestCase):
         self.assertTrue(request.full_url.endswith("/v1/messages/count_tokens"))
         self.assertEqual(json.loads(request.data)["model"], "model-from-config")
 
+    def test_default_scheme_sends_x_api_key_only(self):
+        t = Transport(Response(OK))
+        adapter(t).send("SYS", [{"role": "user", "content": "x"}], {}, 50, 10)
+        headers = {k.lower(): v for k, v in t.requests[0][0].header_items()}
+        self.assertEqual(headers["x-api-key"], KEY)
+        self.assertNotIn("authorization", headers)
+
+    def test_bearer_scheme_sends_authorization_only(self):
+        t = Transport(Response(OK))
+        adapter(t, auth_scheme="bearer").send("SYS", [{"role": "user", "content": "x"}], {}, 50, 10)
+        headers = {k.lower(): v for k, v in t.requests[0][0].header_items()}
+        self.assertEqual(headers["authorization"], "Bearer " + KEY)
+        self.assertNotIn("x-api-key", headers)
+        self.assertEqual(headers["anthropic-version"], "2026-10-21")
+
+    def test_bearer_scheme_on_count_tokens(self):
+        t = Transport(Response({"input_tokens": 5}))
+        adapter(t, auth_scheme="bearer").count_tokens("SYS", [{"role": "user", "content": "x"}], 9)
+        headers = {k.lower(): v for k, v in t.requests[0][0].header_items()}
+        self.assertIn("authorization", headers)
+        self.assertNotIn("x-api-key", headers)
+
+    def test_unknown_scheme_is_an_error(self):
+        with self.assertRaises(AdapterError):
+            adapter(Transport(Response(OK)), auth_scheme="basic")
+
+    def test_bearer_token_is_removed_from_errors(self):
+        t = Transport(http_error(401, {"type": "error", "error": {"type": "authentication_error",
+                                                                  "message": "bad " + KEY}}))
+        with self.assertRaises(AdapterError) as ctx:
+            adapter(t, auth_scheme="bearer").send("S", [{"role": "user", "content": "x"}], {}, 5, 10)
+        self.assertNotIn(KEY, str(ctx.exception))
+
     def test_repr_has_no_key(self):
         self.assertNotIn(KEY, repr(adapter(Transport(Response(OK)))))
 

@@ -3,6 +3,9 @@
 Source of the request and response fields: the vendor's API reference, read on
 2026-12-11 (POST /v1/messages and POST /v1/messages/count_tokens).
 - Headers: Content-Type, x-api-key, anthropic-version. anthropic-beta is optional.
+  With adapter_options.auth_scheme "bearer", the credential is a sign-in token, and the
+  adapter sends Authorization: Bearer <token> instead of x-api-key (the same reference:
+  "for raw HTTP with an OAuth token, use Authorization: Bearer, not x-api-key").
 - Request: model, max_tokens, messages, system. The system text can be a list of
   blocks. A block can hold cache_control {"type": "ephemeral"}.
 - Response: content (a list of blocks, text blocks have type "text"), stop_reason,
@@ -46,13 +49,19 @@ class AnthropicAdapter(Adapter):
             raise AdapterError("auth", "no API key. Set the environment variable that the config names.")
         if not self.options.get("api_version"):
             raise AdapterError("bad_request", "adapter_options.api_version is required")
+        self.scheme = self.options.get("auth_scheme", "x-api-key")
+        if self.scheme not in ("x-api-key", "bearer"):
+            raise AdapterError("bad_request", "adapter_options.auth_scheme must be 'x-api-key' or 'bearer'")
         self.base_url = self.options.get("base_url", DEFAULT_BASE_URL).rstrip("/")
 
     # -- HTTP --------------------------------------------------------------
 
     def _headers(self):
-        headers = {"Content-Type": "application/json", "x-api-key": self._api_key,
-                   "anthropic-version": str(self.options["api_version"])}
+        headers = {"Content-Type": "application/json", "anthropic-version": str(self.options["api_version"])}
+        if self.scheme == "bearer":
+            headers["Authorization"] = "Bearer " + self._api_key
+        else:
+            headers["x-api-key"] = self._api_key
         betas = self.options.get("betas") or []
         if betas:
             headers["anthropic-beta"] = ",".join(betas)

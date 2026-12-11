@@ -32,6 +32,15 @@ class Config:
         self.vendor = data["vendor"]
         self.model = data["model"]
         self.api_key_env = data.get("api_key_env")
+        # A command that prints the credential to its standard output, as a list. The
+        # harness runs it once, with --execute only, and keeps the output in memory.
+        self.credential_command = data.get("credential_command")
+        if self.credential_command is not None and (
+                not isinstance(self.credential_command, list) or not self.credential_command
+                or not all(isinstance(x, str) for x in self.credential_command)):
+            raise ConfigError("config: 'credential_command' must be a list of strings")
+        if self.credential_command and self.api_key_env:
+            raise ConfigError("config: set 'api_key_env' or 'credential_command', not both")
         self.adapter_options = dict(data.get("adapter_options") or {})
         self.sampling = dict(data.get("sampling") or {})
         for key in ("max_tokens", "model", "messages", "system"):
