@@ -1,0 +1,25 @@
+{
+  "case": "17-presence-for-brand-media",
+  "status": "draft",
+  "notes": "Draft values from the 'Expected result' section of 17-presence-for-brand-media.md. Every value is a draft. The owner confirms a value before it counts.",
+  "items": [
+    {
+      "source_key": "place your product in our game",
+      "line": {
+        "value": "no_native_line",
+        "status": "draft"
+      },
+      "route": {
+        "value": "neither",
+        "status": "draft"
+      }
+    },
+    {
+      "source_key": "post about the game on your social accounts",
+      "line": {
+        "value": "Social",
+        "status": "draft"
+      }
+    }
+  ]
+}

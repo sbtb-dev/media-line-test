@@ -111,8 +111,8 @@ media-line-test/
 - [**skill/**](skill/media-line-test/) holds the same test as an Agent Skill. It is generated from the source files by [scripts/build.sh](scripts/build.sh), except `SKILL.md` and `scripts/check.py`, which are written by hand. A zip of it is attached to each GitHub release. Do not edit the generated files by hand.
 - [**scripts/**](scripts/) holds the build (`build.sh`, `build.py`), the old name of the build (`build-prompt.sh`, which runs the same build), and the tests of the check script (`test_check.py`).
 - [**harness/**](harness/README.md) runs the skill against a model through an API, with hard limits on calls, tokens, money, and time. It makes no call without `--execute`. The build runs its tests. Its runs are a third path, beside the skill in a host and the pasted prompt.
-- [**tests/**](tests/) holds fixtures that check the prompt and the skill. `adversarial/` and `runs/` hold dated records of past runs. Do not edit them.
-- [GLOSSARY.md](GLOSSARY.md) defines the terms. [CONTRIBUTING.md](CONTRIBUTING.md) says how to propose a change. [CHANGELOG.md](CHANGELOG.md) records every change and its reason.
+- [**tests/**](tests/) holds fixtures that check the prompt and the skill. [COVERAGE.md](tests/COVERAGE.md) (generated) shows what the tests cover and what they do not. [CONFIRM_QUEUE.md](tests/CONFIRM_QUEUE.md) (generated) is the owner's worksheet for the draft expected values. `adversarial/` and `runs/` hold dated records of past runs. Do not edit them.
+- [GLOSSARY.md](GLOSSARY.md) defines the terms. [CONTRIBUTING.md](CONTRIBUTING.md) says how to propose a change. [STABILITY.md](STABILITY.md) is a proposal for what 1.0.0 freezes and needs. [CHANGELOG.md](CHANGELOG.md) records every change and its reason.
 
 ## What's not here
 

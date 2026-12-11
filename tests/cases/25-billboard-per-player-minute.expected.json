@@ -1,0 +1,9 @@
+{
+  "case": "25-billboard-per-player-minute",
+  "status": "draft",
+  "notes": "Draft value from the 'Expected result' section of 25-billboard-per-player-minute.md. It is a draft. The owner confirms it before it counts.",
+  "result": {
+    "value": "Not a boundary",
+    "status": "draft"
+  }
+}

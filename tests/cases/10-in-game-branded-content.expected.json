@@ -1,0 +1,9 @@
+{
+  "case": "10-in-game-branded-content",
+  "status": "draft",
+  "notes": "Draft value from the 'Expected result' section of 10-in-game-branded-content.md. It is a draft. The owner confirms it before it counts.",
+  "result": {
+    "value": "Not a boundary",
+    "status": "draft"
+  }
+}

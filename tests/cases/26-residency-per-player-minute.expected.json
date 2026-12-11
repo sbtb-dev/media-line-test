@@ -1,0 +1,14 @@
+{
+  "case": "26-residency-per-player-minute",
+  "status": "draft",
+  "notes": "Draft values from the 'Expected result' section of 26-residency-per-player-minute.md. Every value is a draft. The owner confirms a value before it counts.",
+  "items": [
+    {
+      "source_key": "one sign in a dockside district",
+      "line": {
+        "value": "unplaced",
+        "status": "draft"
+      }
+    }
+  ]
+}

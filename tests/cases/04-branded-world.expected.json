@@ -1,0 +1,18 @@
+{
+  "case": "04-branded-world",
+  "status": "draft",
+  "notes": "Draft values from the 'Expected result' section of 04-branded-world.md. Every value is a draft. The owner confirms a value before it counts.",
+  "items": [
+    {
+      "source_key": "branded world",
+      "line": {
+        "value": "no_native_line",
+        "status": "draft"
+      },
+      "route": {
+        "value": "neither",
+        "status": "draft"
+      }
+    }
+  ]
+}

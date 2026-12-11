@@ -1,0 +1,52 @@
+{
+  "case": "07-omnichannel-gaming-campaign",
+  "status": "draft",
+  "notes": "Draft values from the 'Expected result' section of 07-omnichannel-gaming-campaign.md. Every value is a draft. The owner confirms a value before it counts.",
+  "items": [
+    {
+      "source_key": "in-game display",
+      "line": {
+        "value": "Display",
+        "status": "draft"
+      }
+    },
+    {
+      "source_key": "rewarded video",
+      "line": {
+        "value": "Video",
+        "status": "draft"
+      }
+    },
+    {
+      "source_key": "a creator package",
+      "line": {
+        "value": "Creator",
+        "status": "draft"
+      }
+    },
+    {
+      "source_key": "paid social",
+      "line": {
+        "value": "Social",
+        "status": "draft"
+      }
+    },
+    {
+      "source_key": "CTV spots",
+      "line": {
+        "value": [
+          "CTV or TV",
+          "TV or CTV"
+        ],
+        "status": "draft"
+      }
+    },
+    {
+      "source_key": "a brand study",
+      "line": {
+        "value": "Measurement",
+        "status": "draft"
+      }
+    }
+  ]
+}

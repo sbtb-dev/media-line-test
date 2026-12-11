@@ -65,6 +65,32 @@ Instructions 1 to 12 kept their numbers: I-1 to I-12. The same number can name t
 - **The skill in a host has no such check.** The script is not in the skill folder, and a host run does not keep the first message. `tests/README.md` says so.
 - **Tests.** `scripts/test_compare_runs.py` (29 tests) and `scripts/test_first_message.py` (7 tests, 17 fixtures). The build runs both.
 
+**Phase 5: coverage report, confirmation worksheet, freeze policy (W1, W3, W4)**
+
+- **`scripts/coverage_report.py`, new.** It writes `tests/COVERAGE.md` and `tests/coverage.json`. Both are generated files. The build runs it. The report has six tables: cases by version; cases by model; expected values (confirmed and draft); IDs (mapping and instruction IDs, the cases that name them, and the runs that cite them); check errors (each error that `check.py` can report, and the fail fixtures that produce it); and agreement between runs. It says at the top that it does not show that a placement is right or that a draft value is right. It has no date, so a second run changes no file. Old run folders have no `stamp.json`. The report reads their version and model from `RESULTS.md` where it can, and writes "not recorded" where it cannot. Reason: W4 (no one could see which cases have a run on the current version).
+- **What the first report shows.** No case has a run on 0.9.1. Of the check errors that `check.py` builds from fixed text, many have no fail fixture. No expected value is confirmed except the ones that were confirmed before.
+- **`scripts/confirm_queue.py`, new.** It writes `tests/CONFIRM_QUEUE.md`, a generated worksheet for the owner. For each draft value it shows the case, the value, and what each recorded harness run on the current version gave for it. Values with the most runs in agreement come first. It never changes an `expected.json` file. `CONTRIBUTING.md` says that only the owner sets `"status": "confirmed"`, and how. Reason: W3 (most expected values are drafts).
+- **Draft expected values for the 31 numbered cases.** Each has a file beside it, such as `tests/cases/01-retailer-gaming-hub.expected.json`, with the values that its "Expected result" section states. Every value is a draft. The 31 case files are not changed. Where the section allows two results, the value is a list. Case 16 (outside the test) has no value: `compare_case.py` cannot check that section.
+- **`STABILITY.md`, new.** A proposal for the owner. What 1.0.0 freezes; which changes can alter a placement and which cannot; the conditions for 1.0.0, each with a number that the owner sets and the coverage table that shows it; and how an answer of an earlier version can fail the check of a later one. It sets no number and does not set the version to 1.0.0.
+- **`CONTRIBUTING.md` and the pull-request template** list the new generated files, and say that only the owner confirms a value.
+- **Tests.** `scripts/test_coverage.py` (18 tests). The build runs both scripts before the tests.
+
+**Departures from the change prompt, and additions to it**
+
+- **The version is 0.9.1.** The owner chose it in phase 0. The changes to the text that the model reads are the instruction IDs only. No placement is meant to change.
+- **One branch for each phase.** The prompt asked for one commit for each phase, on one new branch. The owner asked for separate branches. Phase 1 starts from `main`. Each later phase starts from the one before, because it needs its files.
+- **Instruction IDs live in `data/instructions.yaml`,** not in `data/mapping.yaml`. Reason: `check.py` reads the mapping file, so an answer could cite an I-ID and pass. The owner agreed in phase 0. `check.py` is unchanged.
+- **Files under `tests/cases/` keep the old instruction numbers.** The prompt forbids a change to them. The changelog table maps the old numbers.
+- **A test of `scripts/test_check.py` changed.** It now sets the version of the two `answer_example.json` files to the current one. Reason: those files name 0.9.0 and are not edited.
+- **Files for a harness run.** A case run has its own folder with many files (`harness/<case>/rep-<n>/`), not one flat file for each case, as in older run folders. Reason: each case run has more than ten files.
+- **The first-message check runs on every harness run,** offers and proposed lines. The prompt says each offer run. The rules of I-13 and I-14 apply to both. The rule about the reading applies only where a reading exists.
+- **`compare_case.py` reads a `result` value** (for a proposed line), in addition to `judgment_calls`. Reason: the draft values of the proposed-line cases (08 to 12, 20 to 23, 25, 27 to 30) are results. Without it, they could not be checked.
+- **The protocol text says where the confirm request goes:** the questions list does not hold it. The owner agreed in phase 0.
+- **The harness counts a retry as a call** against `max_calls`. The prompt did not say.
+- **`compare_runs.py` compares final answers by default** (the corrected answer, if there is one). `--first` compares the first answers.
+- **No pinned judgment call was added.** The new field exists only in tests.
+- **No model run was made.** Phase 6 prints the plan for a smoke run. It does not use `--execute`.
+
 ## 0.9.0 — 2026-12-08
 
 Reason: in 0.8.0 the model states its split, and `check.py` compares the split with the input. The script does not show that the reading is right. A part can be listed as a term. A past buy can be read as an offer. Rules cannot name every wording that a seller can use.

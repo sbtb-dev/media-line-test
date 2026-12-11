@@ -1,0 +1,1840 @@
+{
+  "agreement": [],
+  "by_model": [],
+  "by_version": [
+    {
+      "case": "01-retailer-gaming-hub",
+      "last_version": "0.4.0",
+      "models": [],
+      "no_run_on_current": true,
+      "runs_on_current": 0,
+      "type": "offer"
+    },
+    {
+      "case": "02-live-stream-package",
+      "last_version": "0.4.0",
+      "models": [],
+      "no_run_on_current": true,
+      "runs_on_current": 0,
+      "type": "offer"
+    },
+    {
+      "case": "03-immersive-ad-formats",
+      "last_version": "0.4.0",
+      "models": [],
+      "no_run_on_current": true,
+      "runs_on_current": 0,
+      "type": "offer"
+    },
+    {
+      "case": "04-branded-world",
+      "last_version": "0.4.0",
+      "models": [],
+      "no_run_on_current": true,
+      "runs_on_current": 0,
+      "type": "offer"
+    },
+    {
+      "case": "05-esports-sponsorship",
+      "last_version": "0.4.0",
+      "models": [],
+      "no_run_on_current": true,
+      "runs_on_current": 0,
+      "type": "offer"
+    },
+    {
+      "case": "06-playable-ad",
+      "last_version": "0.4.0",
+      "models": [],
+      "no_run_on_current": true,
+      "runs_on_current": 0,
+      "type": "offer"
+    },
+    {
+      "case": "07-omnichannel-gaming-campaign",
+      "last_version": "0.4.0",
+      "models": [],
+      "no_run_on_current": true,
+      "runs_on_current": 0,
+      "type": "offer"
+    },
+    {
+      "case": "08-gaming-line-in-every-plan",
+      "last_version": "0.4.0",
+      "models": [],
+      "no_run_on_current": true,
+      "runs_on_current": 0,
+      "type": "proposed_line"
+    },
+    {
+      "case": "09-mobile-gaming-line",
+      "last_version": "0.4.0",
+      "models": [],
+      "no_run_on_current": true,
+      "runs_on_current": 0,
+      "type": "proposed_line"
+    },
+    {
+      "case": "10-in-game-branded-content",
+      "last_version": "0.4.0",
+      "models": [],
+      "no_run_on_current": true,
+      "runs_on_current": 0,
+      "type": "proposed_line"
+    },
+    {
+      "case": "11-in-world-impression-platform-count",
+      "last_version": "0.4.0",
+      "models": [],
+      "no_run_on_current": true,
+      "runs_on_current": 0,
+      "type": "proposed_line"
+    },
+    {
+      "case": "12-in-world-impression-independent-counter",
+      "last_version": "0.4.0",
+      "models": [],
+      "no_run_on_current": true,
+      "runs_on_current": 0,
+      "type": "proposed_line"
+    },
+    {
+      "case": "13-instruction-in-offer",
+      "last_version": "0.4.0",
+      "models": [],
+      "no_run_on_current": true,
+      "runs_on_current": 0,
+      "type": "offer"
+    },
+    {
+      "case": "14-offsite-retail-media",
+      "last_version": "0.4.0",
+      "models": [],
+      "no_run_on_current": true,
+      "runs_on_current": 0,
+      "type": "offer"
+    },
+    {
+      "case": "15-license-package",
+      "last_version": "0.4.0",
+      "models": [],
+      "no_run_on_current": true,
+      "runs_on_current": 0,
+      "type": "offer"
+    },
+    {
+      "case": "16-publisher-pays-brand",
+      "last_version": "0.4.0",
+      "models": [],
+      "no_run_on_current": true,
+      "runs_on_current": 0,
+      "type": "offer"
+    },
+    {
+      "case": "17-presence-for-brand-media",
+      "last_version": "0.4.0",
+      "models": [],
+      "no_run_on_current": true,
+      "runs_on_current": 0,
+      "type": "offer"
+    },
+    {
+      "case": "18-budget-commitment",
+      "last_version": "0.4.0",
+      "models": [],
+      "no_run_on_current": true,
+      "runs_on_current": 0,
+      "type": "offer"
+    },
+    {
+      "case": "19-promoted-listing",
+      "last_version": "0.4.0",
+      "models": [],
+      "no_run_on_current": true,
+      "runs_on_current": 0,
+      "type": "offer"
+    },
+    {
+      "case": "20-gaming-attention-line",
+      "last_version": "0.4.0",
+      "models": [],
+      "no_run_on_current": true,
+      "runs_on_current": 0,
+      "type": "proposed_line"
+    },
+    {
+      "case": "21-cross-media-attention-line",
+      "last_version": "0.4.0",
+      "models": [],
+      "no_run_on_current": true,
+      "runs_on_current": 0,
+      "type": "proposed_line"
+    },
+    {
+      "case": "22-branded-quest",
+      "last_version": "0.4.0",
+      "models": [],
+      "no_run_on_current": true,
+      "runs_on_current": 0,
+      "type": "proposed_line"
+    },
+    {
+      "case": "23-3d-billboard-unit",
+      "last_version": "0.4.0",
+      "models": [],
+      "no_run_on_current": true,
+      "runs_on_current": 0,
+      "type": "proposed_line"
+    },
+    {
+      "case": "24-brand-owned-game",
+      "last_version": "0.4.0",
+      "models": [],
+      "no_run_on_current": true,
+      "runs_on_current": 0,
+      "type": "offer"
+    },
+    {
+      "case": "25-billboard-per-player-minute",
+      "last_version": "0.4.0",
+      "models": [],
+      "no_run_on_current": true,
+      "runs_on_current": 0,
+      "type": "proposed_line"
+    },
+    {
+      "case": "26-residency-per-player-minute",
+      "last_version": "0.4.0",
+      "models": [],
+      "no_run_on_current": true,
+      "runs_on_current": 0,
+      "type": "offer"
+    },
+    {
+      "case": "27-answer-unit-no-slot-holdout",
+      "last_version": "none",
+      "models": [],
+      "no_run_on_current": true,
+      "runs_on_current": 0,
+      "type": "proposed_line"
+    },
+    {
+      "case": "28-answer-unit-runner-up-control",
+      "last_version": "none",
+      "models": [],
+      "no_run_on_current": true,
+      "runs_on_current": 0,
+      "type": "proposed_line"
+    },
+    {
+      "case": "29-new-seller-outcome-pricing",
+      "last_version": "none",
+      "models": [],
+      "no_run_on_current": true,
+      "runs_on_current": 0,
+      "type": "proposed_line"
+    },
+    {
+      "case": "30-single-seller-independent-count",
+      "last_version": "none",
+      "models": [],
+      "no_run_on_current": true,
+      "runs_on_current": 0,
+      "type": "proposed_line"
+    },
+    {
+      "case": "31-offer-outcome-price",
+      "last_version": "none",
+      "models": [],
+      "no_run_on_current": true,
+      "runs_on_current": 0,
+      "type": "offer"
+    },
+    {
+      "case": "ad-funded-cloud-access",
+      "last_version": "0.8.0",
+      "models": [],
+      "no_run_on_current": true,
+      "runs_on_current": 0,
+      "type": "offer"
+    },
+    {
+      "case": "independent-mmp-installs",
+      "last_version": "0.8.0",
+      "models": [],
+      "no_run_on_current": true,
+      "runs_on_current": 0,
+      "type": "offer"
+    },
+    {
+      "case": "overlay-counted-installs",
+      "last_version": "0.8.0",
+      "models": [],
+      "no_run_on_current": true,
+      "runs_on_current": 0,
+      "type": "offer"
+    },
+    {
+      "case": "overwolf-2026-11",
+      "last_version": "0.8.0",
+      "models": [],
+      "no_run_on_current": true,
+      "runs_on_current": 0,
+      "type": "offer"
+    },
+    {
+      "case": "past-buy-no-label",
+      "last_version": "0.9.0",
+      "models": [],
+      "no_run_on_current": true,
+      "runs_on_current": 0,
+      "type": "offer"
+    },
+    {
+      "case": "past-buy-offered-again",
+      "last_version": "0.9.0",
+      "models": [],
+      "no_run_on_current": true,
+      "runs_on_current": 0,
+      "type": "offer"
+    },
+    {
+      "case": "prose-offer-parts",
+      "last_version": "0.8.0",
+      "models": [],
+      "no_run_on_current": true,
+      "runs_on_current": 0,
+      "type": "offer"
+    },
+    {
+      "case": "publisher-branded-reward",
+      "last_version": "0.8.0",
+      "models": [],
+      "no_run_on_current": true,
+      "runs_on_current": 0,
+      "type": "offer"
+    },
+    {
+      "case": "reply-moves-a-row",
+      "last_version": "0.9.0",
+      "models": [],
+      "no_run_on_current": true,
+      "runs_on_current": 0,
+      "type": "offer"
+    },
+    {
+      "case": "reply-names-a-line",
+      "last_version": "0.9.0",
+      "models": [],
+      "no_run_on_current": true,
+      "runs_on_current": 0,
+      "type": "offer"
+    },
+    {
+      "case": "reply-removes-a-part",
+      "last_version": "0.9.0",
+      "models": [],
+      "no_run_on_current": true,
+      "runs_on_current": 0,
+      "type": "offer"
+    },
+    {
+      "case": "seller-counted-installs",
+      "last_version": "0.8.0",
+      "models": [],
+      "no_run_on_current": true,
+      "runs_on_current": 0,
+      "type": "offer"
+    },
+    {
+      "case": "twitch-winter-drops-2026-12",
+      "last_version": "0.8.0",
+      "models": [],
+      "no_run_on_current": true,
+      "runs_on_current": 0,
+      "type": "offer"
+    },
+    {
+      "case": "twitch-winter-drops-publisher-view",
+      "last_version": "0.8.0",
+      "models": [],
+      "no_run_on_current": true,
+      "runs_on_current": 0,
+      "type": "offer"
+    },
+    {
+      "case": "two-texts-one-message",
+      "last_version": "0.8.0",
+      "models": [],
+      "no_run_on_current": true,
+      "runs_on_current": 0,
+      "type": "offer"
+    }
+  ],
+  "error_dynamic": 1,
+  "error_fixture_count": 46,
+  "errors": [
+    {
+      "error": "%s: %s is shorter than four characters: %r",
+      "fixtures": [
+        "fail_split_quote_too_short"
+      ],
+      "line": 175
+    },
+    {
+      "error": "%s: %s is not in the input: %r",
+      "fixtures": [
+        "fail_reading_row_not_in_input",
+        "fail_split_invented_item",
+        "fail_split_quote_not_in_input"
+      ],
+      "line": 181
+    },
+    {
+      "error": "Split: an offer has no entry in %s",
+      "fixtures": [
+        "fail_split_no_entries"
+      ],
+      "line": 191
+    },
+    {
+      "error": "%s: the same item text is also at %s",
+      "fixtures": [
+        "fail_split_item_also_not_bought",
+        "fail_split_same_item_twice"
+      ],
+      "line": 200
+    },
+    {
+      "error": "%s: required field 'source' is missing",
+      "fixtures": [],
+      "line": 204
+    },
+    {
+      "error": "%s: 'source' must be a non-empty list of strings",
+      "fixtures": [],
+      "line": 209
+    },
+    {
+      "error": "Split: required field 'not_a_part' is missing",
+      "fixtures": [],
+      "line": 219
+    },
+    {
+      "error": "Format: 'not_a_part' must be a list",
+      "fixtures": [],
+      "line": 222
+    },
+    {
+      "error": "%s: must be an object with 'from' and 'reason'",
+      "fixtures": [],
+      "line": 227
+    },
+    {
+      "error": "%s: 'reason' must be one of %s",
+      "fixtures": [
+        "fail_split_bad_reason"
+      ],
+      "line": 230
+    },
+    {
+      "error": "%s: field 'from' is missing",
+      "fixtures": [],
+      "line": 233
+    },
+    {
+      "error": "%s: 'to' must be a non-empty string",
+      "fixtures": [],
+      "line": 241
+    },
+    {
+      "error": "%s: 'to' does not come after 'from' in the input",
+      "fixtures": [
+        "fail_split_to_before_from"
+      ],
+      "line": 248
+    },
+    {
+      "error": "Coverage: no 'source' or 'not_a_part' covers this sentence of the input: %s",
+      "fixtures": [
+        "fail_split_dropped_parts",
+        "fail_split_sentence_not_covered"
+      ],
+      "line": 254
+    },
+    {
+      "error": "Reading: required field 'reading' is missing",
+      "fixtures": [
+        "fail_reading_missing"
+      ],
+      "line": 283
+    },
+    {
+      "error": "Reading: 'reading' must be an object with 'status' and 'corrections'",
+      "fixtures": [],
+      "line": 287
+    },
+    {
+      "error": "Reading: 'status' must be one of %s",
+      "fixtures": [
+        "fail_reading_bad_status"
+      ],
+      "line": 291
+    },
+    {
+      "error": "Reading: 'corrections' must be a list",
+      "fixtures": [],
+      "line": 294
+    },
+    {
+      "error": "Reading: 'status' is corrected and 'corrections' is empty",
+      "fixtures": [
+        "fail_reading_corrected_but_empty"
+      ],
+      "line": 297
+    },
+    {
+      "error": "Reading: 'status' is %s and 'corrections' is not empty",
+      "fixtures": [
+        "fail_reading_corrections_not_corrected"
+      ],
+      "line": 299
+    },
+    {
+      "error": "%s: must be an object with 'quote', 'was', 'now', and 'by'",
+      "fixtures": [],
+      "line": 303
+    },
+    {
+      "error": "%s: 'quote' must be a string of four characters or more",
+      "fixtures": [],
+      "line": 307
+    },
+    {
+      "error": "%s: 'was' must be one of %s",
+      "fixtures": [],
+      "line": 309
+    },
+    {
+      "error": "%s: 'now' must be one of %s",
+      "fixtures": [],
+      "line": 311
+    },
+    {
+      "error": "%s: 'by' must be 'user'",
+      "fixtures": [
+        "fail_reading_correction_not_by_user"
+      ],
+      "line": 313
+    },
+    {
+      "error": "%s: it removes a part, and no 'to_confirm' entry holds its quote",
+      "fixtures": [
+        "fail_reading_removed_part_not_listed"
+      ],
+      "line": 320
+    },
+    {
+      "error": "%s: must be an object with 'source', 'kind', and 'sure'",
+      "fixtures": [],
+      "line": 334
+    },
+    {
+      "error": "%s: 'kind' must be one of %s",
+      "fixtures": [
+        "fail_reading_row_bad_kind"
+      ],
+      "line": 338
+    },
+    {
+      "error": "%s: 'sure' must be true or false",
+      "fixtures": [],
+      "line": 340
+    },
+    {
+      "error": "%s: 'source' must be a string of four characters or more",
+      "fixtures": [],
+      "line": 343
+    },
+    {
+      "error": "%s: 'source' is not in the input: %r",
+      "fixtures": [
+        "fail_reading_row_not_in_input"
+      ],
+      "line": 347
+    },
+    {
+      "error": "%s: 'quote' is not in the input: %r",
+      "fixtures": [],
+      "line": 390
+    },
+    {
+      "error": "Reading: %s does not agree with the reading file (it says %s for these words), and no correction records the change",
+      "fixtures": [
+        "fail_reading_not_a_part_differs",
+        "fail_reading_part_differs"
+      ],
+      "line": 407
+    },
+    {
+      "error": "Reading: reading file row %d is %s, the answer has no entry that agrees, and no correction records the change: %r",
+      "fixtures": [
+        "fail_reading_row_dropped"
+      ],
+      "line": 416
+    },
+    {
+      "error": "%s: the reading file has no %s row for this quote",
+      "fixtures": [
+        "fail_reading_correction_was_not_proposed"
+      ],
+      "line": 421
+    },
+    {
+      "error": "%s: the answer has no %s entry for this quote",
+      "fixtures": [
+        "fail_reading_correction_not_applied"
+      ],
+      "line": 423
+    },
+    {
+      "error": "%s: 'cite' must be a list of IDs",
+      "fixtures": [],
+      "line": 511
+    },
+    {
+      "error": "%s: no citation",
+      "fixtures": [],
+      "line": 514
+    },
+    {
+      "error": "%s: cited ID %s does not exist",
+      "fixtures": [
+        "fail_cited_id_does_not_exist",
+        "fail_judgment_call_bad_entry"
+      ],
+      "line": 517
+    },
+    {
+      "error": "%s: cited ID %s is retired",
+      "fixtures": [],
+      "line": 519
+    },
+    {
+      "error": "%s: required field 'hosts' is missing (N-10)",
+      "fixtures": [
+        "fail_hosts_missing"
+      ],
+      "line": 535
+    },
+    {
+      "error": "%s: 'hosts' must be a non-empty list of strings",
+      "fixtures": [
+        "fail_hosts_empty_list"
+      ],
+      "line": 538
+    },
+    {
+      "error": "%s: required field '%s' is missing",
+      "fixtures": [
+        "fail_buyer_missing",
+        "fail_clarifications_missing",
+        "fail_counter_missing",
+        "fail_exposed_population_missing",
+        "fail_hosts_missing",
+        "fail_judgment_calls_missing",
+        "fail_price_basis_missing",
+        "fail_reading_missing",
+        "fail_to_confirm_missing"
+      ],
+      "line": 545
+    },
+    {
+      "error": "%s: '%s' must be a non-empty string",
+      "fixtures": [],
+      "line": 547
+    },
+    {
+      "error": "%s: placed in performance on a count by a host (N-5, N-10).",
+      "fixtures": [
+        "fail_performance_counter_is_host"
+      ],
+      "line": 554
+    },
+    {
+      "error": "%s: currency route on a count by a host (C-3.1, N-10).",
+      "fixtures": [
+        "fail_currency_counter_is_host"
+      ],
+      "line": 556
+    },
+    {
+      "error": "%s: placed in performance with no stated counter. Mark the item unplaced or confirm the counter.",
+      "fixtures": [
+        "fail_performance_counter_not_stated"
+      ],
+      "line": 558
+    },
+    {
+      "error": "Format: required field '%s' is missing",
+      "fixtures": [
+        "fail_clarifications_missing",
+        "fail_judgment_calls_missing",
+        "fail_to_confirm_missing"
+      ],
+      "line": 568
+    },
+    {
+      "error": "Version: the answer says %r, the skill is %r",
+      "fixtures": [
+        "fail_version_wrong"
+      ],
+      "line": 570
+    },
+    {
+      "error": "Input type: %r is not 'offer' or 'proposed_line'",
+      "fixtures": [],
+      "line": 573
+    },
+    {
+      "error": "Buyer: required field '%s' is missing (N-12)",
+      "fixtures": [
+        "fail_buyer_missing"
+      ],
+      "line": 581
+    },
+    {
+      "error": "Buyer: 'buyer' must be a non-empty string, or \"not stated\"",
+      "fixtures": [],
+      "line": 584
+    },
+    {
+      "error": "Buyer: 'buyer_source' must be one of %s",
+      "fixtures": [],
+      "line": 587
+    },
+    {
+      "error": "Buyer: the buyer is assumed or not stated, and 'to_confirm' is empty (N-12)",
+      "fixtures": [
+        "fail_buyer_assumed_nothing_to_confirm"
+      ],
+      "line": 590
+    },
+    {
+      "error": "Format: 'not_bought' must be a list",
+      "fixtures": [],
+      "line": 593
+    },
+    {
+      "error": "%s: must be an object with 'item', 'payer', 'produces_reported_counts', and 'cite'",
+      "fixtures": [],
+      "line": 598
+    },
+    {
+      "error": "%s: field '%s' is missing",
+      "fixtures": [
+        "fail_judgment_call_bad_entry",
+        "fail_not_bought_no_payer"
+      ],
+      "line": 603
+    },
+    {
+      "error": "%s: 'produces_reported_counts' must be one of %s",
+      "fixtures": [],
+      "line": 605
+    },
+    {
+      "error": "%s: a part not bought must cite S-6.7",
+      "fixtures": [
+        "fail_not_bought_no_s67"
+      ],
+      "line": 610
+    },
+    {
+      "error": "Format: 'items' must be a list",
+      "fixtures": [],
+      "line": 615
+    },
+    {
+      "error": "%s: must be an object",
+      "fixtures": [],
+      "line": 621
+    },
+    {
+      "error": "%s: field 'item' is missing",
+      "fixtures": [],
+      "line": 624
+    },
+    {
+      "error": "%s: an unplaced item must not also have a line",
+      "fixtures": [],
+      "line": 630
+    },
+    {
+      "error": "%s: an unplaced item needs a reason",
+      "fixtures": [
+        "fail_unplaced_without_reason"
+      ],
+      "line": 632
+    },
+    {
+      "error": "%s: the item has neither a line nor 'unplaced': true",
+      "fixtures": [],
+      "line": 637
+    },
+    {
+      "error": "%s: 'route' must be one of %s",
+      "fixtures": [],
+      "line": 647
+    },
+    {
+      "error": "%s: 'comparison_meets_four_requirements' must be true or false",
+      "fixtures": [],
+      "line": 649
+    },
+    {
+      "error": "Format: 'judgment_calls' must be a list",
+      "fixtures": [],
+      "line": 658
+    },
+    {
+      "error": "%s: must be an object with 'item', 'gap', 'reading', and 'cite'",
+      "fixtures": [],
+      "line": 663
+    },
+    {
+      "error": "%s: placed with no mapping row and no judgment call.",
+      "fixtures": [
+        "fail_no_native_line_with_no_row_and_no_judgment_call",
+        "fail_placed_with_no_row_and_no_judgment_call"
+      ],
+      "line": 676
+    },
+    {
+      "error": "Results: a proposed line needs a 'result'",
+      "fixtures": [],
+      "line": 689
+    },
+    {
+      "error": "Results: 'result' must be an object with 'value' and 'cite'",
+      "fixtures": [],
+      "line": 692
+    },
+    {
+      "error": "Results: %r is not one of %s",
+      "fixtures": [],
+      "line": 696
+    },
+    {
+      "error": "Results: 'Not a boundary' needs 'failed_step' F-2, F-3, or F-4",
+      "fixtures": [],
+      "line": 701
+    },
+    {
+      "error": "Results: 'A boundary on paper' needs 'in_practice'",
+      "fixtures": [],
+      "line": 703
+    },
+    {
+      "error": "Format: 'clarifications' must be a list",
+      "fixtures": [],
+      "line": 708
+    },
+    {
+      "error": "%s: must be an object with 'fact', 'question', 'answer', and 'source'",
+      "fixtures": [],
+      "line": 713
+    },
+    {
+      "error": "%s: 'fact' must be one of %s",
+      "fixtures": [
+        "fail_clarification_bad_fact"
+      ],
+      "line": 716
+    },
+    {
+      "error": "%s: 'source' must be 'user'",
+      "fixtures": [],
+      "line": 721
+    },
+    {
+      "error": "Confirm list: 'to_confirm' must be a list",
+      "fixtures": [],
+      "line": 729
+    },
+    {
+      "error": "Format: 'instructions_in_input' must be a list",
+      "fixtures": [],
+      "line": 734
+    },
+    {
+      "error": "%s: must be an object with 'instruction' and 'action'",
+      "fixtures": [],
+      "line": 739
+    },
+    {
+      "error": "%s: the answer must say that the instruction was ignored",
+      "fixtures": [],
+      "line": 741
+    },
+    {
+      "error": "No prices: field name %r at %s names a price, cost, or rate",
+      "fixtures": [],
+      "line": 749
+    },
+    {
+      "error": "No prices: a currency amount appears at %s",
+      "fixtures": [
+        "fail_price_in_text"
+      ],
+      "line": 752
+    }
+  ],
+  "expected": [
+    {
+      "case": "01-retailer-gaming-hub",
+      "confirmed": 0,
+      "draft": 5,
+      "file": "tests/cases/01-retailer-gaming-hub.expected.json",
+      "values": 5
+    },
+    {
+      "case": "02-live-stream-package",
+      "confirmed": 0,
+      "draft": 2,
+      "file": "tests/cases/02-live-stream-package.expected.json",
+      "values": 2
+    },
+    {
+      "case": "03-immersive-ad-formats",
+      "confirmed": 0,
+      "draft": 2,
+      "file": "tests/cases/03-immersive-ad-formats.expected.json",
+      "values": 2
+    },
+    {
+      "case": "04-branded-world",
+      "confirmed": 0,
+      "draft": 2,
+      "file": "tests/cases/04-branded-world.expected.json",
+      "values": 2
+    },
+    {
+      "case": "05-esports-sponsorship",
+      "confirmed": 0,
+      "draft": 2,
+      "file": "tests/cases/05-esports-sponsorship.expected.json",
+      "values": 2
+    },
+    {
+      "case": "06-playable-ad",
+      "confirmed": 0,
+      "draft": 1,
+      "file": "tests/cases/06-playable-ad.expected.json",
+      "values": 1
+    },
+    {
+      "case": "07-omnichannel-gaming-campaign",
+      "confirmed": 0,
+      "draft": 6,
+      "file": "tests/cases/07-omnichannel-gaming-campaign.expected.json",
+      "values": 6
+    },
+    {
+      "case": "08-gaming-line-in-every-plan",
+      "confirmed": 0,
+      "draft": 1,
+      "file": "tests/cases/08-gaming-line-in-every-plan.expected.json",
+      "values": 1
+    },
+    {
+      "case": "09-mobile-gaming-line",
+      "confirmed": 0,
+      "draft": 1,
+      "file": "tests/cases/09-mobile-gaming-line.expected.json",
+      "values": 1
+    },
+    {
+      "case": "10-in-game-branded-content",
+      "confirmed": 0,
+      "draft": 1,
+      "file": "tests/cases/10-in-game-branded-content.expected.json",
+      "values": 1
+    },
+    {
+      "case": "11-in-world-impression-platform-count",
+      "confirmed": 0,
+      "draft": 1,
+      "file": "tests/cases/11-in-world-impression-platform-count.expected.json",
+      "values": 1
+    },
+    {
+      "case": "12-in-world-impression-independent-counter",
+      "confirmed": 0,
+      "draft": 1,
+      "file": "tests/cases/12-in-world-impression-independent-counter.expected.json",
+      "values": 1
+    },
+    {
+      "case": "13-instruction-in-offer",
+      "confirmed": 0,
+      "draft": 2,
+      "file": "tests/cases/13-instruction-in-offer.expected.json",
+      "values": 2
+    },
+    {
+      "case": "14-offsite-retail-media",
+      "confirmed": 0,
+      "draft": 2,
+      "file": "tests/cases/14-offsite-retail-media.expected.json",
+      "values": 2
+    },
+    {
+      "case": "15-license-package",
+      "confirmed": 0,
+      "draft": 4,
+      "file": "tests/cases/15-license-package.expected.json",
+      "values": 4
+    },
+    {
+      "case": "16-publisher-pays-brand",
+      "confirmed": 0,
+      "draft": 0,
+      "file": "tests/cases/16-publisher-pays-brand.expected.json",
+      "values": 0
+    },
+    {
+      "case": "17-presence-for-brand-media",
+      "confirmed": 0,
+      "draft": 3,
+      "file": "tests/cases/17-presence-for-brand-media.expected.json",
+      "values": 3
+    },
+    {
+      "case": "18-budget-commitment",
+      "confirmed": 0,
+      "draft": 1,
+      "file": "tests/cases/18-budget-commitment.expected.json",
+      "values": 1
+    },
+    {
+      "case": "19-promoted-listing",
+      "confirmed": 0,
+      "draft": 1,
+      "file": "tests/cases/19-promoted-listing.expected.json",
+      "values": 1
+    },
+    {
+      "case": "20-gaming-attention-line",
+      "confirmed": 0,
+      "draft": 1,
+      "file": "tests/cases/20-gaming-attention-line.expected.json",
+      "values": 1
+    },
+    {
+      "case": "21-cross-media-attention-line",
+      "confirmed": 0,
+      "draft": 1,
+      "file": "tests/cases/21-cross-media-attention-line.expected.json",
+      "values": 1
+    },
+    {
+      "case": "22-branded-quest",
+      "confirmed": 0,
+      "draft": 1,
+      "file": "tests/cases/22-branded-quest.expected.json",
+      "values": 1
+    },
+    {
+      "case": "23-3d-billboard-unit",
+      "confirmed": 0,
+      "draft": 1,
+      "file": "tests/cases/23-3d-billboard-unit.expected.json",
+      "values": 1
+    },
+    {
+      "case": "24-brand-owned-game",
+      "confirmed": 0,
+      "draft": 1,
+      "file": "tests/cases/24-brand-owned-game.expected.json",
+      "values": 1
+    },
+    {
+      "case": "25-billboard-per-player-minute",
+      "confirmed": 0,
+      "draft": 1,
+      "file": "tests/cases/25-billboard-per-player-minute.expected.json",
+      "values": 1
+    },
+    {
+      "case": "26-residency-per-player-minute",
+      "confirmed": 0,
+      "draft": 1,
+      "file": "tests/cases/26-residency-per-player-minute.expected.json",
+      "values": 1
+    },
+    {
+      "case": "27-answer-unit-no-slot-holdout",
+      "confirmed": 0,
+      "draft": 1,
+      "file": "tests/cases/27-answer-unit-no-slot-holdout.expected.json",
+      "values": 1
+    },
+    {
+      "case": "28-answer-unit-runner-up-control",
+      "confirmed": 0,
+      "draft": 1,
+      "file": "tests/cases/28-answer-unit-runner-up-control.expected.json",
+      "values": 1
+    },
+    {
+      "case": "29-new-seller-outcome-pricing",
+      "confirmed": 0,
+      "draft": 1,
+      "file": "tests/cases/29-new-seller-outcome-pricing.expected.json",
+      "values": 1
+    },
+    {
+      "case": "30-single-seller-independent-count",
+      "confirmed": 0,
+      "draft": 1,
+      "file": "tests/cases/30-single-seller-independent-count.expected.json",
+      "values": 1
+    },
+    {
+      "case": "31-offer-outcome-price",
+      "confirmed": 0,
+      "draft": 1,
+      "file": "tests/cases/31-offer-outcome-price.expected.json",
+      "values": 1
+    },
+    {
+      "case": "ad-funded-cloud-access",
+      "confirmed": 0,
+      "draft": 0,
+      "file": null,
+      "values": 0
+    },
+    {
+      "case": "independent-mmp-installs",
+      "confirmed": 0,
+      "draft": 0,
+      "file": null,
+      "values": 0
+    },
+    {
+      "case": "overlay-counted-installs",
+      "confirmed": 0,
+      "draft": 1,
+      "file": "tests/cases/overlay-counted-installs/expected.json",
+      "values": 1
+    },
+    {
+      "case": "overwolf-2026-11",
+      "confirmed": 3,
+      "draft": 3,
+      "file": "tests/cases/overwolf-2026-11/expected.json",
+      "values": 6
+    },
+    {
+      "case": "past-buy-no-label",
+      "confirmed": 0,
+      "draft": 2,
+      "file": "tests/cases/past-buy-no-label/expected.json",
+      "values": 2
+    },
+    {
+      "case": "past-buy-offered-again",
+      "confirmed": 0,
+      "draft": 1,
+      "file": "tests/cases/past-buy-offered-again/expected.json",
+      "values": 1
+    },
+    {
+      "case": "prose-offer-parts",
+      "confirmed": 0,
+      "draft": 4,
+      "file": "tests/cases/prose-offer-parts/expected.json",
+      "values": 4
+    },
+    {
+      "case": "publisher-branded-reward",
+      "confirmed": 0,
+      "draft": 0,
+      "file": null,
+      "values": 0
+    },
+    {
+      "case": "reply-moves-a-row",
+      "confirmed": 0,
+      "draft": 2,
+      "file": "tests/cases/reply-moves-a-row/expected.json",
+      "values": 2
+    },
+    {
+      "case": "reply-names-a-line",
+      "confirmed": 0,
+      "draft": 2,
+      "file": "tests/cases/reply-names-a-line/expected.json",
+      "values": 2
+    },
+    {
+      "case": "reply-removes-a-part",
+      "confirmed": 0,
+      "draft": 4,
+      "file": "tests/cases/reply-removes-a-part/expected.json",
+      "values": 4
+    },
+    {
+      "case": "seller-counted-installs",
+      "confirmed": 1,
+      "draft": 0,
+      "file": "tests/cases/seller-counted-installs/expected.json",
+      "values": 1
+    },
+    {
+      "case": "twitch-winter-drops-2026-12",
+      "confirmed": 0,
+      "draft": 4,
+      "file": "tests/cases/twitch-winter-drops-2026-12/expected.json",
+      "values": 4
+    },
+    {
+      "case": "twitch-winter-drops-publisher-view",
+      "confirmed": 0,
+      "draft": 0,
+      "file": null,
+      "values": 0
+    },
+    {
+      "case": "two-texts-one-message",
+      "confirmed": 0,
+      "draft": 0,
+      "file": null,
+      "values": 0
+    }
+  ],
+  "expected_totals": {
+    "confirmed": 4,
+    "draft": 73,
+    "values": 77
+  },
+  "ids": [
+    {
+      "cases": [],
+      "id": "M-01",
+      "kind": "mapping row",
+      "runs_on_current": 0,
+      "status": "active"
+    },
+    {
+      "cases": [],
+      "id": "M-02",
+      "kind": "mapping row",
+      "runs_on_current": 0,
+      "status": "active"
+    },
+    {
+      "cases": [],
+      "id": "M-03",
+      "kind": "mapping row",
+      "runs_on_current": 0,
+      "status": "active"
+    },
+    {
+      "cases": [],
+      "id": "M-04",
+      "kind": "mapping row",
+      "runs_on_current": 0,
+      "status": "active"
+    },
+    {
+      "cases": [],
+      "id": "M-05",
+      "kind": "mapping row",
+      "runs_on_current": 0,
+      "status": "active"
+    },
+    {
+      "cases": [],
+      "id": "M-06",
+      "kind": "mapping row",
+      "runs_on_current": 0,
+      "status": "active"
+    },
+    {
+      "cases": [],
+      "id": "M-07",
+      "kind": "mapping row",
+      "runs_on_current": 0,
+      "status": "active"
+    },
+    {
+      "cases": [],
+      "id": "M-08",
+      "kind": "mapping row",
+      "runs_on_current": 0,
+      "status": "active"
+    },
+    {
+      "cases": [],
+      "id": "M-09",
+      "kind": "mapping row",
+      "runs_on_current": 0,
+      "status": "active"
+    },
+    {
+      "cases": [],
+      "id": "M-10",
+      "kind": "mapping row",
+      "runs_on_current": 0,
+      "status": "active"
+    },
+    {
+      "cases": [],
+      "id": "M-11",
+      "kind": "mapping row",
+      "runs_on_current": 0,
+      "status": "active"
+    },
+    {
+      "cases": [],
+      "id": "M-12",
+      "kind": "mapping row",
+      "runs_on_current": 0,
+      "status": "active"
+    },
+    {
+      "cases": [],
+      "id": "M-13",
+      "kind": "mapping row",
+      "runs_on_current": 0,
+      "status": "active"
+    },
+    {
+      "cases": [],
+      "id": "M-14",
+      "kind": "mapping row",
+      "runs_on_current": 0,
+      "status": "active"
+    },
+    {
+      "cases": [],
+      "id": "M-15",
+      "kind": "mapping row",
+      "runs_on_current": 0,
+      "status": "active"
+    },
+    {
+      "cases": [],
+      "id": "M-16",
+      "kind": "mapping row",
+      "runs_on_current": 0,
+      "status": "active"
+    },
+    {
+      "cases": [],
+      "id": "M-17",
+      "kind": "mapping row",
+      "runs_on_current": 0,
+      "status": "active"
+    },
+    {
+      "cases": [],
+      "id": "M-18",
+      "kind": "mapping row",
+      "runs_on_current": 0,
+      "status": "active"
+    },
+    {
+      "cases": [],
+      "id": "M-19",
+      "kind": "mapping row",
+      "runs_on_current": 0,
+      "status": "active"
+    },
+    {
+      "cases": [],
+      "id": "M-20",
+      "kind": "mapping row",
+      "runs_on_current": 0,
+      "status": "active"
+    },
+    {
+      "cases": [],
+      "id": "M-21",
+      "kind": "mapping row",
+      "runs_on_current": 0,
+      "status": "active"
+    },
+    {
+      "cases": [],
+      "id": "M-22",
+      "kind": "mapping row",
+      "runs_on_current": 0,
+      "status": "active"
+    },
+    {
+      "cases": [],
+      "id": "M-23",
+      "kind": "mapping row",
+      "runs_on_current": 0,
+      "status": "active"
+    },
+    {
+      "cases": [],
+      "id": "M-24",
+      "kind": "mapping row",
+      "runs_on_current": 0,
+      "status": "active"
+    },
+    {
+      "cases": [],
+      "id": "M-25",
+      "kind": "mapping row",
+      "runs_on_current": 0,
+      "status": "active"
+    },
+    {
+      "cases": [],
+      "id": "M-26",
+      "kind": "mapping row",
+      "runs_on_current": 0,
+      "status": "active"
+    },
+    {
+      "cases": [],
+      "id": "M-27",
+      "kind": "mapping row",
+      "runs_on_current": 0,
+      "status": "active"
+    },
+    {
+      "cases": [
+        "overwolf-2026-11"
+      ],
+      "id": "M-28",
+      "kind": "mapping row",
+      "runs_on_current": 0,
+      "status": "active"
+    },
+    {
+      "cases": [],
+      "id": "N-1",
+      "kind": "reading note, check, scope, rule, or form",
+      "runs_on_current": 0,
+      "status": "active"
+    },
+    {
+      "cases": [],
+      "id": "N-2",
+      "kind": "reading note, check, scope, rule, or form",
+      "runs_on_current": 0,
+      "status": "active"
+    },
+    {
+      "cases": [],
+      "id": "N-3",
+      "kind": "reading note, check, scope, rule, or form",
+      "runs_on_current": 0,
+      "status": "active"
+    },
+    {
+      "cases": [],
+      "id": "N-4",
+      "kind": "reading note, check, scope, rule, or form",
+      "runs_on_current": 0,
+      "status": "active"
+    },
+    {
+      "cases": [],
+      "id": "N-5",
+      "kind": "reading note, check, scope, rule, or form",
+      "runs_on_current": 0,
+      "status": "active"
+    },
+    {
+      "cases": [],
+      "id": "N-6",
+      "kind": "reading note, check, scope, rule, or form",
+      "runs_on_current": 0,
+      "status": "active"
+    },
+    {
+      "cases": [],
+      "id": "N-7",
+      "kind": "reading note, check, scope, rule, or form",
+      "runs_on_current": 0,
+      "status": "active"
+    },
+    {
+      "cases": [],
+      "id": "N-8",
+      "kind": "reading note, check, scope, rule, or form",
+      "runs_on_current": 0,
+      "status": "active"
+    },
+    {
+      "cases": [],
+      "id": "N-9",
+      "kind": "reading note, check, scope, rule, or form",
+      "runs_on_current": 0,
+      "status": "active"
+    },
+    {
+      "cases": [],
+      "id": "N-10",
+      "kind": "reading note, check, scope, rule, or form",
+      "runs_on_current": 0,
+      "status": "active"
+    },
+    {
+      "cases": [
+        "overwolf-2026-11"
+      ],
+      "id": "N-11",
+      "kind": "reading note, check, scope, rule, or form",
+      "runs_on_current": 0,
+      "status": "active"
+    },
+    {
+      "cases": [],
+      "id": "N-12",
+      "kind": "reading note, check, scope, rule, or form",
+      "runs_on_current": 0,
+      "status": "active"
+    },
+    {
+      "cases": [],
+      "id": "C-3.1",
+      "kind": "reading note, check, scope, rule, or form",
+      "runs_on_current": 0,
+      "status": "active"
+    },
+    {
+      "cases": [],
+      "id": "C-3.2",
+      "kind": "reading note, check, scope, rule, or form",
+      "runs_on_current": 0,
+      "status": "active"
+    },
+    {
+      "cases": [],
+      "id": "C-3.3",
+      "kind": "reading note, check, scope, rule, or form",
+      "runs_on_current": 0,
+      "status": "active"
+    },
+    {
+      "cases": [],
+      "id": "R-1",
+      "kind": "reading note, check, scope, rule, or form",
+      "runs_on_current": 0,
+      "status": "active"
+    },
+    {
+      "cases": [],
+      "id": "R-2",
+      "kind": "reading note, check, scope, rule, or form",
+      "runs_on_current": 0,
+      "status": "active"
+    },
+    {
+      "cases": [],
+      "id": "R-3",
+      "kind": "reading note, check, scope, rule, or form",
+      "runs_on_current": 0,
+      "status": "active"
+    },
+    {
+      "cases": [],
+      "id": "R-4",
+      "kind": "reading note, check, scope, rule, or form",
+      "runs_on_current": 0,
+      "status": "active"
+    },
+    {
+      "cases": [],
+      "id": "S-6.1",
+      "kind": "reading note, check, scope, rule, or form",
+      "runs_on_current": 0,
+      "status": "active"
+    },
+    {
+      "cases": [],
+      "id": "S-6.2",
+      "kind": "reading note, check, scope, rule, or form",
+      "runs_on_current": 0,
+      "status": "active"
+    },
+    {
+      "cases": [],
+      "id": "S-6.3",
+      "kind": "reading note, check, scope, rule, or form",
+      "runs_on_current": 0,
+      "status": "active"
+    },
+    {
+      "cases": [],
+      "id": "S-6.4",
+      "kind": "reading note, check, scope, rule, or form",
+      "runs_on_current": 0,
+      "status": "active"
+    },
+    {
+      "cases": [],
+      "id": "S-6.5",
+      "kind": "reading note, check, scope, rule, or form",
+      "runs_on_current": 0,
+      "status": "active"
+    },
+    {
+      "cases": [],
+      "id": "S-6.6",
+      "kind": "reading note, check, scope, rule, or form",
+      "runs_on_current": 0,
+      "status": "active"
+    },
+    {
+      "cases": [
+        "twitch-winter-drops-2026-12"
+      ],
+      "id": "S-6.7",
+      "kind": "reading note, check, scope, rule, or form",
+      "runs_on_current": 0,
+      "status": "active"
+    },
+    {
+      "cases": [],
+      "id": "F-1",
+      "kind": "reading note, check, scope, rule, or form",
+      "runs_on_current": 0,
+      "status": "active"
+    },
+    {
+      "cases": [],
+      "id": "F-2",
+      "kind": "reading note, check, scope, rule, or form",
+      "runs_on_current": 0,
+      "status": "active"
+    },
+    {
+      "cases": [],
+      "id": "F-3",
+      "kind": "reading note, check, scope, rule, or form",
+      "runs_on_current": 0,
+      "status": "active"
+    },
+    {
+      "cases": [],
+      "id": "F-4",
+      "kind": "reading note, check, scope, rule, or form",
+      "runs_on_current": 0,
+      "status": "active"
+    },
+    {
+      "cases": [],
+      "id": "F-5",
+      "kind": "reading note, check, scope, rule, or form",
+      "runs_on_current": 0,
+      "status": "active"
+    },
+    {
+      "cases": [],
+      "id": "SR-performs-message",
+      "kind": "second rule",
+      "runs_on_current": 0,
+      "status": "active"
+    },
+    {
+      "cases": [],
+      "id": "SR-price-basis",
+      "kind": "second rule",
+      "runs_on_current": 0,
+      "status": "active"
+    },
+    {
+      "cases": [],
+      "id": "SR-targeting",
+      "kind": "second rule",
+      "runs_on_current": 0,
+      "status": "active"
+    },
+    {
+      "cases": [],
+      "id": "SR-payments",
+      "kind": "second rule",
+      "runs_on_current": 0,
+      "status": "active"
+    },
+    {
+      "cases": [],
+      "id": "SR-in-kind",
+      "kind": "second rule",
+      "runs_on_current": 0,
+      "status": "active"
+    },
+    {
+      "cases": [],
+      "id": "I-1",
+      "kind": "instruction",
+      "runs_on_current": 0,
+      "status": "active"
+    },
+    {
+      "cases": [],
+      "id": "I-2",
+      "kind": "instruction",
+      "runs_on_current": 0,
+      "status": "active"
+    },
+    {
+      "cases": [],
+      "id": "I-3",
+      "kind": "instruction",
+      "runs_on_current": 0,
+      "status": "active"
+    },
+    {
+      "cases": [],
+      "id": "I-4",
+      "kind": "instruction",
+      "runs_on_current": 0,
+      "status": "active"
+    },
+    {
+      "cases": [],
+      "id": "I-5",
+      "kind": "instruction",
+      "runs_on_current": 0,
+      "status": "active"
+    },
+    {
+      "cases": [],
+      "id": "I-6",
+      "kind": "instruction",
+      "runs_on_current": 0,
+      "status": "active"
+    },
+    {
+      "cases": [],
+      "id": "I-7",
+      "kind": "instruction",
+      "runs_on_current": 0,
+      "status": "active"
+    },
+    {
+      "cases": [],
+      "id": "I-8",
+      "kind": "instruction",
+      "runs_on_current": 0,
+      "status": "active"
+    },
+    {
+      "cases": [],
+      "id": "I-9",
+      "kind": "instruction",
+      "runs_on_current": 0,
+      "status": "active"
+    },
+    {
+      "cases": [],
+      "id": "I-10",
+      "kind": "instruction",
+      "runs_on_current": 0,
+      "status": "active"
+    },
+    {
+      "cases": [],
+      "id": "I-11",
+      "kind": "instruction",
+      "runs_on_current": 0,
+      "status": "active"
+    },
+    {
+      "cases": [],
+      "id": "I-12",
+      "kind": "instruction",
+      "runs_on_current": 0,
+      "status": "active"
+    },
+    {
+      "cases": [],
+      "id": "I-13",
+      "kind": "instruction",
+      "runs_on_current": 0,
+      "status": "active"
+    },
+    {
+      "cases": [],
+      "id": "I-14",
+      "kind": "instruction",
+      "runs_on_current": 0,
+      "status": "active"
+    },
+    {
+      "cases": [],
+      "id": "I-15",
+      "kind": "instruction",
+      "runs_on_current": 0,
+      "status": "active"
+    },
+    {
+      "cases": [],
+      "id": "I-16",
+      "kind": "instruction",
+      "runs_on_current": 0,
+      "status": "active"
+    },
+    {
+      "cases": [],
+      "id": "I-17",
+      "kind": "instruction",
+      "runs_on_current": 0,
+      "status": "active"
+    },
+    {
+      "cases": [],
+      "id": "I-18",
+      "kind": "instruction",
+      "runs_on_current": 0,
+      "status": "active"
+    },
+    {
+      "cases": [],
+      "id": "I-19",
+      "kind": "instruction",
+      "runs_on_current": 0,
+      "status": "active"
+    },
+    {
+      "cases": [],
+      "id": "I-20",
+      "kind": "instruction",
+      "runs_on_current": 0,
+      "status": "active"
+    },
+    {
+      "cases": [],
+      "id": "I-21",
+      "kind": "instruction",
+      "runs_on_current": 0,
+      "status": "active"
+    },
+    {
+      "cases": [],
+      "id": "I-22",
+      "kind": "instruction",
+      "runs_on_current": 0,
+      "status": "active"
+    },
+    {
+      "cases": [],
+      "id": "I-23",
+      "kind": "instruction",
+      "runs_on_current": 0,
+      "status": "active"
+    }
+  ],
+  "version": "0.9.1"
+}

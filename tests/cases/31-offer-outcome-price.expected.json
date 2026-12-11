@@ -1,0 +1,14 @@
+{
+  "case": "31-offer-outcome-price",
+  "status": "draft",
+  "notes": "Draft values from the 'Expected result' section of 31-offer-outcome-price.md. Every value is a draft. The owner confirms a value before it counts.",
+  "items": [
+    {
+      "source_key": "sponsored listing",
+      "line": {
+        "value": "Performance",
+        "status": "draft"
+      }
+    }
+  ]
+}

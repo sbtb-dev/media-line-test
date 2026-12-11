@@ -31,6 +31,8 @@ An expected item has:
   hosts         value: a list. Each element is a name that must appear in the
                 answer's hosts, or a list of names of which one must appear.
   counter       value: a string, or a list of strings (any one matches)
+For a proposed line, the file can hold a top-level "result": {"value": a string or a
+list of strings, "status": ...}. The answer's result.value must be one of them.
 The file can also hold a top-level list "judgment_calls": pinned judgment calls.
 Each pin has:
   source_key    words of the input that must appear in the "source" of the part
@@ -172,6 +174,11 @@ def compare(answer, expected):
                 parts.append("counter " + ("match" if ok else "MISMATCH (answer: %s)" % entry.get("counter")))
                 bad += not ok
             lines.append("%-14s %s" % (key, "; ".join(parts)))
+    if "result" in expected:
+        got = answer.get("result", {}).get("value") if isinstance(answer.get("result"), dict) else None
+        ok = norm(got) in [norm(x) for x in as_list(value_of(expected["result"]))] if got is not None else False
+        lines.append("%-14s %s" % ("result", "match" if ok else "MISMATCH (answer: %s)" % got))
+        bad += not ok
     more, more_bad = check_pinned_judgment_calls(answer, expected.get("judgment_calls"))
     return lines + more, bad + more_bad
 
@@ -192,6 +199,8 @@ def main(argv):
     drafts = sum(1 for spec in expected.get("items", []) + expected.get("judgment_calls", [])
                  for field in spec.values() if isinstance(field, dict) and field.get("status") == "draft")
     drafts += sum(1 for spec in expected.get("judgment_calls", []) if spec.get("status") == "draft")
+    if isinstance(expected.get("result"), dict) and expected["result"].get("status") == "draft":
+        drafts += 1
     for line in lines:
         print(line)
     print("%d item(s) with a difference. %d expected value(s) still draft." % (bad, drafts))

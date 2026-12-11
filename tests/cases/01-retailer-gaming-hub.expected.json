@@ -1,0 +1,42 @@
+{
+  "case": "01-retailer-gaming-hub",
+  "status": "draft",
+  "notes": "Draft values from the 'Expected result' section of 01-retailer-gaming-hub.md. Every value is a draft. The owner confirms a value before it counts.",
+  "items": [
+    {
+      "source_key": "onsite placements",
+      "line": {
+        "value": "Retail media",
+        "status": "draft"
+      }
+    },
+    {
+      "source_key": "creator content",
+      "line": {
+        "value": "Creator",
+        "status": "draft"
+      }
+    },
+    {
+      "source_key": "social amplification",
+      "line": {
+        "value": "Social",
+        "status": "draft"
+      }
+    },
+    {
+      "source_key": "sweepstakes",
+      "line": {
+        "value": "Promotions",
+        "status": "draft"
+      }
+    },
+    {
+      "source_key": "in-store events",
+      "line": {
+        "value": "Experiential",
+        "status": "draft"
+      }
+    }
+  ]
+}

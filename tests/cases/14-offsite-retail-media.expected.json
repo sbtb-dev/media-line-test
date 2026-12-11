@@ -1,0 +1,21 @@
+{
+  "case": "14-offsite-retail-media",
+  "status": "draft",
+  "notes": "Draft values from the 'Expected result' section of 14-offsite-retail-media.md. Every value is a draft. The owner confirms a value before it counts.",
+  "items": [
+    {
+      "source_key": "display banners",
+      "line": {
+        "value": "Display",
+        "status": "draft"
+      }
+    },
+    {
+      "source_key": "video spots",
+      "line": {
+        "value": "Video",
+        "status": "draft"
+      }
+    }
+  ]
+}

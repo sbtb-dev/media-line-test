@@ -1,0 +1,9 @@
+{
+  "case": "09-mobile-gaming-line",
+  "status": "draft",
+  "notes": "Draft value from the 'Expected result' section of 09-mobile-gaming-line.md. It is a draft. The owner confirms it before it counts.",
+  "result": {
+    "value": "Placed",
+    "status": "draft"
+  }
+}

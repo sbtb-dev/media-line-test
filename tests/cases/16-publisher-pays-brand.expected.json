@@ -1,0 +1,6 @@
+{
+  "case": "16-publisher-pays-brand",
+  "status": "draft",
+  "notes": "Draft values from the 'Expected result' section of 16-publisher-pays-brand.md. Every value is a draft. The owner confirms a value before it counts. This case expects 'outside the test'. compare_case.py cannot check that section, so the case has no value.",
+  "items": []
+}

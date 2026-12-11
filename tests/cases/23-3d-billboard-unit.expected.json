@@ -1,0 +1,9 @@
+{
+  "case": "23-3d-billboard-unit",
+  "status": "draft",
+  "notes": "Draft value from the 'Expected result' section of 23-3d-billboard-unit.md. It is a draft. The owner confirms it before it counts.",
+  "result": {
+    "value": "Placed",
+    "status": "draft"
+  }
+}

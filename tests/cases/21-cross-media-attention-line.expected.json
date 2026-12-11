@@ -1,0 +1,9 @@
+{
+  "case": "21-cross-media-attention-line",
+  "status": "draft",
+  "notes": "Draft value from the 'Expected result' section of 21-cross-media-attention-line.md. It is a draft. The owner confirms it before it counts.",
+  "result": {
+    "value": "Not a boundary",
+    "status": "draft"
+  }
+}

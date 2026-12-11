@@ -28,10 +28,19 @@ Use the issue template "Propose a boundary." See the [register README](register/
 - Do not add prices, recommendations, ratings of sellers, or verdicts on attention.
 - Do not attribute motives to any party. The error the test addresses is in the structure, not in the people.
 - Write short sentences, in active voice, with common words. Aim for about 80% of the way to ASD-STE100.
-- Edit `data/mapping.yaml` for mapping rows. Do not edit the generated table in `mapping/MAPPING.md`, `prompt/PROMPT.md`, or the generated files in `skill/media-line-test/`. The files `SKILL.md` and `scripts/check.py` in the skill folder are written by hand.
+- Edit `data/mapping.yaml` for mapping rows. Do not edit the generated table in `mapping/MAPPING.md`, `prompt/PROMPT.md`, `tests/COVERAGE.md`, `tests/coverage.json`, `tests/CONFIRM_QUEUE.md`, or the generated files in `skill/media-line-test/`. The files `SKILL.md` and `scripts/check.py` in the skill folder are written by hand.
 - Run `scripts/build.sh`. It checks the data file, builds the generated files, and runs the tests. (`scripts/build-prompt.sh` runs the same build.)
 - Do not edit dated test records, such as the folders under `tests/adversarial/` and `tests/runs/`.
 - Update `VERSION` and `CHANGELOG.md`, with a reason.
+
+## Expected values
+
+Every expected value starts as a draft (`"status": "draft"`).
+
+- **Only the owner sets a value to `"status": "confirmed"`.** A contributor, a script, and a model never do. `scripts/confirm_queue.py` writes a worksheet, `tests/CONFIRM_QUEUE.md`. It never changes an `expected.json` file.
+- To confirm a value, the owner reads the draft value and what the runs gave for it, decides, and edits the `status` of that one value in its `expected.json` file. A run that agrees with a draft does not show that the draft is right.
+- A pinned judgment call (`judgment_calls` in `expected.json`) is an expected value too. Only the owner pins one as confirmed.
+- [STABILITY.md](STABILITY.md) proposes what 1.0.0 needs. The owner sets its numbers.
 
 ## IDs
 
