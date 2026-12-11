@@ -11,6 +11,7 @@ Run it through scripts/build.sh. Steps, in order:
    and dist/media-line-test-<VERSION>-chatgpt-plugin.zip.
 7. Run scripts/test_check.py and tests/run_check_tests.py.
 8. Run the harness tests (harness/tests/). They use the fake adapter. No network.
+9. Run scripts/test_compare_runs.py and scripts/test_first_message.py.
 
 Standard library only. No network. Running it twice changes no file.
 """
@@ -384,7 +385,9 @@ def main():
     env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1")
     steps = [("7", "scripts/test_check.py", [path("scripts/test_check.py")]),
              ("8", "tests/run_check_tests.py", [path("tests/run_check_tests.py")]),
-             ("9", "the harness tests", ["-m", "unittest", "discover", "-s", "harness/tests", "-t", "."])]
+             ("9", "the harness tests", ["-m", "unittest", "discover", "-s", "harness/tests", "-t", "."]),
+             ("10", "scripts/test_compare_runs.py", [path("scripts/test_compare_runs.py")]),
+             ("11", "scripts/test_first_message.py", [path("scripts/test_first_message.py")])]
     for number, label, args in steps:
         print("%s. running %s" % (number, label))
         result = subprocess.run([sys.executable, "-B"] + args, cwd=ROOT, env=env)

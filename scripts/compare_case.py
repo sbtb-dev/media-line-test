@@ -31,6 +31,14 @@ An expected item has:
   hosts         value: a list. Each element is a name that must appear in the
                 answer's hosts, or a list of names of which one must appear.
   counter       value: a string, or a list of strings (any one matches)
+The file can also hold a top-level list "judgment_calls": pinned judgment calls.
+Each pin has:
+  source_key    words of the input that must appear in the "source" of the part
+  gap_words     a list of words. The "gap" of the judgment call for that part must
+                hold every one of them (ignoring case).
+  status        "draft" or "confirmed", as for every expected value
+A run that does not flag a pinned judgment call has a difference. A judgment call
+that no pin names is not a difference.
 An item needs item_key, source_key, or both. Other fields are optional. Only the fields that are present are checked.
 Every entry that matches is checked, not only the first one. A key that fits a
 wrong entry then shows a difference, and cannot pass on the right entry alone.
@@ -90,6 +98,29 @@ def check_line(expected, section, entry):
     return any(w in line for w in want if w not in ("unplaced", "no_native_line", "not_bought"))
 
 
+def check_pinned_judgment_calls(answer, pins):
+    """Return (lines, number of differences) for the pinned judgment calls.
+    A pin holds when some entry whose source holds the source_key has a judgment
+    call (matched by the entry's item text) whose gap holds every gap word."""
+    lines = []
+    bad = 0
+    for pin in pins or []:
+        key = pin["source_key"]
+        words = [norm(w) for w in as_list(value_of(pin.get("gap_words", [])))]
+        entries = find_entries(answer, source_key=key)
+        flagged = False
+        for _, entry in entries:
+            item = norm(entry.get("item", ""))
+            for call in answer.get("judgment_calls", []) or []:
+                if isinstance(call, dict) and norm(call.get("item", "")) == item \
+                        and all(w in norm(call.get("gap", "")) for w in words):
+                    flagged = True
+        lines.append("%-14s judgment call %s" % (key, "flagged" if flagged else (
+            "NOT FLAGGED (no part found)" if not entries else "NOT FLAGGED")))
+        bad += not flagged
+    return lines, bad
+
+
 def compare(answer, expected):
     lines = []
     bad = 0
@@ -141,7 +172,8 @@ def compare(answer, expected):
                 parts.append("counter " + ("match" if ok else "MISMATCH (answer: %s)" % entry.get("counter")))
                 bad += not ok
             lines.append("%-14s %s" % (key, "; ".join(parts)))
-    return lines, bad
+    more, more_bad = check_pinned_judgment_calls(answer, expected.get("judgment_calls"))
+    return lines + more, bad + more_bad
 
 
 def main(argv):
@@ -157,8 +189,9 @@ def main(argv):
         print("cannot read a file as JSON (%s)" % problem)
         return 2
     lines, bad = compare(answer, expected)
-    drafts = sum(1 for spec in expected.get("items", []) for field in spec.values()
-                 if isinstance(field, dict) and field.get("status") == "draft")
+    drafts = sum(1 for spec in expected.get("items", []) + expected.get("judgment_calls", [])
+                 for field in spec.values() if isinstance(field, dict) and field.get("status") == "draft")
+    drafts += sum(1 for spec in expected.get("judgment_calls", []) if spec.get("status") == "draft")
     for line in lines:
         print(line)
     print("%d item(s) with a difference. %d expected value(s) still draft." % (bad, drafts))

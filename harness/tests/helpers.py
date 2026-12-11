@@ -50,7 +50,10 @@ class World:
         shutil.copytree(os.path.join(ROOT, "skill"), os.path.join(self.root, "skill"),
                         ignore=shutil.ignore_patterns("__pycache__"))
         os.makedirs(os.path.join(self.root, "scripts"))
-        shutil.copy(os.path.join(ROOT, "scripts", "compare_case.py"), os.path.join(self.root, "scripts"))
+        for name in ("compare_case.py", "check_first_message.py"):
+            shutil.copy(os.path.join(ROOT, "scripts", name), os.path.join(self.root, "scripts"))
+        os.makedirs(os.path.join(self.root, "data"))
+        shutil.copy(os.path.join(ROOT, "data", "mapping.yaml"), os.path.join(self.root, "data"))
         with open(os.path.join(self.root, "VERSION"), "w") as handle:
             handle.write(version() + "\n")
         offer = fixture("pass_reading_confirmed.json")

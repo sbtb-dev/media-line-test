@@ -21,6 +21,13 @@ Two cases test the split (I-19 and I-20). Their expected values are drafts.
 | [prose-offer-parts](cases/prose-offer-parts/) | Four parts in running prose, with no list. Two of them could be merged by mistake. |
 | [two-texts-one-message](cases/two-texts-one-message/) | An offer and a proposed line in one message. Two answers, not merged. |
 
+### Checks of the first message, and the comparison of runs
+
+- **`scripts/check_first_message.py`** checks the first message of a run (turn 1) against four rules: no more than three questions (I-13); ask before you place, so turn 1 holds no answer JSON, no mapping ID, and no field named `line` (I-13, I-21); the reading names no line (I-21); and no question offers lines to choose from (I-14). It reports findings. It does not change the result of `check.py`. Its fixtures are in `tests/first_message_fixtures/`: `pass/`, `fail/`, and pass fixtures whose names end in `not_caught`. Each of those holds a known miss, and its `_note` says why. Run: `python3 -B scripts/test_first_message.py` (the build runs it).
+- **The check works only where the first message is recorded.** The harness records it and runs the check on turn 1 of each run. The skill in a host has no such check: the script is not in the skill folder, and a run in a host does not keep the first message unless a person saves it. Findings of the harness are in its `RESULTS.md`.
+- **`scripts/compare_runs.py`** compares two or more answers to the same input, with the same reply, on the same build and the same model. It refuses to compare answers whose stamps differ. It reads harness runs (`stamp.json`). Old run folders have no stamp, so it cannot compare them. See the script for the fields that must be the same and the fields that can differ. Run: `python3 -B scripts/test_compare_runs.py` (the build runs it).
+- **A pinned judgment call.** An `expected.json` file can hold a list `judgment_calls`. Each pin has `source_key` (words of the input in the `source` of a part), `gap_words` (words that the `gap` must hold), and `status`. `compare_case.py` and `compare_runs.py` count a run that does not flag a pinned judgment call as a difference. A judgment call that no case pins is not a difference. `compare_runs.py` lists it, with the number of runs that flagged it. No case has a pin yet.
+
 ### Cases with a scripted reply
 
 A case folder can hold `reply.md`: the user's answer to the confirm step (I-21 and I-22). The run gets the input first. It shows its reading and asks. Then it gets the reply, without the heading. Do not give the reply with the input. A run on a case with no `reply.md` has no user, so its reading status is `not_confirmed`.

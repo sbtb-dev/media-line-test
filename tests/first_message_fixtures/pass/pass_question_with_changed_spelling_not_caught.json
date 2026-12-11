@@ -1,0 +1,7 @@
+{
+  "message": "I have read the proposed line.\n\n\n```json questions\n[\n  \"Is this Out of home or Retail-media?\"\n]\n```\n",
+  "questions": [
+    "Is this Out of home or Retail-media?"
+  ],
+  "_note": "Known miss (I-14): the spellings differ from the line names."
+}

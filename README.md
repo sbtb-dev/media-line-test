@@ -87,6 +87,9 @@ media-line-test/
 │   ├── build.sh
 │   ├── build.py
 │   ├── build-prompt.sh
+│   ├── compare_case.py
+│   ├── compare_runs.py
+│   ├── check_first_message.py
 │   └── test_check.py
 ├── tests/
 │   ├── README.md

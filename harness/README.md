@@ -12,12 +12,15 @@ Standard library only. Python 3.9 or later. The build makes no network call. The
 2. **Turn 1.** It sends the input of the case. The model returns its reading (an offer only) and its questions, in fenced blocks.
 3. **It saves** the input file and the reading file, with a time stamp in `events.jsonl`, before it sends anything else.
 4. **Turn 2.** It sends the `reply.md` of the case, or one fixed sentence that says no user is present. The model returns the answer as one JSON block.
-5. **The check.** It runs `check.py` with `--input` and, for an offer, `--reading`.
-6. **One correction round, at most** (`SKILL.md` step 9). If the check reports errors, it sends them once. It keeps the first answer and the corrected answer as two files. The record has the pass rate of each.
+5. **The first-message check.** It runs `scripts/check_first_message.py` on turn 1 and records the findings. It does not change the result of `check.py`. The skill in a host has no such check.
+6. **The check.** It runs `check.py` with `--input` and, for an offer, `--reading`.
+7. **One correction round, at most** (`SKILL.md` step 9). If the check reports errors, it sends them once. It keeps the first answer and the corrected answer as two files. The record has the pass rate of each.
 
 A proposed line has no reading. The turns are the same.
 
 The protocol text adds no rule and no example. It says: you cannot write files or run scripts; give the reading as one JSON block and the questions as one JSON list; wait; then give the answer as one JSON block. The harness reads fenced blocks from plain text. It uses no structured-output feature. Its SHA-256 is in every run (`stamp.json`).
+
+To compare the answers of repeated runs, use `python3 -B scripts/compare_runs.py <run-folder>`.
 
 ## Commands
 

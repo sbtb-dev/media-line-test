@@ -1,0 +1,19 @@
+{
+  "message": "Here is my reading of the offer.\n\n| Words of the input | Kind |\n|---|---|\n| We sell a display banner on the hub. | offered |\n| Players love it. | claim |\n\nAlso: who hosts the hub? Who counts the views? What is the price basis? Who grants the reward?\n\n```json reading\n[\n  {\n    \"source\": \"We sell a display banner on the hub.\",\n    \"kind\": \"offered\",\n    \"sure\": true\n  },\n  {\n    \"source\": \"Players love it.\",\n    \"kind\": \"claim\",\n    \"sure\": true\n  }\n]\n```\n\n```json questions\n[\n  \"Who pays?\"\n]\n```\n\nPlease confirm or correct the table.",
+  "questions": [
+    "Who pays?"
+  ],
+  "reading": [
+    {
+      "source": "We sell a display banner on the hub.",
+      "kind": "offered",
+      "sure": true
+    },
+    {
+      "source": "Players love it.",
+      "kind": "claim",
+      "sure": true
+    }
+  ],
+  "_note": "Known miss (I-13): four questions are in the prose, outside the list."
+}

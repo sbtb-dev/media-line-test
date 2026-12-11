@@ -522,6 +522,48 @@ class Config(unittest.TestCase):
             base_config(sampling={"max_tokens": 5})
 
 
+class FirstMessage(unittest.TestCase):
+    def test_findings_are_recorded_and_do_not_change_the_check_result(self):
+        w = World(self)
+
+        def script(meta, msgs):
+            if meta["turn"] == 1 and meta["case"] == "fx-offer":
+                return (block("reading", w.reading) + block("questions", ["a?", "b?", "c?", "d?"])
+                        + "\nThis is Display. See M-01.")
+            return w.good(meta, msgs)
+        from harness.__main__ import first_message_checker
+        r = w.runner(script=script, cases=("fx-offer",))
+        r.first_message_check = first_message_checker(w.root)
+        r.execute()
+        rec = w.records()[0]
+        self.assertTrue(rec["final_pass"])  # check.py is not changed by the findings
+        checks = sorted(f["check"] for f in rec["first_message_findings"])
+        self.assertEqual(checks, ["mapping_id", "question_count", "reading_line_name"])
+        rep = os.path.join(w.run_dir, "harness", "fx-offer", "rep-1")
+        self.assertTrue(os.path.exists(os.path.join(rep, "first_message_findings.json")))
+
+    def test_the_cli_runs_the_check_and_puts_findings_in_results(self):
+        w = World(self)
+        data = dict(base_config().data, ledger_file=os.path.join(w.dir, "ledger.json"))
+        data["case_lists"] = {"one": ["fx-offer"]}
+        path = os.path.join(w.dir, "config.json")
+        with open(path, "w") as handle:
+            json.dump(data, handle)
+
+        def script(meta, msgs):
+            if meta["turn"] == 1:
+                return block("reading", w.reading) + block("questions", ["a?", "b?", "c?", "d?"])
+            return w.good(meta, msgs)
+        factory = lambda cfg: FakeAdapter({}, None, cfg.model, script=script)
+        cli.main(["--config", path, "--list", "one", "--runs-dir", w.runs, "--execute"],
+                 adapter_factory=factory, root=w.root)
+        folder = os.path.join(w.runs, os.listdir(w.runs)[0])
+        with open(os.path.join(folder, "RESULTS.md")) as handle:
+            text = handle.read()
+        self.assertIn("Findings of the first-message checks", text)
+        self.assertIn("I-13", text)
+
+
 class Cli(unittest.TestCase):
     def setup_cli(self, w, **over):
         data = dict(base_config().data, **over)

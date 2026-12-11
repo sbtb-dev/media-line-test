@@ -49,6 +49,18 @@ def pick_cases(cfg, args, root):
     return names
 
 
+def first_message_checker(root):
+    """The check of the first message (scripts/check_first_message.py), as a function.
+    It reports findings. It does not change the result of check.py."""
+    from .runner import load_module
+    module = load_module(os.path.join(root, "scripts", "check_first_message.py"), "check_first_message")
+    names = module.line_names(module.load_data(os.path.join(root, "data", "mapping.yaml")))
+
+    def check(text, reading, questions):
+        return module.check(text, questions, reading, names)
+    return check
+
+
 def folder_name(now, version, label):
     return "%s-v%s-%s" % (now.strftime("%Y-%m-%d"), version, label)
 
@@ -96,7 +108,9 @@ def main(argv=None, adapter_factory=None, now=None, root=None):
         else:
             adapter = adapter_factory(cfg)
         runner = Runner(cfg, root, adapter, names, run_dir, ledger=ledger, rates=rates,
-                        repetitions=cfg.repetitions, now=now)
+                        repetitions=cfg.repetitions, now=now,
+                        first_message_check=first_message_checker(root)
+                        if os.path.exists(os.path.join(root, "scripts", "check_first_message.py")) else None)
         if os.path.exists(run_dir) and not args.resume and not args.force_new and args.execute:
             print("The folder %s exists. It will be resumed: done case runs are skipped." % folder)
     except (config_mod.ConfigError, cases_mod.CaseError, AdapterError, ValueError, GuardStop) as problem:

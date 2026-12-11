@@ -1,0 +1,14 @@
+{
+  "message": "Here is my reading of the offer.\n\n| Words of the input | Kind |\n|---|---|\n| Display units on the hub | offered |\n| Players love it. | claim |\n\n```json reading\n[\n  {\n    \"source\": \"Display units on the hub\",\n    \"kind\": \"offered\",\n    \"sure\": true\n  }\n]\n```\n\n```json questions\n[\n  \"Who pays?\"\n]\n```\n\nPlease confirm or correct the table.",
+  "questions": [
+    "Who pays?"
+  ],
+  "reading": [
+    {
+      "source": "Display units on the hub",
+      "kind": "offered",
+      "sure": true
+    }
+  ],
+  "_note": "The line name is in the quoted words of the input, so it is not read."
+}
