@@ -24,9 +24,14 @@ These must be the same:
   result             for a proposed line, result.value and failed_step
   cite               the IDs in cite, as a set, for each part and for the result
   reading            reading.status and the corrections
-  buyer              the buyer
+  buyer              the buyer, by role: "your brand", "the brand addressed as you",
+                     and similar words with no name all count as one value
+                     ("the brand addressed"). "not stated" is a second value. A name
+                     is compared as text.
 These can differ: the text of item, compare_with, to_confirm, notes, and the order
-of entries. Entries are matched by their source quotes, not by the text of item.
+of entries. Entries are matched by their source quotes, not by the text of item. A part with no
+quote (a proposed line) is matched by its line, then by the text of item if it has no
+line.
 Entries with the same source quotes are matched in the order of their item text. That
 is a known limit.
 
@@ -43,6 +48,7 @@ Standard library only. No network. Python 3.9 or later.
 import importlib.util
 import json
 import os
+import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -72,11 +78,32 @@ norm = cc.norm
 
 def entry_key(entry):
     """The key of a part: its source quotes. A part with no quote (a proposed line)
-    uses its item text."""
+    uses its line, or its item text if it has no line."""
     quotes = entry.get("source")
     if isinstance(quotes, list) and quotes:
         return " | ".join(sorted(plain(q) for q in quotes if isinstance(q, str)))
+    if isinstance(entry.get("line"), str) and entry["line"].strip():
+        return "line: " + plain(entry["line"])
     return "item: " + plain(entry.get("item", ""))
+
+
+GENERIC_BUYER_WORDS = {"your", "you", "the", "a", "brand", "company", "advertiser", "client", "that", "text",
+                       "offer", "addresses", "addressed", "as", "not", "named", "name", "is", "of"}
+
+
+def buyer_role(text):
+    """Reduce the buyer text to its role. 'Your brand', 'Your company (the brand
+    addressed as you)', and similar words with no name give one value. 'not stated'
+    gives a second value. Any other text keeps its words. Known limit: a name that
+    is only generic words is read as the addressed brand."""
+    value = norm(text)
+    if "not stated" in value:
+        return "not stated"
+    rest = re.sub(r"[()\"'.,;:]", " ", value)
+    words = [w for w in rest.split() if w not in GENERIC_BUYER_WORDS]
+    if not words and re.search(r"\b(you|your|addressed|addresses)\b", value):
+        return "the brand addressed"
+    return value
 
 
 def keyed_entries(answer):
@@ -132,7 +159,7 @@ def signature(answer):
                                     norm(c.get("now", "")), norm(c.get("by", "")))
             for c in reading.get("corrections") or [] if isinstance(c, dict))
     if "buyer" in answer:
-        sig["buyer"] = norm(answer.get("buyer", ""))
+        sig["buyer"] = buyer_role(answer.get("buyer", ""))
     return sig
 
 

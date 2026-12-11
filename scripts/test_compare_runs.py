@@ -114,6 +114,40 @@ class Signature(unittest.TestCase):
         diff, _ = self.differs(lambda b: b.update(buyer="Another brand"))
         self.assertIn("buyer", diff)
 
+    def test_buyer_words_with_no_name_are_one_role(self):
+        for a, b in [("Your brand", "The brand addressed as \"you\""),
+                     ("Your company (the brand addressed as you)", "Your brand (not named)"),
+                     ("The brand that the text addresses as \"you\" (not named)", "Your brand")]:
+            self.assertEqual(cr.buyer_role(a), cr.buyer_role(b), (a, b))
+
+    def test_buyer_not_stated_and_names_stay_apart(self):
+        self.assertNotEqual(cr.buyer_role("not stated"), cr.buyer_role("Your brand"))
+        self.assertNotEqual(cr.buyer_role("T-Mobile"), cr.buyer_role("Your brand"))
+        self.assertNotEqual(cr.buyer_role("T-Mobile (the brand addressed as you)"), cr.buyer_role("Your brand"))
+        diff, _ = self.differs(lambda b: b.update(buyer="not stated"), dict(base_answer(), buyer="Your brand"))
+        self.assertIn("buyer", diff)
+
+    def test_buyer_the_advertiser_and_the_company_are_not_told_apart_not_caught(self):
+        # Known limit: "brand", "company", "advertiser" and "client" are generic words.
+        # Two answers that name the addressed party with different ones read as the same.
+        self.assertEqual(cr.buyer_role("Your advertiser"), cr.buyer_role("Your company"))
+
+    def test_proposed_line_parts_are_matched_by_line(self):
+        a = {"items": [{"item": "In-game display sold under the label", "line": "Display", "cite": ["N-2"]}]}
+        b = {"items": [{"item": "Display units of the label", "line": "Display", "cite": ["N-2"]}]}
+        self.assertEqual(cr.compare_answers([a, b])["differences"], {})
+
+    def test_proposed_line_with_a_different_split_differs(self):
+        a = {"items": [{"item": "Display", "line": "Display", "cite": ["N-2"]},
+                       {"item": "Video", "line": "Video", "cite": ["N-2"]}]}
+        b = {"items": [{"item": "Units", "line": "Each unit in its own line", "cite": ["N-2"]}]}
+        diff = cr.compare_answers([a, b])["differences"]
+        self.assertTrue(any("line: display" in k for k in diff))
+        self.assertTrue(any("each unit in its own line" in k for k in diff))
+
+    def test_proposed_line_with_no_line_uses_the_item_text(self):
+        self.assertEqual(cr.entry_key({"item": "A thing"}), "item: a thing")
+
     def test_proposed_line_result_and_failed_step(self):
         diff, _ = self.differs(lambda b: b["result"].update(value="Not a boundary"), proposed())
         self.assertIn("result.value", diff)

@@ -83,6 +83,14 @@ Instructions 1 to 12 kept their numbers: I-1 to I-12. The same number can name t
 - **No refresh.** A sign-in token expires. If it expires in a run, the call fails with an `auth` error and the run stops. Run the command again with `--resume`.
 - **Tests.** Five in `harness/tests/test_anthropic_adapter.py` and four in `harness/tests/test_harness.py`.
 
+**Phase 5c: two changes to the run comparison, after the smoke run**
+
+- **Reason.** The first harness run (`tests/runs/2026-12-11-v0.9.1-smoke/`) showed that the comparer flagged differences that are not differences, and hid the kind of difference that matters. It did not change any run folder.
+- **Buyer by role.** `buyer` is free text. "Your brand" and "The brand addressed as \"you\"" now count as one value, "the brand addressed". "not stated" is a second value. A name is compared as text. A name that has only generic words ("brand", "company", "advertiser", "client") cannot be told apart. Test: `test_buyer_the_advertiser_and_the_company_are_not_told_apart_not_caught`.
+- **A proposed-line part is matched by its `line`,** and by the text of `item` only if it has no line. Before, any new wording of `item` looked like a new part, and a different split gave a long list of fields. Now a different split shows as a part that is present in one run and absent in the other.
+- **No change to what must match.** The fields that the prompt lists are the same. Only the matching key and the buyer value changed.
+- **What the smoke run showed** (not a change): in case 09, one run split the proposal into display, video, and audio, and the other made one part with the words "Each unit goes in the line of its own format" in `line`. `check.py` passed both. Case 08 differs in the same way. This may need a decision from the owner on `check.py`. It is not changed here.
+
 **Departures from the change prompt, and additions to it**
 
 - **The version is 0.9.1.** The owner chose it in phase 0. The changes to the text that the model reads are the instruction IDs only. No placement is meant to change.
