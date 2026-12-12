@@ -141,6 +141,14 @@ Instructions 1 to 12 kept their numbers: I-1 to I-12. The same number can name t
 - **Not changed:** no rule, no instruction, no check.
 - **Correction.** An earlier note in the work on this version said that the rules do not cover a proposal that names only a label. That was wrong. `forms/PROPOSED_LINE_FORM.md` says: "A proposed line that only names a label has no parts in the text. Its units come from the mapping (F-1). The `source` field is then optional." Step F-1 says that a line named for a venue or an audience, "such as a gaming line or a mobile-gaming line", holds units that already have lines, and to place each unit in its own line. The unplaced run did not follow the form. I-19 ("Do not place a part that the text does not state") can seem to say the opposite, and the form does not say which one wins.
 
+**Phase 10: a proposal that names only a label**
+
+- **Reason.** Step F-1 of the proposed-line form says to place each unit of a label such as a mobile-gaming line in its own line. I-19 says not to place a part that the text does not state, and did not mention the form. In case 09, 2 of 6 runs on the previous build left the item unplaced. The owner asked for this change.
+- **Change.** One sentence, after "Do not place a part that the text does not state.", in I-19 (`prompt/INSTRUCTIONS.md`) and in step 4 of `SKILL.md`: a proposal that only names a label has no parts in the text; its units come from the mapping (F-1), and they are placed; the gap is a judgment call; the formats are asked under what to confirm. The form is not changed.
+- **It changes the text that the model reads,** so the manifest hash changes. Runs on the new build are not comparable with earlier runs. The quiet period of `STABILITY.md` starts again.
+- **Not yet shown.** No run has been made on this build.
+- **Open.** The text does not say which units a label holds. A model can still pick different units.
+
 **Departures from the change prompt, and additions to it**
 
 - **The version is 0.9.1.** The owner chose it in phase 0. The changes to the text that the model reads are the instruction IDs only. No placement is meant to change.
