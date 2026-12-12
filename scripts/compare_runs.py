@@ -47,8 +47,11 @@ run lists it, in the same section, with the same placement: placed or unplaced, 
 line of a placed item, and the route of a no_native_line entry. For the result of a
 proposed line, result.value and failed_step must be the same. The measure is the share
 of parts that agree. A part that one run lists and another does not is a part that does
-not agree. A part that moves between sections counts twice. The text of item, the
-cites, the buyer, the reading, and the quotes of not_a_part are not read.
+not agree. A part that moves between sections counts twice. In an offer, parts are matched
+across runs by the overlap of their quotes (one quote holds the other, and the shorter
+has 8 characters or more), because runs cut the same sentence at different points.
+In a proposed line, parts are matched by their line. The text of item, the cites, the
+buyer, the reading, and the quotes of not_a_part are not read.
 
 Exit code: 0 if every group agrees, 1 if a group has a difference or is refused,
 2 for a usage error.
@@ -227,10 +230,77 @@ def part_signatures(answer):
     return parts
 
 
+QUOTE_EDGE = " .,;:!?\"'()[]"
+MIN_OVERLAP = 8  # characters. A shorter quote is too small to say that two parts are the same.
+
+
+def quotes_overlap(a, b):
+    """Two quotes name the same words of the input if one holds the other, after the
+    same changes as the check applies and without the marks at the ends. Runs cut
+    the same sentence at different points ("You can have a display banner" and
+    "a display banner")."""
+    a = plain(a).strip(QUOTE_EDGE)
+    b = plain(b).strip(QUOTE_EDGE)
+    short, long_ = (a, b) if len(a) <= len(b) else (b, a)
+    return len(short) >= MIN_OVERLAP and short in long_
+
+
+def offer_part_signatures(answers):
+    """Match the parts of an offer across runs by the overlap of their quotes, in the same
+    section. An entry joins the first group that has no entry of its own answer. Return
+    one {name: placement} for each answer. Known limit: the match is greedy, so it can
+    depend on the order of the answers; and two parts whose quotes overlap can be taken for
+    one part."""
+    groups = []  # {"section", "quotes", "name", "members": {answer index: placement}}
+    for index, answer in enumerate(answers):
+        for section in SECTIONS:
+            for entry in answer.get(section) or []:
+                if not isinstance(entry, dict):
+                    continue
+                quotes = [q for q in entry.get("source") or [] if isinstance(q, str)]
+                placement = {"place": "unplaced" if entry.get("unplaced") is True else "placed"}
+                if section == "items" and placement["place"] == "placed":
+                    placement["line"] = norm(entry.get("line", ""))
+                if section == "no_native_line":
+                    placement["route"] = norm(entry.get("route", ""))
+                home = None
+                for group in groups:
+                    if (group["section"] == section and index not in group["members"]
+                            and any(quotes_overlap(q, g) for q in quotes for g in group["quotes"])):
+                        home = group
+                        break
+                if home is None:
+                    name = "%s: %s" % (section, " | ".join(plain(q) for q in quotes)[:60] or "item: " + plain(entry.get("item", "")))
+                    home = {"section": section, "quotes": [], "name": name, "members": {}}
+                    groups.append(home)
+                home["quotes"].extend(quotes)
+                home["members"][index] = placement
+    per_answer = [{} for _ in answers]
+    used = {}
+    for group in groups:
+        name = group["name"]
+        used[name] = used.get(name, 0) + 1
+        if used[name] > 1:
+            name = "%s #%d" % (name, used[name])
+        for index, placement in group["members"].items():
+            per_answer[index][name] = placement
+    return per_answer
+
+
 def part_agreement(answers):
-    """Return {parts, agree, share, disagree}: the parts that any run lists, how many
-    agree in every run, the share, and the names of the parts that do not agree."""
-    sigs = [part_signatures(a) for a in answers]
+    """Return {parts, agree, share, disagree, result_agrees}: the parts that any run lists,
+    how many agree in every run, the share, and the names of the parts that do not agree.
+    In an offer, parts are matched by the overlap of their quotes. In a proposed line, by
+    their line."""
+    if all(a.get("input_type") == "proposed_line" for a in answers):
+        sigs = [part_signatures(a) for a in answers]
+    else:
+        sigs = offer_part_signatures(answers)
+        for sig, answer in zip(sigs, answers):
+            result = answer.get("result")
+            if isinstance(result, dict):
+                sig["result"] = {"value": norm(result.get("value", "")),
+                                 "failed_step": norm(result.get("failed_step", ""))}
     names = sorted({name for s in sigs for name in s})
     disagree = [n for n in names if any(n not in s for s in sigs)
                 or any(s[n] != sigs[0][n] for s in sigs[1:])]

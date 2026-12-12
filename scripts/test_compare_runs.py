@@ -92,12 +92,47 @@ class PartAgreement(unittest.TestCase):
         self.assertEqual((pa["agree"], pa["parts"]), (1, 4))
         self.assertNotIn("result", pa["disagree"])
 
-    def test_the_quote_of_a_part_is_its_name_not_caught(self):
-        # Known limit: a part is named by its quote. Two runs that quote different words
-        # for the same part give two parts that do not agree, not one that agrees.
-        a = {"outside_the_test": [{"item": "fee", "source": ["we will pay a fee"]}]}
-        b = {"outside_the_test": [{"item": "fee", "source": ["a fee to show your marks"]}]}
-        self.assertEqual(cr.part_agreement([a, b])["agree"], 0)
+    def offer(self, *entries):
+        return {"input_type": "offer", "items": [
+            {"item": "x", "line": line, "source": [quote]} for quote, line in entries]}
+
+    def test_quotes_cut_at_other_points_are_the_same_part(self):
+        a = self.offer(("You can have a display banner on the home screen of the game.", "Display"))
+        b = self.offer(("a display banner on the home screen of the game", "Display"))
+        pa = cr.part_agreement([a, b])
+        self.assertEqual((pa["parts"], pa["agree"]), (1, 1))
+
+    def test_the_same_part_with_another_line_does_not_agree(self):
+        a = self.offer(("targeted with our first-party gaming audience data", "That line's targeting"))
+        b = self.offer(("targeted with our first-party gaming audience data", "Display or video, by format"))
+        pa = cr.part_agreement([a, b])
+        self.assertEqual((pa["parts"], pa["agree"]), (1, 0))
+
+    def test_different_quotes_are_different_parts(self):
+        a = self.offer(("display banners on other sites", "Display"), ("video spots on other sites", "Video"))
+        b = self.offer(("display banners on other sites", "Display"))
+        pa = cr.part_agreement([a, b])
+        self.assertEqual((pa["parts"], pa["agree"]), (2, 1))
+
+    def test_two_parts_of_one_run_are_not_merged(self):
+        a = self.offer(("display banners and video spots", "Display"), ("video spots", "Video"))
+        b = self.offer(("display banners and video spots", "Display"), ("video spots", "Video"))
+        pa = cr.part_agreement([a, b])
+        self.assertEqual((pa["parts"], pa["agree"]), (2, 2))
+
+    def test_a_short_quote_is_too_small_to_match(self):
+        a = self.offer(("ads", "Display"))
+        b = self.offer(("ads and more words of the input", "Display"))
+        pa = cr.part_agreement([a, b])
+        self.assertEqual(pa["parts"], 2)
+
+    def test_overlapping_quotes_of_two_parts_can_be_taken_for_one_not_caught(self):
+        # Known limit: a part whose quote holds the quote of another part, in another run
+        # with only one of them, is matched with the first group that fits.
+        a = self.offer(("display banners on other sites and video spots", "Display"))
+        b = self.offer(("video spots", "Video"))
+        pa = cr.part_agreement([a, b])
+        self.assertEqual((pa["parts"], pa["agree"]), (1, 0))  # one part, with two lines
 
     def test_compare_answers_carries_the_measure(self):
         result = cr.compare_answers([base_answer(), copy.deepcopy(base_answer())])

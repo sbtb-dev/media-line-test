@@ -126,6 +126,13 @@ Instructions 1 to 12 kept their numbers: I-1 to I-12. The same number can name t
 - **Effect on the numbers.** Case 20: 4 of 4. Case 11: 2 of 2. Build `50ea2abe`: 25 of 45 parts (56%). No run folder changed.
 - **Known limit.** An offer part is still named by its quote. Two runs that quote different words for the same part count as two parts that do not agree (case 16: 0 of 2).
 
+**Phase 8: part agreement for offers matches quotes by overlap**
+
+- **Reason.** In the stratified run, the runs of `16-publisher-pays-brand`, `past-buy-no-label`, and `reply-moves-a-row` gave the same section, placement, and line for each part. They cut the quoted sentence at different points ("You can have a display banner on the home screen of the game" and "a display banner on the home screen of the game"; a final full stop or none). The measure named a part by its exact quote, so it counted these as parts that do not agree.
+- **Change.** In an offer, `part_agreement()` matches parts across runs, in the same section, when one quote holds the other (after the same changes as the check, and without the marks at the ends). The shorter quote needs 8 characters or more. An entry joins the first group that has no entry from its own run. A proposed line is matched by its line, as in phase 7. The strict comparison is not changed: it still uses exact quotes.
+- **Known limits.** The match is greedy and depends on the order of the runs. A part whose quote holds the quote of another part can be taken for that part. Test: `test_overlapping_quotes_of_two_parts_can_be_taken_for_one_not_caught`.
+- **A real difference remains** in `14-offsite-retail-media`. In one of three runs, the targeting part went to "Display or video, by format". The other two runs put it on "That line's targeting". This is a difference in the placement, and the measure reports it.
+
 **Departures from the change prompt, and additions to it**
 
 - **The version is 0.9.1.** The owner chose it in phase 0. The changes to the text that the model reads are the instruction IDs only. No placement is meant to change.
