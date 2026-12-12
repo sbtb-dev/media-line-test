@@ -38,6 +38,7 @@
       "parts": 15,
       "parts_agree": 8,
       "result": "differ",
+      "result_agrees": true,
       "runs": 5
     },
     {
@@ -65,12 +66,15 @@
       "parts": 16,
       "parts_agree": 11,
       "result": "differ",
+      "result_agrees": true,
       "runs": 2
     },
     {
       "build": "50ea2abe",
       "case": "09-mobile-gaming-line",
       "differing_fields": [
+        "part[items: item: units of the proposed mobile-gaming line].cite",
+        "part[items: item: units of the proposed mobile-gaming line].place",
         "part[items: line: audio].cite",
         "part[items: line: audio].line",
         "part[items: line: audio].place",
@@ -80,16 +84,14 @@
         "part[items: line: video].cite",
         "part[items: line: video].line",
         "part[items: line: video].place",
-        "part[items: mobile-gaming line].cite",
-        "part[items: mobile-gaming line].place",
-        "result.cite",
-        "split.items"
+        "result.cite"
       ],
       "distinct": 4,
       "model": "claude-sonnet-5-5",
       "parts": 5,
       "parts_agree": 1,
       "result": "differ",
+      "result_agrees": true,
       "runs": 5
     },
     {
@@ -114,24 +116,22 @@
       "parts": 5,
       "parts_agree": 1,
       "result": "differ",
+      "result_agrees": true,
       "runs": 2
     },
     {
       "build": "50ea2abe",
       "case": "11-in-world-impression-platform-count",
       "differing_fields": [
-        "part[items: a verified in-world impression].cite",
-        "part[items: a verified in-world impression].place",
-        "part[items: verified in-world impression].cite",
-        "part[items: verified in-world impression].place",
-        "result.cite",
-        "split.items"
+        "part[items: item: a verified in-world impression, sold on two platforms].cite",
+        "result.cite"
       ],
       "distinct": 3,
       "model": "claude-sonnet-5-5",
-      "parts": 3,
-      "parts_agree": 1,
+      "parts": 2,
+      "parts_agree": 2,
       "result": "differ",
+      "result_agrees": true,
       "runs": 3
     },
     {
@@ -146,6 +146,7 @@
       "parts": 2,
       "parts_agree": 2,
       "result": "differ",
+      "result_agrees": null,
       "runs": 3
     },
     {
@@ -162,6 +163,7 @@
       "parts": 3,
       "parts_agree": 2,
       "result": "differ",
+      "result_agrees": null,
       "runs": 3
     },
     {
@@ -177,6 +179,7 @@
       "parts": 2,
       "parts_agree": 0,
       "result": "differ",
+      "result_agrees": null,
       "runs": 5
     },
     {
@@ -190,6 +193,7 @@
       "parts": 2,
       "parts_agree": 0,
       "result": "differ",
+      "result_agrees": null,
       "runs": 2
     },
     {
@@ -204,6 +208,7 @@
       "parts": 3,
       "parts_agree": 3,
       "result": "differ",
+      "result_agrees": null,
       "runs": 3
     },
     {
@@ -217,47 +222,21 @@
       "parts": 1,
       "parts_agree": 1,
       "result": "differ",
+      "result_agrees": null,
       "runs": 3
     },
     {
       "build": "50ea2abe",
       "case": "20-gaming-attention-line",
       "differing_fields": [
-        "part[items: display, video, and audio units in games #2].cite",
-        "part[items: display, video, and audio units in games #2].line",
-        "part[items: display, video, and audio units in games #2].place",
-        "part[items: display, video, and audio units in games #3].cite",
-        "part[items: display, video, and audio units in games #3].line",
-        "part[items: display, video, and audio units in games #3].place",
-        "part[items: display, video, and audio units in games].cite",
-        "part[items: display, video, and audio units in games].line",
-        "part[items: display, video, and audio units in games].place",
-        "part[items: it holds display, video, and audio units in games #2].cite",
-        "part[items: it holds display, video, and audio units in games #2].line",
-        "part[items: it holds display, video, and audio units in games #2].place",
-        "part[items: it holds display, video, and audio units in games #3].cite",
-        "part[items: it holds display, video, and audio units in games #3].line",
-        "part[items: it holds display, video, and audio units in games #3].place",
-        "part[items: it holds display, video, and audio units in games].cite",
-        "part[items: it holds display, video, and audio units in games].line",
-        "part[items: it holds display, video, and audio units in games].place",
-        "part[items: line: audio].cite",
-        "part[items: line: audio].line",
-        "part[items: line: audio].place",
-        "part[items: line: display].cite",
-        "part[items: line: display].line",
-        "part[items: line: display].place",
-        "part[items: line: video].cite",
-        "part[items: line: video].line",
-        "part[items: line: video].place",
-        "result.cite",
-        "split.items"
+        "result.cite"
       ],
       "distinct": 3,
       "model": "claude-sonnet-5-5",
-      "parts": 10,
-      "parts_agree": 1,
+      "parts": 4,
+      "parts_agree": 4,
       "result": "differ",
+      "result_agrees": true,
       "runs": 3
     },
     {
@@ -278,6 +257,7 @@
       "parts": 3,
       "parts_agree": 1,
       "result": "differ",
+      "result_agrees": null,
       "runs": 3
     },
     {
@@ -298,6 +278,7 @@
       "parts": 3,
       "parts_agree": 1,
       "result": "differ",
+      "result_agrees": null,
       "runs": 3
     },
     {
@@ -318,6 +299,7 @@
       "parts": 2,
       "parts_agree": 0,
       "result": "differ",
+      "result_agrees": null,
       "runs": 3
     }
   ],

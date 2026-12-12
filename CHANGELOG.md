@@ -117,6 +117,15 @@ Instructions 1 to 12 kept their numbers: I-1 to I-12. The same number can name t
 - **`STABILITY.md`.** The owner set the numbers on 2026-12-11, and the file shows them: a quiet period of 14 days; 3 runs for each case and model; the model `claude-sonnet-5-5`, with no second vendor because the adapters for other vendors are stubs; agreement of 80% of parts, with 3 runs for each group; 100% of the values that a case uses to compare, and 80% of all values, confirmed; 95% of runs pass the check; no demand for a fixture for every error, or for a case for every ID; a new mapping row is a minor change; a change that makes a 1.x answer fail a later 1.x check is a major change. Claude wrote the values into the file and did not choose them. No value was set to `confirmed`.
 - **No change** to the rule, a note, a check, an instruction, or the text that the model reads. The manifest hash does not change.
 
+**Phase 7: part agreement for proposed lines, after the stratified run**
+
+- **Reason.** The stratified run (`tests/runs/2026-12-11-v0.9.1-stratified/`) gave case 20 a score of 1 of 10 parts, though all three runs gave the same result and the same line for each item. The models sometimes add a `source` quote to a proposed-line item and sometimes do not. The measure named a part by its quote, so the same placement looked like a different part.
+- **Change.** In a proposed line, a part is always matched by its `line`, and the quotes of the split are not compared (the quote is optional there). Offers still match by quote. This changes `part_agreement()` and also the strict comparison, in `scripts/compare_runs.py`. Tests: 3 new.
+- **The result is reported apart.** Table 6 has a column "Proposed-line result": "same" if the result (value and failed step) is the same in every run, and "differs" if not. In every proposed-line group on the current build, the result is the same.
+- **Totals for each build.** Table 6 gives the share of parts for each build, as well as for all rows.
+- **Effect on the numbers.** Case 20: 4 of 4. Case 11: 2 of 2. Build `50ea2abe`: 25 of 45 parts (56%). No run folder changed.
+- **Known limit.** An offer part is still named by its quote. Two runs that quote different words for the same part count as two parts that do not agree (case 16: 0 of 2).
+
 **Departures from the change prompt, and additions to it**
 
 - **The version is 0.9.1.** The owner chose it in phase 0. The changes to the text that the model reads are the instruction IDs only. No placement is meant to change.

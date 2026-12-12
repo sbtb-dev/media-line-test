@@ -376,6 +376,7 @@ def table_agreement(runs, current):
         rows.append({"case": case, "model": model, "build": build, "runs": result["runs"],
                      "distinct": result["distinct"],
                      "parts": result["part_agreement"]["parts"], "parts_agree": result["part_agreement"]["agree"],
+                     "result_agrees": result["part_agreement"]["result_agrees"],
                      "differing_fields": sorted(result["differences"]),
                      "result": "agree" if not result["differences"] else "differ"})
     return rows
@@ -452,16 +453,24 @@ def render(data):
     out += ["", "## 6. Agreement", "",
             "Cases and models with two or more harness runs on %s and on the same build (the first 8 characters of the manifest hash), compared by `scripts/compare_runs.py`." % cur, ""]
     if data["agreement"]:
-        out += [md_row(["Case", "Model", "Build", "Runs", "Distinct results", "Result", "Parts that agree", "Fields that differ"]),
-                md_row(["---"] * 8)]
+        out += [md_row(["Case", "Model", "Build", "Runs", "Distinct results", "Result", "Parts that agree", "Proposed-line result", "Fields that differ"]),
+                md_row(["---"] * 9)]
         for r in data["agreement"]:
             parts = "%d of %d" % (r["parts_agree"], r["parts"]) if "parts" in r else "-"
             out.append(md_row([r["case"], r["model"], r["build"], r["runs"], r.get("distinct", "-"), r["result"],
-                               parts, ", ".join(r.get("differing_fields", [])) or "-"]))
+                               parts, {True: "same", False: "differs", None: "-"}[r.get("result_agrees")],
+                               ", ".join(r.get("differing_fields", [])) or "-"]))
         total = sum(r.get("parts", 0) for r in data["agreement"])
         agree = sum(r.get("parts_agree", 0) for r in data["agreement"])
         out += ["", "Parts that agree, all rows above: **%d of %d**%s." % (
-            agree, total, " (%d%%)" % round(100 * agree / total) if total else ""), "",
+            agree, total, " (%d%%)" % round(100 * agree / total) if total else "")]
+        for build in sorted({r["build"] for r in data["agreement"]}):
+            rows = [r for r in data["agreement"] if r["build"] == build]
+            t_build = sum(r.get("parts", 0) for r in rows)
+            a_build = sum(r.get("parts_agree", 0) for r in rows)
+            out += ["", "Build %s: **%d of %d**%s." % (
+                build, a_build, t_build, " (%d%%)" % round(100 * a_build / t_build) if t_build else "")]
+        out += ["",
             "A part is an entry that any run lists, or the result of a proposed line. It agrees if every run lists it with the "
             "same placement (see the header of `scripts/compare_runs.py`). The strict column, \"Result\", needs every compared "
             "field to match. Condition 4 of [STABILITY.md](../STABILITY.md) gates on the share of parts."]

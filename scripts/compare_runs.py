@@ -30,8 +30,9 @@ These must be the same:
                      is compared as text.
 These can differ: the text of item, compare_with, to_confirm, notes, and the order
 of entries. Entries are matched by their source quotes, not by the text of item. A part with no
-quote (a proposed line) is matched by its line, then by the text of item if it has no
-line.
+quote is matched by its line, then by the text of item if it has no line. In a proposed
+line, a quote is optional and the runs differ in whether they give one, so a part is
+always matched by its line and the quotes of the split are not compared.
 Entries with the same source quotes are matched in the order of their item text. That
 is a known limit.
 
@@ -85,11 +86,12 @@ norm = cc.norm
 
 # -- reading the answers ---------------------------------------------------------
 
-def entry_key(entry):
-    """The key of a part: its source quotes. A part with no quote (a proposed line)
-    uses its line, or its item text if it has no line."""
+def entry_key(entry, proposed=False):
+    """The key of a part: its source quotes. A part with no quote uses its line, or its
+    item text if it has no line. In a proposed line, a quote is optional, and the
+    runs differ in whether they give one, so a proposed-line part never uses it."""
     quotes = entry.get("source")
-    if isinstance(quotes, list) and quotes:
+    if not proposed and isinstance(quotes, list) and quotes:
         return " | ".join(sorted(plain(q) for q in quotes if isinstance(q, str)))
     if isinstance(entry.get("line"), str) and entry["line"].strip():
         return "line: " + plain(entry["line"])
@@ -119,11 +121,12 @@ def keyed_entries(answer):
     """Return {(section, key): entry}. Entries with the same key get a number, in
     the order of their item text."""
     result = {}
+    proposed = answer.get("input_type") == "proposed_line"
     for section in SECTIONS:
         group = {}
         for entry in answer.get(section) or []:
             if isinstance(entry, dict):
-                group.setdefault(entry_key(entry), []).append(entry)
+                group.setdefault(entry_key(entry, proposed), []).append(entry)
         for key, entries in group.items():
             entries.sort(key=lambda e: plain(e.get("item", "")))
             for n, entry in enumerate(entries):
@@ -140,7 +143,8 @@ def signature(answer):
         for entry in answer.get(section) or []:
             if isinstance(entry, dict) and isinstance(entry.get("source"), list):
                 quotes.update(plain(q) for q in entry["source"] if isinstance(q, str))
-        sig["split." + section] = sorted(quotes)
+        if answer.get("input_type") != "proposed_line":
+            sig["split." + section] = sorted(quotes)
     sig["split.not_a_part"] = sorted(
         "%s -> %s [%s]" % (plain(e.get("from", "")), plain(e.get("to", "")), norm(e.get("reason", "")))
         for e in answer.get("not_a_part") or [] if isinstance(e, dict))
@@ -231,8 +235,11 @@ def part_agreement(answers):
     disagree = [n for n in names if any(n not in s for s in sigs)
                 or any(s[n] != sigs[0][n] for s in sigs[1:])]
     total = len(names)
+    # The result of a proposed line is the answer that a user acts on. Report it apart.
+    result_agrees = None if "result" not in names else "result" not in disagree
     return {"parts": total, "agree": total - len(disagree),
-            "share": (total - len(disagree)) / total if total else 1.0, "disagree": disagree}
+            "share": (total - len(disagree)) / total if total else 1.0, "disagree": disagree,
+            "result_agrees": result_agrees}
 
 
 def compare_answers(answers, pins=None):

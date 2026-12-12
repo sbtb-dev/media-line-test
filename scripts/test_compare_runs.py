@@ -212,6 +212,28 @@ class Signature(unittest.TestCase):
         self.assertTrue(any("line: display" in k for k in diff))
         self.assertTrue(any("each unit in its own line" in k for k in diff))
 
+    def test_a_quote_on_a_proposed_line_part_is_not_part_of_its_name(self):
+        a = {"input_type": "proposed_line", "result": {"value": "Placed"},
+             "items": [{"item": "d", "line": "Display", "source": ["It holds display, video"]}]}
+        b = {"input_type": "proposed_line", "result": {"value": "Placed"},
+             "items": [{"item": "d", "line": "Display"}]}
+        c = {"input_type": "proposed_line", "result": {"value": "Placed"},
+             "items": [{"item": "d", "line": "Display", "source": ["display, video, and audio units"]}]}
+        self.assertEqual(cr.part_agreement([a, b, c])["share"], 1.0)
+        self.assertEqual(cr.compare_answers([a, b, c])["differences"], {})
+
+    def test_the_result_is_reported_apart(self):
+        a, b = proposed(), proposed()
+        self.assertTrue(cr.part_agreement([a, b])["result_agrees"])
+        b["result"]["value"] = "Not a boundary"
+        self.assertFalse(cr.part_agreement([a, b])["result_agrees"])
+        self.assertIsNone(cr.part_agreement([base_answer(), base_answer()])["result_agrees"])
+
+    def test_an_offer_part_still_uses_its_quote(self):
+        a = {"input_type": "offer", "items": [{"item": "d", "line": "Display", "source": ["first quote"]}]}
+        b = {"input_type": "offer", "items": [{"item": "d", "line": "Display", "source": ["second quote"]}]}
+        self.assertEqual(cr.part_agreement([a, b])["agree"], 0)
+
     def test_proposed_line_with_no_line_uses_the_item_text(self):
         self.assertEqual(cr.entry_key({"item": "A thing"}), "item: a thing")
 
