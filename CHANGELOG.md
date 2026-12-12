@@ -135,10 +135,11 @@ Instructions 1 to 12 kept their numbers: I-1 to I-12. The same number can name t
 
 **Phase 9: draft items for case 09**
 
-- **Reason.** Case 09 is a proposal that names only a label. Four of five runs on the current build placed the usual units (display, video, audio) and flagged the gap as a judgment call. One run left the item unplaced. The owner chose the first answer on 2026-12-11. Nothing in the rules says so, so the choice is recorded as an expected value.
+- **Reason.** Case 09 is a proposal that names only a label. Four of five runs on the current build placed the usual units (display, video, audio) and flagged the gap as a judgment call. One run left the item unplaced. The owner chose the first answer on 2026-12-11. The form already says it (see the correction below), so the choice is recorded as an expected value, not as a new rule.
 - **Change.** `tests/cases/09-mobile-gaming-line.expected.json` has three draft items, found by the words "display", "video", and "audio" in the item text, with the lines Display, Video, and Audio. The file is mine (phase 5), not one of the files that the change prompt protects. The `.md` file of the case is not changed. Every value is a draft, and the owner confirms it.
 - **Effect.** `compare_case.py` finds no difference in 5 of the 7 recorded runs of case 09. It finds three differences in each of the other two: the run on the first build with an invented line, and the run on the second build with one unplaced item. The strict and part measures are not changed.
-- **Not changed:** no rule, no instruction, no check. I-19 and the form say nothing about a proposal that names only a label, and this version does not add a rule for it.
+- **Not changed:** no rule, no instruction, no check.
+- **Correction.** An earlier note in the work on this version said that the rules do not cover a proposal that names only a label. That was wrong. `forms/PROPOSED_LINE_FORM.md` says: "A proposed line that only names a label has no parts in the text. Its units come from the mapping (F-1). The `source` field is then optional." Step F-1 says that a line named for a venue or an audience, "such as a gaming line or a mobile-gaming line", holds units that already have lines, and to place each unit in its own line. The unplaced run did not follow the form. I-19 ("Do not place a part that the text does not state") can seem to say the opposite, and the form does not say which one wins.
 
 **Departures from the change prompt, and additions to it**
 
