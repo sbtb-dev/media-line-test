@@ -133,6 +133,13 @@ Instructions 1 to 12 kept their numbers: I-1 to I-12. The same number can name t
 - **Known limits.** The match is greedy and depends on the order of the runs. A part whose quote holds the quote of another part can be taken for that part. Test: `test_overlapping_quotes_of_two_parts_can_be_taken_for_one_not_caught`.
 - **A real difference remains** in `14-offsite-retail-media`. In one of three runs, the targeting part went to "Display or video, by format". The other two runs put it on "That line's targeting". This is a difference in the placement, and the measure reports it.
 
+**Phase 9: draft items for case 09**
+
+- **Reason.** Case 09 is a proposal that names only a label. Four of five runs on the current build placed the usual units (display, video, audio) and flagged the gap as a judgment call. One run left the item unplaced. The owner chose the first answer on 2026-12-11. Nothing in the rules says so, so the choice is recorded as an expected value.
+- **Change.** `tests/cases/09-mobile-gaming-line.expected.json` has three draft items, found by the words "display", "video", and "audio" in the item text, with the lines Display, Video, and Audio. The file is mine (phase 5), not one of the files that the change prompt protects. The `.md` file of the case is not changed. Every value is a draft, and the owner confirms it.
+- **Effect.** `compare_case.py` finds no difference in 5 of the 7 recorded runs of case 09. It finds three differences in each of the other two: the run on the first build with an invented line, and the run on the second build with one unplaced item. The strict and part measures are not changed.
+- **Not changed:** no rule, no instruction, no check. I-19 and the form say nothing about a proposal that names only a label, and this version does not add a rule for it.
+
 **Departures from the change prompt, and additions to it**
 
 - **The version is 0.9.1.** The owner chose it in phase 0. The changes to the text that the model reads are the instruction IDs only. No placement is meant to change.

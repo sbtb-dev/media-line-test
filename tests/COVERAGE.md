@@ -80,7 +80,7 @@ Current version only. Only harness runs record whether a run passed the check an
 
 ## 3. Expected values
 
-Values (an expected value is a field with a `value` and a `status`, or a pinned judgment call): **77**. Confirmed: **4**. Draft: **73**.
+Values (an expected value is a field with a `value` and a `status`, or a pinned judgment call): **80**. Confirmed: **4**. Draft: **76**.
 Only the owner sets a value to `confirmed`.
 
 | Case | File | Values | Confirmed | Draft |
@@ -93,7 +93,7 @@ Only the owner sets a value to `confirmed`.
 | 06-playable-ad | tests/cases/06-playable-ad.expected.json | 1 | 0 | 1 |
 | 07-omnichannel-gaming-campaign | tests/cases/07-omnichannel-gaming-campaign.expected.json | 6 | 0 | 6 |
 | 08-gaming-line-in-every-plan | tests/cases/08-gaming-line-in-every-plan.expected.json | 1 | 0 | 1 |
-| 09-mobile-gaming-line | tests/cases/09-mobile-gaming-line.expected.json | 1 | 0 | 1 |
+| 09-mobile-gaming-line | tests/cases/09-mobile-gaming-line.expected.json | 4 | 0 | 4 |
 | 10-in-game-branded-content | tests/cases/10-in-game-branded-content.expected.json | 1 | 0 | 1 |
 | 11-in-world-impression-platform-count | tests/cases/11-in-world-impression-platform-count.expected.json | 1 | 0 | 1 |
 | 12-in-world-impression-independent-counter | tests/cases/12-in-world-impression-independent-counter.expected.json | 1 | 0 | 1 |
