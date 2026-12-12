@@ -1,0 +1,1 @@
+One gaming campaign, one price. It includes in-game display, rewarded video, a creator package, paid social, CTV spots, and a brand study at the end. Expect strong results.

@@ -1,0 +1,1 @@
+We are a new seller. We propose a line for our sponsored unit. We bill per booked appointment. The advertiser's own booking system counts the appointments. We offer no comparison.

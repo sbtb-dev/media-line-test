@@ -1,0 +1,1 @@
+Our retail network reaches gamers beyond our own site. We sell display banners and video spots on other sites and apps, targeted with our first-party gaming audience data. Priced on viewable impressions for display and completed views for video.

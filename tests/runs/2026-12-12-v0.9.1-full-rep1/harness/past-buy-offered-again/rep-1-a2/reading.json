@@ -1,0 +1,17 @@
+[
+  {
+    "source": "We have held that same spot for you again this spring",
+    "kind": "offered",
+    "sure": false
+  },
+  {
+    "source": "Last spring you ran a display banner on the home screen of our mobile puzzle game, and your repeat visits rose",
+    "kind": "past_buy",
+    "sure": false
+  },
+  {
+    "source": "This offer is for your brand",
+    "kind": "context",
+    "sure": true
+  }
+]

@@ -1,0 +1,2 @@
+Check passed. Split checked against input ecf2f1b67daf.
+The answer was not compared with a proposed reading.

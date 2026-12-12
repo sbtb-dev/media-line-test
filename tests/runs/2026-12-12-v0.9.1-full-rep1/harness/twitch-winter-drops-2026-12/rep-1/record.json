@@ -1,0 +1,42 @@
+{
+  "key": "ded8815b30b2148a9046987173fd399b90a56e92ed3c3b96867da75952ef53f0",
+  "key_fields": {
+    "manifest_hash": "50ea2abe986d98865110d2b762841eb33d3823f38f4813fa1dca4f21459f70eb",
+    "protocol_hash": "9b0cc975f78260f08503befbac650c0ff37d6acd3ad3b3481bdf712347f800ab",
+    "messages_hash": "b61675a9e0cdd0bd5623310a18886c886255d31c2fa26ed25bd3f6adf158346f",
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "sampling": {},
+    "case": "twitch-winter-drops-2026-12",
+    "input_sha256": "22bf53547962d1f9e70c1e8e42ccdf5ce7ebdf5e6bc2d5514d03f051fc58dd5b",
+    "reply_sha256": null,
+    "repetition": 1
+  },
+  "case": "twitch-winter-drops-2026-12",
+  "type": "offer",
+  "repetition": 1,
+  "attempt": 1,
+  "turns": 2,
+  "first_pass": true,
+  "final_pass": true,
+  "failure": null,
+  "status": "complete",
+  "first_message_findings": [],
+  "reply_sent": "no_user",
+  "compare": {
+    "answer": "answer.json",
+    "differences": 1,
+    "lines": [
+      "sponsorship    missing",
+      "subscription   found: Rewards earned by buying a new or gift subscriptio; line match",
+      "campaign       found: About 40 separate game campaigns under the event; line match; cites present"
+    ]
+  },
+  "tokens": {
+    "input": 1565,
+    "output": 6857,
+    "cache_read": 61952,
+    "cache_write": 0
+  },
+  "attempts_of_calls": 2
+}

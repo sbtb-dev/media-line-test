@@ -1,0 +1,33 @@
+{
+  "key": "740d3657600017cb8779318fcd3581cb0fc143db72215d7ba6f4e37e11f6fb69",
+  "key_fields": {
+    "manifest_hash": "50ea2abe986d98865110d2b762841eb33d3823f38f4813fa1dca4f21459f70eb",
+    "protocol_hash": "9b0cc975f78260f08503befbac650c0ff37d6acd3ad3b3481bdf712347f800ab",
+    "messages_hash": "b61675a9e0cdd0bd5623310a18886c886255d31c2fa26ed25bd3f6adf158346f",
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "sampling": {},
+    "case": "independent-mmp-installs",
+    "input_sha256": "0a1f92289de1f7ba436431f13f2f4454f8f57323ecb6ce26d159b02704c71540",
+    "reply_sha256": null,
+    "repetition": 1
+  },
+  "case": "independent-mmp-installs",
+  "type": "offer",
+  "repetition": 1,
+  "attempt": 1,
+  "turns": 2,
+  "first_pass": true,
+  "final_pass": true,
+  "failure": null,
+  "status": "complete",
+  "first_message_findings": [],
+  "reply_sent": "no_user",
+  "tokens": {
+    "input": 530,
+    "output": 4002,
+    "cache_read": 30976,
+    "cache_write": 30976
+  },
+  "attempts_of_calls": 3
+}

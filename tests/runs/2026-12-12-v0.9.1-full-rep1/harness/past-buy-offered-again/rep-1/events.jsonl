@@ -1,0 +1,4 @@
+{"seq": 1, "t": "2026-12-12T02:04:21.784917Z", "event": "input_saved"}
+{"seq": 2, "t": "2026-12-12T02:04:21.785043Z", "event": "call_start", "turn": 1, "attempt": 1}
+{"seq": 3, "t": "2026-12-12T02:04:31.671706Z", "event": "call_error", "turn": 1, "attempt": 1, "kind": "network"}
+{"seq": 4, "t": "2026-12-12T02:04:31.671874Z", "event": "case_end", "status": "stopped"}

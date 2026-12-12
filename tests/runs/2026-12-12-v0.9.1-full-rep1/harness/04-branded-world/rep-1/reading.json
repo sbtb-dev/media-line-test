@@ -1,0 +1,22 @@
+[
+  {
+    "source": "We report visits, session duration, and interactions",
+    "kind": "term",
+    "sure": false
+  },
+  {
+    "source": "We build a branded world for you",
+    "kind": "offered",
+    "sure": true
+  },
+  {
+    "source": "Players spend an average of eight minutes in it",
+    "kind": "claim",
+    "sure": true
+  },
+  {
+    "source": "Players love it.",
+    "kind": "claim",
+    "sure": true
+  }
+]

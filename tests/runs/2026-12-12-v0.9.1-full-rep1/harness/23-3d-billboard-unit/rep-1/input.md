@@ -1,0 +1,1 @@
+Our 3D in-world billboard is a new unit. It sits on an object in the game world. We count it as a viewable impression, under the published in-game measurement guidelines. It needs its own line.

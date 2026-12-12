@@ -1,0 +1,22 @@
+[
+  {
+    "source": "The app detects the installs and counts them itself",
+    "kind": "term",
+    "sure": false
+  },
+  {
+    "source": "A companion app runs on top of a game that another company runs",
+    "kind": "context",
+    "sure": true
+  },
+  {
+    "source": "The app sells you display ads in its overlay, priced per install",
+    "kind": "offered",
+    "sure": true
+  },
+  {
+    "source": "No mobile measurement partner is named",
+    "kind": "context",
+    "sure": true
+  }
+]

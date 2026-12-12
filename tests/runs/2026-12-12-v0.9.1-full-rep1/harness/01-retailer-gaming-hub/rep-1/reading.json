@@ -1,0 +1,47 @@
+[
+  {
+    "source": "A retailer's gaming hub.",
+    "kind": "context",
+    "sure": true
+  },
+  {
+    "source": "onsite placements on the hub",
+    "kind": "offered",
+    "sure": true
+  },
+  {
+    "source": "creator content",
+    "kind": "offered",
+    "sure": true
+  },
+  {
+    "source": "social amplification",
+    "kind": "offered",
+    "sure": true
+  },
+  {
+    "source": "sweepstakes",
+    "kind": "offered",
+    "sure": true
+  },
+  {
+    "source": "in-store events",
+    "kind": "offered",
+    "sure": true
+  },
+  {
+    "source": "targeting on gamer profiles",
+    "kind": "offered",
+    "sure": true
+  },
+  {
+    "source": "One package price.",
+    "kind": "term",
+    "sure": true
+  },
+  {
+    "source": "Gamers pay high attention on our hub.",
+    "kind": "claim",
+    "sure": true
+  }
+]

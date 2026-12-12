@@ -1,0 +1,17 @@
+[
+  {
+    "source": "After a completed view, the player gets a branded in-game item: a jacket with the brand's logo that the player can wear in the game",
+    "kind": "offered",
+    "sure": false
+  },
+  {
+    "source": "A publisher sells rewarded video",
+    "kind": "offered",
+    "sure": true
+  },
+  {
+    "source": "One price covers both",
+    "kind": "term",
+    "sure": true
+  }
+]

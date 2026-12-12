@@ -1,0 +1,1 @@
+We are a brand. We built our own game and we run it. We will buy media to bring players to it. We will report visits and session time.

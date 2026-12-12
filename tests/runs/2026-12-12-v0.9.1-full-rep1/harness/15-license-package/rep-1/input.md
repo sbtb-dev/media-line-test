@@ -1,0 +1,1 @@
+License package: you get the right to use our game characters on your product packaging. Your logo appears on a billboard inside the game. You commit to a media campaign to promote the launch.

@@ -1,0 +1,1 @@
+A console maker tests ad-supported cloud streaming. A player watches a two-minute block of ads, then streams for one hour. The ads run before the session and do not interrupt gameplay. The seller describes the unit in minutes of access.

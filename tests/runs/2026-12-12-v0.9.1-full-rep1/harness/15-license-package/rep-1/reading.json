@@ -1,0 +1,17 @@
+[
+  {
+    "source": "Your logo appears on a billboard inside the game",
+    "kind": "offered",
+    "sure": false
+  },
+  {
+    "source": "You commit to a media campaign to promote the launch",
+    "kind": "offered",
+    "sure": false
+  },
+  {
+    "source": "you get the right to use our game characters on your product packaging",
+    "kind": "offered",
+    "sure": true
+  }
+]

@@ -1,0 +1,1 @@
+A retailer's gaming hub. We sell onsite placements on the hub, creator content, social amplification, sweepstakes, in-store events, and targeting on gamer profiles. One package price. Gamers pay high attention on our hub.

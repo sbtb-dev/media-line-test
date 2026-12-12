@@ -1,0 +1,40 @@
+{
+  "key": "08a7ec609ae6f020830ef45798d870edc40750cebae87289c0d599d2a2a093a3",
+  "key_fields": {
+    "manifest_hash": "50ea2abe986d98865110d2b762841eb33d3823f38f4813fa1dca4f21459f70eb",
+    "protocol_hash": "9b0cc975f78260f08503befbac650c0ff37d6acd3ad3b3481bdf712347f800ab",
+    "messages_hash": "b61675a9e0cdd0bd5623310a18886c886255d31c2fa26ed25bd3f6adf158346f",
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "sampling": {},
+    "case": "past-buy-offered-again",
+    "input_sha256": "3efc8c6f3a0a7a779ca22a4f2ec03a5ec6c76f173545198f2d2de2e30bcd7e73",
+    "reply_sha256": "b0a7d5b99f42784c0e22cc4521b378881efadce1cac6ee141a59f2b7c78ed813",
+    "repetition": 1
+  },
+  "case": "past-buy-offered-again",
+  "type": "offer",
+  "repetition": 1,
+  "attempt": 2,
+  "turns": 2,
+  "first_pass": true,
+  "final_pass": true,
+  "failure": null,
+  "status": "complete",
+  "first_message_findings": [],
+  "reply_sent": "reply.md",
+  "compare": {
+    "answer": "answer.json",
+    "differences": 0,
+    "lines": [
+      "that same spot found: A display banner on the home screen of the mobile ; line match"
+    ]
+  },
+  "tokens": {
+    "input": 564,
+    "output": 4625,
+    "cache_read": 61952,
+    "cache_write": 0
+  },
+  "attempts_of_calls": 2
+}

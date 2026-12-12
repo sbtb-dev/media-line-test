@@ -1,0 +1,27 @@
+[
+  {
+    "source": "targeted with our first-party gaming audience data",
+    "kind": "term",
+    "sure": false
+  },
+  {
+    "source": "Our retail network reaches gamers beyond our own site",
+    "kind": "claim",
+    "sure": true
+  },
+  {
+    "source": "display banners",
+    "kind": "offered",
+    "sure": true
+  },
+  {
+    "source": "video spots on other sites and apps",
+    "kind": "offered",
+    "sure": true
+  },
+  {
+    "source": "Priced on viewable impressions for display and completed views for video",
+    "kind": "term",
+    "sure": true
+  }
+]

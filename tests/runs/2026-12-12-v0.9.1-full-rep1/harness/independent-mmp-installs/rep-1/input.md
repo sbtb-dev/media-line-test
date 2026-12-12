@@ -1,0 +1,1 @@
+The same network sells the same interstitials priced per install. A named mobile measurement partner, which the network does not own and which is not paid on the buy, counts the installs.

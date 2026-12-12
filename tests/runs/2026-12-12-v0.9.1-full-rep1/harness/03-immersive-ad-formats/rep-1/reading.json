@@ -1,0 +1,22 @@
+[
+  {
+    "source": "Our immersive ad formats let you reach players inside the platform",
+    "kind": "claim",
+    "sure": false
+  },
+  {
+    "source": "an image unit",
+    "kind": "offered",
+    "sure": true
+  },
+  {
+    "source": "a video unit",
+    "kind": "offered",
+    "sure": true
+  },
+  {
+    "source": "a portal unit that opens a brand page",
+    "kind": "offered",
+    "sure": true
+  }
+]

@@ -1,0 +1,27 @@
+[
+  {
+    "source": "Become a team partner for a season",
+    "kind": "context",
+    "sure": false
+  },
+  {
+    "source": "your logo on the jersey",
+    "kind": "offered",
+    "sure": false
+  },
+  {
+    "source": "a creator series with the players",
+    "kind": "offered",
+    "sure": true
+  },
+  {
+    "source": "four broadcast spots in the league's weekly show",
+    "kind": "offered",
+    "sure": true
+  },
+  {
+    "source": "You get",
+    "kind": "context",
+    "sure": true
+  }
+]

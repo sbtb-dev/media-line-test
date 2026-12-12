@@ -1,0 +1,17 @@
+[
+  {
+    "source": "Your listing shows higher in the catalog and in catalog search",
+    "kind": "offered",
+    "sure": false
+  },
+  {
+    "source": "You set a budget, and we run the placement",
+    "kind": "term",
+    "sure": false
+  },
+  {
+    "source": "Promote your experience in our platform's catalog",
+    "kind": "offered",
+    "sure": true
+  }
+]

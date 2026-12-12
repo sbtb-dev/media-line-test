@@ -1,0 +1,1 @@
+We propose a line built on one defined event. An in-world impression is one event: a branded object is rendered on a player's screen at ten metres or less. The event has no minimum pixel share and no minimum time. A party that is not the host counts it, the same way on every platform. Membership is set by the definition, before the buy. A buy can miss its count.

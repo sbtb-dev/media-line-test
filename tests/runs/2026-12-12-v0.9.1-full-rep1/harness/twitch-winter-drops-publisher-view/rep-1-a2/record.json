@@ -1,0 +1,33 @@
+{
+  "key": "3250242bab3fc3aeacebf0869dc73cb4b9b1dfd93d9025666421f07e7271c2e8",
+  "key_fields": {
+    "manifest_hash": "50ea2abe986d98865110d2b762841eb33d3823f38f4813fa1dca4f21459f70eb",
+    "protocol_hash": "9b0cc975f78260f08503befbac650c0ff37d6acd3ad3b3481bdf712347f800ab",
+    "messages_hash": "b61675a9e0cdd0bd5623310a18886c886255d31c2fa26ed25bd3f6adf158346f",
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "sampling": {},
+    "case": "twitch-winter-drops-publisher-view",
+    "input_sha256": "6491ea4226b7709ed18088d218abfc9f13dd45c32ffb1a952872f5c0ff7d9edc",
+    "reply_sha256": null,
+    "repetition": 1
+  },
+  "case": "twitch-winter-drops-publisher-view",
+  "type": "offer",
+  "repetition": 1,
+  "attempt": 2,
+  "turns": 3,
+  "first_pass": false,
+  "final_pass": false,
+  "failure": null,
+  "status": "complete",
+  "first_message_findings": [],
+  "reply_sent": "no_user",
+  "tokens": {
+    "input": 5103,
+    "output": 11131,
+    "cache_read": 61952,
+    "cache_write": 30976
+  },
+  "attempts_of_calls": 3
+}

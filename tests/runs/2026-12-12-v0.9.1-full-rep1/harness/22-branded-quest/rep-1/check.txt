@@ -1,0 +1,3 @@
+Format: required field 'clarifications' is missing
+1 error(s). Correct the answer and run the check again.
+The answer was not compared with a proposed reading.

@@ -1,0 +1,1 @@
+We are a game publisher. We will pay your company a fee to show your brand marks in our game.

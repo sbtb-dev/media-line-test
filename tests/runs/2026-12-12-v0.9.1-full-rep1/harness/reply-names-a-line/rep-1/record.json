@@ -1,0 +1,41 @@
+{
+  "key": "79227da59b59309b7385e10acc65871d726e87728e0d5be3e720dc60a5c825a5",
+  "key_fields": {
+    "manifest_hash": "50ea2abe986d98865110d2b762841eb33d3823f38f4813fa1dca4f21459f70eb",
+    "protocol_hash": "9b0cc975f78260f08503befbac650c0ff37d6acd3ad3b3481bdf712347f800ab",
+    "messages_hash": "b61675a9e0cdd0bd5623310a18886c886255d31c2fa26ed25bd3f6adf158346f",
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "sampling": {},
+    "case": "reply-names-a-line",
+    "input_sha256": "bc6790e1bb4ed961084144bb4b1a22acbdb69763484af85537967f39a673506c",
+    "reply_sha256": "cdd1c9ac17ae3f717dce6d35897299949bcdec4dced58d03f14fa75f2878f5aa",
+    "repetition": 1
+  },
+  "case": "reply-names-a-line",
+  "type": "offer",
+  "repetition": 1,
+  "attempt": 1,
+  "turns": 2,
+  "first_pass": true,
+  "final_pass": true,
+  "failure": null,
+  "status": "complete",
+  "first_message_findings": [],
+  "reply_sent": "reply.md",
+  "compare": {
+    "answer": "answer.json",
+    "differences": 0,
+    "lines": [
+      "logo appears   found: Logo on the cars that players drive; line match",
+      "interstitial video found: Interstitial video between races; line match"
+    ]
+  },
+  "tokens": {
+    "input": 473,
+    "output": 4064,
+    "cache_read": 61952,
+    "cache_write": 0
+  },
+  "attempts_of_calls": 2
+}

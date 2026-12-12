@@ -1,0 +1,43 @@
+{
+  "key": "53273cd086255d74e3c1e9414d85b57ec630bfac58d950ad01e80cddf01b7091",
+  "key_fields": {
+    "manifest_hash": "50ea2abe986d98865110d2b762841eb33d3823f38f4813fa1dca4f21459f70eb",
+    "protocol_hash": "9b0cc975f78260f08503befbac650c0ff37d6acd3ad3b3481bdf712347f800ab",
+    "messages_hash": "b61675a9e0cdd0bd5623310a18886c886255d31c2fa26ed25bd3f6adf158346f",
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "sampling": {},
+    "case": "reply-removes-a-part",
+    "input_sha256": "f89ec9c6cb7c8edb0c1146f8d225296cd57e3965cb7677133e5a79c818c996e9",
+    "reply_sha256": "c6bfa4a86e5b5553a27edf1f16eec1f971b46283d5ef9a58f0efefaeee412159",
+    "repetition": 1
+  },
+  "case": "reply-removes-a-part",
+  "type": "offer",
+  "repetition": 1,
+  "attempt": 1,
+  "turns": 3,
+  "first_pass": false,
+  "final_pass": true,
+  "failure": null,
+  "status": "complete",
+  "first_message_findings": [],
+  "reply_sent": "reply.md",
+  "compare": {
+    "answer": "answer.corrected.json",
+    "differences": 0,
+    "lines": [
+      "banner         found: A display banner in the pre-race lobby; line match",
+      "video          found: Rewarded video for extra fuel; line match",
+      "track barriers found: The logo painted on the track barriers; line match",
+      "branded race event found: A branded race event run with a snack brand last a; line match"
+    ]
+  },
+  "tokens": {
+    "input": 3586,
+    "output": 8990,
+    "cache_read": 92928,
+    "cache_write": 0
+  },
+  "attempts_of_calls": 3
+}

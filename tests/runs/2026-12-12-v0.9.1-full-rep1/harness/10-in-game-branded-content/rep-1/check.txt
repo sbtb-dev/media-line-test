@@ -1,0 +1,2 @@
+Check passed. Split checked against input 78b23a75c900.
+The answer was not compared with a proposed reading.

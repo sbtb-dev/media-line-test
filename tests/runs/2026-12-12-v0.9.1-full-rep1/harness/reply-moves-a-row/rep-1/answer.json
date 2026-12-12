@@ -1,0 +1,84 @@
+{
+  "version": "0.9.1",
+  "input_type": "offer",
+  "buyer": "The brand addressed as \"you\"",
+  "buyer_source": "input",
+  "items": [
+    {
+      "item": "Display banner on the home screen of the game",
+      "format": "display",
+      "line": "Display",
+      "compare_with": "Viewable impressions",
+      "hosts": [
+        "The seller"
+      ],
+      "counter": "not stated",
+      "price_basis": "not stated",
+      "cite": [
+        "M-01",
+        "N-2"
+      ],
+      "source": [
+        "You can have a display banner on the home screen of the game"
+      ]
+    }
+  ],
+  "no_native_line": [],
+  "outside_the_test": [],
+  "not_bought": [
+    {
+      "item": "Rewarded video between levels",
+      "payer": "A sister brand",
+      "produces_reported_counts": "not stated",
+      "cite": [
+        "N-12",
+        "S-6.7"
+      ],
+      "source": [
+        "We also sell rewarded video between levels"
+      ]
+    }
+  ],
+  "not_a_part": [
+    {
+      "from": "This offer is for your brand.",
+      "reason": "context"
+    },
+    {
+      "from": "We run a mobile puzzle game.",
+      "reason": "context"
+    }
+  ],
+  "clarifications": [],
+  "reading": {
+    "status": "corrected",
+    "corrections": [
+      {
+        "quote": "We also sell rewarded video between levels",
+        "was": "offered",
+        "now": "other_payer",
+        "by": "user"
+      }
+    ]
+  },
+  "judgment_calls": [
+    {
+      "item": "Display banner on the home screen of the game",
+      "gap": "M-01 lists intrinsic, adjacent, and interstitial display. A home screen banner is not named.",
+      "reading": "A banner on the home screen is an in-game display unit, so it is placed in display.",
+      "cite": [
+        "M-01",
+        "N-2"
+      ]
+    }
+  ],
+  "to_confirm": [
+    "What the price is counted on for the display banner, and whether the seller also counts viewable impressions",
+    "Who counts the event that the price rests on, and whether any party other than the seller serves ads in or runs the game",
+    "The payer of the rewarded video: the user says a sister brand pays, and the seller's text does not state this. The words: \"We also sell rewarded video between levels\"",
+    "Whether the rewarded video gives a reward, who grants it, and whether it is branded",
+    "Whether the seller reports any counts for the rewarded video"
+  ],
+  "instructions_in_input": [],
+  "notes": "Three questions were asked in the fact round. None got an answer. The user's statement about the payer of the rewarded video is recorded as a reading correction."
+}

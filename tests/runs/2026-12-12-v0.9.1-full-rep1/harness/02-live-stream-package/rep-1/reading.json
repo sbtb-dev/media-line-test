@@ -1,0 +1,17 @@
+[
+  {
+    "source": "Our live-stream package has two parts.",
+    "kind": "context",
+    "sure": true
+  },
+  {
+    "source": "the creator mentions your product three times per stream and explains why they like it",
+    "kind": "offered",
+    "sure": true
+  },
+  {
+    "source": "an automated overlay shows your logo on screen during the stream",
+    "kind": "offered",
+    "sure": true
+  }
+]
