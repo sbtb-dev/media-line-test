@@ -1,0 +1,43 @@
+{
+  "key": "a7e0c7e0ea9e3f124d91e06b5f3aa0f821131d98bbc3238dbf10067ba8ddc7f6",
+  "key_fields": {
+    "manifest_hash": "bca18a467908da2a543b881a99d63fc84e616a3209f291907de7aef2c295396c",
+    "protocol_hash": "9b0cc975f78260f08503befbac650c0ff37d6acd3ad3b3481bdf712347f800ab",
+    "messages_hash": "b61675a9e0cdd0bd5623310a18886c886255d31c2fa26ed25bd3f6adf158346f",
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "sampling": {},
+    "case": "09-mobile-gaming-line",
+    "input_sha256": "9ac5987378de46fafe546154e41ea87db80f3561b3294a1685eff8f080a08cf8",
+    "reply_sha256": null,
+    "repetition": 3
+  },
+  "case": "09-mobile-gaming-line",
+  "type": "proposed_line",
+  "repetition": 3,
+  "attempt": 1,
+  "turns": 2,
+  "first_pass": true,
+  "final_pass": true,
+  "failure": null,
+  "status": "complete",
+  "first_message_findings": [],
+  "reply_sent": "no_user",
+  "compare": {
+    "answer": "answer.json",
+    "differences": 0,
+    "lines": [
+      "display        found: In-game display; line match",
+      "video          found: In-game video; line match",
+      "audio          found: In-game audio; line match",
+      "result         match"
+    ]
+  },
+  "tokens": {
+    "input": 374,
+    "output": 2720,
+    "cache_read": 31108,
+    "cache_write": 31108
+  },
+  "attempts_of_calls": 3
+}

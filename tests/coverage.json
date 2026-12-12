@@ -50,6 +50,38 @@
       "runs": 6
     },
     {
+      "build": "bca18a46",
+      "case": "08-gaming-line-in-every-plan",
+      "differing_fields": [
+        "part[items: line: display #2].cite",
+        "part[items: line: display #2].line",
+        "part[items: line: display #2].place",
+        "part[items: line: display #3].cite",
+        "part[items: line: display #3].line",
+        "part[items: line: display #3].place",
+        "part[items: line: display].cite",
+        "part[items: line: experiential, by parts].cite",
+        "part[items: line: production #2].cite",
+        "part[items: line: production #2].line",
+        "part[items: line: production #2].place",
+        "part[items: line: production].cite",
+        "part[items: line: production].line",
+        "part[items: line: production].place",
+        "part[items: line: sponsorship, by parts].cite",
+        "part[items: line: that line's targeting].cite",
+        "part[items: line: that line's targeting].line",
+        "part[items: line: that line's targeting].place",
+        "result.cite"
+      ],
+      "distinct": 3,
+      "model": "claude-sonnet-5-5",
+      "parts": 20,
+      "parts_agree": 15,
+      "result": "differ",
+      "result_agrees": true,
+      "runs": 3
+    },
+    {
       "build": "c055e527",
       "case": "08-gaming-line-in-every-plan",
       "differing_fields": [
@@ -103,6 +135,28 @@
       "result": "differ",
       "result_agrees": true,
       "runs": 6
+    },
+    {
+      "build": "bca18a46",
+      "case": "09-mobile-gaming-line",
+      "differing_fields": [
+        "part[items: item: playable ads in mobile games].cite",
+        "part[items: item: playable ads in mobile games].place",
+        "part[items: line: creator].cite",
+        "part[items: line: creator].line",
+        "part[items: line: creator].place",
+        "part[items: line: sponsorship, by parts].cite",
+        "part[items: line: sponsorship, by parts].line",
+        "part[items: line: sponsorship, by parts].place",
+        "result.cite"
+      ],
+      "distinct": 3,
+      "model": "claude-sonnet-5-5",
+      "parts": 7,
+      "parts_agree": 4,
+      "result": "differ",
+      "result_agrees": true,
+      "runs": 3
     },
     {
       "build": "c055e527",
@@ -402,23 +456,23 @@
     },
     {
       "case": "08-gaming-line-in-every-plan",
-      "compared": 8,
+      "compared": 11,
       "model": "claude-sonnet-5-5",
-      "no_difference": 8,
-      "passed_final": 8,
-      "passed_first": 7,
-      "recorded": 8,
-      "runs": 8
+      "no_difference": 11,
+      "passed_final": 11,
+      "passed_first": 10,
+      "recorded": 11,
+      "runs": 11
     },
     {
       "case": "09-mobile-gaming-line",
-      "compared": 8,
+      "compared": 11,
       "model": "claude-sonnet-5-5",
-      "no_difference": 7,
-      "passed_final": 8,
-      "passed_first": 8,
-      "recorded": 8,
-      "runs": 8
+      "no_difference": 10,
+      "passed_final": 11,
+      "passed_first": 11,
+      "recorded": 11,
+      "runs": 11
     },
     {
       "case": "10-in-game-branded-content",
@@ -869,7 +923,7 @@
         "claude-sonnet-5-5"
       ],
       "no_run_on_current": false,
-      "runs_on_current": 8,
+      "runs_on_current": 11,
       "type": "proposed_line"
     },
     {
@@ -879,7 +933,7 @@
         "claude-sonnet-5-5"
       ],
       "no_run_on_current": false,
-      "runs_on_current": 8,
+      "runs_on_current": 11,
       "type": "proposed_line"
     },
     {
@@ -2115,28 +2169,28 @@
       "cases": [],
       "id": "M-01",
       "kind": "mapping row",
-      "runs_on_current": 34,
+      "runs_on_current": 40,
       "status": "active"
     },
     {
       "cases": [],
       "id": "M-02",
       "kind": "mapping row",
-      "runs_on_current": 13,
+      "runs_on_current": 15,
       "status": "active"
     },
     {
       "cases": [],
       "id": "M-03",
       "kind": "mapping row",
-      "runs_on_current": 28,
+      "runs_on_current": 34,
       "status": "active"
     },
     {
       "cases": [],
       "id": "M-04",
       "kind": "mapping row",
-      "runs_on_current": 18,
+      "runs_on_current": 24,
       "status": "active"
     },
     {
@@ -2150,35 +2204,35 @@
       "cases": [],
       "id": "M-06",
       "kind": "mapping row",
-      "runs_on_current": 2,
+      "runs_on_current": 3,
       "status": "active"
     },
     {
       "cases": [],
       "id": "M-07",
       "kind": "mapping row",
-      "runs_on_current": 17,
+      "runs_on_current": 21,
       "status": "active"
     },
     {
       "cases": [],
       "id": "M-08",
       "kind": "mapping row",
-      "runs_on_current": 1,
+      "runs_on_current": 2,
       "status": "active"
     },
     {
       "cases": [],
       "id": "M-09",
       "kind": "mapping row",
-      "runs_on_current": 6,
+      "runs_on_current": 10,
       "status": "active"
     },
     {
       "cases": [],
       "id": "M-10",
       "kind": "mapping row",
-      "runs_on_current": 9,
+      "runs_on_current": 12,
       "status": "active"
     },
     {
@@ -2192,42 +2246,42 @@
       "cases": [],
       "id": "M-12",
       "kind": "mapping row",
-      "runs_on_current": 11,
+      "runs_on_current": 14,
       "status": "active"
     },
     {
       "cases": [],
       "id": "M-13",
       "kind": "mapping row",
-      "runs_on_current": 7,
+      "runs_on_current": 10,
       "status": "active"
     },
     {
       "cases": [],
       "id": "M-14",
       "kind": "mapping row",
-      "runs_on_current": 6,
+      "runs_on_current": 9,
       "status": "active"
     },
     {
       "cases": [],
       "id": "M-15",
       "kind": "mapping row",
-      "runs_on_current": 7,
+      "runs_on_current": 10,
       "status": "active"
     },
     {
       "cases": [],
       "id": "M-16",
       "kind": "mapping row",
-      "runs_on_current": 9,
+      "runs_on_current": 12,
       "status": "active"
     },
     {
       "cases": [],
       "id": "M-17",
       "kind": "mapping row",
-      "runs_on_current": 6,
+      "runs_on_current": 9,
       "status": "active"
     },
     {
@@ -2248,14 +2302,14 @@
       "cases": [],
       "id": "M-20",
       "kind": "mapping row",
-      "runs_on_current": 2,
+      "runs_on_current": 5,
       "status": "active"
     },
     {
       "cases": [],
       "id": "M-21",
       "kind": "mapping row",
-      "runs_on_current": 0,
+      "runs_on_current": 2,
       "status": "active"
     },
     {
@@ -2276,21 +2330,21 @@
       "cases": [],
       "id": "M-24",
       "kind": "mapping row",
-      "runs_on_current": 8,
+      "runs_on_current": 10,
       "status": "active"
     },
     {
       "cases": [],
       "id": "M-25",
       "kind": "mapping row",
-      "runs_on_current": 0,
+      "runs_on_current": 2,
       "status": "active"
     },
     {
       "cases": [],
       "id": "M-26",
       "kind": "mapping row",
-      "runs_on_current": 1,
+      "runs_on_current": 4,
       "status": "active"
     },
     {
@@ -2320,7 +2374,7 @@
       "cases": [],
       "id": "N-2",
       "kind": "reading note, check, scope, rule, or form",
-      "runs_on_current": 64,
+      "runs_on_current": 70,
       "status": "active"
     },
     {
@@ -2348,7 +2402,7 @@
       "cases": [],
       "id": "N-6",
       "kind": "reading note, check, scope, rule, or form",
-      "runs_on_current": 10,
+      "runs_on_current": 11,
       "status": "active"
     },
     {
@@ -2448,7 +2502,7 @@
       "cases": [],
       "id": "S-6.1",
       "kind": "reading note, check, scope, rule, or form",
-      "runs_on_current": 18,
+      "runs_on_current": 21,
       "status": "active"
     },
     {
@@ -2499,7 +2553,7 @@
       "cases": [],
       "id": "F-1",
       "kind": "reading note, check, scope, rule, or form",
-      "runs_on_current": 33,
+      "runs_on_current": 39,
       "status": "active"
     },
     {
@@ -2534,21 +2588,21 @@
       "cases": [],
       "id": "SR-performs-message",
       "kind": "second rule",
-      "runs_on_current": 17,
+      "runs_on_current": 21,
       "status": "active"
     },
     {
       "cases": [],
       "id": "SR-price-basis",
       "kind": "second rule",
-      "runs_on_current": 3,
+      "runs_on_current": 4,
       "status": "active"
     },
     {
       "cases": [],
       "id": "SR-targeting",
       "kind": "second rule",
-      "runs_on_current": 9,
+      "runs_on_current": 11,
       "status": "active"
     },
     {

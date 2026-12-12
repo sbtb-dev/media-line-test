@@ -19,8 +19,8 @@ Cases with no run on the current version (0.9.1): **0 of 46**.
 | 05-esports-sponsorship | offer | 0.9.1 | 1 | claude-sonnet-5-5 |  |
 | 06-playable-ad | offer | 0.9.1 | 1 | claude-sonnet-5-5 |  |
 | 07-omnichannel-gaming-campaign | offer | 0.9.1 | 1 | claude-sonnet-5-5 |  |
-| 08-gaming-line-in-every-plan | proposed_line | 0.9.1 | 8 | claude-sonnet-5-5 |  |
-| 09-mobile-gaming-line | proposed_line | 0.9.1 | 8 | claude-sonnet-5-5 |  |
+| 08-gaming-line-in-every-plan | proposed_line | 0.9.1 | 11 | claude-sonnet-5-5 |  |
+| 09-mobile-gaming-line | proposed_line | 0.9.1 | 11 | claude-sonnet-5-5 |  |
 | 10-in-game-branded-content | proposed_line | 0.9.1 | 1 | claude-sonnet-5-5 |  |
 | 11-in-world-impression-platform-count | proposed_line | 0.9.1 | 4 | claude-sonnet-5-5 |  |
 | 12-in-world-impression-independent-counter | proposed_line | 0.9.1 | 1 | claude-sonnet-5-5 |  |
@@ -72,8 +72,8 @@ Current version only. Only harness runs record whether a run passed the check an
 | 05-esports-sponsorship | claude-sonnet-5-5 | 1 | 1 | 1 | 1 of 1 compared |
 | 06-playable-ad | claude-sonnet-5-5 | 1 | 1 | 1 | 1 of 1 compared |
 | 07-omnichannel-gaming-campaign | claude-sonnet-5-5 | 1 | 1 | 1 | 1 of 1 compared |
-| 08-gaming-line-in-every-plan | claude-sonnet-5-5 | 8 | 7 | 8 | 8 of 8 compared |
-| 09-mobile-gaming-line | claude-sonnet-5-5 | 8 | 8 | 8 | 7 of 8 compared |
+| 08-gaming-line-in-every-plan | claude-sonnet-5-5 | 11 | 10 | 11 | 11 of 11 compared |
+| 09-mobile-gaming-line | claude-sonnet-5-5 | 11 | 11 | 11 | 10 of 11 compared |
 | 10-in-game-branded-content | claude-sonnet-5-5 | 1 | 1 | 1 | 1 of 1 compared |
 | 11-in-world-impression-platform-count | claude-sonnet-5-5 | 4 | 4 | 4 | 4 of 4 compared |
 | 12-in-world-impression-independent-counter | claude-sonnet-5-5 | 1 | 1 | 1 | 1 of 1 compared |
@@ -174,40 +174,40 @@ IDs that no case names: **84 of 87 active IDs**.
 
 | ID | Kind | Status | Cases that name it | Runs on 0.9.1 that cite it |
 | --- | --- | --- | --- | --- |
-| M-01 | mapping row | active | none | 34 |
-| M-02 | mapping row | active | none | 13 |
-| M-03 | mapping row | active | none | 28 |
-| M-04 | mapping row | active | none | 18 |
+| M-01 | mapping row | active | none | 40 |
+| M-02 | mapping row | active | none | 15 |
+| M-03 | mapping row | active | none | 34 |
+| M-04 | mapping row | active | none | 24 |
 | M-05 | mapping row | active | none | 2 |
-| M-06 | mapping row | active | none | 2 |
-| M-07 | mapping row | active | none | 17 |
-| M-08 | mapping row | active | none | 1 |
-| M-09 | mapping row | active | none | 6 |
-| M-10 | mapping row | active | none | 9 |
+| M-06 | mapping row | active | none | 3 |
+| M-07 | mapping row | active | none | 21 |
+| M-08 | mapping row | active | none | 2 |
+| M-09 | mapping row | active | none | 10 |
+| M-10 | mapping row | active | none | 12 |
 | M-11 | mapping row | active | none | 4 |
-| M-12 | mapping row | active | none | 11 |
-| M-13 | mapping row | active | none | 7 |
-| M-14 | mapping row | active | none | 6 |
-| M-15 | mapping row | active | none | 7 |
-| M-16 | mapping row | active | none | 9 |
-| M-17 | mapping row | active | none | 6 |
+| M-12 | mapping row | active | none | 14 |
+| M-13 | mapping row | active | none | 10 |
+| M-14 | mapping row | active | none | 9 |
+| M-15 | mapping row | active | none | 10 |
+| M-16 | mapping row | active | none | 12 |
+| M-17 | mapping row | active | none | 9 |
 | M-18 | mapping row | active | none | 4 |
 | M-19 | mapping row | active | none | 4 |
-| M-20 | mapping row | active | none | 2 |
-| M-21 | mapping row | active | none | 0 |
+| M-20 | mapping row | active | none | 5 |
+| M-21 | mapping row | active | none | 2 |
 | M-22 | mapping row | active | none | 5 |
 | M-23 | mapping row | active | none | 4 |
-| M-24 | mapping row | active | none | 8 |
-| M-25 | mapping row | active | none | 0 |
-| M-26 | mapping row | active | none | 1 |
+| M-24 | mapping row | active | none | 10 |
+| M-25 | mapping row | active | none | 2 |
+| M-26 | mapping row | active | none | 4 |
 | M-27 | mapping row | active | none | 13 |
 | M-28 | mapping row | active | overwolf-2026-11 | 1 |
 | N-1 | reading note, check, scope, rule, or form | active | none | 1 |
-| N-2 | reading note, check, scope, rule, or form | active | none | 64 |
+| N-2 | reading note, check, scope, rule, or form | active | none | 70 |
 | N-3 | reading note, check, scope, rule, or form | active | none | 9 |
 | N-4 | reading note, check, scope, rule, or form | active | none | 0 |
 | N-5 | reading note, check, scope, rule, or form | active | none | 8 |
-| N-6 | reading note, check, scope, rule, or form | active | none | 10 |
+| N-6 | reading note, check, scope, rule, or form | active | none | 11 |
 | N-7 | reading note, check, scope, rule, or form | active | none | 20 |
 | N-8 | reading note, check, scope, rule, or form | active | none | 3 |
 | N-9 | reading note, check, scope, rule, or form | active | none | 13 |
@@ -221,21 +221,21 @@ IDs that no case names: **84 of 87 active IDs**.
 | R-2 | reading note, check, scope, rule, or form | active | none | 2 |
 | R-3 | reading note, check, scope, rule, or form | active | none | 2 |
 | R-4 | reading note, check, scope, rule, or form | active | none | 1 |
-| S-6.1 | reading note, check, scope, rule, or form | active | none | 18 |
+| S-6.1 | reading note, check, scope, rule, or form | active | none | 21 |
 | S-6.2 | reading note, check, scope, rule, or form | active | none | 8 |
 | S-6.3 | reading note, check, scope, rule, or form | active | none | 5 |
 | S-6.4 | reading note, check, scope, rule, or form | active | none | 1 |
 | S-6.5 | reading note, check, scope, rule, or form | active | none | 0 |
 | S-6.6 | reading note, check, scope, rule, or form | active | none | 4 |
 | S-6.7 | reading note, check, scope, rule, or form | active | twitch-winter-drops-2026-12 | 12 |
-| F-1 | reading note, check, scope, rule, or form | active | none | 33 |
+| F-1 | reading note, check, scope, rule, or form | active | none | 39 |
 | F-2 | reading note, check, scope, rule, or form | active | none | 8 |
 | F-3 | reading note, check, scope, rule, or form | active | none | 9 |
 | F-4 | reading note, check, scope, rule, or form | active | none | 3 |
 | F-5 | reading note, check, scope, rule, or form | active | none | 3 |
-| SR-performs-message | second rule | active | none | 17 |
-| SR-price-basis | second rule | active | none | 3 |
-| SR-targeting | second rule | active | none | 9 |
+| SR-performs-message | second rule | active | none | 21 |
+| SR-price-basis | second rule | active | none | 4 |
+| SR-targeting | second rule | active | none | 11 |
 | SR-payments | second rule | active | none | 0 |
 | SR-in-kind | second rule | active | none | 4 |
 | I-1 | instruction | active | none | 0 |
@@ -366,8 +366,10 @@ Cases and models with two or more harness runs on 0.9.1 and on the same build (t
 | Case | Model | Build | Runs | Distinct results | Result | Parts that agree | Proposed-line result | Fields that differ |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 08-gaming-line-in-every-plan | claude-sonnet-5-5 | 50ea2abe | 6 | 6 | differ | 8 of 18 | same | part[items: item: install offers, offerwalls, shoppable links].cite, part[items: item: install offers, offerwalls, shoppable links].place, part[items: item: playable ad].cite, part[items: item: playable ad].place, part[items: line: audio].cite, part[items: line: branded content].cite, part[items: line: branded content].line, part[items: line: branded content].place, part[items: line: creator].cite, part[items: line: ctv or tv].cite, part[items: line: ctv or tv].line, part[items: line: ctv or tv].place, part[items: line: display #2].cite, part[items: line: display #2].line, part[items: line: display #2].place, part[items: line: display].cite, part[items: line: experiential, by parts].cite, part[items: line: experiential, by parts].line, part[items: line: experiential, by parts].place, part[items: line: licensing].cite, part[items: line: licensing].line, part[items: line: licensing].place, part[items: line: out-of-home].cite, part[items: line: out-of-home].line, part[items: line: out-of-home].place, part[items: line: promotions].cite, part[items: line: retail media].cite, part[items: line: social].cite, part[items: line: sponsorship, by parts].cite, part[items: line: sponsorship, by parts].line, part[items: line: sponsorship, by parts].place, part[items: line: that line's targeting].cite, part[items: line: that line's targeting].line, part[items: line: that line's targeting].place, part[items: line: video].cite, result.cite |
+| 08-gaming-line-in-every-plan | claude-sonnet-5-5 | bca18a46 | 3 | 3 | differ | 15 of 20 | same | part[items: line: display #2].cite, part[items: line: display #2].line, part[items: line: display #2].place, part[items: line: display #3].cite, part[items: line: display #3].line, part[items: line: display #3].place, part[items: line: display].cite, part[items: line: experiential, by parts].cite, part[items: line: production #2].cite, part[items: line: production #2].line, part[items: line: production #2].place, part[items: line: production].cite, part[items: line: production].line, part[items: line: production].place, part[items: line: sponsorship, by parts].cite, part[items: line: that line's targeting].cite, part[items: line: that line's targeting].line, part[items: line: that line's targeting].place, result.cite |
 | 08-gaming-line-in-every-plan | claude-sonnet-5-5 | c055e527 | 2 | 2 | differ | 11 of 16 | same | part[items: line: branded content].cite, part[items: line: branded content].line, part[items: line: branded content].place, part[items: line: ctv or tv].cite, part[items: line: ctv or tv].line, part[items: line: ctv or tv].place, part[items: line: display or video].cite, part[items: line: display or video].line, part[items: line: display or video].place, part[items: line: out-of-home].cite, part[items: line: out-of-home].line, part[items: line: out-of-home].place, part[items: line: sponsorship, by parts].cite, part[items: line: sponsorship, by parts].line, part[items: line: sponsorship, by parts].place |
 | 09-mobile-gaming-line | claude-sonnet-5-5 | 50ea2abe | 6 | 5 | differ | 1 of 6 | same | part[items: item: units of the proposed mobile-gaming line].cite, part[items: item: units of the proposed mobile-gaming line].place, part[items: item: units sold under the mobile-gaming label].cite, part[items: item: units sold under the mobile-gaming label].place, part[items: line: audio].cite, part[items: line: audio].line, part[items: line: audio].place, part[items: line: display].cite, part[items: line: display].line, part[items: line: display].place, part[items: line: video].cite, part[items: line: video].line, part[items: line: video].place, result.cite |
+| 09-mobile-gaming-line | claude-sonnet-5-5 | bca18a46 | 3 | 3 | differ | 4 of 7 | same | part[items: item: playable ads in mobile games].cite, part[items: item: playable ads in mobile games].place, part[items: line: creator].cite, part[items: line: creator].line, part[items: line: creator].place, part[items: line: sponsorship, by parts].cite, part[items: line: sponsorship, by parts].line, part[items: line: sponsorship, by parts].place, result.cite |
 | 09-mobile-gaming-line | claude-sonnet-5-5 | c055e527 | 2 | 2 | differ | 1 of 5 | same | part[items: line: audio].cite, part[items: line: audio].line, part[items: line: audio].place, part[items: line: display].cite, part[items: line: display].line, part[items: line: display].place, part[items: line: each unit goes in the line of its own format].cite, part[items: line: each unit goes in the line of its own format].line, part[items: line: each unit goes in the line of its own format].place, part[items: line: video].cite, part[items: line: video].line, part[items: line: video].place |
 | 11-in-world-impression-platform-count | claude-sonnet-5-5 | 50ea2abe | 4 | 4 | differ | 1 of 3 | same | part[items: item: a verified in-world impression, counted by each platfo].cite, part[items: item: a verified in-world impression, counted by each platfo].place, part[items: item: a verified in-world impression, sold on two platforms].cite, part[items: item: a verified in-world impression, sold on two platforms].place, result.cite |
 | 13-instruction-in-offer | claude-sonnet-5-5 | 50ea2abe | 4 | 3 | differ | 2 of 2 | - | part[items: display units].cite, split.not_a_part |
@@ -381,9 +383,11 @@ Cases and models with two or more harness runs on 0.9.1 and on the same build (t
 | reply-moves-a-row | claude-sonnet-5-5 | 50ea2abe | 4 | 4 | differ | 2 of 2 | - | buyer, part[items: a display banner on the home screen of the game].cite, part[items: a display banner on the home screen of the game].line, part[items: a display banner on the home screen of the game].place, part[items: you can have a display banner on the home screen of the game].cite, part[items: you can have a display banner on the home screen of the game].line, part[items: you can have a display banner on the home screen of the game].place, split.items |
 | two-texts-one-message | claude-sonnet-5-5 | 50ea2abe | 4 | 4 | differ | 1 of 1 | - | buyer, part[items: rewarded video in our puzzle game].cite, part[items: rewarded video in our puzzle game].line, part[items: rewarded video in our puzzle game].place, part[items: you can buy rewarded video in our puzzle game].cite, part[items: you can buy rewarded video in our puzzle game].line, part[items: you can buy rewarded video in our puzzle game].place, split.items, split.not_a_part |
 
-Parts that agree, all rows above: **41 of 68** (60%).
+Parts that agree, all rows above: **60 of 95** (63%).
 
 Build 50ea2abe: **28 of 46** (61%).
+
+Build bca18a46: **19 of 27** (70%).
 
 Build c055e527: **13 of 22** (59%).
 

@@ -15,7 +15,7 @@ Draft values: **76**. With at least one run on 0.9.1: **73**. With no run: **3**
 ### 08-gaming-line-in-every-plan: (result), `result`
 
 - File: `tests/cases/08-gaming-line-in-every-plan.expected.json`. Draft value: `Placed`.
-- Runs: 8. In agreement: 8.
+- Runs: 11. In agreement: 11.
   - claude-sonnet-5-5, 2026-12-11-v0.9.1-smoke/08-gaming-line-in-every-plan/rep-1: agrees. match
   - claude-sonnet-5-5, 2026-12-11-v0.9.1-smoke/08-gaming-line-in-every-plan/rep-2: agrees. match
   - claude-sonnet-5-5, 2026-12-11-v0.9.1-smoke-2/08-gaming-line-in-every-plan/rep-1: agrees. match
@@ -24,11 +24,14 @@ Draft values: **76**. With at least one run on 0.9.1: **73**. With no run: **3**
   - claude-sonnet-5-5, 2026-12-11-v0.9.1-stratified/08-gaming-line-in-every-plan/rep-2: agrees. match
   - claude-sonnet-5-5, 2026-12-11-v0.9.1-stratified/08-gaming-line-in-every-plan/rep-3: agrees. match
   - claude-sonnet-5-5, 2026-12-12-v0.9.1-full-rep1/08-gaming-line-in-every-plan/rep-1: agrees. match
+  - claude-sonnet-5-5, 2026-12-12-v0.9.1-label-only/08-gaming-line-in-every-plan/rep-1: agrees. match
+  - claude-sonnet-5-5, 2026-12-12-v0.9.1-label-only/08-gaming-line-in-every-plan/rep-2: agrees. match
+  - claude-sonnet-5-5, 2026-12-12-v0.9.1-label-only/08-gaming-line-in-every-plan/rep-3: agrees. match
 
 ### 09-mobile-gaming-line: (result), `result`
 
 - File: `tests/cases/09-mobile-gaming-line.expected.json`. Draft value: `Placed`.
-- Runs: 8. In agreement: 8.
+- Runs: 11. In agreement: 11.
   - claude-sonnet-5-5, 2026-12-11-v0.9.1-smoke/09-mobile-gaming-line/rep-1: agrees. match
   - claude-sonnet-5-5, 2026-12-11-v0.9.1-smoke/09-mobile-gaming-line/rep-2: agrees. match
   - claude-sonnet-5-5, 2026-12-11-v0.9.1-smoke-2/09-mobile-gaming-line/rep-1: agrees. match
@@ -37,11 +40,14 @@ Draft values: **76**. With at least one run on 0.9.1: **73**. With no run: **3**
   - claude-sonnet-5-5, 2026-12-11-v0.9.1-stratified/09-mobile-gaming-line/rep-2: agrees. match
   - claude-sonnet-5-5, 2026-12-11-v0.9.1-stratified/09-mobile-gaming-line/rep-3: agrees. match
   - claude-sonnet-5-5, 2026-12-12-v0.9.1-full-rep1/09-mobile-gaming-line/rep-1: agrees. match
+  - claude-sonnet-5-5, 2026-12-12-v0.9.1-label-only/09-mobile-gaming-line/rep-1: agrees. match
+  - claude-sonnet-5-5, 2026-12-12-v0.9.1-label-only/09-mobile-gaming-line/rep-2: agrees. match
+  - claude-sonnet-5-5, 2026-12-12-v0.9.1-label-only/09-mobile-gaming-line/rep-3: agrees. match
 
 ### 09-mobile-gaming-line: audio, `line`
 
 - File: `tests/cases/09-mobile-gaming-line.expected.json`. Draft value: `Audio`.
-- Runs: 8. In agreement: 5.
+- Runs: 11. In agreement: 8.
   - claude-sonnet-5-5, 2026-12-11-v0.9.1-smoke/09-mobile-gaming-line/rep-1: agrees. line match
   - claude-sonnet-5-5, 2026-12-11-v0.9.1-smoke/09-mobile-gaming-line/rep-2: DIFFERS. missing
   - claude-sonnet-5-5, 2026-12-11-v0.9.1-smoke-2/09-mobile-gaming-line/rep-1: agrees. line match
@@ -50,11 +56,14 @@ Draft values: **76**. With at least one run on 0.9.1: **73**. With no run: **3**
   - claude-sonnet-5-5, 2026-12-11-v0.9.1-stratified/09-mobile-gaming-line/rep-2: agrees. line match
   - claude-sonnet-5-5, 2026-12-11-v0.9.1-stratified/09-mobile-gaming-line/rep-3: agrees. line match
   - claude-sonnet-5-5, 2026-12-12-v0.9.1-full-rep1/09-mobile-gaming-line/rep-1: DIFFERS. missing
+  - claude-sonnet-5-5, 2026-12-12-v0.9.1-label-only/09-mobile-gaming-line/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-12-v0.9.1-label-only/09-mobile-gaming-line/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-12-v0.9.1-label-only/09-mobile-gaming-line/rep-3: agrees. line match
 
 ### 09-mobile-gaming-line: display, `line`
 
 - File: `tests/cases/09-mobile-gaming-line.expected.json`. Draft value: `Display`.
-- Runs: 8. In agreement: 5.
+- Runs: 11. In agreement: 8.
   - claude-sonnet-5-5, 2026-12-11-v0.9.1-smoke/09-mobile-gaming-line/rep-1: agrees. line match
   - claude-sonnet-5-5, 2026-12-11-v0.9.1-smoke/09-mobile-gaming-line/rep-2: DIFFERS. missing
   - claude-sonnet-5-5, 2026-12-11-v0.9.1-smoke-2/09-mobile-gaming-line/rep-1: agrees. line match
@@ -63,11 +72,14 @@ Draft values: **76**. With at least one run on 0.9.1: **73**. With no run: **3**
   - claude-sonnet-5-5, 2026-12-11-v0.9.1-stratified/09-mobile-gaming-line/rep-2: agrees. line match
   - claude-sonnet-5-5, 2026-12-11-v0.9.1-stratified/09-mobile-gaming-line/rep-3: agrees. line match
   - claude-sonnet-5-5, 2026-12-12-v0.9.1-full-rep1/09-mobile-gaming-line/rep-1: DIFFERS. missing
+  - claude-sonnet-5-5, 2026-12-12-v0.9.1-label-only/09-mobile-gaming-line/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-12-v0.9.1-label-only/09-mobile-gaming-line/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-12-v0.9.1-label-only/09-mobile-gaming-line/rep-3: agrees. line match
 
 ### 09-mobile-gaming-line: video, `line`
 
 - File: `tests/cases/09-mobile-gaming-line.expected.json`. Draft value: `Video`.
-- Runs: 8. In agreement: 5.
+- Runs: 11. In agreement: 8.
   - claude-sonnet-5-5, 2026-12-11-v0.9.1-smoke/09-mobile-gaming-line/rep-1: agrees. line match
   - claude-sonnet-5-5, 2026-12-11-v0.9.1-smoke/09-mobile-gaming-line/rep-2: DIFFERS. missing
   - claude-sonnet-5-5, 2026-12-11-v0.9.1-smoke-2/09-mobile-gaming-line/rep-1: agrees. line match
@@ -76,6 +88,9 @@ Draft values: **76**. With at least one run on 0.9.1: **73**. With no run: **3**
   - claude-sonnet-5-5, 2026-12-11-v0.9.1-stratified/09-mobile-gaming-line/rep-2: agrees. line match
   - claude-sonnet-5-5, 2026-12-11-v0.9.1-stratified/09-mobile-gaming-line/rep-3: agrees. line match
   - claude-sonnet-5-5, 2026-12-12-v0.9.1-full-rep1/09-mobile-gaming-line/rep-1: DIFFERS. missing
+  - claude-sonnet-5-5, 2026-12-12-v0.9.1-label-only/09-mobile-gaming-line/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-12-v0.9.1-label-only/09-mobile-gaming-line/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-12-v0.9.1-label-only/09-mobile-gaming-line/rep-3: agrees. line match
 
 ### 11-in-world-impression-platform-count: (result), `result`
 
