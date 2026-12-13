@@ -156,6 +156,8 @@ Instructions 1 to 12 kept their numbers: I-1 to I-12. The same number can name t
 - **`mapping/UNIT_LIST_DRAFT.md`.** A proposal: formats and price bases with IDs, entries that are not a format, and what a mobile-gaming label holds. Nothing reads it.
 - **`schema/answer.schema.draft.json`.** A draft JSON Schema of the current answer format, with two proposed fields that are optional. Nothing reads it. `check.py` stays the authority.
 
+**CI runner.** The workflow runs on `ubuntu-24.04`. The newest runner, `ubuntu-latest`, has no Python 3.9, so the 3.9 job failed.
+
 **Departures from the change prompt, and additions to it**
 
 - **The version is 0.9.1.** The owner chose it in phase 0. The changes to the text that the model reads are the instruction IDs only. No placement is meant to change.
