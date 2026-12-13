@@ -64,8 +64,16 @@ Taken from the comparison basis of the rows.
 
 ## 5. Open choices for the owner
 
-1. **Format or channel?** U-07, U-08, U-09, and U-12 name a channel or a venue, not a form of ad. The mapping rows do the same, so this draft follows them. A strict list would hold display, video, and audio, and add a separate field for the channel.
-2. **What a label holds.** No table is proposed. A table such as "mobile-gaming holds U-01, U-02, U-03" would close the gap in case 09. It would also be frozen at 1.0.0, and a label can sell other formats. The other choice is to answer `not_stated`, place nothing, and ask.
+1. **Format or channel: decided 2026-12-12.** The list follows the mapping rows. So U-07, U-08, U-09, and U-12 stay.
+2. **What a label holds: decided 2026-12-12.** A proposal that names only a label takes the usual units of the label. They are placed, the gap is a judgment call, and the answer asks which formats the line holds. Section 6 holds the table.
 3. **Interstitial.** It can be display or video. The draft makes it no alias. The input must say which.
 4. **Portal unit (U-04).** Row M-05 is its only source. Keep it, or read it as `not_listed`.
 5. **IDs.** `U-` and `P-` are new ID types. They need the same rules as the others, and an entry in section 7 of the mapping README.
+
+## 6. What a label holds
+
+| Label | Formats | Source |
+|---|---|---|
+| Mobile-gaming | U-01 display, U-02 video, U-03 audio | The owner's choice for case 09. Runs listed these three. |
+
+No other label has a row yet. For a label with no row, the draft proposes `not_stated` until the owner adds one. Step F-1 also names "a gaming line". Case 08 expects a label "that covers many unlike formats and predicts no unit", so this draft proposes no row for it.
