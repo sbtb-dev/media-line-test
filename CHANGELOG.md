@@ -152,6 +152,7 @@ Instructions 1 to 12 kept their numbers: I-1 to I-12. The same number can name t
 **Phase 11: condition 4, and drafts of the unit list and the answer schema**
 
 - **Condition 4 of `STABILITY.md` is redefined.** It now gates on placement: of the units that every run lists, 95% get the same section, placement, line, and route; and the result of each proposed line is the same in every run. A group with no unit in common fails. Which units a run lists is reported and does not gate, because a schema check is planned for that. Reason: the old measure mixed the two, and could not pass. No table of the coverage report shows the new measure yet. It needs unit IDs in the answers. The owner set both values.
+- **The freeze list** (section 1 of `STABILITY.md`) names the unit list and the answer schema, both drafts today.
 - **`mapping/UNIT_LIST_DRAFT.md`.** A proposal: formats and price bases with IDs, entries that are not a format, and what a mobile-gaming label holds. Nothing reads it.
 - **`schema/answer.schema.draft.json`.** A draft JSON Schema of the current answer format, with two proposed fields that are optional. Nothing reads it. `check.py` stays the authority.
 
