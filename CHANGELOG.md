@@ -6,7 +6,7 @@ This repository uses semantic versions.
 - A new mapping row is a patch.
 - Every change gets a version and a stated reason.
 
-## 0.9.1 — 2026-12-11
+## 0.9.1 — 2026-12-13
 
 Reason: seven weaknesses block a 1.0.0 release (no CI, moving instruction numbers, drafts, few runs, one vendor, three unchecked rules, no freeze policy). 0.9.1 builds the tools that remove them. It does not release 1.0.0. No rule, note, check, requirement, scope item, second rule, form step, or mapping row changes. No placement result changes.
 
@@ -146,7 +146,7 @@ Instructions 1 to 12 kept their numbers: I-1 to I-12. The same number can name t
 - **Reason.** Step F-1 of the proposed-line form says to place each unit of a label such as a mobile-gaming line in its own line. I-19 says not to place a part that the text does not state, and did not mention the form. In case 09, 2 of 6 runs on the previous build left the item unplaced. The owner asked for this change.
 - **Change.** One sentence, after "Do not place a part that the text does not state.", in I-19 (`prompt/INSTRUCTIONS.md`) and in step 4 of `SKILL.md`: a proposal that only names a label has no parts in the text; its units come from the mapping (F-1), and they are placed; the gap is a judgment call; the formats are asked under what to confirm. The form is not changed.
 - **It changes the text that the model reads,** so the manifest hash changes. Runs on the new build are not comparable with earlier runs. The quiet period of `STABILITY.md` starts again.
-- **Not yet shown.** No run has been made on this build.
+- **First run.** `tests/runs/2026-12-12-v0.9.1-label-only/`: cases 08 and 09, three times each. All three runs of case 09 placed display, video, and audio. Two of them also listed formats that the proposal does not name.
 - **Open.** The text does not say which units a label holds. A model can still pick different units.
 
 **Phase 11: condition 4, and drafts of the unit list and the answer schema**
