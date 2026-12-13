@@ -391,4 +391,4 @@ Build bca18a46: **19 of 27** (70%).
 
 Build c055e527: **13 of 22** (59%).
 
-A part is an entry that any run lists, or the result of a proposed line. It agrees if every run lists it with the same placement (see the header of `scripts/compare_runs.py`). The strict column, "Result", needs every compared field to match. Condition 4 of [STABILITY.md](../STABILITY.md) gates on the share of parts.
+A part is an entry that any run lists, or the result of a proposed line. It agrees if every run lists it with the same placement (see the header of `scripts/compare_runs.py`). The strict column, "Result", needs every compared field to match. Condition 4 of [STABILITY.md](../STABILITY.md) gates on the placement of the units that every run lists. This table does not show that measure yet.

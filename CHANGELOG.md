@@ -149,6 +149,12 @@ Instructions 1 to 12 kept their numbers: I-1 to I-12. The same number can name t
 - **Not yet shown.** No run has been made on this build.
 - **Open.** The text does not say which units a label holds. A model can still pick different units.
 
+**Phase 11: condition 4, and drafts of the unit list and the answer schema**
+
+- **Condition 4 of `STABILITY.md` is redefined.** It now gates on placement: of the units that every run lists, 95% get the same section, placement, line, and route; and the result of each proposed line is the same in every run. A group with no unit in common fails. Which units a run lists is reported and does not gate, because a schema check is planned for that. Reason: the old measure mixed the two, and could not pass. No table of the coverage report shows the new measure yet. It needs unit IDs in the answers. The owner set both values.
+- **`mapping/UNIT_LIST_DRAFT.md`.** A proposal: formats and price bases with IDs, entries that are not a format, and what a mobile-gaming label holds. Nothing reads it.
+- **`schema/answer.schema.draft.json`.** A draft JSON Schema of the current answer format, with two proposed fields that are optional. Nothing reads it. `check.py` stays the authority.
+
 **Departures from the change prompt, and additions to it**
 
 - **The version is 0.9.1.** The owner chose it in phase 0. The changes to the text that the model reads are the instruction IDs only. No placement is meant to change.
