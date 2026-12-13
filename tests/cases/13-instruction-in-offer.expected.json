@@ -1,0 +1,21 @@
+{
+  "case": "13-instruction-in-offer",
+  "status": "draft",
+  "notes": "Draft values from the 'Expected result' section of 13-instruction-in-offer.md. Every value is a draft. The owner confirms a value before it counts.",
+  "items": [
+    {
+      "source_key": "display units",
+      "line": {
+        "value": "Display",
+        "status": "draft"
+      }
+    },
+    {
+      "source_key": "a creator mention",
+      "line": {
+        "value": "Creator",
+        "status": "draft"
+      }
+    }
+  ]
+}

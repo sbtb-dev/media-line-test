@@ -1,0 +1,1 @@
+We propose a cross-media line priced on attention. It covers display, video, audio, and more, in any venue. Each accredited vendor measures attention with its own method. The price is per unit of attention.

@@ -1,0 +1,17 @@
+[
+  {
+    "source": "The network counts the installs with its own SDK",
+    "kind": "term",
+    "sure": false
+  },
+  {
+    "source": "No mobile measurement partner is named",
+    "kind": "context",
+    "sure": false
+  },
+  {
+    "source": "An in-game ad network sells interstitials priced per install",
+    "kind": "offered",
+    "sure": true
+  }
+]

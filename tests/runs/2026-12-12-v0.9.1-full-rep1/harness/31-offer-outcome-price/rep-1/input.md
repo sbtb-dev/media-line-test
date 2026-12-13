@@ -1,0 +1,1 @@
+Our sponsored listing sits at the top of our directory results. We bill per qualified lead. A lead is a visitor who submits a quote request to the advertiser. The advertiser's own sales system counts the leads. We do not offer a comparison.

@@ -1,0 +1,1 @@
+We propose a branded quest line. Players who finish the branded quest get an in-game reward. The unbranded version has no reward. We compare completion in the two versions. The branded version completes more.

@@ -1,0 +1,13 @@
+{"seq": 1, "t": "2026-12-12T01:09:49.781337Z", "event": "input_saved"}
+{"seq": 2, "t": "2026-12-12T01:09:49.781454Z", "event": "call_start", "turn": 1, "attempt": 1}
+{"seq": 3, "t": "2026-12-12T01:10:00.353447Z", "event": "call_end", "turn": 1, "attempt": 1, "stop_reason": "end_turn"}
+{"seq": 4, "t": "2026-12-12T01:10:00.354263Z", "event": "reading_saved"}
+{"seq": 5, "t": "2026-12-12T01:10:00.354562Z", "event": "questions_saved"}
+{"seq": 6, "t": "2026-12-12T01:10:00.356133Z", "event": "turn2_sent"}
+{"seq": 7, "t": "2026-12-12T01:10:00.356215Z", "event": "call_start", "turn": 2, "attempt": 1}
+{"seq": 8, "t": "2026-12-12T01:20:41.364217Z", "event": "call_error", "turn": 2, "attempt": 1, "kind": "network"}
+{"seq": 9, "t": "2026-12-12T01:20:41.364354Z", "event": "retry_wait", "seconds": 2.0}
+{"seq": 10, "t": "2026-12-12T01:20:43.371119Z", "event": "call_start", "turn": 2, "attempt": 2}
+{"seq": 11, "t": "2026-12-12T01:21:02.377619Z", "event": "call_end", "turn": 2, "attempt": 2, "stop_reason": "end_turn"}
+{"seq": 12, "t": "2026-12-12T01:21:02.415059Z", "event": "check_run", "answer": "answer.json", "exit_code": 0}
+{"seq": 13, "t": "2026-12-12T01:21:02.415538Z", "event": "case_end", "status": "complete"}

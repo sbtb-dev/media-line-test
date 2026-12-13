@@ -1,0 +1,9 @@
+{
+  "case": "12-in-world-impression-independent-counter",
+  "status": "draft",
+  "notes": "Draft value from the 'Expected result' section of 12-in-world-impression-independent-counter.md. It is a draft. The owner confirms it before it counts.",
+  "result": {
+    "value": "A boundary on paper",
+    "status": "draft"
+  }
+}

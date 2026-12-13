@@ -1,0 +1,43 @@
+{
+  "key": "a0e21935d07440fcaa4ca9a38fdb6b023930be32f6535f09a198ae3099a9d8d8",
+  "key_fields": {
+    "manifest_hash": "bca18a467908da2a543b881a99d63fc84e616a3209f291907de7aef2c295396c",
+    "protocol_hash": "9b0cc975f78260f08503befbac650c0ff37d6acd3ad3b3481bdf712347f800ab",
+    "messages_hash": "b61675a9e0cdd0bd5623310a18886c886255d31c2fa26ed25bd3f6adf158346f",
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "sampling": {},
+    "case": "09-mobile-gaming-line",
+    "input_sha256": "9ac5987378de46fafe546154e41ea87db80f3561b3294a1685eff8f080a08cf8",
+    "reply_sha256": null,
+    "repetition": 2
+  },
+  "case": "09-mobile-gaming-line",
+  "type": "proposed_line",
+  "repetition": 2,
+  "attempt": 1,
+  "turns": 2,
+  "first_pass": true,
+  "final_pass": true,
+  "failure": null,
+  "status": "complete",
+  "first_message_findings": [],
+  "reply_sent": "no_user",
+  "compare": {
+    "answer": "answer.json",
+    "differences": 0,
+    "lines": [
+      "display        found: In-game display units in mobile games; line match",
+      "video          found: In-game video units in mobile games; line match",
+      "audio          found: In-game audio units in mobile games; line match",
+      "result         match"
+    ]
+  },
+  "tokens": {
+    "input": 364,
+    "output": 3247,
+    "cache_read": 62216,
+    "cache_write": 0
+  },
+  "attempts_of_calls": 2
+}

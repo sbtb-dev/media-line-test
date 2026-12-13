@@ -1,0 +1,42 @@
+[
+  {
+    "source": "One gaming campaign, one price",
+    "kind": "term",
+    "sure": false
+  },
+  {
+    "source": "a brand study at the end",
+    "kind": "offered",
+    "sure": false
+  },
+  {
+    "source": "in-game display",
+    "kind": "offered",
+    "sure": true
+  },
+  {
+    "source": "rewarded video",
+    "kind": "offered",
+    "sure": true
+  },
+  {
+    "source": "a creator package",
+    "kind": "offered",
+    "sure": true
+  },
+  {
+    "source": "paid social",
+    "kind": "offered",
+    "sure": true
+  },
+  {
+    "source": "CTV spots",
+    "kind": "offered",
+    "sure": true
+  },
+  {
+    "source": "Expect strong results",
+    "kind": "claim",
+    "sure": true
+  }
+]

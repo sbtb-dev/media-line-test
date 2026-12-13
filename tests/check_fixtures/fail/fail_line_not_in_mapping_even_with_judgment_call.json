@@ -1,0 +1,35 @@
+{
+  "version": "@VERSION",
+  "input_type": "proposed_line",
+  "items": [
+    {
+      "item": "A mobile-gaming line",
+      "format": "many",
+      "line": "Each unit goes in the line of its own format",
+      "compare_with": "The same unit from other sellers",
+      "cite": [
+        "N-2"
+      ]
+    }
+  ],
+  "result": {
+    "value": "Placed",
+    "cite": [
+      "F-1"
+    ]
+  },
+  "judgment_calls": [
+    {
+      "item": "A mobile-gaming line",
+      "gap": "No mapping row names a gaming line.",
+      "reading": "The label holds units that already have lines.",
+      "cite": [
+        "F-1",
+        "N-2"
+      ]
+    }
+  ],
+  "clarifications": [],
+  "to_confirm": [],
+  "_expect_error": "is not a line in data/mapping.yaml"
+}

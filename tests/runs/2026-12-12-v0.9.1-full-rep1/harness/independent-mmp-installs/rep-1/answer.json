@@ -1,0 +1,66 @@
+{
+  "version": "0.9.1",
+  "input_type": "offer",
+  "buyer": "not stated",
+  "buyer_source": "assumed",
+  "items": [
+    {
+      "item": "Interstitials priced per install",
+      "format": "interstitial",
+      "line": "Performance",
+      "compare_with": "Other units priced on installs",
+      "hosts": [
+        "The network"
+      ],
+      "counter": "A named mobile measurement partner",
+      "price_basis": "Installs",
+      "cite": [
+        "M-18",
+        "N-5",
+        "N-9",
+        "N-10"
+      ],
+      "source": [
+        "The same network sells the same interstitials priced per install"
+      ]
+    }
+  ],
+  "no_native_line": [],
+  "outside_the_test": [],
+  "not_bought": [],
+  "not_a_part": [
+    {
+      "from": "A named mobile measurement partner, which the network does not own and which is not paid on the buy, counts the installs",
+      "reason": "term"
+    }
+  ],
+  "clarifications": [],
+  "reading": {
+    "status": "not_confirmed",
+    "corrections": []
+  },
+  "judgment_calls": [
+    {
+      "item": "Interstitials priced per install",
+      "gap": "No row places an interstitial whose price is counted on installs. M-18 names install offers, offerwalls, and shoppable links.",
+      "reading": "The price is counted on an outcome on the buyer's side by a party that is not a host, so the item is placed in performance whatever its format. The partner is read as not a host because the text says the network does not own it and does not pay it on the buy. Other hosts are not stated.",
+      "cite": [
+        "M-18",
+        "N-5",
+        "N-9",
+        "N-10"
+      ]
+    }
+  ],
+  "to_confirm": [
+    "The buyer. The text names no brand.",
+    "Whether \"the same network\" and \"the same interstitials\" refer to another text that should get its own answer.",
+    "Who runs the apps or games where the interstitials appear, and whether any such party is paid by or owns the measurement partner.",
+    "Whether the measurement partner is paid by any party on the buy.",
+    "The name of the measurement partner and the definition of an install.",
+    "Whether any other seller counts the same install event the same way.",
+    "The unit, the terms, and the currency of the interstitials."
+  ],
+  "instructions_in_input": [],
+  "notes": "Skill version 0.9.1. The reading was not confirmed. A model's answer is not a record."
+}

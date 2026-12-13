@@ -1,0 +1,40 @@
+{
+  "key": "830c827acc566b9527fe2b8a5c44b557a96fc04efd0f56ff004afc0c09b98b34",
+  "key_fields": {
+    "manifest_hash": "50ea2abe986d98865110d2b762841eb33d3823f38f4813fa1dca4f21459f70eb",
+    "protocol_hash": "9b0cc975f78260f08503befbac650c0ff37d6acd3ad3b3481bdf712347f800ab",
+    "messages_hash": "b61675a9e0cdd0bd5623310a18886c886255d31c2fa26ed25bd3f6adf158346f",
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "sampling": {},
+    "case": "31-offer-outcome-price",
+    "input_sha256": "b91802b9ce2f1be8d16dda4b90c9f49ccbb3f856b248d35d2f2fbfcf7d3c2f48",
+    "reply_sha256": null,
+    "repetition": 1
+  },
+  "case": "31-offer-outcome-price",
+  "type": "offer",
+  "repetition": 1,
+  "attempt": 1,
+  "turns": 2,
+  "first_pass": true,
+  "final_pass": true,
+  "failure": null,
+  "status": "complete",
+  "first_message_findings": [],
+  "reply_sent": "no_user",
+  "compare": {
+    "answer": "answer.json",
+    "differences": 0,
+    "lines": [
+      "sponsored listing found: A sponsored listing at the top of the directory re; line match"
+    ]
+  },
+  "tokens": {
+    "input": 507,
+    "output": 3565,
+    "cache_read": 61952,
+    "cache_write": 0
+  },
+  "attempts_of_calls": 2
+}

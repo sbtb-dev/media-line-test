@@ -28,16 +28,26 @@ Use the issue template "Propose a boundary." See the [register README](register/
 - Do not add prices, recommendations, ratings of sellers, or verdicts on attention.
 - Do not attribute motives to any party. The error the test addresses is in the structure, not in the people.
 - Write short sentences, in active voice, with common words. Aim for about 80% of the way to ASD-STE100.
-- Edit `data/mapping.yaml` for mapping rows. Do not edit the generated table in `mapping/MAPPING.md`, `prompt/PROMPT.md`, or the generated files in `skill/media-line-test/`. The files `SKILL.md` and `scripts/check.py` in the skill folder are written by hand.
+- Edit `data/mapping.yaml` for mapping rows. Do not edit the generated table in `mapping/MAPPING.md`, `prompt/PROMPT.md`, `tests/COVERAGE.md`, `tests/coverage.json`, `tests/CONFIRM_QUEUE.md`, or the generated files in `skill/media-line-test/`. The files `SKILL.md` and `scripts/check.py` in the skill folder are written by hand.
 - Run `scripts/build.sh`. It checks the data file, builds the generated files, and runs the tests. (`scripts/build-prompt.sh` runs the same build.)
 - Do not edit dated test records, such as the folders under `tests/adversarial/` and `tests/runs/`.
 - Update `VERSION` and `CHANGELOG.md`, with a reason.
 
+## Expected values
+
+Every expected value starts as a draft (`"status": "draft"`).
+
+- **Only the owner sets a value to `"status": "confirmed"`.** A contributor, a script, and a model never do. `scripts/confirm_queue.py` writes a worksheet, `tests/CONFIRM_QUEUE.md`. It never changes an `expected.json` file.
+- To confirm a value, the owner reads the draft value and what the runs gave for it, decides, and edits the `status` of that one value in its `expected.json` file. A run that agrees with a draft does not show that the draft is right.
+- A pinned judgment call (`judgment_calls` in `expected.json`) is an expected value too. Only the owner pins one as confirmed.
+- [STABILITY.md](STABILITY.md) proposes what 1.0.0 needs. The owner sets its numbers.
+
 ## IDs
 
-Every mapping row, reading note, check, requirement, scope item, second rule, and form step has an ID. See the [mapping README](mapping/README.md), section 7.
+Every mapping row, reading note, check, requirement, scope item, second rule, form step, and instruction has an ID. See the [mapping README](mapping/README.md), section 7.
 
 - An ID is never reused. If a row is removed, mark it "retired" in `data/mapping.yaml`. Do not give its ID to another row.
 - An ID does not change meaning. If a row's result changes, the row keeps its ID. Record the change in `CHANGELOG.md`.
 - Do not renumber anything. A new row gets the next unused number.
 - A new row gets its ID when the change is merged.
+- An instruction in `prompt/INSTRUCTIONS.md` has an ID, `I-1` and so on, listed in `data/instructions.yaml`. A removed instruction stays in that file, marked "retired". A new instruction gets the next unused number. Cite an instruction by its ID ("I-13"), never by its place in the list.

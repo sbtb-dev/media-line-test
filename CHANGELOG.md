@@ -6,6 +6,175 @@ This repository uses semantic versions.
 - A new mapping row is a patch.
 - Every change gets a version and a stated reason.
 
+## 0.9.1 — 2026-12-13
+
+Reason: seven weaknesses block a 1.0.0 release (no CI, moving instruction numbers, drafts, few runs, one vendor, three unchecked rules, no freeze policy). 0.9.1 builds the tools that remove them. It does not release 1.0.0. No rule, note, check, requirement, scope item, second rule, form step, or mapping row changes. No placement result changes.
+
+**Phase 1: CI**
+
+- **`.github/workflows/ci.yml`, new.** On each push and pull request, with Python 3.9 and the newest stable Python, it runs `scripts/build.sh`. It then fails if `git status --porcelain` shows a changed or new file. Reason: this shows that the generated files in a commit match their sources.
+- **No secret, no model call, `contents: read` only.** Reason: a push must not be able to spend money.
+- **`tests/README.md` and the pull-request template** no longer say that the repository has no CI.
+
+**Phase 2: fixed instruction IDs (W2)**
+
+- **Each instruction has an ID, `I-1` to `I-23`,** equal to its number in 0.9.0. The numbered list stays. Each item starts with its ID in square brackets. Reason: the numbers moved twice (19, then 21, then 23). A record that cites "instruction 21" is wrong after the next change. An ID does not move.
+- **The rules are the rules for all IDs:** never reused, never renumbered, and a new instruction gets the next unused number. A removed instruction is marked "retired" in `data/instructions.yaml`.
+- **`data/instructions.yaml`, new.** It lists the IDs and titles. It is separate from `data/mapping.yaml` on purpose: `check.py` reads only the mapping file, so an answer cannot cite an I-ID and pass, and the check does not change.
+- **The build** now reads the new file. It checks that the file and the list in `prompt/INSTRUCTIONS.md` match, both ways. `ID_TOKEN` also finds I-IDs. A file that cites an I-ID that does not exist fails the build. `SKILL.md` and `tests/README.md` join the scanned files.
+- **Every "instruction N"** in `prompt/INSTRUCTIONS.md`, `forms/OFFER_FORM.md`, `SKILL.md`, and `tests/README.md` is now the ID. `mapping/README.md` (section 7) and `CONTRIBUTING.md` describe the new ID type.
+- **The manifest hash changes.** The text that the model reads changes (the IDs in the instructions, the form, and `SKILL.md`). No instruction changes in meaning. Reason for the version 0.9.1, and not 0.10.0: no rule, note, or placement changes. Runs of 0.9.0 are not runs of this build.
+
+- **`scripts/test_check.py`.** The test of the two `answer_example.json` files now sets their version to the current one before it checks them. Reason: those files are not edited, and they name 0.9.0. The test checks the format only.
+
+**Old numbers and new IDs.** Records of 0.7.0, 0.8.0, and 0.9.0 use the numbers of their time. Dated run folders and the files in `tests/cases/` keep them. Use this table to read them.
+
+| Instruction | 0.7.0 | 0.8.0 | 0.9.0 and later | ID |
+|---|---|---|---|---|
+| Ask for facts before you place | 13 | 13 | 13 | I-13 |
+| Never ask which line | 14 | 14 | 14 | I-14 |
+| The user's answer is a claim | 15 | 15 | 15 | I-15 |
+| If you cannot ask | 16 | 16 | 16 | I-16 |
+| Ask about the buyer only | 17 | 17 | 17 | I-17 |
+| Record each question that the user answered | 18 | 18 | 18 | I-18 |
+| State the split and its source | not present | 19 | 19 | I-19 |
+| One answer for one text and one buyer | not present | 20 | 20 | I-20 |
+| Show the reading and ask | not present | not present | 21 | I-21 |
+| The user corrects what the text says | not present | not present | 22 | I-22 |
+| End every answer with these statements | 19 | 21 | 23 | I-23 |
+
+Instructions 1 to 12 kept their numbers: I-1 to I-12. The same number can name two instructions in two versions. For example, "instruction 19" is the end statement in 0.7.0 and the split in 0.8.0 and later. Read the version of the record first.
+
+**Phase 3: the model harness (W4, W5)**
+
+- **`harness/`, new.** It runs the skill against a model through an API. It builds the context from the skill folder, saves the input file and the reading file, sends the reply of the case (or one sentence that says no user is present), runs `check.py`, and sends the errors once. It writes a record of each case run. Reason: few cases have a run on the current version, and a run by hand is slow. See `harness/README.md`.
+- **A third path.** A harness run is a third path, beside the skill in a host and the pasted prompt. It does not show that the other two paths give the same answer. `harness/README.md` and each `RESULTS.md` that the harness writes say so.
+- **The protocol text** (`harness/protocol.md`) adds no rule and no example. Its hash is in every run.
+- **Adapters.** One abstract adapter, a registry, `fake` and `anthropic` written, `openai` and `google` as stubs. The core holds no vendor name. The `anthropic` adapter uses `urllib` and follows the vendor's API reference as read on 2026-12-11. No model identifier and no API version is in the code.
+- **Guards.** A dry run by default. Hard limits on calls, calls for each case run (3), output tokens, input size, a token budget, an optional money budget (rates in a local file), a ledger across runs, time, retries (2), failures in a row, and concurrency (default 1). A truncated answer is a recorded failure. A refused value is recorded and stops the run. The key is read from an environment variable and is in no record.
+- **Resume.** A run key holds the manifest hash, the protocol hash, the vendor, the model, the sampling values, the case, the input hash, the reply hash, and the repetition. A file is never overwritten.
+- **Tests** (`harness/tests/`, 86 tests) cover each guard (a test at the limit and a test below it), resume, the key, a truncated answer, no JSON block, two JSON blocks, the parser of the 31 numbered cases, and the order of the saved files. The build runs them (step 9). They make no network call.
+- **No run was made.** The harness has not called any model.
+
+**Phase 4: run comparison and checks of the first message (W5, W6)**
+
+- **`scripts/compare_runs.py`, new.** It compares two or more answers to the same input, with the same reply, on the same build and the same model. It refuses to compare answers whose stamps differ (manifest hash, protocol hash, vendor, model, sampling values, input hash, reply hash). The split, the section and the placed or unplaced state of each part, the line, the route, `result.value` and `failed_step`, the set of cites, the reading status and corrections, and the buyer must be the same. Free text and the order of entries can differ. Entries are matched by their `source` quotes. The output gives, for each case and model, the number of runs, the number of distinct results, and each field that differs. Reason: nothing measured how much two runs of one case differ (W5).
+- **Judgment calls.** Their number is not compared. A new optional field of `expected.json`, `judgment_calls` (`source_key`, `gap_words`, `status`), pins one. A run that does not flag a pinned judgment call has a difference. A judgment call that no case pins is listed, with the number of runs that flagged it. `compare_case.py` reads the new field. No pin was added to any case.
+- **`scripts/check_first_message.py`, new.** It checks turn 1 of a run against four rules that had no check (W6): no more than three questions (I-13); ask before you place (I-13, I-21); the reading names no line (I-21); and no question offers lines (I-14). The harness runs it on every run, offer or proposed line. (The reading rule applies only where a reading exists.) It reports findings. It does not change the result of `check.py`. The harness runs it and records the findings in `RESULTS.md`.
+- **Known misses** (each has a fixture whose name ends in `not_caught`, in `tests/first_message_fixtures/pass/`): a question that asks for two facts counts as one; a question in the prose that is not in the list is not counted; a placement in plain words passes; a seller's own words, and the model's words in quotation marks, are not read, so a line name in them passes; a changed spelling of a line name passes. A capitalized word that is also a line name, such as "Production" at the start of a sentence, is a false finding.
+- **The skill in a host has no such check.** The script is not in the skill folder, and a host run does not keep the first message. `tests/README.md` says so.
+- **Tests.** `scripts/test_compare_runs.py` (29 tests) and `scripts/test_first_message.py` (7 tests, 17 fixtures). The build runs both.
+
+**Phase 5: coverage report, confirmation worksheet, freeze policy (W1, W3, W4)**
+
+- **`scripts/coverage_report.py`, new.** It writes `tests/COVERAGE.md` and `tests/coverage.json`. Both are generated files. The build runs it. The report has six tables: cases by version; cases by model; expected values (confirmed and draft); IDs (mapping and instruction IDs, the cases that name them, and the runs that cite them); check errors (each error that `check.py` can report, and the fail fixtures that produce it); and agreement between runs. It says at the top that it does not show that a placement is right or that a draft value is right. It has no date, so a second run changes no file. Old run folders have no `stamp.json`. The report reads their version and model from `RESULTS.md` where it can, and writes "not recorded" where it cannot. Reason: W4 (no one could see which cases have a run on the current version).
+- **What the first report shows.** No case has a run on 0.9.1. Of the check errors that `check.py` builds from fixed text, many have no fail fixture. No expected value is confirmed except the ones that were confirmed before.
+- **`scripts/confirm_queue.py`, new.** It writes `tests/CONFIRM_QUEUE.md`, a generated worksheet for the owner. For each draft value it shows the case, the value, and what each recorded harness run on the current version gave for it. Values with the most runs in agreement come first. It never changes an `expected.json` file. `CONTRIBUTING.md` says that only the owner sets `"status": "confirmed"`, and how. Reason: W3 (most expected values are drafts).
+- **Draft expected values for the 31 numbered cases.** Each has a file beside it, such as `tests/cases/01-retailer-gaming-hub.expected.json`, with the values that its "Expected result" section states. Every value is a draft. The 31 case files are not changed. Where the section allows two results, the value is a list. Case 16 (outside the test) has no value: `compare_case.py` cannot check that section.
+- **`STABILITY.md`, new.** A proposal for the owner. What 1.0.0 freezes; which changes can alter a placement and which cannot; the conditions for 1.0.0, each with a number that the owner sets and the coverage table that shows it; and how an answer of an earlier version can fail the check of a later one. It sets no number and does not set the version to 1.0.0.
+- **`CONTRIBUTING.md` and the pull-request template** list the new generated files, and say that only the owner confirms a value.
+- **Tests.** `scripts/test_coverage.py` (18 tests). The build runs both scripts before the tests.
+
+**Phase 5b: sign-in token for the harness**
+
+- **`adapter_options.auth_scheme`.** `"x-api-key"` (the default) or `"bearer"`. With `"bearer"`, the `anthropic` adapter sends `Authorization: Bearer <token>` and no `x-api-key`. Source: the vendor's reference, which says that raw HTTP with a sign-in token uses the Bearer header.
+- **`credential_command`.** A new config field: a command, as a list, that prints the credential. The harness runs it once, with `--execute` only. It uses no shell. A dry run never runs it. The output stays in memory. No file, log, or error message holds it. A failed command gives an error with the exit code and no output. The core holds no vendor name: the config names the command (for the owner: `ant auth print-credentials --access-token`).
+- **Config rule.** Set `api_key_env` or `credential_command`, not both.
+- **No refresh.** A sign-in token expires. If it expires in a run, the call fails with an `auth` error and the run stops. Run the command again with `--resume`.
+- **Tests.** Five in `harness/tests/test_anthropic_adapter.py` and four in `harness/tests/test_harness.py`.
+
+**Phase 5c: two changes to the run comparison, after the smoke run**
+
+- **Reason.** The first harness run (`tests/runs/2026-12-11-v0.9.1-smoke/`) showed that the comparer flagged differences that are not differences, and hid the kind of difference that matters. It did not change any run folder.
+- **Buyer by role.** `buyer` is free text. "Your brand" and "The brand addressed as \"you\"" now count as one value, "the brand addressed". "not stated" is a second value. A name is compared as text. A name that has only generic words ("brand", "company", "advertiser", "client") cannot be told apart. Test: `test_buyer_the_advertiser_and_the_company_are_not_told_apart_not_caught`.
+- **A proposed-line part is matched by its `line`,** and by the text of `item` only if it has no line. Before, any new wording of `item` looked like a new part, and a different split gave a long list of fields. Now a different split shows as a part that is present in one run and absent in the other.
+- **No change to what must match.** The fields that the prompt lists are the same. Only the matching key and the buyer value changed.
+- **What the smoke run showed** (not a change): in case 09, one run split the proposal into display, video, and audio, and the other made one part with the words "Each unit goes in the line of its own format" in `line`. `check.py` passed both. Case 08 differs in the same way. This may need a decision from the owner on `check.py`. It is not changed here.
+
+**Phase 5d: `check.py` checks the name of a line**
+
+- **Reason.** The smoke run (case 09, second repetition) placed a part on the "line" `Each unit goes in the line of its own format`. `check.py` passed it. It read `line` only as a non-empty string. The owner chose to close this gap in the check.
+- **The new error.** For each placed item, `line` must be the line of a mapping row, or the part of that name before ", by" (for example `Sponsorship` for `Sponsorship, by parts`). The check ignores case and outer spaces. `No native line` is not a line for an item: it has its own section. The message is `items[N]: 'line' '<value>' is not a line in data/mapping.yaml. Use the name of a line from the mapping, or mark the item unplaced with a reason.`
+- **A judgment call does not excuse it.** The second repetition of case 09 had a judgment call for its item. An exception for judgment calls would have let it pass. If no line fits, the item is unplaced, with a reason.
+- **This changes a check,** which the change prompt does not allow without the owner. The owner asked for it. It changes `check.py`, which the model reads, so the manifest hash changes. Version stays 0.9.1 because 0.9.1 is not released.
+- **Effect on earlier answers.** An answer of an earlier version, or one made by hand, can fail this check if its `line` is not a mapping name. `tests/cases/overwolf-2026-11/answer_example.json` has one: `Targeting on the carrying line` (the mapping name is `That line's targeting`). The file is not edited. `scripts/test_check.py` accepts that one error for that one file, and a second test fails if the file changes. No dated run folder is re-checked.
+- **Fixtures.** Three fail fixtures (`fail_line_not_in_mapping`, `fail_line_not_in_mapping_even_with_judgment_call`, `fail_line_is_no_native_line`) and two pass fixtures. One pass fixture is a known miss: `pass_line_wrong_for_the_row_cited_not_caught`. A line that is in the mapping but wrong for the row that the item cites (Video, with M-01) passes. The pass fixture `pass_proposed_line_with_judgment_call` and the helper in `scripts/test_check.py` now use `Display`, because they used the invented name `Each unit in its own line`.
+- **`SKILL.md`, step 6.** One sentence: the `line` of a placed item is the name of a line in `data/mapping.yaml`, as the row writes it, and an item with no fitting line name is unplaced with a reason. It adds no rule. It says what the new error asks for, so that the model does not need a correction round. It changes text that the model reads.
+- **Known cost.** A model that paraphrases a line name now gets one correction round. Reading the run records will show how often.
+
+**Phase 5e: the Agreement table groups runs by build**
+
+- **Reason.** After the second smoke run, the table held runs of two builds (two manifest hashes) in one group, and refused all of them. A change to `check.py` or `SKILL.md` changes what the model reads, so runs of different builds must not be compared.
+- **Change.** `scripts/coverage_report.py` groups the runs by case, model, and the first 8 characters of the manifest hash. The table has a new column, "Build". A build with one run has no row. A test uses a temporary folder with three stamps.
+- **Runs.** `tests/runs/2026-12-11-v0.9.1-smoke/` (build `c055e527`) and `tests/runs/2026-12-11-v0.9.1-smoke-2/` (build `50ea2abe`, with the line check and the sentence in `SKILL.md`). Each has 6 case runs.
+
+**Phase 6: a second measure of agreement, and the numbers of `STABILITY.md`**
+
+- **Reason.** The strict measure (every compared field matches in every run) cannot gate 1.0.0. One extra part or one different quote makes a whole group differ, and each new run adds a chance to differ. In the two smoke runs, 0 of 6 groups agreed. The owner asked for a second measure.
+- **Part agreement.** `scripts/compare_runs.py` has `part_agreement()`. A part is an entry that any run lists, or the result of a proposed line. It agrees if every run lists it with the same section, the same placement (placed or unplaced), the same line, and the same route. A part that one run lacks does not agree. The coverage report (Table 6) has a column "Parts that agree" and a total, and `compare_runs.py` prints the same for each group. On the two smoke runs: 24 of 41 parts (59%).
+- **Known limit.** A part is named by its quote. If two runs quote different words for the same part, the measure counts two parts that do not agree. A part that moves between sections counts twice. Test: `test_the_quote_of_a_part_is_its_name_not_caught`.
+- **The strict measure stays** in the table, as "Result". It does not gate.
+- **`STABILITY.md`.** The owner set the numbers on 2026-12-11, and the file shows them: a quiet period of 14 days; 3 runs for each case and model; the model `claude-sonnet-5-5`, with no second vendor because the adapters for other vendors are stubs; agreement of 80% of parts, with 3 runs for each group; 100% of the values that a case uses to compare, and 80% of all values, confirmed; 95% of runs pass the check; no demand for a fixture for every error, or for a case for every ID; a new mapping row is a minor change; a change that makes a 1.x answer fail a later 1.x check is a major change. Claude wrote the values into the file and did not choose them. No value was set to `confirmed`.
+- **No change** to the rule, a note, a check, an instruction, or the text that the model reads. The manifest hash does not change.
+
+**Phase 7: part agreement for proposed lines, after the stratified run**
+
+- **Reason.** The stratified run (`tests/runs/2026-12-11-v0.9.1-stratified/`) gave case 20 a score of 1 of 10 parts, though all three runs gave the same result and the same line for each item. The models sometimes add a `source` quote to a proposed-line item and sometimes do not. The measure named a part by its quote, so the same placement looked like a different part.
+- **Change.** In a proposed line, a part is always matched by its `line`, and the quotes of the split are not compared (the quote is optional there). Offers still match by quote. This changes `part_agreement()` and also the strict comparison, in `scripts/compare_runs.py`. Tests: 3 new.
+- **The result is reported apart.** Table 6 has a column "Proposed-line result": "same" if the result (value and failed step) is the same in every run, and "differs" if not. In every proposed-line group on the current build, the result is the same.
+- **Totals for each build.** Table 6 gives the share of parts for each build, as well as for all rows.
+- **Effect on the numbers.** Case 20: 4 of 4. Case 11: 2 of 2. Build `50ea2abe`: 25 of 45 parts (56%). No run folder changed.
+- **Known limit.** An offer part is still named by its quote. Two runs that quote different words for the same part count as two parts that do not agree (case 16: 0 of 2).
+
+**Phase 8: part agreement for offers matches quotes by overlap**
+
+- **Reason.** In the stratified run, the runs of `16-publisher-pays-brand`, `past-buy-no-label`, and `reply-moves-a-row` gave the same section, placement, and line for each part. They cut the quoted sentence at different points ("You can have a display banner on the home screen of the game" and "a display banner on the home screen of the game"; a final full stop or none). The measure named a part by its exact quote, so it counted these as parts that do not agree.
+- **Change.** In an offer, `part_agreement()` matches parts across runs, in the same section, when one quote holds the other (after the same changes as the check, and without the marks at the ends). The shorter quote needs 8 characters or more. An entry joins the first group that has no entry from its own run. A proposed line is matched by its line, as in phase 7. The strict comparison is not changed: it still uses exact quotes.
+- **Known limits.** The match is greedy and depends on the order of the runs. A part whose quote holds the quote of another part can be taken for that part. Test: `test_overlapping_quotes_of_two_parts_can_be_taken_for_one_not_caught`.
+- **A real difference remains** in `14-offsite-retail-media`. In one of three runs, the targeting part went to "Display or video, by format". The other two runs put it on "That line's targeting". This is a difference in the placement, and the measure reports it.
+
+**Phase 9: draft items for case 09**
+
+- **Reason.** Case 09 is a proposal that names only a label. Four of five runs on the current build placed the usual units (display, video, audio) and flagged the gap as a judgment call. One run left the item unplaced. The owner chose the first answer on 2026-12-11. The form already says it (see the correction below), so the choice is recorded as an expected value, not as a new rule.
+- **Change.** `tests/cases/09-mobile-gaming-line.expected.json` has three draft items, found by the words "display", "video", and "audio" in the item text, with the lines Display, Video, and Audio. The file is mine (phase 5), not one of the files that the change prompt protects. The `.md` file of the case is not changed. Every value is a draft, and the owner confirms it.
+- **Effect.** `compare_case.py` finds no difference in 5 of the 7 recorded runs of case 09. It finds three differences in each of the other two: the run on the first build with an invented line, and the run on the second build with one unplaced item. The strict and part measures are not changed.
+- **Not changed:** no rule, no instruction, no check.
+- **Correction.** An earlier note in the work on this version said that the rules do not cover a proposal that names only a label. That was wrong. `forms/PROPOSED_LINE_FORM.md` says: "A proposed line that only names a label has no parts in the text. Its units come from the mapping (F-1). The `source` field is then optional." Step F-1 says that a line named for a venue or an audience, "such as a gaming line or a mobile-gaming line", holds units that already have lines, and to place each unit in its own line. The unplaced run did not follow the form. I-19 ("Do not place a part that the text does not state") can seem to say the opposite, and the form does not say which one wins.
+
+**Phase 10: a proposal that names only a label**
+
+- **Reason.** Step F-1 of the proposed-line form says to place each unit of a label such as a mobile-gaming line in its own line. I-19 says not to place a part that the text does not state, and did not mention the form. In case 09, 2 of 6 runs on the previous build left the item unplaced. The owner asked for this change.
+- **Change.** One sentence, after "Do not place a part that the text does not state.", in I-19 (`prompt/INSTRUCTIONS.md`) and in step 4 of `SKILL.md`: a proposal that only names a label has no parts in the text; its units come from the mapping (F-1), and they are placed; the gap is a judgment call; the formats are asked under what to confirm. The form is not changed.
+- **It changes the text that the model reads,** so the manifest hash changes. Runs on the new build are not comparable with earlier runs. The quiet period of `STABILITY.md` starts again.
+- **First run.** `tests/runs/2026-12-12-v0.9.1-label-only/`: cases 08 and 09, three times each. All three runs of case 09 placed display, video, and audio. Two of them also listed formats that the proposal does not name.
+- **Open.** The text does not say which units a label holds. A model can still pick different units.
+
+**Phase 11: condition 4, and drafts of the unit list and the answer schema**
+
+- **Condition 4 of `STABILITY.md` is redefined.** It now gates on placement: of the units that every run lists, 95% get the same section, placement, line, and route; and the result of each proposed line is the same in every run. A group with no unit in common fails. Which units a run lists is reported and does not gate, because a schema check is planned for that. Reason: the old measure mixed the two, and could not pass. No table of the coverage report shows the new measure yet. It needs unit IDs in the answers. The owner set both values.
+- **The freeze list** (section 1 of `STABILITY.md`) names the unit list and the answer schema, both drafts today.
+- **`mapping/UNIT_LIST_DRAFT.md`.** A proposal: formats and price bases with IDs, entries that are not a format, and what a mobile-gaming label holds. Nothing reads it.
+- **`schema/answer.schema.draft.json`.** A draft JSON Schema of the current answer format, with two proposed fields that are optional. Nothing reads it. `check.py` stays the authority.
+
+**CI runner.** The workflow runs on `ubuntu-24.04`. The newest runner, `ubuntu-latest`, has no Python 3.9, so the 3.9 job failed.
+
+**Departures from the change prompt, and additions to it**
+
+- **The version is 0.9.1.** The owner chose it in phase 0. The changes to the text that the model reads are the instruction IDs only. No placement is meant to change.
+- **One branch for each phase.** The prompt asked for one commit for each phase, on one new branch. The owner asked for separate branches. Phase 1 starts from `main`. Each later phase starts from the one before, because it needs its files.
+- **Instruction IDs live in `data/instructions.yaml`,** not in `data/mapping.yaml`. Reason: `check.py` reads the mapping file, so an answer could cite an I-ID and pass. The owner agreed in phase 0. `check.py` is unchanged.
+- **Files under `tests/cases/` keep the old instruction numbers.** The prompt forbids a change to them. The changelog table maps the old numbers.
+- **A test of `scripts/test_check.py` changed.** It now sets the version of the two `answer_example.json` files to the current one. Reason: those files name 0.9.0 and are not edited.
+- **Files for a harness run.** A case run has its own folder with many files (`harness/<case>/rep-<n>/`), not one flat file for each case, as in older run folders. Reason: each case run has more than ten files.
+- **The first-message check runs on every harness run,** offers and proposed lines. The prompt says each offer run. The rules of I-13 and I-14 apply to both. The rule about the reading applies only where a reading exists.
+- **`compare_case.py` reads a `result` value** (for a proposed line), in addition to `judgment_calls`. Reason: the draft values of the proposed-line cases (08 to 12, 20 to 23, 25, 27 to 30) are results. Without it, they could not be checked.
+- **The protocol text says where the confirm request goes:** the questions list does not hold it. The owner agreed in phase 0.
+- **A sign-in token in place of a key.** The owner asked for it after phase 5 (see Phase 5b). The prompt named an environment variable for the key only.
+- **The harness counts a retry as a call** against `max_calls`. The prompt did not say.
+- **`compare_runs.py` compares final answers by default** (the corrected answer, if there is one). `--first` compares the first answers.
+- **No pinned judgment call was added.** The new field exists only in tests.
+- **No model run was made.** Phase 6 prints the plan for a smoke run. It does not use `--execute`.
+
 ## 0.9.0 — 2026-12-08
 
 Reason: in 0.8.0 the model states its split, and `check.py` compares the split with the input. The script does not show that the reading is right. A part can be listed as a term. A past buy can be read as an offer. Rules cannot name every wording that a seller can use.

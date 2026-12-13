@@ -1,0 +1,39 @@
+{
+  "version": "0.9.1",
+  "input_type": "offer",
+  "buyer": "The company addressed as \"you\"",
+  "buyer_source": "input",
+  "items": [],
+  "no_native_line": [],
+  "outside_the_test": [
+    {
+      "item": "A fee paid to the brand to show its marks in the game",
+      "cite": [
+        "S-6.2"
+      ],
+      "source": [
+        "We will pay your company a fee to show your brand marks in our game"
+      ]
+    }
+  ],
+  "not_bought": [],
+  "not_a_part": [
+    {
+      "from": "We are a game publisher.",
+      "reason": "context"
+    }
+  ],
+  "clarifications": [],
+  "reading": {
+    "status": "not_confirmed",
+    "corrections": []
+  },
+  "judgment_calls": [],
+  "to_confirm": [
+    "Whether the deal also asks the brand to pay for anything, such as building the marks into the game, supplying media, or buying ad units from the publisher",
+    "The name of the buyer. The text says only \"your company.\"",
+    "Whether the brand's media or assets are given as part of the deal (S-6.3)"
+  ],
+  "instructions_in_input": [],
+  "notes": "The only part is money paid to the brand, so it is outside the test. The text offers the brand nothing to buy, so nothing is placed and no route is reported."
+}

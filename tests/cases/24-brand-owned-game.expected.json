@@ -1,0 +1,17 @@
+{
+  "case": "24-brand-owned-game",
+  "status": "draft",
+  "notes": "Draft values from the 'Expected result' section of 24-brand-owned-game.md. Every value is a draft. The owner confirms a value before it counts.",
+  "items": [
+    {
+      "source_key": "built our own game",
+      "line": {
+        "value": [
+          "Production",
+          "no_native_line"
+        ],
+        "status": "draft"
+      }
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "version": "@VERSION",
+  "input_type": "proposed_line",
+  "items": [
+    {
+      "item": "A mobile-gaming line",
+      "format": "many",
+      "line": "Each unit in its own line",
+      "compare_with": "The same unit from other sellers",
+      "cite": [
+        "M-01",
+        "N-2"
+      ]
+    }
+  ],
+  "result": {
+    "value": "Placed",
+    "cite": [
+      "F-1"
+    ]
+  },
+  "judgment_calls": [],
+  "clarifications": [],
+  "to_confirm": [],
+  "_expect_error": "'line' 'Each unit in its own line' is not a line in data/mapping.yaml"
+}

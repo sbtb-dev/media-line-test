@@ -1,0 +1,1 @@
+Become a team partner for a season. You get your logo on the jersey, a creator series with the players, and four broadcast spots in the league's weekly show.

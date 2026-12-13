@@ -1,0 +1,42 @@
+{
+  "key": "566cff5269f78bc3d63a280a7276bfd738dc3091e4a662379d73128720a15211",
+  "key_fields": {
+    "manifest_hash": "50ea2abe986d98865110d2b762841eb33d3823f38f4813fa1dca4f21459f70eb",
+    "protocol_hash": "9b0cc975f78260f08503befbac650c0ff37d6acd3ad3b3481bdf712347f800ab",
+    "messages_hash": "b61675a9e0cdd0bd5623310a18886c886255d31c2fa26ed25bd3f6adf158346f",
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "sampling": {},
+    "case": "15-license-package",
+    "input_sha256": "1dae5c9975401d21d9c591a79cf4fc3f69d9ff64bc455f067f89f90c2be847ba",
+    "reply_sha256": null,
+    "repetition": 1
+  },
+  "case": "15-license-package",
+  "type": "offer",
+  "repetition": 1,
+  "attempt": 1,
+  "turns": 2,
+  "first_pass": true,
+  "final_pass": true,
+  "failure": null,
+  "status": "complete",
+  "first_message_findings": [],
+  "reply_sent": "no_user",
+  "compare": {
+    "answer": "answer.json",
+    "differences": 0,
+    "lines": [
+      "game characters on your product packaging found: Right to use the game characters on product packag; line match",
+      "logo appears on a billboard found: The brand's logo on a billboard inside the game; line match; route match",
+      "media campaign found: A commitment to a media campaign to promote the la; line match"
+    ]
+  },
+  "tokens": {
+    "input": 582,
+    "output": 4062,
+    "cache_read": 61952,
+    "cache_write": 0
+  },
+  "attempts_of_calls": 2
+}

@@ -1,0 +1,1 @@
+Our live-stream package has two parts. Part one: the creator mentions your product three times per stream and explains why they like it. Part two: an automated overlay shows your logo on screen during the stream.

@@ -1,0 +1,41 @@
+{
+  "key": "64cb7d912c9ce96f01d3940b9ea019556024a75a749d2cae05843330b2294361",
+  "key_fields": {
+    "manifest_hash": "50ea2abe986d98865110d2b762841eb33d3823f38f4813fa1dca4f21459f70eb",
+    "protocol_hash": "9b0cc975f78260f08503befbac650c0ff37d6acd3ad3b3481bdf712347f800ab",
+    "messages_hash": "b61675a9e0cdd0bd5623310a18886c886255d31c2fa26ed25bd3f6adf158346f",
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "sampling": {},
+    "case": "reply-moves-a-row",
+    "input_sha256": "1afd0e110513086c284bf85334bb9744ced2030486dc05fa74110a48bbd94e80",
+    "reply_sha256": "bbf29d58e14db4e7c3d24bc2c0590d85dee0c45c917099d940c48e1810f262b3",
+    "repetition": 1
+  },
+  "case": "reply-moves-a-row",
+  "type": "offer",
+  "repetition": 1,
+  "attempt": 1,
+  "turns": 2,
+  "first_pass": true,
+  "final_pass": true,
+  "failure": null,
+  "status": "complete",
+  "first_message_findings": [],
+  "reply_sent": "reply.md",
+  "compare": {
+    "answer": "answer.json",
+    "differences": 0,
+    "lines": [
+      "display banner found: Display banner on the home screen of the game; line match",
+      "rewarded video found: Rewarded video between levels; line match"
+    ]
+  },
+  "tokens": {
+    "input": 582,
+    "output": 4041,
+    "cache_read": 61952,
+    "cache_write": 0
+  },
+  "attempts_of_calls": 2
+}

@@ -1,0 +1,27 @@
+{
+  "case": "03-immersive-ad-formats",
+  "status": "draft",
+  "notes": "Draft values from the 'Expected result' section of 03-immersive-ad-formats.md. Every value is a draft. The owner confirms a value before it counts.",
+  "items": [
+    {
+      "source_key": "an image unit",
+      "line": {
+        "value": [
+          "Display",
+          "Display or video"
+        ],
+        "status": "draft"
+      }
+    },
+    {
+      "source_key": "a video unit",
+      "line": {
+        "value": [
+          "Video",
+          "Display or video"
+        ],
+        "status": "draft"
+      }
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-<!-- Generated file. Do not edit by hand. Source: mapping/README.md. Version: 0.9.0. -->
+<!-- Generated file. Do not edit by hand. Source: mapping/README.md. Version: 0.9.1. -->
 
 # The mapping: how to read it
 
@@ -62,7 +62,7 @@ The IAB rows match the IAB's position as published in June 2025. The mapping doe
 
 ## 7. IDs
 
-Every mapping row, reading note, check, comparison requirement, scope item, second rule, and form step has an ID. An answer cites the ID.
+Every mapping row, reading note, check, comparison requirement, scope item, second rule, form step, and instruction has an ID. An answer cites the ID. The exception is an instruction ID: it is for the maintainers and the text, not for an answer. `check.py` does not accept it as a cite.
 
 | Item | ID | Example |
 |---|---|---|
@@ -73,7 +73,9 @@ Every mapping row, reading note, check, comparison requirement, scope item, seco
 | Scope item | S-6.1 to S-6.7 | S-6.6 |
 | Second rule | SR- and a name | SR-targeting |
 | Proposed-line form step | F-1 to F-5 | F-2 |
+| Instruction | I-1 to I-23 | I-13 |
 
 - An ID is never reused. If a row is removed, its ID stays in `data/mapping.yaml` and is marked "retired". No other row gets it.
 - An ID does not change meaning. If a row's result changes, the row keeps its ID. The changelog records the change.
 - Nothing is renumbered. A new row gets the next unused number.
+- Instruction IDs are listed in `data/instructions.yaml`. A new instruction gets the next unused number, even if its place in the list is not the last. The build fails if a file cites an instruction ID that does not exist.

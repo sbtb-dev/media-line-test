@@ -1,0 +1,22 @@
+[
+  {
+    "source": "No fee is paid.",
+    "kind": "term",
+    "sure": false
+  },
+  {
+    "source": "We will place your product in our game.",
+    "kind": "offered",
+    "sure": true
+  },
+  {
+    "source": "you post about the game on your social accounts",
+    "kind": "offered",
+    "sure": true
+  },
+  {
+    "source": "give us space on your product packaging",
+    "kind": "offered",
+    "sure": true
+  }
+]

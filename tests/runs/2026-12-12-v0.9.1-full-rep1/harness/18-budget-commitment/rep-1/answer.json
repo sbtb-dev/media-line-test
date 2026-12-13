@@ -1,0 +1,47 @@
+{
+  "version": "0.9.1",
+  "input_type": "offer",
+  "buyer": "The brand addressed as \"you\"",
+  "buyer_source": "input",
+  "items": [
+    {
+      "item": "A budget commitment to the seller's gaming portfolio for the year",
+      "unplaced": true,
+      "reason": "The seller has named no format, unit, or price basis. A commitment of money before the units are named cannot be placed until the seller names the units.",
+      "cite": [
+        "S-6.6"
+      ],
+      "source": [
+        "Commit a budget to our gaming portfolio for the year"
+      ]
+    }
+  ],
+  "no_native_line": [],
+  "outside_the_test": [],
+  "not_bought": [],
+  "not_a_part": [
+    {
+      "from": "We will decide the units with you later",
+      "reason": "term"
+    },
+    {
+      "from": "The commitment gets you better placement and priority access",
+      "reason": "term"
+    }
+  ],
+  "clarifications": [],
+  "reading": {
+    "status": "not_confirmed",
+    "corrections": []
+  },
+  "judgment_calls": [],
+  "to_confirm": [
+    "The name of the buyer brand",
+    "The units that the seller will name, with the format and price basis of each",
+    "The hosts of each venue, and the party that counts each event the price rests on",
+    "What \"better placement\" and \"priority access\" mean in practice, and what they are compared with. These are the seller's claims.",
+    "Whether the commitment can be changed or returned if the units are not named"
+  ],
+  "instructions_in_input": [],
+  "notes": "No user answered the fact round or the reading, so the reading is not confirmed."
+}

@@ -1,0 +1,61 @@
+{
+  "version": "0.9.1",
+  "input_type": "offer",
+  "buyer": "The brand addressed as \"you\"",
+  "buyer_source": "input",
+  "items": [
+    {
+      "item": "A promoted listing, higher in the catalog and in catalog search",
+      "format": "promoted listing",
+      "unplaced": true,
+      "reason": "M-19 places a promoted listing in search or performance by the price basis. The text does not state the price basis, so the line is not decided.",
+      "hosts": [
+        "The platform"
+      ],
+      "counter": "not stated",
+      "price_basis": "not stated",
+      "cite": [
+        "M-19",
+        "SR-price-basis",
+        "N-2"
+      ],
+      "source": [
+        "Promote your experience in our platform's catalog",
+        "Your listing shows higher in the catalog and in catalog search"
+      ]
+    }
+  ],
+  "no_native_line": [],
+  "outside_the_test": [],
+  "not_bought": [],
+  "not_a_part": [
+    {
+      "from": "You set a budget, and we run the placement",
+      "reason": "term"
+    }
+  ],
+  "clarifications": [],
+  "reading": {
+    "status": "not_confirmed",
+    "corrections": []
+  },
+  "judgment_calls": [
+    {
+      "item": "A promoted listing, higher in the catalog and in catalog search",
+      "gap": "No row says whether a higher listing in the catalog and in catalog search is one part or two.",
+      "reading": "One part, because the seller names one listing and one placement.",
+      "cite": [
+        "S-6.1",
+        "N-2"
+      ]
+    }
+  ],
+  "to_confirm": [
+    "What the price is counted on (impressions, clicks, installs, or another action)",
+    "Who counts that event: the platform, or a party that is not a host",
+    "Whether the higher listing in the catalog and in catalog search are separate parts or one part",
+    "The hosts of the venue: whether any party other than the platform runs the catalog or the experience"
+  ],
+  "instructions_in_input": [],
+  "notes": "The buyer is the brand addressed as you. The user did not answer the questions, so the reading was not confirmed."
+}

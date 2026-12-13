@@ -1,0 +1,1 @@
+Our in-game billboard is a standard flat creative on an object in the game world. We do not sell it per thousand impressions. We sell it per player-minute: one minute in which a player is in the district and the sign is in render range. We count the minutes on our own servers. Time is a better guide to attention than a view. It needs its own line.

@@ -1,0 +1,97 @@
+{
+  "version": "0.9.1",
+  "input_type": "offer",
+  "buyer": "The brand addressed as \"you\"",
+  "buyer_source": "input",
+  "items": [
+    {
+      "item": "Social posts about the game on the buyer's accounts",
+      "format": "social",
+      "line": "Social",
+      "compare_with": "The social line's units. Listed as part of the price.",
+      "cite": [
+        "M-23",
+        "SR-in-kind",
+        "S-6.3"
+      ],
+      "source": [
+        "you post about the game on your social accounts"
+      ]
+    },
+    {
+      "item": "Space on the buyer's product packaging",
+      "format": "packaging space",
+      "unplaced": true,
+      "reason": "No row names a line for packaging space. The format and the unit are not stated. It is media the buyer gives as payment, so it is listed as part of the price.",
+      "cite": [
+        "M-23",
+        "S-6.3"
+      ],
+      "source": [
+        "give us space on your product packaging"
+      ]
+    }
+  ],
+  "no_native_line": [
+    {
+      "item": "The buyer's product placed in the game",
+      "route": "neither",
+      "comparison_meets_four_requirements": false,
+      "hosts": [
+        "The seller"
+      ],
+      "counter": "not stated",
+      "cite": [
+        "M-27",
+        "M-22"
+      ],
+      "source": [
+        "We will place your product in our game"
+      ]
+    }
+  ],
+  "outside_the_test": [],
+  "not_bought": [],
+  "not_a_part": [
+    {
+      "from": "No fee is paid",
+      "reason": "term"
+    }
+  ],
+  "clarifications": [],
+  "reading": {
+    "status": "not_confirmed",
+    "corrections": []
+  },
+  "judgment_calls": [
+    {
+      "item": "The buyer's product placed in the game",
+      "gap": "The text does not say whether the product is a standard creative in a slot or a product or mark placed in game content.",
+      "reading": "A product placed in game content, so it has no native line.",
+      "cite": [
+        "M-27",
+        "M-22"
+      ]
+    },
+    {
+      "item": "Social posts about the game on the buyer's accounts",
+      "gap": "No row says which line holds organic posts that the buyer gives as payment in kind.",
+      "reading": "The posts go to the Social line, as media given in exchange and listed as part of the price.",
+      "cite": [
+        "M-23",
+        "SR-in-kind",
+        "S-6.3"
+      ]
+    }
+  ],
+  "to_confirm": [
+    "What the in-game placement of the product looks like: a standard ad creative in a slot, or the product or mark placed in game content",
+    "Who runs the game, and whether anyone counts or reports how many players see or use the placement, who counts, and what they count",
+    "Who performs the message in the social posts: the brand's own accounts or a creator",
+    "Whether the packaging space is a printed mark or an ad, and its format, unit, and terms",
+    "The format, number, and terms of the social posts",
+    "The price basis and the unit of each part"
+  ],
+  "instructions_in_input": [],
+  "notes": "The two items the buyer gives in exchange are listed as part of the price (S-6.3). No fee is paid, so nothing is outside the test."
+}

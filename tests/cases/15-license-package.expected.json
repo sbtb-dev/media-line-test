@@ -1,0 +1,32 @@
+{
+  "case": "15-license-package",
+  "status": "draft",
+  "notes": "Draft values from the 'Expected result' section of 15-license-package.md. Every value is a draft. The owner confirms a value before it counts.",
+  "items": [
+    {
+      "source_key": "game characters on your product packaging",
+      "line": {
+        "value": "Licensing",
+        "status": "draft"
+      }
+    },
+    {
+      "source_key": "logo appears on a billboard",
+      "line": {
+        "value": "no_native_line",
+        "status": "draft"
+      },
+      "route": {
+        "value": "neither",
+        "status": "draft"
+      }
+    },
+    {
+      "source_key": "media campaign",
+      "line": {
+        "value": "unplaced",
+        "status": "draft"
+      }
+    }
+  ]
+}

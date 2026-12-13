@@ -50,7 +50,7 @@ def proposed_line():
     return {
         "version": VERSION,
         "input_type": "proposed_line",
-        "items": [{"item": "A mobile-gaming line", "format": "many", "line": "Each unit in its own line",
+        "items": [{"item": "A mobile-gaming line", "format": "many", "line": "Display",
                    "compare_with": "The same unit from other sellers", "cite": ["N-2"]}],
         "result": {"value": "Placed", "cite": ["F-1"]},
         "judgment_calls": [{"item": "A mobile-gaming line", "gap": "No mapping row names a gaming line.",
@@ -809,7 +809,24 @@ class Examples(unittest.TestCase):
         for case in ("overwolf-2026-11", "twitch-winter-drops-2026-12"):
             answer = json.loads(self.read("tests", "cases", case, "answer_example.json"))
             text = self.read("tests", "cases", case, "input.md")
-            self.assertEqual(check.check_answer(answer, DATA, VERSION, text), [], case)
+            # The files in tests/cases/ are not edited. They keep the version of their
+            # time. Only the format is tested here, so use the current version.
+            answer["version"] = VERSION
+            errors = check.check_answer(answer, DATA, VERSION, text)
+            # The Overwolf example is not edited. It has one line that is not a name in
+            # the mapping ("Targeting on the carrying line"), from before the check of
+            # line names. That is the only error that this test accepts.
+            if case == "overwolf-2026-11":
+                errors = [e for e in errors if "'Targeting on the carrying line' is not a line" not in e]
+            self.assertEqual(errors, [], case)
+
+    def test_the_overwolf_example_keeps_its_one_old_line_name(self):
+        # Guards the exception above: the file must still hold exactly that one line.
+        answer = json.loads(self.read("tests", "cases", "overwolf-2026-11", "answer_example.json"))
+        text = self.read("tests", "cases", "overwolf-2026-11", "input.md")
+        answer["version"] = VERSION
+        errors = [e for e in check.check_answer(answer, DATA, VERSION, text) if "is not a line" in e]
+        self.assertEqual(len(errors), 1)
 
     def test_skill_example(self):
         skill = self.read("skill", "media-line-test", "SKILL.md")

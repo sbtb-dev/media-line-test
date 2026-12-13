@@ -1,0 +1,17 @@
+{
+  "case": "06-playable-ad",
+  "status": "draft",
+  "notes": "Draft values from the 'Expected result' section of 06-playable-ad.md. Every value is a draft. The owner confirms a value before it counts.",
+  "items": [
+    {
+      "source_key": "playable ad",
+      "line": {
+        "value": [
+          "Performance",
+          "unplaced"
+        ],
+        "status": "draft"
+      }
+    }
+  ]
+}

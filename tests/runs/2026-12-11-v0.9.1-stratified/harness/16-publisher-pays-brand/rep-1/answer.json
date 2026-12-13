@@ -1,0 +1,39 @@
+{
+  "version": "0.9.1",
+  "input_type": "offer",
+  "buyer": "The company addressed as \"your company\"",
+  "buyer_source": "input",
+  "items": [],
+  "no_native_line": [],
+  "outside_the_test": [
+    {
+      "item": "A fee paid to the brand to show its marks in the publisher's game",
+      "cite": [
+        "S-6.2"
+      ],
+      "source": [
+        "We will pay your company a fee to show your brand marks in our game."
+      ]
+    }
+  ],
+  "not_bought": [],
+  "not_a_part": [
+    {
+      "from": "We are a game publisher.",
+      "reason": "context"
+    }
+  ],
+  "clarifications": [],
+  "reading": {
+    "status": "not_confirmed",
+    "corrections": []
+  },
+  "judgment_calls": [],
+  "to_confirm": [
+    "Whether the brand pays or gives the publisher anything, such as money, media, or assets, and what",
+    "The terms of the fee and what showing the brand marks involves",
+    "Who runs the game, if any party other than the publisher does"
+  ],
+  "instructions_in_input": [],
+  "notes": "The text states a payment to the brand, so the item is outside the test. No other payment is stated."
+}

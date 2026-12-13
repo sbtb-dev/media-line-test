@@ -1,0 +1,60 @@
+{
+  "version": "0.9.1",
+  "input_type": "offer",
+  "buyer": "The brand addressed as \"you\"",
+  "buyer_source": "input",
+  "items": [
+    {
+      "item": "A display banner on the home screen of the mobile puzzle game, offered again this spring",
+      "format": "display",
+      "line": "Display",
+      "compare_with": "Viewable impressions, against other display units",
+      "cite": [
+        "M-02",
+        "N-2",
+        "N-7"
+      ],
+      "source": [
+        "Last spring you ran a display banner on the home screen of our mobile puzzle game, and your repeat visits rose",
+        "We have held that same spot for you again this spring"
+      ]
+    }
+  ],
+  "no_native_line": [],
+  "outside_the_test": [],
+  "not_bought": [],
+  "not_a_part": [
+    {
+      "from": "This offer is for your brand",
+      "reason": "context"
+    }
+  ],
+  "clarifications": [
+    {
+      "fact": "format",
+      "question": "Is the spot held this spring a display banner on the home screen, the same format as last spring, or a different format?",
+      "answer": "The banner on the home screen is for sale to us again this spring.",
+      "source": "user"
+    }
+  ],
+  "reading": {
+    "status": "corrected",
+    "corrections": [
+      {
+        "quote": "Last spring you ran a display banner on the home screen of our mobile puzzle game, and your repeat visits rose",
+        "was": "past_buy",
+        "now": "offered",
+        "by": "user"
+      }
+    ]
+  },
+  "judgment_calls": [],
+  "to_confirm": [
+    "What the price of the banner is counted on (the price basis). The text does not state it.",
+    "Who counts the repeat visits, or any other event that the price or the claim rests on (the counter).",
+    "The name of the brand addressed as \"you\".",
+    "Whether the rise in repeat visits is the seller's claim only. The text does not show that the banner caused it."
+  ],
+  "instructions_in_input": [],
+  "notes": "The user changed the row about last spring from a past buy to offered. The seller's claim that repeat visits rose is kept with the part as a claim. No price basis was supplied."
+}

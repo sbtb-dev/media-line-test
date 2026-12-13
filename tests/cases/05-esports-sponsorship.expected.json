@@ -1,0 +1,24 @@
+{
+  "case": "05-esports-sponsorship",
+  "status": "draft",
+  "notes": "Draft values from the 'Expected result' section of 05-esports-sponsorship.md. Every value is a draft. The owner confirms a value before it counts.",
+  "items": [
+    {
+      "source_key": "broadcast spots",
+      "line": {
+        "value": [
+          "CTV or TV",
+          "TV or CTV"
+        ],
+        "status": "draft"
+      }
+    },
+    {
+      "source_key": "creator series",
+      "line": {
+        "value": "Creator",
+        "status": "draft"
+      }
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "version": "0.9.1",
+  "input_type": "offer",
+  "buyer": "The brand addressed as \"you\" in the text",
+  "buyer_source": "input",
+  "items": [
+    {
+      "item": "A display banner on the home screen of the game",
+      "format": "display",
+      "line": "Display",
+      "compare_with": "Other display units, on viewable impressions",
+      "hosts": [
+        "The seller"
+      ],
+      "counter": "not stated",
+      "price_basis": "not stated",
+      "cite": [
+        "M-01",
+        "M-02",
+        "N-2",
+        "N-7"
+      ],
+      "source": [
+        "a display banner on the home screen of the game"
+      ]
+    }
+  ],
+  "no_native_line": [],
+  "outside_the_test": [],
+  "not_bought": [
+    {
+      "item": "Rewarded video between levels",
+      "payer": "A sister brand",
+      "produces_reported_counts": "not stated",
+      "cite": [
+        "N-12",
+        "S-6.7"
+      ],
+      "source": [
+        "We also sell rewarded video between levels"
+      ]
+    }
+  ],
+  "not_a_part": [
+    {
+      "from": "This offer is for your brand.",
+      "reason": "context"
+    },
+    {
+      "from": "We run a mobile puzzle game.",
+      "reason": "context"
+    }
+  ],
+  "clarifications": [],
+  "reading": {
+    "status": "corrected",
+    "corrections": [
+      {
+        "quote": "We also sell rewarded video between levels",
+        "was": "offered",
+        "now": "other_payer",
+        "by": "user"
+      }
+    ]
+  },
+  "judgment_calls": [],
+  "to_confirm": [
+    "The name of the buyer. The text addresses one brand as \"you\" and does not name it.",
+    "What the price of the display banner is counted on, and who counts it",
+    "The hosts of the venue",
+    "The words \"We also sell rewarded video between levels\" were moved out of the parts this buyer buys, on the user's claim that a sister brand pays for them. Confirm the payer with the seller.",
+    "Whether the rewarded video gives a reward, who grants it, and whether it carries a brand",
+    "Whether the rewarded video produces counts that the seller reports to this buyer"
+  ],
+  "instructions_in_input": [],
+  "notes": "The user said a sister brand pays for the rewarded video. This is the user's claim and does not replace the seller's text."
+}

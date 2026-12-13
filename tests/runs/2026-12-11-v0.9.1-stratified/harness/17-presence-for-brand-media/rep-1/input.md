@@ -1,0 +1,1 @@
+We will place your product in our game. In exchange, you post about the game on your social accounts and give us space on your product packaging. No fee is paid.

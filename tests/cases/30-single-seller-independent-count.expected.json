@@ -1,0 +1,9 @@
+{
+  "case": "30-single-seller-independent-count",
+  "status": "draft",
+  "notes": "Draft value from the 'Expected result' section of 30-single-seller-independent-count.md. It is a draft. The owner confirms it before it counts.",
+  "result": {
+    "value": "A boundary on paper",
+    "status": "draft"
+  }
+}

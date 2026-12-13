@@ -1,0 +1,48 @@
+{
+  "version": "0.9.1",
+  "input_type": "proposed_line",
+  "items": [
+    {
+      "item": "Units sold under the mobile-gaming label (none named in the proposal)",
+      "line": "Each unit goes in the line of its own format",
+      "compare_with": "The same unit from other sellers in that format's line",
+      "cite": [
+        "F-1",
+        "N-2",
+        "N-6",
+        "N-7"
+      ]
+    }
+  ],
+  "no_native_line": [],
+  "outside_the_test": [],
+  "not_bought": [],
+  "clarifications": [],
+  "result": {
+    "value": "Placed",
+    "cite": [
+      "F-1",
+      "N-2"
+    ]
+  },
+  "judgment_calls": [
+    {
+      "item": "Units sold under the mobile-gaming label (none named in the proposal)",
+      "gap": "No mapping row covers a venue label with no units named. The proposal names no format and no price basis.",
+      "reading": "The label holds units that already have lines, so each unit goes in the line of its own format. The claim of higher attention is compared inside that line.",
+      "cite": [
+        "F-1",
+        "N-2",
+        "N-6"
+      ]
+    }
+  ],
+  "to_confirm": [
+    "Which units the mobile-gaming line holds: the format and the price basis of each.",
+    "Whether any unit is priced on attention or another measure in place of its own price basis. If so, which format and which measure (N-9).",
+    "Whether the proposal includes a brand's presence or objectives inside play (M-27, M-28), and if so, whether it states a currency or a record.",
+    "The source and method of the claim that mobile gaming has higher attention. The claim is the proposer's."
+  ],
+  "instructions_in_input": [],
+  "notes": "The result applies to the description given. It is not a verdict on any seller or on any buy."
+}

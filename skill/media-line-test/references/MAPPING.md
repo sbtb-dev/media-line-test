@@ -1,4 +1,4 @@
-<!-- Generated file. Do not edit by hand. Source: mapping/MAPPING.md. Version: 0.9.0. -->
+<!-- Generated file. Do not edit by hand. Source: mapping/MAPPING.md. Version: 0.9.1. -->
 
 # The mapping
 

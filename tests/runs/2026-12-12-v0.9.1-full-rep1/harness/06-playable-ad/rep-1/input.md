@@ -1,0 +1,1 @@
+Our playable ad lets players try your app in 30 seconds. We charge per install.

@@ -1,0 +1,22 @@
+[
+  {
+    "source": "A player watches a two-minute block of ads, then streams for one hour",
+    "kind": "offered",
+    "sure": false
+  },
+  {
+    "source": "The ads run before the session and do not interrupt gameplay",
+    "kind": "term",
+    "sure": false
+  },
+  {
+    "source": "The seller describes the unit in minutes of access",
+    "kind": "term",
+    "sure": false
+  },
+  {
+    "source": "A console maker tests ad-supported cloud streaming",
+    "kind": "context",
+    "sure": true
+  }
+]

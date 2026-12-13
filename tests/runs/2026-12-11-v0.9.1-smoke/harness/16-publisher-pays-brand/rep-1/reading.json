@@ -1,0 +1,12 @@
+[
+  {
+    "source": "We will pay your company a fee to show your brand marks in our game",
+    "kind": "offered",
+    "sure": false
+  },
+  {
+    "source": "We are a game publisher.",
+    "kind": "context",
+    "sure": true
+  }
+]
