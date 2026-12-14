@@ -17,7 +17,7 @@ A frozen item changes only in a new major version, or in a minor version with th
 | The instructions and their IDs | `prompt/INSTRUCTIONS.md`, `data/instructions.yaml` |
 | The answer format | `skill/media-line-test/SKILL.md`, "Answer format" |
 | The errors of `check.py`: what it rejects, and what it accepts | `skill/media-line-test/scripts/check.py` |
-| The unit list: each format and price basis with its ID, and what each label holds. A draft today. | `mapping/UNIT_LIST_DRAFT.md` |
+| The unit list: each format and price basis with its ID, and what each label holds. Not read by the skill yet. | `data/units.yaml`, shown in `mapping/UNIT_LIST.md` |
 | The answer schema: its fields, which are required, and the values they take. A draft today. | `schema/answer.schema.draft.json` |
 | The IDs. An ID is never reused, never renumbered, and keeps its meaning. | `mapping/README.md`, section 7 |
 

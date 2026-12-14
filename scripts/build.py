@@ -59,8 +59,9 @@ ID_SCAN_FILES = [
     "skill/media-line-test/SKILL.md", "tests/README.md", "README.md", "CONTRIBUTING.md", "GLOSSARY.md", "prompt/INSTRUCTIONS.md",
     "line-test/RULE.md", "line-test/APPLIED.md", "mapping/README.md",
     "mapping/MAPPING.md", "forms/OFFER_FORM.md", "forms/PROPOSED_LINE_FORM.md",
+    "mapping/UNIT_LIST.md", "schema/README.md", "STABILITY.md",
 ]
-ID_TOKEN = re.compile(r"\b(M-\d{2}|N-\d+|C-\d\.\d|R-\d|S-\d\.\d|SR-[a-z]+(?:-[a-z]+)*|F-\d|I-\d+)\b")
+ID_TOKEN = re.compile(r"\b(M-\d{2}|N-\d+|C-\d\.\d|R-\d|S-\d\.\d|SR-[a-z]+(?:-[a-z]+)*|F-\d|I-\d+|U-\d{2}|P-\d{2})\b")
 
 
 class BuildError(Exception):
@@ -151,10 +152,12 @@ def validate(check, data, version):
         problems.append("INSTRUCTIONS.md has ID %s that is not active in data/instructions.yaml" % missing)
     for missing in sorted(active_i - set(in_instructions)):
         problems.append("ID %s is in data/instructions.yaml but not in INSTRUCTIONS.md" % missing)
-    active = {e["id"] for e in data["rows"] + data["others"] + instructions
-              if e.get("status") == "active"}
-    retired = {e["id"] for e in data["rows"] + data["others"] + instructions
-               if e.get("status") == "retired"}
+    units = check.load_data(path("data/units.yaml"))
+    problems += validate_units(units, data)
+    problems += validate_schema_ids(units, json.loads(read("schema/answer.schema.draft.json")))
+    entries = data["rows"] + data["others"] + instructions + units["others"]
+    active = {e["id"] for e in entries if e.get("status") == "active"}
+    retired = {e["id"] for e in entries if e.get("status") == "retired"}
 
     # The IDs in the source files must match the data file, both ways.
     def found(rel, pattern):
@@ -176,6 +179,78 @@ def validate(check, data, version):
                 problems.append("%s cites %s, which %s" % (
                     rel, token, "is retired" if token in retired else "does not exist"))
     return problems
+
+
+def validate_units(units, data):
+    """Check data/units.yaml against itself and against the mapping rows."""
+    problems = []
+    rows = {r["id"]: r.get("status") for r in data["rows"]}
+    seen = set()
+    formats = set()
+    covered = set(units.get("no_format_rows", []))
+    for entry in units["others"]:
+        ident = str(entry.get("id"))
+        for field in ("id", "title", "status"):
+            if field not in entry:
+                problems.append("unit %s: field '%s' is missing" % (ident, field))
+        if not re.match(r"^[UP]-\d{2}$", ident):
+            problems.append("unit id %r is not of the form U-01 or P-01" % ident)
+        if entry.get("status") not in ("active", "retired"):
+            problems.append("unit %s: status must be 'active' or 'retired'" % ident)
+        if ident in seen:
+            problems.append("duplicate ID %s" % ident)
+        seen.add(ident)
+        if ident.startswith("U-") and entry.get("status") == "active":
+            formats.add(ident)
+            if not entry.get("mapping_rows"):
+                problems.append("unit %s: field 'mapping_rows' is missing" % ident)
+            covered.update(entry.get("mapping_rows", []))
+    for row in sorted(covered):
+        if rows.get(row) != "active":
+            problems.append("data/units.yaml names %s, which is not an active mapping row" % row)
+    for row in sorted(r for r, status in rows.items() if status == "active" and r not in covered):
+        problems.append("mapping row %s has no format and is not in no_format_rows" % row)
+    for label in units["rows"]:
+        for ident in label.get("formats", []):
+            if ident not in formats:
+                problems.append("label %s: %s is not an active format" % (label.get("label"), ident))
+    return problems
+
+
+def validate_schema_ids(units, schema):
+    """The ID lists of the answer schema must be those of data/units.yaml."""
+    problems = []
+    for name, prefix, special in (("formatId", "U-", "special_formats"),
+                                  ("priceBasisId", "P-", "special_price_bases")):
+        wanted = [e["id"] for e in units["others"]
+                  if e["id"].startswith(prefix) and e.get("status") == "active"] + units[special]
+        if schema["$defs"][name]["enum"] != wanted:
+            problems.append("schema %s does not list the IDs of data/units.yaml" % name)
+    return problems
+
+
+def render_units(units):
+    """Write mapping/UNIT_LIST.md from data/units.yaml."""
+    entries = [e for e in units["others"] if e["status"] == "active"]
+    lines = ["<!-- Generated file. Do not edit by hand. Source: data/units.yaml. -->", "", "# Unit list", "",
+             "A **unit** is a format plus its price basis ([GLOSSARY.md](../GLOSSARY.md)). "
+             "The skill and `check.py` do not read this list yet.", "",
+             "The format of an item is the format of the mapping row that the item cites.", "",
+             "## Formats", "", "| ID | Format | Mapping rows | Other words for it |", "|---|---|---|---|"]
+    lines += ["| %s | %s | %s | %s |" % (e["id"], e["title"], ", ".join(e["mapping_rows"]), ", ".join(e["aliases"]))
+              for e in entries if e["id"].startswith("U-")]
+    lines += ["", "Rows with no format: %s. They are bundles, presence or objectives inside play, payment in kind, "
+              "and targeting." % ", ".join(units["no_format_rows"]), "",
+              "## Price bases", "", "| ID | Price basis |", "|---|---|"]
+    lines += ["| %s | %s |" % (e["id"], e["title"]) for e in entries if e["id"].startswith("P-")]
+    lines += ["", "## Special values", "",
+              "- `not_stated`: the input names no format, or no price basis.",
+              "- `not_listed`: the input names a format that is not in the list.", "",
+              "## What a label holds", "",
+              "A proposal that names only a label takes these formats. A label with no row holds `not_stated`.", "",
+              "| Label | Formats | Source |", "|---|---|---|"]
+    lines += ["| %s | %s | %s |" % (r["label"], ", ".join(r["formats"]), r["source"]) for r in units["rows"]]
+    return write("mapping/UNIT_LIST.md", "\n".join(lines) + "\n")
 
 
 def render_table(data):
@@ -369,6 +444,8 @@ def main():
     check = load_check_module()
     data = check.load_data(path("data/mapping.yaml"))
 
+    # Before the checks: the ID scan reads the generated unit list.
+    render_units(check.load_data(path("data/units.yaml")))
     print("1. checking data/mapping.yaml")
     problems = validate(check, data, version)
     if problems:
@@ -392,7 +469,8 @@ def main():
              ("11", "the harness tests", ["-m", "unittest", "discover", "-s", "harness/tests", "-t", "."]),
              ("12", "scripts/test_compare_runs.py", [path("scripts/test_compare_runs.py")]),
              ("13", "scripts/test_first_message.py", [path("scripts/test_first_message.py")]),
-             ("14", "scripts/test_coverage.py", [path("scripts/test_coverage.py")])]
+             ("14", "scripts/test_coverage.py", [path("scripts/test_coverage.py")]),
+             ("15", "scripts/test_units.py", [path("scripts/test_units.py")])]
     for number, label, args in steps:
         print("%s. running %s" % (number, label))
         result = subprocess.run([sys.executable, "-B"] + args, cwd=ROOT, env=env)

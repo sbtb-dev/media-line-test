@@ -28,7 +28,7 @@ Use the issue template "Propose a boundary." See the [register README](register/
 - Do not add prices, recommendations, ratings of sellers, or verdicts on attention.
 - Do not attribute motives to any party. The error the test addresses is in the structure, not in the people.
 - Write short sentences, in active voice, with common words. Aim for about 80% of the way to ASD-STE100.
-- Edit `data/mapping.yaml` for mapping rows. Do not edit the generated table in `mapping/MAPPING.md`, `prompt/PROMPT.md`, `tests/COVERAGE.md`, `tests/coverage.json`, `tests/CONFIRM_QUEUE.md`, or the generated files in `skill/media-line-test/`. The files `SKILL.md` and `scripts/check.py` in the skill folder are written by hand.
+- Edit `data/mapping.yaml` for mapping rows. Do not edit the generated table in `mapping/MAPPING.md`, `prompt/PROMPT.md`, `tests/COVERAGE.md`, `tests/coverage.json`, `tests/CONFIRM_QUEUE.md`, `mapping/UNIT_LIST.md`, or the generated files in `skill/media-line-test/`. The files `SKILL.md` and `scripts/check.py` in the skill folder are written by hand.
 - Run `scripts/build.sh`. It checks the data file, builds the generated files, and runs the tests. (`scripts/build-prompt.sh` runs the same build.)
 - Do not edit dated test records, such as the folders under `tests/adversarial/` and `tests/runs/`.
 - Update `VERSION` and `CHANGELOG.md`, with a reason.
@@ -51,3 +51,4 @@ Every mapping row, reading note, check, requirement, scope item, second rule, fo
 - Do not renumber anything. A new row gets the next unused number.
 - A new row gets its ID when the change is merged.
 - An instruction in `prompt/INSTRUCTIONS.md` has an ID, `I-1` and so on, listed in `data/instructions.yaml`. A removed instruction stays in that file, marked "retired". A new instruction gets the next unused number. Cite an instruction by its ID ("I-13"), never by its place in the list.
+- A format (`U-01`) and a price basis (`P-01`) have IDs, listed in `data/units.yaml`. The same rules apply: never reused, never renumbered, and a removed entry stays, marked "retired". The build writes `mapping/UNIT_LIST.md` from that file. `mapping/README.md`, section 7, will list them when the skill reads them.

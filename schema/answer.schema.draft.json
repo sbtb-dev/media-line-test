@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Media Line Test answer (draft)",
-  "$comment": "DRAFT for the owner. It describes the answer format of 0.9.1 as check.py enforces it. The fields format_id and price_basis_id are PROPOSED (step 2): they are optional here and no answer holds them yet. check.py stays the authority. See schema/README.md for what a schema cannot express.",
+  "$comment": "DRAFT for the owner. It describes the answer format of 0.9.1 as check.py enforces it. The fields format_id and price_basis_id are PROPOSED (step 2): they are optional here and no answer holds them yet. check.py stays the authority. The IDs are those of data/units.yaml. See schema/README.md for what a schema cannot express.",
   "type": "object",
   "required": [
     "version",

@@ -1,0 +1,126 @@
+# Source of the unit list: formats (U-) and price bases (P-). A unit is a format plus its price basis.
+# Same simple format as data/mapping.yaml: values are JSON strings or lists.
+# An ID is never reused and never renumbered. A removed entry stays with status "retired".
+# The skill and check.py do not read this file yet. The build writes mapping/UNIT_LIST.md from it.
+schema: 1
+# Special values of format_id and price_basis_id. They are not IDs.
+special_formats: ["not_stated", "not_listed"]
+special_price_bases: ["not_stated"]
+# Mapping rows whose item has no format: bundles (M-09, M-17), presence or objectives inside play
+# (M-22, M-27, M-28), payment in kind (M-23), and targeting (M-24).
+no_format_rows: ["M-09", "M-17", "M-22", "M-23", "M-24", "M-27", "M-28"]
+others:
+  - id: "U-01"
+    title: "Display"
+    status: "active"
+    mapping_rows: ["M-01", "M-02", "M-05", "M-08", "M-11"]
+    aliases: ["display", "image"]
+  - id: "U-02"
+    title: "Video"
+    status: "active"
+    mapping_rows: ["M-03", "M-05", "M-11"]
+    aliases: ["video", "rewarded video"]
+  - id: "U-03"
+    title: "Audio"
+    status: "active"
+    mapping_rows: ["M-04"]
+    aliases: ["audio"]
+  - id: "U-04"
+    title: "Portal unit"
+    status: "active"
+    mapping_rows: ["M-05"]
+    aliases: ["portal"]
+  - id: "U-05"
+    title: "Playable"
+    status: "active"
+    mapping_rows: ["M-06"]
+    aliases: ["playable", "playable ad"]
+  - id: "U-06"
+    title: "Creator work"
+    status: "active"
+    mapping_rows: ["M-07"]
+    aliases: ["creator", "creator mention", "creator mentions", "creator content"]
+  - id: "U-07"
+    title: "Paid social"
+    status: "active"
+    mapping_rows: ["M-12"]
+    aliases: ["social", "social posts"]
+  - id: "U-08"
+    title: "CTV or TV spot"
+    status: "active"
+    mapping_rows: ["M-13"]
+    aliases: ["CTV or TV", "CTV", "broadcast spot"]
+  - id: "U-09"
+    title: "Out-of-home screen"
+    status: "active"
+    mapping_rows: ["M-14"]
+    aliases: ["out-of-home"]
+  - id: "U-10"
+    title: "Branded content"
+    status: "active"
+    mapping_rows: ["M-15"]
+    aliases: ["branded content"]
+  - id: "U-11"
+    title: "Promotion"
+    status: "active"
+    mapping_rows: ["M-16"]
+    aliases: ["promotion", "promotions"]
+  - id: "U-12"
+    title: "Retail onsite placement"
+    status: "active"
+    mapping_rows: ["M-10"]
+    aliases: ["retail media", "onsite placement"]
+  - id: "U-13"
+    title: "Promoted listing"
+    status: "active"
+    mapping_rows: ["M-19"]
+    aliases: ["promoted listing", "sponsored listing"]
+  - id: "U-14"
+    title: "Action offer (install, offerwall, shoppable link)"
+    status: "active"
+    mapping_rows: ["M-18"]
+    aliases: ["performance"]
+  - id: "U-15"
+    title: "License of game IP for products"
+    status: "active"
+    mapping_rows: ["M-20"]
+    aliases: ["licensing", "license", "packaging space"]
+  - id: "U-16"
+    title: "Production"
+    status: "active"
+    mapping_rows: ["M-21", "M-25"]
+    aliases: ["production"]
+  - id: "U-17"
+    title: "Brand study"
+    status: "active"
+    mapping_rows: ["M-26"]
+    aliases: ["measurement", "study"]
+  - id: "P-01"
+    title: "Viewable impression"
+    status: "active"
+  - id: "P-02"
+    title: "Completed view"
+    status: "active"
+  - id: "P-03"
+    title: "Completed listen"
+    status: "active"
+  - id: "P-04"
+    title: "Install or action"
+    status: "active"
+  - id: "P-05"
+    title: "Entry or redemption"
+    status: "active"
+  - id: "P-06"
+    title: "Rights terms (royalty, guarantee, term, territory)"
+    status: "active"
+  - id: "P-07"
+    title: "Quote for work"
+    status: "active"
+  - id: "P-08"
+    title: "Another measure that the input states (N-9)"
+    status: "active"
+# What a proposal that names only a label holds. A label with no row here holds not_stated.
+rows:
+  - label: "mobile-gaming"
+    formats: ["U-01", "U-02", "U-03"]
+    source: "The owner's choice, 2026-12-12, from case 09."

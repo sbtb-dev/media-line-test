@@ -6,6 +6,17 @@ This repository uses semantic versions.
 - A new mapping row is a patch.
 - Every change gets a version and a stated reason.
 
+## 0.10.0 — not released
+
+Reason: the answer format will name each unit by an ID, so that runs can be compared by unit, and so that a schema check can read an answer. This section grows with each stage. `VERSION` changes when the answer format changes.
+
+**Stage 1: the unit data**
+
+- **`data/units.yaml`, new.** 17 formats (`U-01` to `U-17`) and 8 price bases (`P-01` to `P-08`), the mapping rows of each format, other words for it, the rows with no format, and the formats that a mobile-gaming label holds. The owner decided that the list follows the mapping rows.
+- **`mapping/UNIT_LIST.md`, generated** from that file. It replaces the draft `mapping/UNIT_LIST_DRAFT.md`.
+- **The build checks it.** It fails on a duplicate or badly formed ID, on a mapping row that does not exist, on an active mapping row with no format that is not listed as such, on a label with an unknown format, on a schema that lists other IDs, and on a `U-` or `P-` ID that a file cites and that does not exist. Tests: `scripts/test_units.py`.
+- **No change to the skill,** `check.py`, or the text that the model reads. The manifest hash is the same as 0.9.1.
+
 ## 0.9.1 — 2026-12-13
 
 Reason: seven weaknesses block a 1.0.0 release (no CI, moving instruction numbers, drafts, few runs, one vendor, three unchecked rules, no freeze policy). 0.9.1 builds the tools that remove them. It does not release 1.0.0. No rule, note, check, requirement, scope item, second rule, form step, or mapping row changes. No placement result changes.
