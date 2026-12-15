@@ -1,0 +1,26 @@
+INPUT FORM 1
+Type: proposed line
+Prepared by: user
+Seller: not stated
+
+PROPOSAL
+Label: trip
+Event: One panel opening: a rider taps the branded panel on the trip screen
+Same count: not stated
+Comparison: The same panel with no brand, shown to one rider in ten
+What changes: Only the brand
+Written in order: yes
+Read on: Every rider who gets either panel
+Difference only: yes
+Verifier: An audit firm that the seller does not pay
+Membership decided by: The written definition of the panel
+Sorted before buy: yes
+Buy can fail: yes
+
+UNIT 1
+Description: A branded panel on the trip screen of a transit app
+Price basis: Panel openings
+Counter: seller
+Hosts: seller
+Where: The trip screen of the app
+Quote: a branded panel on the trip screen, billed per opening

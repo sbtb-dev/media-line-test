@@ -1,0 +1,104 @@
+{
+  "input_form": 1,
+  "type": "offer",
+  "prepared_by": "user",
+  "buyer": "not stated",
+  "seller": "not stated",
+  "units": [
+    {
+      "unit": 1,
+      "description": "Onsite placements on the pages of the retailer's gaming hub",
+      "status": "offered_now",
+      "payer": "buyer",
+      "payment": "money",
+      "price_basis": "not stated",
+      "counter": "not stated",
+      "hosts": [
+        "seller"
+      ],
+      "where": "The retailer's own site",
+      "quote": [
+        "onsite placements on the hub pages"
+      ]
+    },
+    {
+      "unit": 2,
+      "description": "Creator content",
+      "format": "creator content",
+      "status": "offered_now",
+      "payer": "buyer",
+      "payment": "money",
+      "price_basis": "not stated",
+      "counter": "not stated",
+      "hosts": [
+        "not stated"
+      ],
+      "quote": [
+        "creator content"
+      ]
+    },
+    {
+      "unit": 3,
+      "description": "Social amplification",
+      "format": "social",
+      "status": "offered_now",
+      "payer": "buyer",
+      "payment": "money",
+      "price_basis": "not stated",
+      "counter": "not stated",
+      "hosts": [
+        "not stated"
+      ],
+      "quote": [
+        "social amplification"
+      ]
+    },
+    {
+      "unit": 4,
+      "description": "Sweepstakes",
+      "format": "promotion",
+      "status": "offered_now",
+      "payer": "buyer",
+      "payment": "money",
+      "price_basis": "not stated",
+      "counter": "not stated",
+      "hosts": [
+        "not stated"
+      ],
+      "quote": [
+        "sweepstakes"
+      ]
+    },
+    {
+      "unit": 5,
+      "description": "In-store events",
+      "status": "offered_now",
+      "payer": "buyer",
+      "payment": "money",
+      "price_basis": "not stated",
+      "counter": "not stated",
+      "hosts": [
+        "seller"
+      ],
+      "where": "The retailer's stores",
+      "quote": [
+        "in-store events"
+      ]
+    },
+    {
+      "unit": 6,
+      "description": "Targeting on gamer profiles",
+      "status": "offered_now",
+      "payer": "buyer",
+      "payment": "money",
+      "price_basis": "not stated",
+      "counter": "not stated",
+      "hosts": [
+        "not stated"
+      ],
+      "quote": [
+        "targeting on gamer profiles"
+      ]
+    }
+  ]
+}

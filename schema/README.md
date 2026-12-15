@@ -15,3 +15,9 @@
 - the rules that depend on a cited ID, such as when `hosts` and `counter` are required;
 - that a counter is not a host;
 - that no field holds a price.
+
+# Input form schema: a draft
+
+**Status: a draft for the owner, for 0.10.0.** `input_form.schema.draft.json` is a JSON Schema (2020-12) for the form that the skill will take as its only input. No script and no skill reads it yet. [forms/INPUT_FORM.md](../forms/INPUT_FORM.md) lists the fields, and what this schema cannot express.
+
+**Tested.** The four examples in `forms/examples/` are valid under the schema, and the plain text and the JSON of each example hold the same data.

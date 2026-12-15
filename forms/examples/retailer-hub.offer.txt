@@ -1,0 +1,70 @@
+INPUT FORM 1
+Type: offer
+Prepared by: user
+Buyer: not stated
+Seller: not stated
+
+UNIT 1
+Description: Onsite placements on the pages of the retailer's gaming hub
+Status: offered now
+Payer: buyer
+Payment: money
+Price basis: not stated
+Counter: not stated
+Hosts: seller
+Where: The retailer's own site
+Quote: onsite placements on the hub pages
+
+UNIT 2
+Description: Creator content
+Format: creator content
+Status: offered now
+Payer: buyer
+Payment: money
+Price basis: not stated
+Counter: not stated
+Hosts: not stated
+Quote: creator content
+
+UNIT 3
+Description: Social amplification
+Format: social
+Status: offered now
+Payer: buyer
+Payment: money
+Price basis: not stated
+Counter: not stated
+Hosts: not stated
+Quote: social amplification
+
+UNIT 4
+Description: Sweepstakes
+Format: promotion
+Status: offered now
+Payer: buyer
+Payment: money
+Price basis: not stated
+Counter: not stated
+Hosts: not stated
+Quote: sweepstakes
+
+UNIT 5
+Description: In-store events
+Status: offered now
+Payer: buyer
+Payment: money
+Price basis: not stated
+Counter: not stated
+Hosts: seller
+Where: The retailer's stores
+Quote: in-store events
+
+UNIT 6
+Description: Targeting on gamer profiles
+Status: offered now
+Payer: buyer
+Payment: money
+Price basis: not stated
+Counter: not stated
+Hosts: not stated
+Quote: targeting on gamer profiles

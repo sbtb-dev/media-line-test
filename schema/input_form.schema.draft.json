@@ -1,0 +1,501 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Media Line Test input form (draft)",
+  "$comment": "DRAFT for the owner, 0.10.0. No script and no skill reads it yet. forms/INPUT_FORM.md explains the fields.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "input_form",
+    "type",
+    "prepared_by",
+    "units"
+  ],
+  "properties": {
+    "input_form": {
+      "const": 1,
+      "description": "The version of the form."
+    },
+    "type": {
+      "enum": [
+        "offer",
+        "proposed_line"
+      ]
+    },
+    "prepared_by": {
+      "enum": [
+        "user",
+        "helper_confirmed",
+        "other_tool_confirmed",
+        "draft"
+      ],
+      "description": "The form check will reject draft."
+    },
+    "buyer": {
+      "$ref": "#/$defs/words",
+      "description": "The brand that the answer is for (N-12). A name or not stated."
+    },
+    "seller": {
+      "$ref": "#/$defs/words",
+      "description": "The party that sells. A name or not stated."
+    },
+    "terms": {
+      "$ref": "#/$defs/words",
+      "description": "Terms that apply to all units, such as one price for all. No amount."
+    },
+    "proposal": {
+      "$ref": "#/$defs/proposal"
+    },
+    "units": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/unit"
+      }
+    }
+  },
+  "if": {
+    "required": [
+      "type"
+    ],
+    "properties": {
+      "type": {
+        "const": "offer"
+      }
+    }
+  },
+  "then": {
+    "required": [
+      "buyer"
+    ],
+    "not": {
+      "required": [
+        "proposal"
+      ]
+    },
+    "properties": {
+      "units": {
+        "minItems": 1,
+        "items": {
+          "required": [
+            "status",
+            "payer",
+            "payment"
+          ]
+        }
+      }
+    }
+  },
+  "else": {
+    "required": [
+      "proposal"
+    ]
+  },
+  "$defs": {
+    "words": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "yesNo": {
+      "enum": [
+        "yes",
+        "no",
+        "not stated"
+      ]
+    },
+    "proposal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "label",
+        "event",
+        "comparison"
+      ],
+      "properties": {
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "not": {
+            "const": "not stated"
+          },
+          "description": "The name of the proposed line, without the word line."
+        },
+        "reason": {
+          "$ref": "#/$defs/words",
+          "description": "Why the proposal says that it needs its own line."
+        },
+        "event": {
+          "$ref": "#/$defs/words",
+          "description": "The event that the seller defines and counts, in words. Or none. Or not stated."
+        },
+        "same_count": {
+          "$ref": "#/$defs/yesNo",
+          "description": "Can every other seller count the same event in the same way (C-3.1)?"
+        },
+        "comparison": {
+          "$ref": "#/$defs/words",
+          "description": "What the brand's result is set beside. Or none. Or not stated."
+        },
+        "what_changes": {
+          "$ref": "#/$defs/words",
+          "description": "What is different between the two sides of the comparison (R-1)."
+        },
+        "written_in_order": {
+          "$ref": "#/$defs/yesNo",
+          "description": "Is the comparison written in the order before the buy (R-2)?"
+        },
+        "read_on": {
+          "$ref": "#/$defs/words",
+          "description": "The people that the result is read on (R-3). The exposed population."
+        },
+        "difference_only": {
+          "$ref": "#/$defs/yesNo",
+          "description": "Is only the difference credited to the brand (R-4)?"
+        },
+        "verifier": {
+          "$ref": "#/$defs/words",
+          "description": "The party that checks the record. buyer, seller, a name, or not stated."
+        },
+        "membership_decided_by": {
+          "$ref": "#/$defs/words",
+          "description": "The party or the rule that decides what enters the line."
+        },
+        "sorted_before_buy": {
+          "$ref": "#/$defs/yesNo",
+          "description": "Does the boundary sort items before the buy?"
+        },
+        "buy_can_fail": {
+          "$ref": "#/$defs/yesNo",
+          "description": "Can a buy fail?"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "event"
+            ],
+            "properties": {
+              "event": {
+                "not": {
+                  "enum": [
+                    "not stated",
+                    "none"
+                  ]
+                }
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "same_count"
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "comparison"
+            ],
+            "properties": {
+              "comparison": {
+                "not": {
+                  "enum": [
+                    "not stated",
+                    "none"
+                  ]
+                }
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "what_changes",
+              "written_in_order",
+              "read_on",
+              "difference_only",
+              "verifier"
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "event"
+            ],
+            "properties": {
+              "event": {
+                "not": {
+                  "enum": [
+                    "not stated",
+                    "none"
+                  ]
+                }
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "membership_decided_by",
+              "sorted_before_buy",
+              "buy_can_fail"
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "comparison"
+            ],
+            "properties": {
+              "comparison": {
+                "not": {
+                  "enum": [
+                    "not stated",
+                    "none"
+                  ]
+                }
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "membership_decided_by",
+              "sorted_before_buy",
+              "buy_can_fail"
+            ]
+          }
+        }
+      ]
+    },
+    "unit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "unit",
+        "description",
+        "price_basis",
+        "counter",
+        "hosts"
+      ],
+      "properties": {
+        "unit": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "The number of the unit: 1, 2, 3, with no gap. The answer uses it."
+        },
+        "description": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 300,
+          "pattern": "\\S",
+          "not": {
+            "const": "not stated"
+          },
+          "description": "What is sold, in plain words. One thing only."
+        },
+        "format": {
+          "$ref": "#/$defs/words",
+          "description": "A format ID, a word from data/units.yaml, not stated, or not listed."
+        },
+        "status": {
+          "enum": [
+            "offered_now",
+            "past_buy",
+            "not stated"
+          ]
+        },
+        "payer": {
+          "$ref": "#/$defs/words",
+          "description": "The party that pays. buyer, seller, a name, no payer, or not stated."
+        },
+        "payment": {
+          "enum": [
+            "money",
+            "in_kind",
+            "given_as_payment",
+            "paid_to_buyer",
+            "none",
+            "not stated"
+          ]
+        },
+        "price_basis": {
+          "$ref": "#/$defs/words",
+          "description": "What the price is counted on. A price basis ID, words, or not stated. No amount."
+        },
+        "counter": {
+          "$ref": "#/$defs/words",
+          "description": "The party that counts that event. buyer, seller, a name, or not stated."
+        },
+        "hosts": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/words"
+          },
+          "description": "Every host (N-10). buyer, seller, names, or one entry: not stated."
+        },
+        "where": {
+          "$ref": "#/$defs/words",
+          "description": "The surface or place where the unit appears."
+        },
+        "reward": {
+          "$ref": "#/$defs/words",
+          "description": "What a player gets for taking part. Or none. Or not stated."
+        },
+        "reward_grantor": {
+          "$ref": "#/$defs/words",
+          "description": "Who grants the reward (N-11). buyer, seller, a name, or not stated."
+        },
+        "reward_branded": {
+          "$ref": "#/$defs/yesNo",
+          "description": "Does the reward carry the buyer's marks?"
+        },
+        "reward_of": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "This unit is the branded reward of the unit with this number."
+        },
+        "reported_results": {
+          "$ref": "#/$defs/words",
+          "description": "Counts or results that the text reports for the unit. Or none. Or not stated."
+        },
+        "terms": {
+          "$ref": "#/$defs/words",
+          "description": "Deal terms in words: length, floor, guarantee. No amount of money."
+        },
+        "quote": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 4
+          },
+          "description": "Exact words of the seller's text. A record for the user. The script leaves it out of the checked form."
+        },
+        "event": {
+          "$ref": "#/$defs/words",
+          "description": "The event that the seller defines and counts, in words. Or none. Or not stated."
+        },
+        "same_count": {
+          "$ref": "#/$defs/yesNo",
+          "description": "Can every other seller count the same event in the same way (C-3.1)?"
+        },
+        "comparison": {
+          "$ref": "#/$defs/words",
+          "description": "What the brand's result is set beside. Or none. Or not stated."
+        },
+        "what_changes": {
+          "$ref": "#/$defs/words",
+          "description": "What is different between the two sides of the comparison (R-1)."
+        },
+        "written_in_order": {
+          "$ref": "#/$defs/yesNo",
+          "description": "Is the comparison written in the order before the buy (R-2)?"
+        },
+        "read_on": {
+          "$ref": "#/$defs/words",
+          "description": "The people that the result is read on (R-3). The exposed population."
+        },
+        "difference_only": {
+          "$ref": "#/$defs/yesNo",
+          "description": "Is only the difference credited to the brand (R-4)?"
+        },
+        "verifier": {
+          "$ref": "#/$defs/words",
+          "description": "The party that checks the record. buyer, seller, a name, or not stated."
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "event"
+            ],
+            "properties": {
+              "event": {
+                "not": {
+                  "enum": [
+                    "not stated",
+                    "none"
+                  ]
+                }
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "same_count"
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "comparison"
+            ],
+            "properties": {
+              "comparison": {
+                "not": {
+                  "enum": [
+                    "not stated",
+                    "none"
+                  ]
+                }
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "what_changes",
+              "written_in_order",
+              "read_on",
+              "difference_only",
+              "verifier"
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "reward"
+            ],
+            "properties": {
+              "reward": {
+                "not": {
+                  "enum": [
+                    "not stated",
+                    "none"
+                  ]
+                }
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "reward_grantor",
+              "reward_branded"
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "status"
+            ],
+            "properties": {
+              "status": {
+                "const": "past_buy"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "reported_results"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

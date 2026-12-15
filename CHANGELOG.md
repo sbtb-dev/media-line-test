@@ -17,6 +17,15 @@ Reason: the answer format will name each unit by an ID, so that runs can be comp
 - **The build checks it.** It fails on a duplicate or badly formed ID, on a mapping row that does not exist, on an active mapping row with no format that is not listed as such, on a label with an unknown format, on a schema that lists other IDs, and on a `U-` or `P-` ID that a file cites and that does not exist. Tests: `scripts/test_units.py`.
 - **No change to the skill,** `check.py`, or the text that the model reads. The manifest hash is the same as 0.9.1.
 
+**The input form, stage 1: a draft schema**
+
+Reason: the answers of repeated runs differ mostly in the reading and the split. The owner decided on 2026-12-15 that the skill will take a filled form as its only input. A second skill, the helper, will draft the form from a seller's text.
+
+- **`schema/input_form.schema.draft.json`, new,** for an offer and for a proposed line. It names no line and no route. It asks for the facts that decide them.
+- **`forms/INPUT_FORM.md`, new.** It lists each field, if it is required, and its values. It describes two formats, plain text and JSON.
+- **`forms/examples/`, new.** Four filled examples, each in both formats.
+- **No change to the skill,** `check.py`, or the text that the model reads. No script reads the form yet.
+
 ## 0.9.1 — 2026-12-13
 
 Reason: seven weaknesses block a 1.0.0 release (no CI, moving instruction numbers, drafts, few runs, one vendor, three unchecked rules, no freeze policy). 0.9.1 builds the tools that remove them. It does not release 1.0.0. No rule, note, check, requirement, scope item, second rule, form step, or mapping row changes. No placement result changes.
