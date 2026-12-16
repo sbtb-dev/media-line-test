@@ -24,7 +24,7 @@ If the form names no format, the format of a unit is the format of the mapping r
 | U-12 | Retail onsite placement | M-10 | onsite placement |
 | U-13 | Promoted listing | M-19 | promoted listing, sponsored listing |
 | U-14 | Action offer (install, offerwall, shoppable link) | M-18 | install offer, offerwall, shoppable link |
-| U-15 | License of game IP for products | M-20 | licensing, license, packaging space |
+| U-15 | License of game IP for products | M-20 | licensing, license |
 | U-16 | Production | M-21, M-25 | production |
 | U-17 | Brand study | M-26 | measurement, study |
 

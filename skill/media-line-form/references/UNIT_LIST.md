@@ -22,7 +22,7 @@ Use these words in the fields `Format` and `Price basis`.
 | U-12 | Retail onsite placement | onsite placement |
 | U-13 | Promoted listing | promoted listing, sponsored listing |
 | U-14 | Action offer (install, offerwall, shoppable link) | install offer, offerwall, shoppable link |
-| U-15 | License of game IP for products | licensing, license, packaging space |
+| U-15 | License of game IP for products | licensing, license |
 | U-16 | Production | production |
 | U-17 | Brand study | measurement, study |
 

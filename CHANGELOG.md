@@ -123,6 +123,13 @@ Reason: the skill takes only a form, so each placement case needs one. A case th
 - **The one unit that differs:** unit 3 of case 17, space on the buyer's packaging. One run placed it in Licensing, and two left it unplaced.
 - **One call timed out** because the computer went to sleep in the run. The harness tried it again. No record was changed.
 
+**The input form, after stage 6: one alias removed**
+
+Reason: "packaging space" is a place, and U-15 is a license. In case 17 the buyer gives space on its own packaging, and the form check gave that space the format U-15.
+
+- **`data/units.yaml`:** the alias "packaging space" is removed from U-15. The manifest hash of both skills changes, so the earlier 0.10.0 runs are on earlier builds.
+- **Case 17:** the format of unit 3 is now `not listed`.
+
 ## 0.9.1 — 2026-12-13
 
 Reason: seven weaknesses block a 1.0.0 release (no CI, moving instruction numbers, drafts, few runs, one vendor, three unchecked rules, no freeze policy). 0.9.1 builds the tools that remove them. It does not release 1.0.0. No rule, note, check, requirement, scope item, second rule, form step, or mapping row changes. No placement result changes.

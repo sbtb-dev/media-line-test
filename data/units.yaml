@@ -87,7 +87,7 @@ others:
     title: "License of game IP for products"
     status: "active"
     mapping_rows: ["M-20"]
-    aliases: ["licensing", "license", "packaging space"]
+    aliases: ["licensing", "license"]
   - id: "U-16"
     title: "Production"
     status: "active"
