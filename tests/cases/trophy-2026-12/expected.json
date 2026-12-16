@@ -1,0 +1,15 @@
+{
+  "case": "trophy-2026-12",
+  "status": "draft",
+  "notes": "Only the place is pinned. The choice between M-16, M-18, and M-28 is open (see expected.md). Every value is a draft. The owner confirms it before it counts.",
+  "items": [
+    {
+      "unit": 1,
+      "name": "reward for a moment",
+      "line": {
+        "value": "unplaced",
+        "status": "draft"
+      }
+    }
+  ]
+}

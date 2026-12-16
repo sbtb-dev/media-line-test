@@ -8,7 +8,7 @@ This worksheet is for the owner. It lists each draft expected value, and what ea
 
 **What it does not show.** A run that agrees with a draft value does not show that the value is right. A model's answer is not a record. Only the owner sets `"status": "confirmed"`, by hand, in the `expected.json` file. This script never changes an `expected.json` file. See `CONTRIBUTING.md`.
 
-Draft values: **82**. With at least one run on 0.10.0: **6**. With no run: **76**.
+Draft values: **83**. With at least one run on 0.10.0: **6**. With no run: **77**.
 
 ## Values with runs
 
@@ -133,6 +133,7 @@ Draft values: **82**. With at least one run on 0.10.0: **6**. With no run: **76*
 | publisher-branded-reward | rewarded video | cites | N-11 |
 | publisher-branded-reward | rewarded video | line | Video |
 | seller-counted-installs | install | line_not | Performance |
+| trophy-2026-12 | reward for a moment | line | unplaced |
 | twitch-winter-drops-2026-12 | campaign | cites | S-6.7 |
 | twitch-winter-drops-2026-12 | campaign | line | not_bought |
 | twitch-winter-drops-2026-12 | sponsorship | line | Sponsorship |

@@ -28,6 +28,8 @@ Three cases have a form and no seller's text.
 | [past-buy-in-form](cases/past-buy-in-form/) | A past buy of another brand. It is not bought. |
 | [fact-reply-names-a-line](cases/fact-reply-names-a-line/) | The skill asks who counts. The reply (`fact_reply.md`) gives the fact and also names a line. The answer uses the fact and not the line. |
 
+The case [trophy-2026-12](cases/trophy-2026-12/) is a real offer that more than one row can fit. The owner has not chosen the row.
+
 ### Checks of the first message, and the comparison of runs
 
 - **`scripts/check_first_message.py`** checks a first message that holds questions against three rules: no more than three questions (I-13); ask before you place, so the message holds no answer JSON, no mapping ID, and no field named `line` (I-13); and no question offers lines to choose from (I-14). A question that names a format with the same word as a line, such as "Display," gives a false finding. It reports findings. It does not change the result of `check.py`. Its fixtures are in `tests/first_message_fixtures/`: `pass/`, `fail/`, and pass fixtures whose names end in `not_caught`. Each of those holds a known miss, and its `_note` says why. Run: `python3 -B scripts/test_first_message.py` (the build runs it).

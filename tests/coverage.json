@@ -403,6 +403,14 @@
       "type": "offer"
     },
     {
+      "case": "trophy-2026-12",
+      "last_version": "none",
+      "models": [],
+      "no_run_on_current": true,
+      "runs_on_current": 0,
+      "type": "offer"
+    },
+    {
       "case": "twitch-winter-drops-2026-12",
       "last_version": "0.9.1",
       "models": [],
@@ -1175,6 +1183,13 @@
       "values": 1
     },
     {
+      "case": "trophy-2026-12",
+      "confirmed": 0,
+      "draft": 1,
+      "file": "tests/cases/trophy-2026-12/expected.json",
+      "values": 1
+    },
+    {
       "case": "twitch-winter-drops-2026-12",
       "confirmed": 0,
       "draft": 4,
@@ -1191,8 +1206,8 @@
   ],
   "expected_totals": {
     "confirmed": 0,
-    "draft": 82,
-    "values": 82
+    "draft": 83,
+    "values": 83
   },
   "ids": [
     {

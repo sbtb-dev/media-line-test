@@ -113,6 +113,10 @@ Reason: the skill takes only a form, so each placement case needs one. A case th
 - **The harness** runs a case that has a form and no seller's text. It also had a fault: `working_tree_clean` in a stamp was always `false`, because the harness counted its own new run folder. It is corrected. Old stamps are not edited.
 - **No change to either skill.** No model run was made.
 
+**After stage 5: one new case**
+
+- **`trophy-2026-12`, new:** an offer from the public page of a seller, as a summary. A brand funds a reward for a moment in a game and pays for each conversion. Reason: three rows can fit (M-16, M-18, and M-28), the text names no counter, and two fixed fees could be read as units. All values are drafts. There are now 43 placement cases. This case has no run yet.
+
 ## 0.9.1 — 2026-12-13
 
 Reason: seven weaknesses block a 1.0.0 release (no CI, moving instruction numbers, drafts, few runs, one vendor, three unchecked rules, no freeze policy). 0.9.1 builds the tools that remove them. It does not release 1.0.0. No rule, note, check, requirement, scope item, second rule, form step, or mapping row changes. No placement result changes.

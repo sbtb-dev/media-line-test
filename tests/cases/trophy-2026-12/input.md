@@ -1,0 +1,5 @@
+# Input: Trophy offer to brands (summary)
+
+Every fact is the seller's claim.
+
+Trophy sells brands a way to reward players for moments in games. You fund a reward, a discount or a product, tied to a moment in a game that your audience already plays. When a player hits the moment, Trophy routes your reward to the player, and the studio gets paid. Conversions happen on your own site or store, outside the game. You pay three costs: a flat subscription for access to the platform, a share of a campaign budget that you set, and a fee for each verified conversion. Impressions and engagement carry no fee. Trophy says that the conversion fee is below what a customer costs you today. Trophy does not guarantee volume. It says that it counts every moment hit and every reward routed. It does not define a conversion, and it does not say who verifies one. The page also names two campaigns, by Wendy's in Fortnite and by Chipotle with Riot Games, as examples of brands that players accept. It does not say that Trophy ran them.
