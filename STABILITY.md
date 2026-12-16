@@ -1,6 +1,6 @@
 # Stability: a proposal for 1.0.0
 
-**This file is a proposal.** It sets no version. Version 1.0.0 is not released and has no release-candidate tag. The owner set the numbers on 2026-12-11 (marked **Set by the owner**), and decided on 2026-12-15 that the skill takes a filled form as its only input. Claude wrote both into this file. Claude did not choose them. Where the owner has not set a value, the file says **owner to set**.
+**This file is a proposal.** It sets no version. Version 1.0.0 is not released and has no release-candidate tag. The owner set the numbers on 2026-12-11, and two more items on 2026-12-16 (all marked **Set by the owner**). The owner also decided on 2026-12-15 that the skill takes a filled form as its only input. Claude wrote all of them into this file. Claude did not choose them. Where the owner has not set a value, the file says **owner to set**.
 
 The aim: after 1.0.0, a user can rely on the same result from the same filled [input form](forms/INPUT_FORM.md). The aim does not cover the step from a seller's text to a form (section 5). Three minor versions in five days (0.7.0, 0.8.0, 0.9.0) show why this needs a written rule.
 
@@ -38,7 +38,7 @@ A frozen item changes only in a new major version, or in a minor version with th
 - A change to a form step, an instruction, or a step of `SKILL.md`.
 - A change to the answer format or to an error of `check.py`.
 - A change to a field of the input form, to an error of `check_form.py`, or to what it writes in the checked form.
-- A change to the unit list: a format, a price basis, an other word, or what a label holds. The form check turns a word into an ID before the model reads the form. Example: "packaging space" gave a wrong format in case 17 until 0.10.0 removed it. **Owner to set:** is a new other word a minor change, as a new row is, or a patch?
+- A change to the unit list: a format, a price basis, an other word, or what a label holds. The form check turns a word into an ID before the model reads the form. Example: "packaging space" gave a wrong format in case 17 until 0.10.0 removed it. A new other word is a minor change, as a new row is. **Set by the owner:** yes.
 - A change to a definition in `GLOSSARY.md` that changes how a term is read.
 
 **These cannot alter a placement.** They are patches:
@@ -86,7 +86,7 @@ A change to the answer format or to an error of `check.py` can make an answer fr
 - A record names the version that it ran on. Use the check of that version to test it.
 - 0.10.0 is an example. Its answer format changed with the input form. No answer saved from an earlier version passes its check. Use the check at tag v0.9.1 for those answers.
 - After 1.0.0, a change that makes an answer of 1.x fail the check of a later 1.x version is a major change. **Set by the owner:** yes.
-- The same question applies to a filled form: is a change a major change if it makes a form that passed the form check of 1.x fail the check of a later 1.x version? **Owner to set.**
+- After 1.0.0, a change that makes a form that passed the form check of 1.x fail the form check of a later 1.x version is a major change. **Set by the owner:** yes.
 
 ## 5. What 1.0.0 does not cover
 

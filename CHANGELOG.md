@@ -140,7 +140,7 @@ Reason: the freeze list and the conditions described a skill that reads a seller
 - **`STABILITY.md`, condition 4.** It matches the units by their number in the form. The floor and the listing are removed. The 95 % and the rule for the result stay.
 - **`STABILITY.md`, the release build.** Conditions 2, 4, and 6 count the runs of one build. The change of the version makes a new build, so the runs come after it.
 - **`STABILITY.md`, section 5, new:** what 1.0.0 does not cover. The light chain is not tested for 1.0.0.
-- **`STABILITY.md` has two new questions marked "Owner to set":** how to count a new other word, and how to count a change that rejects a form that passed before.
+- **`STABILITY.md`, two new items set by the owner on 2026-12-16.** After 1.0.0, a new other word in the unit list is a minor change. A change that rejects a form that passed before is a major change.
 - **The coverage report counts this build apart.** It counted by version only, and 0.10.0 already has runs on three builds. Tables 1 and 2 have new columns, and table 6 has a line for condition 4.
 - **`README.md`, `CONTRIBUTING.md`, `tests/README.md`, and `harness/README.md`** say that the light chain is not tested, and list the new files. `WHY.md` does not change: it does not describe the input.
 - **No change to either skill.** No model run was made.
