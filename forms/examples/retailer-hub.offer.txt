@@ -23,7 +23,7 @@ Payer: buyer
 Payment: money
 Price basis: not stated
 Counter: not stated
-Hosts: not stated
+Hosts: seller
 Quote: creator content
 
 UNIT 3
@@ -34,7 +34,7 @@ Payer: buyer
 Payment: money
 Price basis: not stated
 Counter: not stated
-Hosts: not stated
+Hosts: seller
 Quote: social amplification
 
 UNIT 4
@@ -45,7 +45,7 @@ Payer: buyer
 Payment: money
 Price basis: not stated
 Counter: not stated
-Hosts: not stated
+Hosts: seller
 Quote: sweepstakes
 
 UNIT 5
@@ -66,5 +66,5 @@ Payer: buyer
 Payment: money
 Price basis: not stated
 Counter: not stated
-Hosts: not stated
+Hosts: seller
 Quote: targeting on gamer profiles

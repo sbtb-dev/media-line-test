@@ -77,7 +77,7 @@ This is the answer to a form with seven units. The form is an offer to Example B
   "version": "0.10.0",
   "input_type": "offer",
   "prepared_by": "helper_confirmed",
-  "form_sha256": "71576fb2664ac8c62c111478b93411282e6fa0ae9e9408e25f976563046033aa",
+  "form_sha256": "e0dd6c791e242c9a12c3114c721f81ec5067da5db35db3d921e70897d822bc94",
   "seller_text_in_conversation": false,
   "buyer": "Example Brand",
   "items": [
@@ -87,7 +87,8 @@ This is the answer to a form with seven units. The form is an offer to Example B
     {"unit": 2, "item": "A sign billed per player-minute", "format_id": "U-01",
      "price_basis_id": "P-08", "unplaced": true,
      "reason": "The price basis differs from the display price basis.",
-     "hosts": ["not stated"], "counter": "seller", "price_basis": "Player-minutes",
+     "hosts": ["seller", "The game's publisher"], "counter": "seller",
+     "price_basis": "Player-minutes",
      "cite": ["N-9"]},
     {"unit": 3, "item": "Ads priced on installs", "format_id": "U-14",
      "price_basis_id": "P-04", "line": "Performance",
@@ -111,9 +112,9 @@ This is the answer to a form with seven units. The form is an offer to Example B
      "cite": ["N-12", "S-6.7"]}
   ],
   "judgment_calls": [
-    {"unit": 2, "gap": "The form does not name the host, and no row says who counts player-minutes.",
-     "reading": "The price basis is not the display price basis, whoever the host is.",
-     "cite": ["N-9", "N-10"]}
+    {"unit": 2, "gap": "The form does not say if the sign is a standard creative in a slot.",
+     "reading": "It is one, so the format is display and not a brand's presence inside play.",
+     "cite": ["M-01", "M-27"]}
   ],
   "clarifications": [
     {"unit": 2, "fact": "counter", "question": "Who counts the player-minutes of the sign?",
@@ -121,7 +122,7 @@ This is the answer to a form with seven units. The form is an offer to Example B
   ],
   "to_confirm": [
     "Unit 1: the price basis, and who counts it",
-    "Unit 2: the host, and whether the seller also counts viewable impressions",
+    "Unit 2: whether the seller also counts viewable impressions",
     "Unit 3: the format of the ads",
     "The terms of each unit, because all parts come at one price"
   ],

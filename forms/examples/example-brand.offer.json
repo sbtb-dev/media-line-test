@@ -32,7 +32,8 @@
       "price_basis": "Player-minutes",
       "counter": "not stated",
       "hosts": [
-        "not stated"
+        "seller",
+        "The game's publisher"
       ],
       "quote": [
         "a sign billed per player-minute"
@@ -63,6 +64,7 @@
       "price_basis": "not stated",
       "counter": "not stated",
       "hosts": [
+        "seller",
         "The game's publisher"
       ],
       "where": "Inside the game",

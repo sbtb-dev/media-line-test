@@ -2,7 +2,7 @@ media-line-test skill manifest
 Version: 0.10.0
 
 SHA-256 of each file:
-68c2830b427350857bc32fb41b6fcbab5b4b0f32e536ff6bb30d54947f373ae8  SKILL.md
+f965d0c14d8e1859cb92608bbaac037eec6e09f3e5452b58d5f77a430ebafa87  SKILL.md
 f3dec9a890ea3b901e5c9f119ac4aae1db5ccd93cab37e2ec396c2ce061d1556  data/mapping.yaml
 731fea10d4cfd0cb8312b3d46807dfaca1c281e71077f49bd6af29be0c3de797  data/units.yaml
 4a4f3d5d7f22305b3ada1a8e7f4db619296f247570db5bffb085491223478739  references/GLOSSARY.md
@@ -16,4 +16,4 @@ eac5539c99a40f5c0294ed1c981a4993dc93ca8eaa669c551c409c04e978d49f  references/PRO
 b317ce1c26a0feecff210016c316e31f3fd4418834daa870b430a8925c96e75d  scripts/check.py
 0c9d64824dd02ed65d60e9bb1acddcb23b111ddf707fa0b5ace4eed6ccaf1b97  scripts/check_form.py
 
-SHA-256 of the sorted list of file hashes (one hash per line): 8efc81588eb3bad2043dbf190095821795b12760d24534416035e0b88cd19901
+SHA-256 of the sorted list of file hashes (one hash per line): 5deaa89c24c84c7df532b2ba6d67e0cda56ee5a92520b8baae22318eae308308

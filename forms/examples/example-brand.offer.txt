@@ -24,7 +24,7 @@ Payer: buyer
 Payment: money
 Price basis: Player-minutes
 Counter: not stated
-Hosts: not stated
+Hosts: seller; The game's publisher
 Quote: a sign billed per player-minute
 
 UNIT 3
@@ -44,7 +44,7 @@ Payer: buyer
 Payment: money
 Price basis: not stated
 Counter: not stated
-Hosts: The game's publisher
+Hosts: seller; The game's publisher
 Where: Inside the game
 Quote: Your logo appears inside the game
 

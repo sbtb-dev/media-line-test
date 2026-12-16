@@ -93,6 +93,12 @@ Reason: the skill takes only a filled form, and most users start with a seller's
 - **No change to the skill `media-line-test`.** Its manifest hash is the same as in stage 3.
 - **Not tested with a model.** The harness does not run the helper. The tests of this stage test the script and the files only.
 
+**The input form, after stage 4: the hosts of two examples**
+
+- **`example-brand.offer` and `retailer-hub.offer` now name the seller as a host of each ad that it sells.** Six units changed: 2 and 4 in the first, and 2, 3, 4, and 6 in the second. Reason: the glossary says that a party that sells the ad is a host. With `Hosts: not stated`, a count by the seller does not show as a host count. Unit 6 of `example-brand` stays `not stated`: the seller pays the buyer there, and the text shows no host.
+- **The answer example in `SKILL.md`** has the new hosts and another judgment call for unit 2. The old one said that the form does not name the host.
+- **The manifest hash of `media-line-test` changes.** The runs of `2026-12-16-v0.10.0-form-smoke` are on the build before this change (`8efc8158`). No rule and no check changes.
+
 ## 0.9.1 — 2026-12-13
 
 Reason: seven weaknesses block a 1.0.0 release (no CI, moving instruction numbers, drafts, few runs, one vendor, three unchecked rules, no freeze policy). 0.9.1 builds the tools that remove them. It does not release 1.0.0. No rule, note, check, requirement, scope item, second rule, form step, or mapping row changes. No placement result changes.
