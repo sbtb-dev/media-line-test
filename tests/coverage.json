@@ -104,6 +104,22 @@
       "units_agree": 2
     },
     {
+      "build": "dcfd93ee",
+      "case": "17-presence-for-brand-media",
+      "differing_fields": [
+        "unit 1.cite",
+        "unit 2.cite",
+        "unit 3.cite"
+      ],
+      "distinct": 3,
+      "model": "claude-sonnet-5-5",
+      "result": "differ",
+      "result_agrees": null,
+      "runs": 3,
+      "units": 3,
+      "units_agree": 3
+    },
+    {
       "build": "5deaa89c",
       "case": "20-gaming-attention-line",
       "differing_fields": [
@@ -184,13 +200,13 @@
     },
     {
       "case": "17-presence-for-brand-media",
-      "compared": 3,
+      "compared": 6,
       "model": "claude-sonnet-5-5",
-      "no_difference": 3,
-      "passed_final": 3,
-      "passed_first": 3,
-      "recorded": 3,
-      "runs": 3
+      "no_difference": 6,
+      "passed_final": 6,
+      "passed_first": 6,
+      "recorded": 6,
+      "runs": 6
     },
     {
       "case": "20-gaming-attention-line",
@@ -351,7 +367,7 @@
         "claude-sonnet-5-5"
       ],
       "no_run_on_current": false,
-      "runs_on_current": 3,
+      "runs_on_current": 6,
       "type": "offer"
     },
     {
@@ -1429,7 +1445,7 @@
       "cases": [],
       "id": "M-12",
       "kind": "mapping row",
-      "runs_on_current": 3,
+      "runs_on_current": 6,
       "status": "active"
     },
     {
@@ -1499,14 +1515,14 @@
       "cases": [],
       "id": "M-22",
       "kind": "mapping row",
-      "runs_on_current": 3,
+      "runs_on_current": 6,
       "status": "active"
     },
     {
       "cases": [],
       "id": "M-23",
       "kind": "mapping row",
-      "runs_on_current": 3,
+      "runs_on_current": 6,
       "status": "active"
     },
     {
@@ -1536,7 +1552,7 @@
       ],
       "id": "M-27",
       "kind": "mapping row",
-      "runs_on_current": 3,
+      "runs_on_current": 6,
       "status": "active"
     },
     {
@@ -1704,7 +1720,7 @@
       "cases": [],
       "id": "S-6.3",
       "kind": "reading note, check, scope, rule, or form",
-      "runs_on_current": 3,
+      "runs_on_current": 6,
       "status": "active"
     },
     {
@@ -1798,14 +1814,14 @@
       "cases": [],
       "id": "SR-payments",
       "kind": "second rule",
-      "runs_on_current": 1,
+      "runs_on_current": 2,
       "status": "active"
     },
     {
       "cases": [],
       "id": "SR-in-kind",
       "kind": "second rule",
-      "runs_on_current": 3,
+      "runs_on_current": 6,
       "status": "active"
     },
     {

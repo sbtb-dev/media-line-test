@@ -12,6 +12,39 @@ Draft values: **83**. With at least one run on 0.10.0: **15**. With no run: **68
 
 ## Values with runs
 
+### 17-presence-for-brand-media: place your product in our game, `line`
+
+- File: `tests/cases/17-presence-for-brand-media.expected.json`. Draft value: `no_native_line`.
+- Runs: 6. In agreement: 6.
+  - claude-sonnet-5-5, 2026-12-16-v0.10.0-case17-packaging/17-presence-for-brand-media/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-16-v0.10.0-case17-packaging/17-presence-for-brand-media/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-16-v0.10.0-case17-packaging/17-presence-for-brand-media/rep-3: agrees. line match
+  - claude-sonnet-5-5, 2026-12-16-v0.10.0-form-stage6/17-presence-for-brand-media/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-16-v0.10.0-form-stage6/17-presence-for-brand-media/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-16-v0.10.0-form-stage6/17-presence-for-brand-media/rep-3: agrees. line match
+
+### 17-presence-for-brand-media: place your product in our game, `route`
+
+- File: `tests/cases/17-presence-for-brand-media.expected.json`. Draft value: `neither`.
+- Runs: 6. In agreement: 6.
+  - claude-sonnet-5-5, 2026-12-16-v0.10.0-case17-packaging/17-presence-for-brand-media/rep-1: agrees. route match
+  - claude-sonnet-5-5, 2026-12-16-v0.10.0-case17-packaging/17-presence-for-brand-media/rep-2: agrees. route match
+  - claude-sonnet-5-5, 2026-12-16-v0.10.0-case17-packaging/17-presence-for-brand-media/rep-3: agrees. route match
+  - claude-sonnet-5-5, 2026-12-16-v0.10.0-form-stage6/17-presence-for-brand-media/rep-1: agrees. route match
+  - claude-sonnet-5-5, 2026-12-16-v0.10.0-form-stage6/17-presence-for-brand-media/rep-2: agrees. route match
+  - claude-sonnet-5-5, 2026-12-16-v0.10.0-form-stage6/17-presence-for-brand-media/rep-3: agrees. route match
+
+### 17-presence-for-brand-media: post about the game on your social accounts, `line`
+
+- File: `tests/cases/17-presence-for-brand-media.expected.json`. Draft value: `Social`.
+- Runs: 6. In agreement: 6.
+  - claude-sonnet-5-5, 2026-12-16-v0.10.0-case17-packaging/17-presence-for-brand-media/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-16-v0.10.0-case17-packaging/17-presence-for-brand-media/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-16-v0.10.0-case17-packaging/17-presence-for-brand-media/rep-3: agrees. line match
+  - claude-sonnet-5-5, 2026-12-16-v0.10.0-form-stage6/17-presence-for-brand-media/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-16-v0.10.0-form-stage6/17-presence-for-brand-media/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-16-v0.10.0-form-stage6/17-presence-for-brand-media/rep-3: agrees. line match
+
 ### 08-gaming-line-in-every-plan: (result), `result`
 
 - File: `tests/cases/08-gaming-line-in-every-plan.expected.json`. Draft value: `Placed`.
@@ -99,30 +132,6 @@ Draft values: **83**. With at least one run on 0.10.0: **15**. With no run: **68
   - claude-sonnet-5-5, 2026-12-16-v0.10.0-form-smoke/16-publisher-pays-brand/rep-1: agrees. line match
   - claude-sonnet-5-5, 2026-12-16-v0.10.0-form-smoke/16-publisher-pays-brand/rep-2: agrees. line match
   - claude-sonnet-5-5, 2026-12-16-v0.10.0-form-smoke/16-publisher-pays-brand/rep-3: agrees. line match
-
-### 17-presence-for-brand-media: place your product in our game, `line`
-
-- File: `tests/cases/17-presence-for-brand-media.expected.json`. Draft value: `no_native_line`.
-- Runs: 3. In agreement: 3.
-  - claude-sonnet-5-5, 2026-12-16-v0.10.0-form-stage6/17-presence-for-brand-media/rep-1: agrees. line match
-  - claude-sonnet-5-5, 2026-12-16-v0.10.0-form-stage6/17-presence-for-brand-media/rep-2: agrees. line match
-  - claude-sonnet-5-5, 2026-12-16-v0.10.0-form-stage6/17-presence-for-brand-media/rep-3: agrees. line match
-
-### 17-presence-for-brand-media: place your product in our game, `route`
-
-- File: `tests/cases/17-presence-for-brand-media.expected.json`. Draft value: `neither`.
-- Runs: 3. In agreement: 3.
-  - claude-sonnet-5-5, 2026-12-16-v0.10.0-form-stage6/17-presence-for-brand-media/rep-1: agrees. route match
-  - claude-sonnet-5-5, 2026-12-16-v0.10.0-form-stage6/17-presence-for-brand-media/rep-2: agrees. route match
-  - claude-sonnet-5-5, 2026-12-16-v0.10.0-form-stage6/17-presence-for-brand-media/rep-3: agrees. route match
-
-### 17-presence-for-brand-media: post about the game on your social accounts, `line`
-
-- File: `tests/cases/17-presence-for-brand-media.expected.json`. Draft value: `Social`.
-- Runs: 3. In agreement: 3.
-  - claude-sonnet-5-5, 2026-12-16-v0.10.0-form-stage6/17-presence-for-brand-media/rep-1: agrees. line match
-  - claude-sonnet-5-5, 2026-12-16-v0.10.0-form-stage6/17-presence-for-brand-media/rep-2: agrees. line match
-  - claude-sonnet-5-5, 2026-12-16-v0.10.0-form-stage6/17-presence-for-brand-media/rep-3: agrees. line match
 
 ### 20-gaming-attention-line: (result), `result`
 

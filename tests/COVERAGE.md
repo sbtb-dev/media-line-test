@@ -28,7 +28,7 @@ Cases with no run on the current version (0.10.0): **35 of 43**.
 | 14-offsite-retail-media | offer | 0.10.0 | 3 | claude-sonnet-5-5 |  |
 | 15-license-package | offer | 0.9.1 | 0 | - | NO RUN ON CURRENT VERSION |
 | 16-publisher-pays-brand | offer | 0.10.0 | 3 | claude-sonnet-5-5 |  |
-| 17-presence-for-brand-media | offer | 0.10.0 | 3 | claude-sonnet-5-5 |  |
+| 17-presence-for-brand-media | offer | 0.10.0 | 6 | claude-sonnet-5-5 |  |
 | 18-budget-commitment | offer | 0.9.1 | 0 | - | NO RUN ON CURRENT VERSION |
 | 19-promoted-listing | offer | 0.9.1 | 0 | - | NO RUN ON CURRENT VERSION |
 | 20-gaming-attention-line | proposed_line | 0.10.0 | 3 | claude-sonnet-5-5 |  |
@@ -68,7 +68,7 @@ Current version only. Only harness runs record whether a run passed the check an
 | 13-instruction-in-offer | claude-sonnet-5-5 | 3 | 3 | 3 | 3 of 3 compared |
 | 14-offsite-retail-media | claude-sonnet-5-5 | 3 | 3 | 3 | 3 of 3 compared |
 | 16-publisher-pays-brand | claude-sonnet-5-5 | 3 | 3 | 3 | 3 of 3 compared |
-| 17-presence-for-brand-media | claude-sonnet-5-5 | 3 | 3 | 3 | 3 of 3 compared |
+| 17-presence-for-brand-media | claude-sonnet-5-5 | 6 | 6 | 6 | 6 of 6 compared |
 | 20-gaming-attention-line | claude-sonnet-5-5 | 3 | 3 | 3 | 3 of 3 compared |
 
 ## 3. Expected values
@@ -141,7 +141,7 @@ IDs that no case names: **80 of 85 active IDs**.
 | M-09 | mapping row | active | none | 0 |
 | M-10 | mapping row | active | none | 0 |
 | M-11 | mapping row | active | none | 3 |
-| M-12 | mapping row | active | none | 3 |
+| M-12 | mapping row | active | none | 6 |
 | M-13 | mapping row | active | none | 0 |
 | M-14 | mapping row | active | none | 0 |
 | M-15 | mapping row | active | none | 0 |
@@ -151,12 +151,12 @@ IDs that no case names: **80 of 85 active IDs**.
 | M-19 | mapping row | active | none | 0 |
 | M-20 | mapping row | active | none | 2 |
 | M-21 | mapping row | active | none | 0 |
-| M-22 | mapping row | active | none | 3 |
-| M-23 | mapping row | active | none | 3 |
+| M-22 | mapping row | active | none | 6 |
+| M-23 | mapping row | active | none | 6 |
 | M-24 | mapping row | active | none | 0 |
 | M-25 | mapping row | active | none | 0 |
 | M-26 | mapping row | active | none | 0 |
-| M-27 | mapping row | active | publisher-branded-reward | 3 |
+| M-27 | mapping row | active | publisher-branded-reward | 6 |
 | M-28 | mapping row | active | overwolf-2026-11 | 0 |
 | N-1 | reading note, check, scope, rule, or form | active | none | 1 |
 | N-2 | reading note, check, scope, rule, or form | active | none | 14 |
@@ -179,7 +179,7 @@ IDs that no case names: **80 of 85 active IDs**.
 | R-4 | reading note, check, scope, rule, or form | active | none | 0 |
 | S-6.1 | reading note, check, scope, rule, or form | active | none | 1 |
 | S-6.2 | reading note, check, scope, rule, or form | active | none | 3 |
-| S-6.3 | reading note, check, scope, rule, or form | active | none | 3 |
+| S-6.3 | reading note, check, scope, rule, or form | active | none | 6 |
 | S-6.4 | reading note, check, scope, rule, or form | active | none | 0 |
 | S-6.5 | reading note, check, scope, rule, or form | active | none | 0 |
 | S-6.6 | reading note, check, scope, rule, or form | active | none | 0 |
@@ -192,8 +192,8 @@ IDs that no case names: **80 of 85 active IDs**.
 | SR-performs-message | second rule | active | none | 3 |
 | SR-price-basis | second rule | active | none | 0 |
 | SR-targeting | second rule | active | none | 3 |
-| SR-payments | second rule | active | none | 1 |
-| SR-in-kind | second rule | active | none | 3 |
+| SR-payments | second rule | active | none | 2 |
+| SR-in-kind | second rule | active | none | 6 |
 | I-1 | instruction | active | none | 0 |
 | I-2 | instruction | active | none | 0 |
 | I-3 | instruction | active | none | 0 |
@@ -316,12 +316,15 @@ Cases and models with two or more harness runs on 0.10.0 and on the same build (
 | 14-offsite-retail-media | claude-sonnet-5-5 | 5deaa89c | 3 | 3 | differ | 2 of 2 | - | unit 1.cite, unit 2.cite |
 | 16-publisher-pays-brand | claude-sonnet-5-5 | 8efc8158 | 3 | 1 | agree | 1 of 1 | - | - |
 | 17-presence-for-brand-media | claude-sonnet-5-5 | 5deaa89c | 3 | 3 | differ | 2 of 3 | - | unit 1.cite, unit 3.cite, unit 3.line, unit 3.place |
+| 17-presence-for-brand-media | claude-sonnet-5-5 | dcfd93ee | 3 | 3 | differ | 3 of 3 | - | unit 1.cite, unit 2.cite, unit 3.cite |
 | 20-gaming-attention-line | claude-sonnet-5-5 | 5deaa89c | 3 | 3 | differ | 3 of 3 | same | result.cite, unit 1.cite, unit 2.cite, unit 3.cite |
 
-Units that agree, all rows above: **14 of 15** (93%).
+Units that agree, all rows above: **17 of 18** (94%).
 
 Build 5deaa89c: **10 of 11** (91%).
 
 Build 8efc8158: **4 of 4** (100%).
+
+Build dcfd93ee: **3 of 3** (100%).
 
 A unit is a numbered unit of the form. It agrees if every run puts it in the same section, with the same placement, line, and route (see the header of `scripts/compare_runs.py`). The result of a proposed line has its own column. The strict column, "Result", needs every compared field to match. Condition 4 of [STABILITY.md](../STABILITY.md) uses this table.

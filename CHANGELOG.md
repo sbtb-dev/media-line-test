@@ -129,6 +129,7 @@ Reason: "packaging space" is a place, and U-15 is a license. In case 17 the buye
 
 - **`data/units.yaml`:** the alias "packaging space" is removed from U-15. The manifest hash of both skills changes, so the earlier 0.10.0 runs are on earlier builds.
 - **Case 17:** the format of unit 3 is now `not listed`.
+- **`tests/runs/2026-12-16-v0.10.0-case17-packaging/`, new.** Case 17, three runs on `claude-sonnet-5-5`. All three first answers passed the check, and 3 of 3 units agree. Unit 3 is unplaced in each run. The alias and the form changed together, so the runs do not show which change had the effect.
 
 ## 0.9.1 — 2026-12-13
 
