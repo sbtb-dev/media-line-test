@@ -78,6 +78,20 @@ Errors that are new:
 - **`compare_runs.py`** measures the share of units that every run puts in the same section, placement, line, and route. The result of a proposed line is apart. **`compare_case.py`** can find an entry by `unit`, and it can check `outside_the_test`.
 - **`check_first_message.py`** has no rule for the reading. It reads only a message that holds questions.
 - **Not tested with a model.** No model run was made in this stage. Nothing here shows that runs agree more. The expected values are drafts until the cases have forms.
+- **After this stage: the first form runs** (`tests/runs/2026-12-16-v0.10.0-form-smoke/`). Cases 08, 09, and 16 ran three times each on one model. All 9 answers passed the check, and 4 of 4 units agree. This is a small sample. It does not show the result for the other cases.
+
+**The input form, stage 4: the helper skill**
+
+Reason: the skill takes only a filled form, and most users start with a seller's text. The helper holds the reading work that left the skill in stage 3.
+
+- **`skill/media-line-form/`, new: a second public skill, version 0.1.0.** It drafts an input form from a seller's text, shows it, and asks the user to confirm or correct it. It names no line and no mapping row, and it does not place. It has its own `VERSION`, manifest, and two zips. The version of the test does not set its version.
+- **`prompt/HELPER_INSTRUCTIONS.md` and `data/helper_instructions.yaml`, new.** 25 instructions, H-1 to H-25. The field `from` names the old I- ID of a text that moved. The build checks that the two files match, both ways. A retired I- ID stays retired.
+- **`check_draft.py`, new, in the helper.** It runs the form check on the draft. It then checks that each quote is in the text, and that each sentence of the text is in a quote or in the list of unused text. It prints the tables for the user, with the units that are not sure first. It cannot see that two things are in one unit, or that a fact is wrong.
+- **The draft report.** The helper writes the "sure" marks and the unused text in a second file. The skill `media-line-test` does not get that file.
+- **The unit list of the helper has no mapping rows,** and its glossary has no IDs of notes or rows.
+- **The last step.** The helper names `media-line-test` and recommends a new conversation that holds only the form. If the user continues in the same conversation, the helper writes the sentence "The seller's text was in this conversation." No test covers that way.
+- **No change to the skill `media-line-test`.** Its manifest hash is the same as in stage 3.
+- **Not tested with a model.** The harness does not run the helper. The tests of this stage test the script and the files only.
 
 ## 0.9.1 — 2026-12-13
 

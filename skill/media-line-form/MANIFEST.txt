@@ -1,0 +1,15 @@
+media-line-form skill manifest
+Version: 0.1.0
+
+SHA-256 of each file:
+01a11beb460d10738620fe5dc7ccb90d40537519c888e729542047b0817880d7  SKILL.md
+e9dd8507f4bf0c6f42458e41aea833ad0bd3f6127272335eee9bf4d58541ed67  VERSION
+d6231b11c66ae4879e544447b1b240eef715d54f4ea8ada1f9a16b6568398aeb  data/units.yaml
+17ede9bea6a61eb9acea9a5d43b3a0881e58e21dae9e96acb4c570fe0ac1808d  references/GLOSSARY.md
+f77109d9cfd25791f5275e9a94c586eea702726e0f754d2002eb90b2f56995f8  references/INPUT_FORM.md
+95f7574f898126c63007c4bff893fa6173833072ddaec71d3388f4fdc81dcbe3  references/INSTRUCTIONS.md
+a2a13a2dbb43c235d0d3e69c4280d159e0208809c6f5e19c08e3d67aa3b4f6c5  references/UNIT_LIST.md
+7af034df0fbb0a393ce2a88652848ae3e093a9a83759019c460bea21ccc9637a  scripts/check_draft.py
+0c9d64824dd02ed65d60e9bb1acddcb23b111ddf707fa0b5ace4eed6ccaf1b97  scripts/check_form.py
+
+SHA-256 of the sorted list of file hashes (one hash per line): e2d34846d3eac6a5029e01d72f84a45509b854d15cf08da9689044fc975e8707

@@ -36,6 +36,10 @@ Two cases test the split of a text into parts. From 0.10.0, that is the work of 
 
 `python3 -B scripts/test_check_form.py` (the build runs it) tests `scripts/check_form.py` on the files in [form_fixtures/](form_fixtures/). Each file in `fail/` must give one error only: the one that `EXPECTED.json` names. Each error of the script must have a fail fixture. Each file in `pass/` must pass. `NOTES.json` says what it shows. A name that ends in `not_caught` is a known miss. The tests also compare the script with the schema, and with the field list in [forms/INPUT_FORM.md](../forms/INPUT_FORM.md).
 
+### Tests of the draft check
+
+`python3 -B scripts/test_check_draft.py` (the build runs it) tests the helper skill and its script, `skill/media-line-form/scripts/check_draft.py`. It uses the example in the helper's `SKILL.md`. It tests that each unit has a quote from the text, that each sentence of the text is in the form or in the list of unused text, and that the units that are not sure come first. It also tests that the files of the helper name no mapping row. A test whose name ends in `not_caught` shows a known miss: the script does not see two things in one unit, or a wrong payer. These tests use no model. They do not show that a model drafts a good form.
+
 ### Cases with a scripted reply
 
 A case folder can hold `reply.md`: the user's answer to the confirm step. From 0.10.0, the helper has that step, and the skill does not. So `reply.md` is an input of the helper only. The user's answer to a question of the skill about a fact is in `fact_reply.md`, or in `NN-name.fact_reply.md`. No case has one yet.

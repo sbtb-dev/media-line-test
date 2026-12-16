@@ -61,6 +61,7 @@ media-line-test/
 ├── data/
 │   ├── mapping.yaml
 │   ├── instructions.yaml
+│   ├── helper_instructions.yaml
 │   └── units.yaml
 ├── forms/
 │   ├── INPUT_FORM.md
@@ -72,8 +73,18 @@ media-line-test/
 │   └── BOUNDARIES.md
 ├── prompt/
 │   ├── INSTRUCTIONS.md
+│   ├── HELPER_INSTRUCTIONS.md
 │   └── PROMPT.md
 ├── skill/
+│   ├── media-line-form/
+│   │   ├── SKILL.md
+│   │   ├── VERSION
+│   │   ├── MANIFEST.txt
+│   │   ├── data/
+│   │   ├── references/
+│   │   └── scripts/
+│   │       ├── check_draft.py
+│   │       └── check_form.py
 │   └── media-line-test/
 │       ├── SKILL.md
 │       ├── MANIFEST.txt
@@ -108,11 +119,11 @@ media-line-test/
 - [**WHY.md**](WHY.md) explains the problem: the high-attention claim.
 - [**line-test/**](line-test/) holds the rule, the reading notes, and the checks ([RULE.md](line-test/RULE.md)). It also holds worked cases ([APPLIED.md](line-test/APPLIED.md)).
 - [**mapping/**](mapping/) holds the test's results for items sold as gaming. [README.md](mapping/README.md) gives the scope, the support labels, the second rules, and the IDs. [MAPPING.md](mapping/MAPPING.md) holds the table. The table is generated from `data/mapping.yaml`. Do not edit it by hand.
-- [**data/**](data/) holds `mapping.yaml`. It is the source of the mapping table and lists every ID that an answer can cite. `instructions.yaml` lists the instruction IDs (I-1 to I-25). `units.yaml` lists the formats, the price bases, and what a label holds.
+- [**data/**](data/) holds `mapping.yaml`. It is the source of the mapping table and lists every ID that an answer can cite. `instructions.yaml` lists the instruction IDs (I-1 to I-25). `helper_instructions.yaml` lists those of the helper skill (H-1 to H-25). `units.yaml` lists the formats, the price bases, and what a label holds.
 - [**forms/**](forms/) holds the [input form](forms/INPUT_FORM.md), which is the only input of the skill and the prompt. It also holds two answer forms, one for an offer and one for a proposed line.
 - [**register/**](register/) lists boundaries that state a route under the test.
-- [**prompt/**](prompt/) holds a paste-ready prompt that applies both forms in any LLM. `PROMPT.md` is built from the source files by [scripts/build.sh](scripts/build.sh). Do not edit it by hand.
-- [**skill/**](skill/media-line-test/) holds the same test as an Agent Skill. It is generated from the source files by [scripts/build.sh](scripts/build.sh), except `SKILL.md` and `scripts/check.py`, which are written by hand. `scripts/check_form.py` is a copy of the script in [scripts/](scripts/). A zip of it is attached to each GitHub release. Do not edit the generated files by hand.
+- [**prompt/**](prompt/) holds a paste-ready prompt that applies both forms in any LLM. `PROMPT.md` is built from the source files by [scripts/build.sh](scripts/build.sh). Do not edit it by hand. `HELPER_INSTRUCTIONS.md` is the source of the helper skill's instructions.
+- [**skill/**](skill/) holds two Agent Skills. [media-line-form](skill/media-line-form/) is the helper: it drafts the input form from a seller's text. Its `SKILL.md`, `VERSION`, and `scripts/check_draft.py` are written by hand. [media-line-test](skill/media-line-test/) holds the same test as the prompt. It is generated from the source files by [scripts/build.sh](scripts/build.sh), except `SKILL.md` and `scripts/check.py`, which are written by hand. `scripts/check_form.py` is a copy of the script in [scripts/](scripts/). A zip of it is attached to each GitHub release. Do not edit the generated files by hand.
 - [**scripts/**](scripts/) holds the build (`build.sh`, `build.py`), the old name of the build (`build-prompt.sh`, which runs the same build), and the tests of the check script (`test_check.py`).
 - [**harness/**](harness/README.md) runs the skill against a model through an API, with hard limits on calls, tokens, money, and time. It makes no call without `--execute`. The build runs its tests. Its runs are a third path, beside the skill in a host and the pasted prompt.
 - [**tests/**](tests/) holds fixtures that check the prompt and the skill. [COVERAGE.md](tests/COVERAGE.md) (generated) shows what the tests cover and what they do not. [CONFIRM_QUEUE.md](tests/CONFIRM_QUEUE.md) (generated) is the owner's worksheet for the draft expected values. `adversarial/` and `runs/` hold dated records of past runs. Do not edit them.
@@ -130,7 +141,16 @@ media-line-test/
 
 ## Use as a skill
 
-**The skill takes a filled [input form](forms/INPUT_FORM.md). It does not take a seller's text.** If you give it free text, it says so and stops. A second skill that drafts the form from a seller's text, `media-line-form`, is planned and is not in this repository yet. Until then, fill in the form by hand.
+**The skill takes a filled [input form](forms/INPUT_FORM.md). It does not take a seller's text.** If you give it free text, it says so and stops.
+
+There are two ways to get a filled form:
+
+- **Fill it in by hand.** Copy it from [forms/INPUT_FORM.md](forms/INPUT_FORM.md).
+- **Use the helper skill, `media-line-form`.** Give it the seller's text. It drafts the form, quotes the text for each unit, writes "not stated" for each missing fact, and asks you to confirm or correct the form. It does not place a unit. No model run has tested it yet.
+
+**Use two conversations.** Get the form in the first one. Start a new one, and give `media-line-test` only the form. Then the seller's text cannot change the placement. You can also continue in the same conversation. The answer then says: "The seller's text was in this conversation." The tests do not cover that way.
+
+The helper has its own version. Install it in the same way as the skill below, with the folder `skill/media-line-form/`, or with the zip whose name starts with `media-line-form-`.
 
 The folder `skill/media-line-test/` is an [Agent Skill](https://agentskills.io/specification). It holds the rule, the mapping, the forms, two data files, and two short scripts. `scripts/check_form.py` checks the form. `scripts/check.py` checks the answer: that every unit of the form has one entry, that every placement cites an ID that exists, that the facts are those of the form, that the version is right, and that the answer has no price. Each script runs in the host's sandbox. They use only the Python standard library and make no network calls. You can read them before you install the skill.
 
