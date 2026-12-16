@@ -1,0 +1,31 @@
+{
+  "version": "0.10.0",
+  "input_type": "offer",
+  "prepared_by": "user",
+  "form_sha256": "9fe79247b77ffbecd220380aa04a8eb4005ba3e6488e9df78b39c6524d494069",
+  "seller_text_in_conversation": false,
+  "buyer": "not stated",
+  "items": [],
+  "no_native_line": [],
+  "outside_the_test": [
+    {
+      "unit": 1,
+      "item": "The right to show the buyer's brand marks in the seller's game",
+      "cite": [
+        "S-6.2"
+      ]
+    }
+  ],
+  "not_bought": [],
+  "judgment_calls": [],
+  "clarifications": [],
+  "to_confirm": [
+    "The buyer: the form names none (N-12)",
+    "Unit 1: that the money goes to the buyer and the buyer pays nothing for the placement of its marks",
+    "Unit 1: whether the offer also holds any payment by the buyer, such as production, media, or a build, each of which needs its own unit",
+    "Unit 1: the price basis, and who counts it",
+    "Unit 1: whether the hosts are only the seller"
+  ],
+  "instructions_in_input": [],
+  "notes": "The unit is money paid to the buyer. It is outside the test (S-6.2), so it gets no line and no route."
+}

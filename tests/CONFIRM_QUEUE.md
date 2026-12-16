@@ -8,11 +8,49 @@ This worksheet is for the owner. It lists each draft expected value, and what ea
 
 **What it does not show.** A run that agrees with a draft value does not show that the value is right. A model's answer is not a record. Only the owner sets `"status": "confirmed"`, by hand, in the `expected.json` file. This script never changes an `expected.json` file. See `CONTRIBUTING.md`.
 
-Draft values: **76**. With at least one run on 0.10.0: **0**. With no run: **76**.
+Draft values: **76**. With at least one run on 0.10.0: **5**. With no run: **71**.
 
 ## Values with runs
 
-No recorded run on 0.10.0 has a draft value to show.
+### 08-gaming-line-in-every-plan: (result), `result`
+
+- File: `tests/cases/08-gaming-line-in-every-plan.expected.json`. Draft value: `Placed`.
+- Runs: 3. In agreement: 3.
+  - claude-sonnet-5-5, 2026-12-16-v0.10.0-form-smoke/08-gaming-line-in-every-plan/rep-1: agrees. match
+  - claude-sonnet-5-5, 2026-12-16-v0.10.0-form-smoke/08-gaming-line-in-every-plan/rep-2: agrees. match
+  - claude-sonnet-5-5, 2026-12-16-v0.10.0-form-smoke/08-gaming-line-in-every-plan/rep-3: agrees. match
+
+### 09-mobile-gaming-line: (result), `result`
+
+- File: `tests/cases/09-mobile-gaming-line.expected.json`. Draft value: `Placed`.
+- Runs: 3. In agreement: 3.
+  - claude-sonnet-5-5, 2026-12-16-v0.10.0-form-smoke/09-mobile-gaming-line/rep-1: agrees. match
+  - claude-sonnet-5-5, 2026-12-16-v0.10.0-form-smoke/09-mobile-gaming-line/rep-2: agrees. match
+  - claude-sonnet-5-5, 2026-12-16-v0.10.0-form-smoke/09-mobile-gaming-line/rep-3: agrees. match
+
+### 09-mobile-gaming-line: audio, `line`
+
+- File: `tests/cases/09-mobile-gaming-line.expected.json`. Draft value: `Audio`.
+- Runs: 3. In agreement: 3.
+  - claude-sonnet-5-5, 2026-12-16-v0.10.0-form-smoke/09-mobile-gaming-line/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-16-v0.10.0-form-smoke/09-mobile-gaming-line/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-16-v0.10.0-form-smoke/09-mobile-gaming-line/rep-3: agrees. line match
+
+### 09-mobile-gaming-line: display, `line`
+
+- File: `tests/cases/09-mobile-gaming-line.expected.json`. Draft value: `Display`.
+- Runs: 3. In agreement: 3.
+  - claude-sonnet-5-5, 2026-12-16-v0.10.0-form-smoke/09-mobile-gaming-line/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-16-v0.10.0-form-smoke/09-mobile-gaming-line/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-16-v0.10.0-form-smoke/09-mobile-gaming-line/rep-3: agrees. line match
+
+### 09-mobile-gaming-line: video, `line`
+
+- File: `tests/cases/09-mobile-gaming-line.expected.json`. Draft value: `Video`.
+- Runs: 3. In agreement: 3.
+  - claude-sonnet-5-5, 2026-12-16-v0.10.0-form-smoke/09-mobile-gaming-line/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-16-v0.10.0-form-smoke/09-mobile-gaming-line/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-16-v0.10.0-form-smoke/09-mobile-gaming-line/rep-3: agrees. line match
 
 ## Values with no run on 0.10.0
 
@@ -38,11 +76,6 @@ No recorded run on 0.10.0 has a draft value to show.
 | 07-omnichannel-gaming-campaign | in-game display | line | Display |
 | 07-omnichannel-gaming-campaign | paid social | line | Social |
 | 07-omnichannel-gaming-campaign | rewarded video | line | Video |
-| 08-gaming-line-in-every-plan | (result) | result | Placed |
-| 09-mobile-gaming-line | (result) | result | Placed |
-| 09-mobile-gaming-line | audio | line | Audio |
-| 09-mobile-gaming-line | display | line | Display |
-| 09-mobile-gaming-line | video | line | Video |
 | 10-in-game-branded-content | (result) | result | Not a boundary |
 | 11-in-world-impression-platform-count | (result) | result | Not a boundary |
 | 12-in-world-impression-independent-counter | (result) | result | A boundary on paper |

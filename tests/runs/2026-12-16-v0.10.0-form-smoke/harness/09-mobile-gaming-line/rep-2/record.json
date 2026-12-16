@@ -1,0 +1,42 @@
+{
+  "key": "924db23e7e7d56453f1a5aea48b5c0f128fd8755d965a8c68033effaea3a345a",
+  "key_fields": {
+    "manifest_hash": "8efc81588eb3bad2043dbf190095821795b12760d24534416035e0b88cd19901",
+    "protocol_hash": "c3e432ddca16896bae72a1935b990cc253d21d86188f190969d18ec8618f25fc",
+    "messages_hash": "823259277b373d3e2f651896064df541c4a1d19aa877d315ced9751dab060c81",
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "sampling": {},
+    "case": "09-mobile-gaming-line",
+    "form_sha256": "c87b81298cd774eb65f107719fda88fd78de6d5c5c99ac682e57847f14e4bc12",
+    "reply_sha256": null,
+    "repetition": 2
+  },
+  "case": "09-mobile-gaming-line",
+  "type": "proposed_line",
+  "repetition": 2,
+  "attempt": 1,
+  "turns": 1,
+  "first_pass": true,
+  "final_pass": true,
+  "failure": null,
+  "status": "complete",
+  "questions": 0,
+  "compare": {
+    "answer": "answer.json",
+    "differences": 0,
+    "lines": [
+      "display        found: Display sold under the label mobile-gaming; line match",
+      "video          found: Video sold under the label mobile-gaming; line match",
+      "audio          found: Audio sold under the label mobile-gaming; line match",
+      "result         match"
+    ]
+  },
+  "tokens": {
+    "input": 681,
+    "output": 2507,
+    "cache_read": 33298,
+    "cache_write": 0
+  },
+  "attempts_of_calls": 1
+}

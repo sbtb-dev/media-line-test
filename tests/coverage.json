@@ -1,6 +1,80 @@
 {
-  "agreement": [],
-  "by_model": [],
+  "agreement": [
+    {
+      "build": "8efc8158",
+      "case": "08-gaming-line-in-every-plan",
+      "differing_fields": [
+        "result.cite"
+      ],
+      "distinct": 2,
+      "model": "claude-sonnet-5-5",
+      "result": "differ",
+      "result_agrees": true,
+      "runs": 3,
+      "units": 0,
+      "units_agree": 0
+    },
+    {
+      "build": "8efc8158",
+      "case": "09-mobile-gaming-line",
+      "differing_fields": [
+        "unit 1.cite",
+        "unit 2.cite",
+        "unit 3.cite"
+      ],
+      "distinct": 2,
+      "model": "claude-sonnet-5-5",
+      "result": "differ",
+      "result_agrees": true,
+      "runs": 3,
+      "units": 3,
+      "units_agree": 3
+    },
+    {
+      "build": "8efc8158",
+      "case": "16-publisher-pays-brand",
+      "differing_fields": [],
+      "distinct": 1,
+      "model": "claude-sonnet-5-5",
+      "result": "agree",
+      "result_agrees": null,
+      "runs": 3,
+      "units": 1,
+      "units_agree": 1
+    }
+  ],
+  "by_model": [
+    {
+      "case": "08-gaming-line-in-every-plan",
+      "compared": 3,
+      "model": "claude-sonnet-5-5",
+      "no_difference": 3,
+      "passed_final": 3,
+      "passed_first": 3,
+      "recorded": 3,
+      "runs": 3
+    },
+    {
+      "case": "09-mobile-gaming-line",
+      "compared": 3,
+      "model": "claude-sonnet-5-5",
+      "no_difference": 3,
+      "passed_final": 3,
+      "passed_first": 3,
+      "recorded": 3,
+      "runs": 3
+    },
+    {
+      "case": "16-publisher-pays-brand",
+      "compared": 3,
+      "model": "claude-sonnet-5-5",
+      "no_difference": 3,
+      "passed_final": 3,
+      "passed_first": 3,
+      "recorded": 3,
+      "runs": 3
+    }
+  ],
   "by_version": [
     {
       "case": "01-retailer-gaming-hub",
@@ -60,18 +134,22 @@
     },
     {
       "case": "08-gaming-line-in-every-plan",
-      "last_version": "0.9.1",
-      "models": [],
-      "no_run_on_current": true,
-      "runs_on_current": 0,
+      "last_version": "0.10.0",
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "no_run_on_current": false,
+      "runs_on_current": 3,
       "type": "proposed_line"
     },
     {
       "case": "09-mobile-gaming-line",
-      "last_version": "0.9.1",
-      "models": [],
-      "no_run_on_current": true,
-      "runs_on_current": 0,
+      "last_version": "0.10.0",
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "no_run_on_current": false,
+      "runs_on_current": 3,
       "type": "proposed_line"
     },
     {
@@ -124,10 +202,12 @@
     },
     {
       "case": "16-publisher-pays-brand",
-      "last_version": "0.9.1",
-      "models": [],
-      "no_run_on_current": true,
-      "runs_on_current": 0,
+      "last_version": "0.10.0",
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "no_run_on_current": false,
+      "runs_on_current": 3,
       "type": "offer"
     },
     {
@@ -1179,7 +1259,7 @@
       "cases": [],
       "id": "M-01",
       "kind": "mapping row",
-      "runs_on_current": 0,
+      "runs_on_current": 3,
       "status": "active"
     },
     {
@@ -1193,14 +1273,14 @@
       "cases": [],
       "id": "M-03",
       "kind": "mapping row",
-      "runs_on_current": 0,
+      "runs_on_current": 3,
       "status": "active"
     },
     {
       "cases": [],
       "id": "M-04",
       "kind": "mapping row",
-      "runs_on_current": 0,
+      "runs_on_current": 3,
       "status": "active"
     },
     {
@@ -1377,14 +1457,14 @@
       "cases": [],
       "id": "N-1",
       "kind": "reading note, check, scope, rule, or form",
-      "runs_on_current": 0,
+      "runs_on_current": 1,
       "status": "active"
     },
     {
       "cases": [],
       "id": "N-2",
       "kind": "reading note, check, scope, rule, or form",
-      "runs_on_current": 0,
+      "runs_on_current": 6,
       "status": "active"
     },
     {
@@ -1419,7 +1499,7 @@
       "cases": [],
       "id": "N-7",
       "kind": "reading note, check, scope, rule, or form",
-      "runs_on_current": 0,
+      "runs_on_current": 3,
       "status": "active"
     },
     {
@@ -1519,7 +1599,7 @@
       "cases": [],
       "id": "S-6.2",
       "kind": "reading note, check, scope, rule, or form",
-      "runs_on_current": 0,
+      "runs_on_current": 3,
       "status": "active"
     },
     {
@@ -1563,7 +1643,7 @@
       "cases": [],
       "id": "F-1",
       "kind": "reading note, check, scope, rule, or form",
-      "runs_on_current": 0,
+      "runs_on_current": 6,
       "status": "active"
     },
     {

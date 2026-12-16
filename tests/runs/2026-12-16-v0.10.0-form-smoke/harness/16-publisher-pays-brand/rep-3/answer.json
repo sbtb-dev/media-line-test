@@ -1,0 +1,30 @@
+{
+  "version": "0.10.0",
+  "input_type": "offer",
+  "prepared_by": "user",
+  "form_sha256": "9fe79247b77ffbecd220380aa04a8eb4005ba3e6488e9df78b39c6524d494069",
+  "seller_text_in_conversation": false,
+  "buyer": "not stated",
+  "items": [],
+  "no_native_line": [],
+  "outside_the_test": [
+    {
+      "unit": 1,
+      "item": "The right to show the buyer's brand marks in the seller's game, paid to the buyer",
+      "cite": [
+        "S-6.2"
+      ]
+    }
+  ],
+  "not_bought": [],
+  "judgment_calls": [],
+  "clarifications": [],
+  "to_confirm": [
+    "The buyer: the form does not name one",
+    "Unit 1: the terms of the payment to the buyer",
+    "Whether the buyer also pays for anything else, such as a build, media, or a placement of its marks in game content; each payment goes to its own line",
+    "Unit 1: whether the game has hosts other than the seller"
+  ],
+  "instructions_in_input": [],
+  "notes": "Unit 1 is money paid to the buyer, so it is outside the test whatever the buyer is."
+}

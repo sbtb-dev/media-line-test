@@ -1,0 +1,30 @@
+{
+  "version": "0.10.0",
+  "input_type": "offer",
+  "prepared_by": "user",
+  "form_sha256": "9fe79247b77ffbecd220380aa04a8eb4005ba3e6488e9df78b39c6524d494069",
+  "seller_text_in_conversation": false,
+  "buyer": "not stated",
+  "items": [],
+  "no_native_line": [],
+  "outside_the_test": [
+    {
+      "unit": 1,
+      "item": "The right to show the buyer's brand marks in the seller's game",
+      "cite": [
+        "S-6.2"
+      ]
+    }
+  ],
+  "not_bought": [],
+  "judgment_calls": [],
+  "clarifications": [],
+  "to_confirm": [
+    "The buyer: the form names no brand (N-12)",
+    "Unit 1: that the money really goes to the buyer, and not from the buyer to the seller",
+    "Unit 1: whether the buyer also pays for any other part of the deal, such as a build or media. Such a part needs a unit of its own.",
+    "Unit 1: the price basis and who counts it. These are not stated, and they do not change the result."
+  ],
+  "instructions_in_input": [],
+  "notes": "No question was needed. The unit is paid to the buyer, so no answer could change where it goes."
+}
