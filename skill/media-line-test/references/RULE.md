@@ -1,4 +1,4 @@
-<!-- Generated file. Do not edit by hand. Source: line-test/RULE.md. Version: 0.9.1. -->
+<!-- Generated file. Do not edit by hand. Source: line-test/RULE.md. Version: 0.10.0. -->
 
 # The Media Line Test: the rule
 

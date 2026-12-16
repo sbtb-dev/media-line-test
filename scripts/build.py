@@ -2,10 +2,11 @@
 """Build everything that is generated from the source files.
 
 Run it through scripts/build.sh. Steps, in order:
-1. Check data/mapping.yaml and data/instructions.yaml against the source files.
-2. Render the mapping table in mapping/MAPPING.md.
+1. Check data/mapping.yaml, data/units.yaml, and data/instructions.yaml against the source files.
+2. Render the mapping table in mapping/MAPPING.md, and write mapping/UNIT_LIST.md.
 3. Build prompt/PROMPT.md.
-4. Copy the source files into skill/media-line-test/ (references/ and data/).
+4. Copy the source files into skill/media-line-test/ (references/, data/, and
+   scripts/check_form.py).
 5. Write skill/media-line-test/MANIFEST.txt.
 6. Write dist/media-line-test-<VERSION>-claude-skill.zip
    and dist/media-line-test-<VERSION>-chatgpt-plugin.zip.
@@ -42,6 +43,8 @@ PROMPT_SOURCES = [
     "line-test/RULE.md",
     "mapping/README.md",
     "mapping/MAPPING.md",
+    "mapping/UNIT_LIST.md",
+    "forms/INPUT_FORM.md",
     "forms/OFFER_FORM.md",
     "forms/PROPOSED_LINE_FORM.md",
 ]
@@ -51,6 +54,7 @@ REFERENCES = [
     ("line-test/RULE.md", "RULE.md"),
     ("mapping/README.md", "MAPPING_README.md"),
     ("mapping/MAPPING.md", "MAPPING.md"),
+    ("forms/INPUT_FORM.md", "INPUT_FORM.md"),
     ("forms/OFFER_FORM.md", "OFFER_FORM.md"),
     ("forms/PROPOSED_LINE_FORM.md", "PROPOSED_LINE_FORM.md"),
     ("GLOSSARY.md", "GLOSSARY.md"),
@@ -102,8 +106,10 @@ def plain_links(text):
 
 
 def drop_markers(text):
+    """Remove the markers, and the parts that are for a reader of the repository only."""
+    text = re.sub(r"<!-- BEGIN REPOSITORY ONLY -->\n.*?<!-- END REPOSITORY ONLY -->\n", "", text, flags=re.S)
     return "".join(l for l in text.splitlines(True) if l.strip() not in (BEGIN, END) and
-                   not l.startswith("<!-- Generated from data/mapping.yaml"))
+                   not l.startswith(("<!-- Generated from data/mapping.yaml", "<!-- Generated file. Do not edit")))
 
 
 # 1. Validate the data file ------------------------------------------------
@@ -145,7 +151,7 @@ def validate(check, data, version):
             problems.append("instruction %s: status must be 'active' or 'retired'" % entry.get("id"))
     for dup in sorted({i for i in instruction_ids if instruction_ids.count(i) > 1}):
         problems.append("duplicate ID %s" % dup)
-    in_instructions = re.findall(r"^\d+\. \[(I-\d+)\]", read("prompt/INSTRUCTIONS.md"), re.M)
+    in_instructions = re.findall(r"^- \[(I-\d+)\]", read("prompt/INSTRUCTIONS.md"), re.M)
     active_i = {e["id"] for e in instructions if e.get("status") == "active"}
     for dup in sorted({i for i in in_instructions if in_instructions.count(i) > 1}):
         problems.append("prompt/INSTRUCTIONS.md lists %s twice" % dup)
@@ -235,8 +241,9 @@ def render_units(units):
     entries = [e for e in units["others"] if e["status"] == "active"]
     lines = ["<!-- Generated file. Do not edit by hand. Source: data/units.yaml. -->", "", "# Unit list", "",
              "A **unit** is a format plus its price basis ([GLOSSARY.md](../GLOSSARY.md)). "
-             "The skill and `check.py` do not read this list yet.", "",
-             "The format of an item is the format of the mapping row that the item cites.", "",
+             "`check_form.py` uses this list to give a form its IDs. `check.py` uses it to check the IDs of an answer.", "",
+             "If the form names no format, the format of a unit is the format of the mapping row that the answer "
+             "cites.", "",
              "## Formats", "", "| ID | Format | Mapping rows | Other words for it |", "|---|---|---|---|"]
     lines += ["| %s | %s | %s | %s |" % (e["id"], e["title"], ", ".join(e["mapping_rows"]), ", ".join(e["aliases"]))
               for e in entries if e["id"].startswith("U-")]
@@ -245,8 +252,8 @@ def render_units(units):
               "## Price bases", "", "| ID | Price basis |", "|---|---|"]
     lines += ["| %s | %s |" % (e["id"], e["title"]) for e in entries if e["id"].startswith("P-")]
     lines += ["", "## Special values", "",
-              "- `not_stated`: the input names no format, or no price basis.",
-              "- `not_listed`: the input names a format that is not in the list.", "",
+              "- `not_stated`: the form names no format, or no price basis.",
+              "- `not_listed`: the form names a format that is not in the list.", "",
               "## What a label holds", "",
               "A proposal that names only a label takes these formats. A label with no row holds `not_stated`.", "",
               "| Label | Formats | Source |", "|---|---|---|"]
@@ -294,7 +301,7 @@ def build_prompt(version):
         "\n",
         "Version: %s. Generated file.\n" % version,
         "\n",
-        "Paste everything below the line into your model. Then paste the offer or the proposed line after it, marked with a label such as INPUT:.\n",
+        "Paste everything below the line into your model. Then paste one filled input form after it. Do not paste a seller's text: the prompt needs the form. If you can run scripts/check_form.py, paste the checked form.\n",
         "\n",
         "---\n",
     ]
@@ -329,6 +336,9 @@ def build_skill(version):
                          header(src, version, "html") + body)
     changed |= write("skill/media-line-test/data/mapping.yaml",
                      header("data/mapping.yaml", version, "yaml") + read("data/mapping.yaml"))
+    changed |= write("skill/media-line-test/data/units.yaml",
+                     header("data/units.yaml", version, "yaml") + read("data/units.yaml"))
+    changed |= write("skill/media-line-test/scripts/check_form.py", read("scripts/check_form.py"))
     return changed
 
 
@@ -402,8 +412,8 @@ def build_plugin_zip(version):
     skill files under skills/<name>/ and a plugin manifest in .codex-plugin/ and
     .claude-plugin/. The Claude.ai zip stays as it is."""
     out = path("dist/%s-%s-chatgpt-plugin.zip" % (NAME, version))
-    description = ("Places an offer sold on a label such as gaming in a media-plan line, "
-                   "or tests a proposed line. Cites IDs, lists facts to confirm. "
+    description = ("Takes a filled input form for an offer sold on a label such as gaming, or for a "
+                   "proposed line. Places each unit in a media-plan line. Cites IDs, lists facts to confirm. "
                    "Does not price, recommend, or rate sellers.")
     base = {"name": NAME, "version": version, "description": description,
             "author": {"name": "SBTB", "url": "https://github.com/sbtb-dev"},
@@ -413,7 +423,7 @@ def build_plugin_zip(version):
             "skills": "./skills/"}
     codex = dict(base, interface={
         "displayName": "Media Line Test",
-        "shortDescription": "Place an offer sold on a label in a media-plan line.",
+        "shortDescription": "Place the units of a filled input form in media-plan lines.",
         "longDescription": description,
         "developerName": "SBTB",
         "category": "Productivity",

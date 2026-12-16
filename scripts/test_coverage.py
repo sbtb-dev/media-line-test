@@ -111,7 +111,7 @@ class Reports(unittest.TestCase):
         self.assertIn("fail_price_in_text", " ".join(f for r in rows for f in r["fixtures"]))
         self.assertTrue(any(not r["fixtures"] for r in rows))  # the report lists errors with no fixture
         self.assertTrue(any(r["fixtures"] for r in rows))
-        self.assertEqual(by_error["%s: 'by' must be 'user'"]["fixtures"], ["fail_reading_correction_not_by_user"])
+        self.assertEqual(by_error["%s: the form has no unit %d"]["fixtures"], ["fail_form_unknown_unit"])
 
     def test_template_regex(self):
         pattern = cov.template_regex("%s: cited ID %s does not exist")
@@ -119,9 +119,9 @@ class Reports(unittest.TestCase):
         self.assertFalse(pattern.search("items[1]: cited ID M-99 is retired"))
 
     def test_table_6_agreement(self):
-        a1 = {"items": [{"item": "x", "line": "Display", "source": ["aaaa"]}]}
-        a2 = {"items": [{"item": "y", "line": "Display", "source": ["aaaa"]}]}
-        a3 = {"items": [{"item": "x", "line": "Video", "source": ["aaaa"]}]}
+        a1 = {"items": [{"unit": 1, "item": "x", "line": "Display"}]}
+        a2 = {"items": [{"unit": 1, "item": "y", "line": "Display"}]}
+        a3 = {"items": [{"unit": 1, "item": "x", "line": "Video"}]}
         # The agreement table reads stamp.json from tests/runs, so test the pure parts.
         from harness import cases  # noqa: F401
         import compare_runs
@@ -130,8 +130,8 @@ class Reports(unittest.TestCase):
 
     def test_table_6_groups_runs_by_build(self):
         import tempfile
-        a1 = {"items": [{"item": "x", "line": "Display", "source": ["aaaa"]}]}
-        a2 = {"items": [{"item": "x", "line": "Video", "source": ["aaaa"]}]}
+        a1 = {"items": [{"unit": 1, "item": "x", "line": "Display"}]}
+        a2 = {"items": [{"unit": 1, "item": "x", "line": "Video"}]}
         old_root = cov.ROOT
         with tempfile.TemporaryDirectory() as root:
             for folder, build in (("f1", "aaaaaaaa1"), ("f2", "aaaaaaaa1"), ("f3", "bbbbbbbb2")):
@@ -149,6 +149,7 @@ class Reports(unittest.TestCase):
         # run of the other build is alone, so it has no row.
         self.assertEqual(len(rows), 1)
         self.assertEqual((rows[0]["build"], rows[0]["runs"], rows[0]["result"]), ("aaaaaaaa", 2, "differ"))
+        self.assertEqual((rows[0]["units"], rows[0]["units_agree"], rows[0]["result_agrees"]), (1, 0, None))
 
     def test_no_run_on_the_current_version_gives_empty_tables(self):
         self.assertEqual(cov.table_by_model([], CURRENT), [])

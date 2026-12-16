@@ -30,7 +30,7 @@ def load(path):
 class Fixtures(unittest.TestCase):
     def run_fixture(self, path):
         data = load(path)
-        return data, cfm.check(data["message"], data["questions"], data.get("reading"), NAMES)
+        return data, cfm.check(data["message"], data["questions"], NAMES)
 
     def test_pass_fixtures_have_no_finding(self):
         files = sorted(glob.glob(os.path.join(FIXTURES, "pass", "*.json")))
@@ -49,24 +49,24 @@ class Fixtures(unittest.TestCase):
 
     def test_each_known_miss_has_a_not_caught_fixture_with_a_note(self):
         misses = glob.glob(os.path.join(FIXTURES, "pass", "*not_caught.json"))
-        self.assertGreaterEqual(len(misses), 6)
+        self.assertGreaterEqual(len(misses), 5)
         for path in misses:
             self.assertTrue(load(path).get("_note"), os.path.basename(path))
         # Each rule has at least one known miss.
         text = " ".join(load(p)["_note"] for p in misses)
-        for rule in ("(I-13)", "(I-13, I-21)", "(I-21)", "(I-14)"):
+        for rule in ("(I-13)", "(I-14)"):
             self.assertIn(rule, text)
 
     def test_findings_name_the_rule(self):
         data = load(os.path.join(FIXTURES, "fail", "fail_four_questions.json"))
-        findings = cfm.check(data["message"], data["questions"], data["reading"], NAMES)
+        findings = cfm.check(data["message"], data["questions"], NAMES)
         self.assertEqual(findings[0]["rule"], "I-13")
         data = load(os.path.join(FIXTURES, "fail", "fail_question_offers_lines.json"))
-        self.assertEqual(cfm.check(data["message"], data["questions"], None, NAMES)[0]["rule"], "I-14")
+        self.assertEqual(cfm.check(data["message"], data["questions"], NAMES)[0]["rule"], "I-14")
 
     def test_every_rule_id_exists_in_the_instructions_data(self):
         spec_ids = {e["id"] for e in cfm.load_data(os.path.join(ROOT, "data", "instructions.yaml"))["others"]}
-        for rule in ("I-13", "I-14", "I-21"):
+        for rule in ("I-13", "I-14"):
             self.assertIn(rule, spec_ids)
 
     def test_line_names_come_from_the_mapping(self):
@@ -78,17 +78,15 @@ class Fixtures(unittest.TestCase):
         import subprocess
         import tempfile
         with tempfile.TemporaryDirectory() as folder:
-            for kind, code in (("pass/pass_offer_two_questions", 0), ("fail/fail_four_questions", 1)):
+            for kind, code in (("pass/pass_two_questions", 0), ("fail/fail_four_questions", 1)):
                 data = load(os.path.join(FIXTURES, kind + ".json"))
                 paths = {}
-                for key, value in (("message", data["message"]), ("questions", json.dumps(data["questions"])),
-                                   ("reading", json.dumps(data["reading"]))):
+                for key, value in (("message", data["message"]), ("questions", json.dumps(data["questions"]))):
                     paths[key] = os.path.join(folder, key)
                     with open(paths[key], "w", encoding="utf-8") as handle:
                         handle.write(value)
                 result = subprocess.run([sys.executable, "-B", os.path.join(HERE, "check_first_message.py"),
-                                         "--message", paths["message"], "--questions", paths["questions"],
-                                         "--reading", paths["reading"]], capture_output=True, text=True)
+                                         "--message", paths["message"], "--questions", paths["questions"]], capture_output=True, text=True)
                 self.assertEqual(result.returncode, code, result.stdout)
 
 

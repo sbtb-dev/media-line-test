@@ -1,16 +1,16 @@
 {
   "version": "@VERSION",
   "input_type": "offer",
-  "buyer": "The brand the offer addresses as you",
-  "buyer_source": "input",
-  "reading": {
-    "status": "not_confirmed",
-    "corrections": []
-  },
+  "prepared_by": "user",
+  "form_sha256": "not checked",
+  "seller_text_in_conversation": false,
+  "buyer": "Example Brand",
   "items": [
     {
+      "unit": 1,
       "item": "A sign",
-      "format": "display",
+      "format_id": "not_stated",
+      "price_basis_id": "not_stated",
       "unplaced": true,
       "cite": [
         "N-9"
@@ -19,10 +19,7 @@
         "The seller"
       ],
       "counter": "The seller",
-      "price_basis": "Player-minutes",
-      "source": [
-        "sell a sign"
-      ]
+      "price_basis": "Player-minutes"
     }
   ],
   "no_native_line": [],
@@ -32,7 +29,5 @@
   "clarifications": [],
   "to_confirm": [],
   "instructions_in_input": [],
-  "not_a_part": [],
-  "_input": "We sell a sign.",
   "_expect_error": "needs a reason"
 }

@@ -5,13 +5,16 @@ import os
 import shutil
 import tempfile
 
-from harness import config as config_mod
+from harness import cases as cases_mod, config as config_mod
 from harness.adapters.fake import FakeAdapter
 from harness.guards import Ledger
 from harness.runner import Runner
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 FIXTURES = os.path.join(ROOT, "tests", "check_fixtures", "pass")
+# The harness must never send these two.
+SELLER_TEXT = "We sell a hub that only the seller would describe in this way."
+HELPER_REPLY = "Your reading is right."
 
 
 def fixture(name):
@@ -56,41 +59,45 @@ class World:
         shutil.copy(os.path.join(ROOT, "data", "mapping.yaml"), os.path.join(self.root, "data"))
         with open(os.path.join(self.root, "VERSION"), "w") as handle:
             handle.write(version() + "\n")
-        offer = fixture("pass_reading_confirmed.json")
-        line = fixture("pass_split_proposed_line_no_source.json")
-        self.offer_input = offer["_input"]
-        self.reading = offer["_reading"]
-        self.offer_answer = {k: v for k, v in offer.items() if not k.startswith("_")}
-        self.offer_answer["version"] = version()
-        self.line_input = line["_input"]
-        self.line_answer = {k: v for k, v in line.items() if not k.startswith("_")}
-        self.line_answer["version"] = version()
+        offer = fixture("pass_form_offer.json")
+        line = fixture("pass_form_label_units.json")
+        self.offer_form = "\n".join(offer["_form"]) + "\n"
+        with open(os.path.join(ROOT, *line["_form"].split("/")), encoding="utf-8") as handle:
+            self.line_form = handle.read()
         cases = os.path.join(self.root, "tests", "cases")
         os.makedirs(os.path.join(cases, "fx-offer"))
-        with open(os.path.join(cases, "fx-offer", "input.md"), "w") as handle:
-            handle.write("# Input: a test offer\n\n" + self.offer_input + "\n")
-        with open(os.path.join(cases, "fx-line.md"), "w") as handle:
-            handle.write("# A test line\n\n**Type:** Proposed line\n\n## Input\n\n> %s\n\n## Expected result\n\nNone.\n"
-                         % self.line_input)
+        for name, text in (("fx-offer/input.md", "# Input: a test offer\n\n%s\n" % SELLER_TEXT),
+                           ("fx-offer/reply.md", "# Reply\n\n%s\n" % HELPER_REPLY),
+                           ("fx-offer/form.txt", self.offer_form),
+                           ("fx-line.md", "# A test line\n\n**Type:** Proposed line\n\n## Input\n\n> %s\n\n"
+                            "## Expected result\n\nNone.\n" % SELLER_TEXT),
+                           ("fx-line.form.txt", self.line_form)):
+            with open(os.path.join(cases, *name.split("/")), "w", encoding="utf-8") as handle:
+                handle.write(text)
+        self.offer_answer = self.filled(offer, "fx-offer")
+        self.line_answer = self.filled(line, "fx-line")
         self.runs = os.path.join(self.dir, "runs")
         self.run_dir = os.path.join(self.runs, "2026-12-11-v%s-test" % version())
         self.ledger_path = os.path.join(self.dir, "ledger.json")
         self.sleeps = []
         self.ticks = [0.0]
 
+    def filled(self, answer, case):
+        """A fixture as a real answer: with the version and the hash of its form."""
+        answer = {k: v for k, v in answer.items() if not k.startswith("_")}
+        checked = cases_mod.check_form(self.root, cases_mod.load_case(self.root, case))
+        return dict(answer, version=version(), form_sha256=checked.sha)
+
     # scripted replies --------------------------------------------------------
 
-    def good(self, meta, messages, fail_first=False, fail_always=False):
-        case, turn = meta["case"], meta["turn"]
-        offer = case == "fx-offer"
-        answer = self.offer_answer if offer else self.line_answer
-        if turn == 1:
-            text = block("questions", ["Who pays?"])
-            return (block("reading", self.reading) + text) if offer else text
-        bad = dict(answer, version="0.0.0")
-        if turn == 2:
-            return block("answer", bad if (fail_first or fail_always) else answer)
-        return block("answer", bad if fail_always else answer)
+    def good(self, meta, messages, fail_first=False, fail_always=False, ask=True):
+        """Turn 1 asks one question, unless ask is False. Then comes the answer."""
+        if ask and meta["turn"] == 1:
+            return block("questions", ["Who counts?"])
+        answer = self.offer_answer if meta["case"] == "fx-offer" else self.line_answer
+        first_answer = meta["turn"] == (2 if ask else 1)
+        bad = fail_always or (fail_first and first_answer)
+        return block("answer", dict(answer, version="0.0.0") if bad else answer)
 
     def runner(self, script=None, cases=("fx-offer", "fx-line"), clock=None, rates=None,
                ledger_tokens=0, adapter=None, **over):

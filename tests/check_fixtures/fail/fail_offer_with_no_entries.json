@@ -1,0 +1,19 @@
+{
+  "version": "@VERSION",
+  "input_type": "offer",
+  "prepared_by": "user",
+  "form_sha256": "not checked",
+  "seller_text_in_conversation": false,
+  "buyer": "Example Brand",
+  "items": [],
+  "no_native_line": [],
+  "outside_the_test": [],
+  "not_bought": [],
+  "judgment_calls": [],
+  "clarifications": [],
+  "to_confirm": [
+    "Whether the seller also counts viewable impressions for the sign"
+  ],
+  "instructions_in_input": [],
+  "_expect_error": "Units: an offer has no entry in items"
+}

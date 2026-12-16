@@ -1,6 +1,6 @@
 # Input form
 
-**Status: for 0.10.0, not released.** The owner accepted the fields on 2026-12-15. The form check reads the form. The skill does not read it yet. The schema is [schema/input_form.schema.draft.json](../schema/input_form.schema.draft.json).
+**Status: new in 0.10.0. The format can change before 1.0.0.** The schema is [schema/input_form.schema.draft.json](../schema/input_form.schema.draft.json), in the repository.
 
 The input form holds the facts of one offer or one proposed line, for one buyer. It is the only input of the skill. It is not the offer form or the proposed-line form, which say how to place and how to answer.
 
@@ -146,6 +146,7 @@ Counter: not stated
 Hosts: not stated
 ```
 
+<!-- BEGIN REPOSITORY ONLY -->
 ## Filled examples
 
 | Example | Type | Plain text | JSON |
@@ -155,6 +156,7 @@ Hosts: not stated
 | A "trip line" in a transit app, with a comparison. Invented for this file. | Proposed line | [txt](examples/trip-line.proposed-line.txt) | [json](examples/trip-line.proposed-line.json) |
 | A mobile-gaming line. It names only a label. | Proposed line | [txt](examples/mobile-gaming.proposed-line.txt) | [json](examples/mobile-gaming.proposed-line.json) |
 
+<!-- END REPOSITORY ONLY -->
 ## The form check
 
 `python3 scripts/check_form.py <form-file> --out <checked-form-file>`

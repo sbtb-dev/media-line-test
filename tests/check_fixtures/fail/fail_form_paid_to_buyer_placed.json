@@ -1,0 +1,48 @@
+{
+  "version": "@VERSION",
+  "input_type": "offer",
+  "prepared_by": "user",
+  "form_sha256": "@FORM",
+  "seller_text_in_conversation": false,
+  "buyer": "Example Brand",
+  "items": [
+    {
+      "unit": 1,
+      "item": "A part of the offer",
+      "format_id": "U-12",
+      "price_basis_id": "not_stated",
+      "line": "Retail media",
+      "compare_with": "Other onsite units",
+      "cite": [
+        "M-10"
+      ]
+    }
+  ],
+  "no_native_line": [],
+  "outside_the_test": [],
+  "not_bought": [],
+  "judgment_calls": [],
+  "clarifications": [],
+  "to_confirm": [
+    "Whether the seller also counts viewable impressions for the sign"
+  ],
+  "instructions_in_input": [],
+  "_form": [
+    "INPUT FORM 1",
+    "Type: offer",
+    "Prepared by: user",
+    "Buyer: Example Brand",
+    "Seller: Example Network",
+    "",
+    "UNIT 1",
+    "Description: A part of the offer",
+    "Status: offered now",
+    "Payer: seller",
+    "Payment: paid to buyer",
+    "Price basis: not stated",
+    "Counter: not stated",
+    "Hosts: not stated",
+    ""
+  ],
+  "_expect_error": "so it goes in outside_the_test (S-6.2)"
+}

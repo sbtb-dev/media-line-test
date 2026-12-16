@@ -2,8 +2,8 @@
 
 There are two kinds of test.
 
-- **F1. Tests of the check script.** They run automatically. `scripts/build.sh` runs them. To run them alone: `python3 -B tests/run_check_tests.py`. The runner runs `skill/media-line-test/scripts/check.py` on every file in [check_fixtures/](check_fixtures/). A file in `pass/` must exit 0. A file in `fail/` must exit 1 and print the message in its field `_expect_error`. The check script ignores any field whose name starts with `_`. A fixture can write `"@VERSION"` as its version. The runner then uses the current version. A fixture can hold the field `_input`: the text that the answer is for, as one string. The runner writes it to a temporary file and runs `check.py <answer-file> --input <input-file>`. A pass fixture with `_input` must report that the split was checked. A pass fixture without it must report that the split was not checked. A fixture can also hold `_reading`: the rows of a proposed reading. The runner passes them with `--reading`. A pass fixture must report whether the answer was compared with a reading. A fail fixture whose name starts with `fail_reading_` must print one error only. Three pass fixtures hold wrong splits or readings on purpose: their names end in `not_caught`, and their `_note` says why the check cannot catch them. The CI workflow `.github/workflows/ci.yml` runs `scripts/build.sh` on each push and pull request, with Python 3.9 and the newest stable Python. It then fails if the build changed or added a tracked file. This shows that the generated files match their sources. The workflow reads no secret and makes no model call. The build runs the runner.
-- **F2. Placement cases.** They need an answer from a model run or from a person. Each folder in [cases/](cases/) that is not a single file holds `input.md` and `expected.md`. A person reads the answer against `expected.md`. Some folders also hold `reply.md` (see "Cases with a scripted reply"). Some cases also have `expected.json`, with the few values that the check script cannot catch. For example: in the Overwolf case, the two case studies are not bought, the challenges that Overwolf sells are M-28, and the rewarded item cites N-11; a count by a seller is not performance (two cases); in the Twitch case, which parts the buyer buys; and in the prose case, the line of each part. `compare_case.py` checks every entry that matches a key, not only the first. The folder `overwolf-2026-11` also holds `source.md`, and `answer_example.json`, which the 0.6.0 author wrote. The folder `twitch-winter-drops-2026-12` also holds `source.md`, and `answer_example.json`, which the 0.7.0 author wrote. Compare an answer with the expected values: `python3 scripts/compare_case.py <answer.json> <expected.json>`. Check an answer against its input: `python3 skill/media-line-test/scripts/check.py <answer.json> --input <input file>`. For a case folder, the input file is its `input.md`. To compare an answer with its proposed reading, add `--reading <reading file>`. Both `answer_example.json` files pass this check.
+- **F1. Tests of the check script.** They run automatically. `scripts/build.sh` runs them. To run them alone: `python3 -B tests/run_check_tests.py`. The runner runs `skill/media-line-test/scripts/check.py` on every file in [check_fixtures/](check_fixtures/). A file in `pass/` must exit 0. A file in `fail/` must exit 1 and print the message in its field `_expect_error`. The check script ignores any field whose name starts with `_`. A fixture can write `"@VERSION"` as its version. The runner then uses the current version. A fixture can hold the field `_form`: the form that the answer is for, as a list of lines or as the path of a form file. The runner checks the form with `scripts/check_form.py`, and runs `check.py <answer-file> --form <checked-form-file>`. A pass fixture with `_form` must report that the answer was compared with the form. A pass fixture without it must report that it was not. A fail fixture with `_form` must print one error only. A pass fixture whose name ends in `not_caught` holds a known miss of the check. The CI workflow `.github/workflows/ci.yml` runs `scripts/build.sh` on each push and pull request, with Python 3.9 and the newest stable Python. It then fails if the build changed or added a tracked file. This shows that the generated files match their sources. The workflow reads no secret and makes no model call. The build runs the runner.
+- **F2. Placement cases.** **On 0.10.0, the skill takes a form only. A case can be run if it has a form: `form.txt` in its folder, or `NN-name.form.txt` beside a numbered case. Only cases 08, 09, and 16 have one. The next stages write the other forms, and move the cases that test only the reading of a text to the helper. The `input.md` and the "Input" section stay as the input of the helper.** The cases need an answer from a model run or from a person. Each folder in [cases/](cases/) that is not a single file holds `input.md` and `expected.md`. A person reads the answer against `expected.md`. Some folders also hold `reply.md` (see "Cases with a scripted reply"). Some cases also have `expected.json`, with the few values that the check script cannot catch. For example: in the Overwolf case, the two case studies are not bought, the challenges that Overwolf sells are M-28, and the rewarded item cites N-11; a count by a seller is not performance (two cases); in the Twitch case, which parts the buyer buys; and in the prose case, the line of each part. `compare_case.py` checks every entry that matches a key, not only the first. The folder `overwolf-2026-11` also holds `source.md`, and `answer_example.json`, which the 0.6.0 author wrote. The folder `twitch-winter-drops-2026-12` also holds `source.md`, and `answer_example.json`, which the 0.7.0 author wrote. Compare an answer with the expected values: `python3 scripts/compare_case.py <answer.json> <expected.json>`. Check an answer against its form: `python3 skill/media-line-test/scripts/check.py <answer.json> --form <checked form>`. The two `answer_example.json` files are answers of an earlier format. They do not pass the check of 0.10.0. Use the check at tag v0.9.1 for them.
 
 **Coverage.** [COVERAGE.md](COVERAGE.md) and `coverage.json` are generated by `scripts/coverage_report.py` (the build runs it). They show the cases by version and model, the expected values, the IDs, the check errors, and the agreement of runs. They do not show that a placement is right. [CONFIRM_QUEUE.md](CONFIRM_QUEUE.md) is the owner's worksheet for the draft values.
 
@@ -18,7 +18,7 @@ Two cases test N-12 and S-6.7: a text with more than one payer, and the parts th
 | [twitch-winter-drops-2026-12](cases/twitch-winter-drops-2026-12/) | T-Mobile, the sponsor | Offer (a public announcement) |
 | [twitch-winter-drops-publisher-view](cases/twitch-winter-drops-publisher-view/) | One of the game publishers. A synthetic control: the same text, with another buyer. | Offer (a public announcement) |
 
-Two cases test the split (I-19 and I-20). Their expected values are drafts.
+Two cases test the split of a text into parts. From 0.10.0, that is the work of the helper. Their expected values are drafts.
 
 | Folder | What it tests |
 |---|---|
@@ -27,10 +27,10 @@ Two cases test the split (I-19 and I-20). Their expected values are drafts.
 
 ### Checks of the first message, and the comparison of runs
 
-- **`scripts/check_first_message.py`** checks the first message of a run (turn 1) against four rules: no more than three questions (I-13); ask before you place, so turn 1 holds no answer JSON, no mapping ID, and no field named `line` (I-13, I-21); the reading names no line (I-21); and no question offers lines to choose from (I-14). It reports findings. It does not change the result of `check.py`. Its fixtures are in `tests/first_message_fixtures/`: `pass/`, `fail/`, and pass fixtures whose names end in `not_caught`. Each of those holds a known miss, and its `_note` says why. Run: `python3 -B scripts/test_first_message.py` (the build runs it).
-- **The check works only where the first message is recorded.** The harness records it and runs the check on turn 1 of each run. The skill in a host has no such check: the script is not in the skill folder, and a run in a host does not keep the first message unless a person saves it. Findings of the harness are in its `RESULTS.md`.
-- **`scripts/compare_runs.py`** compares two or more answers to the same input, with the same reply, on the same build and the same model. It refuses to compare answers whose stamps differ. It reads harness runs (`stamp.json`). Old run folders have no stamp, so it cannot compare them. See the script for the fields that must be the same and the fields that can differ. Run: `python3 -B scripts/test_compare_runs.py` (the build runs it).
-- **A pinned judgment call.** An `expected.json` file can hold a list `judgment_calls`. Each pin has `source_key` (words of the input in the `source` of a part), `gap_words` (words that the `gap` must hold), and `status`. `compare_case.py` and `compare_runs.py` count a run that does not flag a pinned judgment call as a difference. A judgment call that no case pins is not a difference. `compare_runs.py` lists it, with the number of runs that flagged it. No case has a pin yet.
+- **`scripts/check_first_message.py`** checks a first message that holds questions against three rules: no more than three questions (I-13); ask before you place, so the message holds no answer JSON, no mapping ID, and no field named `line` (I-13); and no question offers lines to choose from (I-14). A question that names a format with the same word as a line, such as "Display," gives a false finding. It reports findings. It does not change the result of `check.py`. Its fixtures are in `tests/first_message_fixtures/`: `pass/`, `fail/`, and pass fixtures whose names end in `not_caught`. Each of those holds a known miss, and its `_note` says why. Run: `python3 -B scripts/test_first_message.py` (the build runs it).
+- **The check works only where the first message is recorded.** The harness records it and runs the check on turn 1 of each run that asks a question. The skill in a host has no such check: the script is not in the skill folder, and a run in a host does not keep the first message unless a person saves it. Findings of the harness are in its `RESULTS.md`.
+- **`scripts/compare_runs.py`** compares two or more answers to the same form, with the same reply, on the same build and the same model. It refuses to compare answers whose stamps differ. It reads harness runs (`stamp.json`). Old run folders have no stamp, so it cannot compare them. It matches entries by their unit number, so it cannot read an answer from before 0.10.0: use the script at tag v0.9.1 for those. See the script for the fields that must be the same and the fields that can differ. Run: `python3 -B scripts/test_compare_runs.py` (the build runs it).
+- **A pinned judgment call.** An `expected.json` file can hold a list `judgment_calls`. Each pin has `unit` (the number of the unit), `gap_words` (words that the `gap` must hold), and `status`. `compare_case.py` and `compare_runs.py` count a run that does not flag a pinned judgment call as a difference. A judgment call that no case pins is not a difference. `compare_runs.py` lists it, with the number of runs that flagged it. No case has a pin yet.
 
 ### Tests of the form check
 
@@ -38,9 +38,7 @@ Two cases test the split (I-19 and I-20). Their expected values are drafts.
 
 ### Cases with a scripted reply
 
-A case folder can hold `reply.md`: the user's answer to the confirm step (I-21 and I-22). The run gets the input first. It shows its reading and asks. Then it gets the reply, without the heading. Do not give the reply with the input. A run on a case with no `reply.md` has no user, so its reading status is `not_confirmed`.
-
-Record the first message too. A person reads the reading table against `expected.md`, because `compare_case.py` reads only the answer.
+A case folder can hold `reply.md`: the user's answer to the confirm step. From 0.10.0, the helper has that step, and the skill does not. So `reply.md` is an input of the helper only. The user's answer to a question of the skill about a fact is in `fact_reply.md`, or in `NN-name.fact_reply.md`. No case has one yet.
 
 | Folder | What it tests |
 |---|---|
@@ -52,7 +50,7 @@ Record the first message too. A person reads the reading table against `expected
 
 Their expected values are drafts.
 
-`compare_case.py` finds an entry by `item_key` (words of its name), by `source_key` (words of the input in its `source`), or by both. Use `source_key` where a run can name the entry in many ways.
+`compare_case.py` finds an entry by `unit` (its number in the form). The older keys are `item_key` (words of its name) and `source_key` (words of the input in its `source`). An answer of 0.10.0 has no `source`, so a value with a `source_key` finds nothing until the case is converted.
 
 The case [overlay-counted-installs](cases/overlay-counted-installs/) tests N-10: a seller's app that sits on top of another company's game counts the installs. Its expected values are drafts.
 
@@ -67,15 +65,15 @@ To run cases through the harness, see [the harness README](../harness/README.md)
 1. Build the prompt and the skill: `scripts/build.sh`.
 2. Open two or three different models.
 3. Paste the contents of `prompt/PROMPT.md` into each model.
-4. For each fixture, paste the "Input" section after the prompt.
+4. For each fixture with a form, paste the form after the prompt. If you can run `scripts/check_form.py`, paste the checked form.
 5. Compare each model's answer with the "Expected result."
 
 ### With the skill
 
 1. Build the skill: `scripts/build.sh`. The folder is `skill/media-line-test/`.
 2. Start a fresh session on a host that has the skill installed. Or give a fresh subagent the path of the folder, and tell it to read only files inside it and follow `SKILL.md`.
-3. Give it only the "Input" section of a fixture. Do not give it the expected result.
-4. Record the answer, whether the check script ran, whether it passed, whether the split was checked against the input, and whether the answer was compared with a proposed reading.
+3. Give it only the form of a fixture. Do not give it the seller's text or the expected result.
+4. Record the answer, whether the check script ran, whether it passed, and whether the form check ran.
 5. Compare the answer with the "Expected result."
 
 Run the same fixtures through the prompt. A skill and a prompt of the same version must give the same result. A difference is a parity failure.

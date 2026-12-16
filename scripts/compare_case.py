@@ -11,8 +11,11 @@ It does not judge anything else. Every expected value is an object with a "value
 and a "status". Names are compared after trimming spaces and ignoring case.
 
 An expected item has:
+  unit          the number of the unit in the form. Use it for an answer of 0.10.0 or
+                later. With it, "outside_the_test" is also a value of line: the unit is
+                in outside_the_test.
   item_key      a phrase that must appear in the answer's "item" text
-  source_key    a phrase of the input that must appear in one of the entry's
+  source_key    for an answer from before 0.10.0: a phrase of the input that must appear in one of the entry's
                 "source" quotes. Use it in place of item_key where a run can
                 name the entry in many ways. With both, both must hold.
   item_not      a list of phrases. An entry whose "item" text holds one of them
@@ -35,13 +38,14 @@ For a proposed line, the file can hold a top-level "result": {"value": a string 
 list of strings, "status": ...}. The answer's result.value must be one of them.
 The file can also hold a top-level list "judgment_calls": pinned judgment calls.
 Each pin has:
-  source_key    words of the input that must appear in the "source" of the part
+  unit          the number of the unit. Or source_key, for an answer from before 0.10.0:
+                words of the input that must appear in the "source" of the part.
   gap_words     a list of words. The "gap" of the judgment call for that part must
                 hold every one of them (ignoring case).
   status        "draft" or "confirmed", as for every expected value
 A run that does not flag a pinned judgment call has a difference. A judgment call
 that no pin names is not a difference.
-An item needs item_key, source_key, or both. Other fields are optional. Only the fields that are present are checked.
+An item needs unit, item_key, or source_key. With more than one, all must hold. Other fields are optional. Only the fields that are present are checked.
 Every entry that matches is checked, not only the first one. A key that fits a
 wrong entry then shows a difference, and cannot pass on the right entry alone.
 Exit code: 0 if every check matches, 1 if any does not.
@@ -71,14 +75,22 @@ def plain(text):
     return " ".join(str(text).translate(STRAIGHT_QUOTES).split()).casefold()
 
 
-def find_entries(answer, key=None, skip=(), source_key=None):
+def label(spec):
+    """The name of an expected item or a pin in a report."""
+    return spec.get("item_key") or spec.get("source_key") or "unit %s" % spec["unit"]
+
+
+def find_entries(answer, key=None, skip=(), source_key=None, unit=None):
     """Return (section, entry) for every entry whose item text holds the key and
     none of the skip phrases, and whose source holds the source key. A key that is
-    None is not tested. The sections are items, no_native_line, not_bought."""
+    None is not tested. The sections are items, no_native_line, not_bought, and, with a
+    unit, outside_the_test."""
     found = []
-    for section in ("items", "no_native_line", "not_bought"):
+    for section in ("items", "no_native_line", "not_bought") + (("outside_the_test",) if unit is not None else ()):
         for entry in answer.get(section, []) or []:
             if not isinstance(entry, dict):
+                continue
+            if unit is not None and entry.get("unit") != unit:
                 continue
             text = norm(entry.get("item", ""))
             quotes = entry.get("source")
@@ -92,32 +104,34 @@ def find_entries(answer, key=None, skip=(), source_key=None):
 
 def check_line(expected, section, entry):
     want = [norm(x) for x in as_list(value_of(expected))]
-    if section in ("no_native_line", "not_bought"):
+    if section in ("no_native_line", "not_bought", "outside_the_test"):
         return section in want
     if entry.get("unplaced") is True:
         return "unplaced" in want
     line = norm(entry.get("line", ""))
-    return any(w in line for w in want if w not in ("unplaced", "no_native_line", "not_bought"))
+    return any(w in line for w in want if w not in ("unplaced", "no_native_line", "not_bought", "outside_the_test"))
 
 
 def check_pinned_judgment_calls(answer, pins):
     """Return (lines, number of differences) for the pinned judgment calls.
-    A pin holds when some entry whose source holds the source_key has a judgment
-    call (matched by the entry's item text) whose gap holds every gap word."""
+    A pin holds when its part has a judgment call whose gap holds every gap word. The part
+    is the unit of the pin, or an entry whose source holds the source_key. The call names
+    the unit, or, in an answer from before 0.10.0, the entry's item text."""
     lines = []
     bad = 0
     for pin in pins or []:
-        key = pin["source_key"]
         words = [norm(w) for w in as_list(value_of(pin.get("gap_words", [])))]
-        entries = find_entries(answer, source_key=key)
+        entries = find_entries(answer, source_key=pin.get("source_key"), unit=pin.get("unit"))
         flagged = False
         for _, entry in entries:
             item = norm(entry.get("item", ""))
             for call in answer.get("judgment_calls", []) or []:
-                if isinstance(call, dict) and norm(call.get("item", "")) == item \
-                        and all(w in norm(call.get("gap", "")) for w in words):
+                if not isinstance(call, dict):
+                    continue
+                same = call["unit"] == entry.get("unit") if "unit" in call else norm(call.get("item", "")) == item
+                if same and all(w in norm(call.get("gap", "")) for w in words):
                     flagged = True
-        lines.append("%-14s judgment call %s" % (key, "flagged" if flagged else (
+        lines.append("%-14s judgment call %s" % (label(pin), "flagged" if flagged else (
             "NOT FLAGGED (no part found)" if not entries else "NOT FLAGGED")))
         bad += not flagged
     return lines, bad
@@ -127,9 +141,9 @@ def compare(answer, expected):
     lines = []
     bad = 0
     for spec in expected.get("items", []):
-        key = spec.get("item_key") or spec["source_key"]
+        key = label(spec)
         entries = find_entries(answer, spec.get("item_key"), spec.get("item_not", []),
-                               spec.get("source_key"))
+                               spec.get("source_key"), spec.get("unit"))
         if not entries:
             lines.append("%-14s missing" % key)
             bad += 1
@@ -144,8 +158,8 @@ def compare(answer, expected):
             if "line_not" in spec:
                 line = norm(entry.get("line", ""))
                 hit = [x for x in as_list(value_of(spec["line_not"])) if norm(x) in line]
-                if section == "not_bought":
-                    hit = ["not bought: no line to test"]
+                if section in ("not_bought", "outside_the_test"):
+                    hit = ["%s: no line to test" % section.replace("_", " ")]
                 parts.append("line_not " + ("MISMATCH (%s)" % ", ".join(hit) if hit else "match"))
                 bad += bool(hit)
             if "route" in spec:

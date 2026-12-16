@@ -1,10 +1,15 @@
 {
   "version": "@VERSION",
   "input_type": "proposed_line",
+  "prepared_by": "user",
+  "form_sha256": "not checked",
+  "seller_text_in_conversation": false,
   "items": [
     {
+      "unit": 1,
       "item": "A mobile-gaming line",
-      "format": "many",
+      "format_id": "U-01",
+      "price_basis_id": "not_stated",
       "line": "Each unit in its own line",
       "compare_with": "The same unit from other sellers",
       "cite": [

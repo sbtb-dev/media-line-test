@@ -36,6 +36,7 @@ def load(path, name):
 
 
 check = load(os.path.join(ROOT, "skill", "media-line-test", "scripts", "check.py"), "check")
+check_form = load(os.path.join(HERE, "check_form.py"), "check_form")
 compare_runs = load(os.path.join(HERE, "compare_runs.py"), "compare_runs")
 from harness import cases as cases_mod  # noqa: E402
 
@@ -181,13 +182,13 @@ def expected_values(cases):
             with open(case.expected_path, encoding="utf-8") as handle:
                 data = json.load(handle)
             for index, spec in enumerate(data.get("items", [])):
-                label = spec.get("item_key") or spec.get("source_key")
+                label = compare_runs.cc.label(spec)
                 for field, content in spec.items():
                     if isinstance(content, dict) and "value" in content:
                         values.append({"item": label, "field": field, "value": content["value"],
                                        "status": content.get("status", "draft"), "spec": spec, "index": index})
             for pin in data.get("judgment_calls", []) or []:
-                values.append({"item": pin.get("source_key"), "field": "judgment_call",
+                values.append({"item": compare_runs.cc.label(pin), "field": "judgment_call",
                                "value": pin.get("gap_words"), "status": pin.get("status", "draft"),
                                "spec": pin, "index": None})
             if isinstance(data.get("result"), dict):
@@ -311,6 +312,18 @@ def template_regex(template):
     return re.compile(".*?".join(re.escape(p) for p in parts), re.S)
 
 
+def fixture_form(source):
+    """The checked form of a fixture, or None. A fixture that gives an object tests the
+    reading of the file, which is not a message of check_answer."""
+    if not isinstance(source, (list, str)):
+        return None
+    text = "\n".join(source) + "\n" if isinstance(source, list) else read(source)
+    errors, checked, _ = check_form.check_form(text, check_form.load_units())
+    if errors:
+        raise ValueError("a fixture has a bad form: %s" % errors)
+    return checked
+
+
 def fixture_outputs(version):
     """Run the check, in this process, on every fail fixture. Return {fixture: output}."""
     data = check.load_data(os.path.join(ROOT, "data", "mapping.yaml"))
@@ -323,12 +336,10 @@ def fixture_outputs(version):
             answer = json.load(handle)
         if isinstance(answer, dict) and answer.get("version") == "@VERSION":
             answer["version"] = version
-        input_text = answer.get("_input") if isinstance(answer, dict) else None
-        rows = answer.get("_reading") if isinstance(answer, dict) else None
-        errors = check.check_answer(answer, data, version, input_text)
-        if isinstance(answer, dict):
-            more, _ = check.check_reading(answer, input_text, rows)
-            errors += more
+        form = fixture_form(answer.get("_form"))
+        if form and answer.get("form_sha256") == "@FORM":
+            answer["form_sha256"] = form["form_sha256"]
+        errors = check.check_answer(answer, data, version, form)
         outputs[name[:-5]] = "\n".join(errors)
     return outputs
 
@@ -375,8 +386,8 @@ def table_agreement(runs, current):
                                               compare_runs.find_pins(os.path.join(ROOT, "tests", "cases"), case))
         rows.append({"case": case, "model": model, "build": build, "runs": result["runs"],
                      "distinct": result["distinct"],
-                     "parts": result["part_agreement"]["parts"], "parts_agree": result["part_agreement"]["agree"],
-                     "result_agrees": result["part_agreement"]["result_agrees"],
+                     "units": result["unit_agreement"]["units"], "units_agree": result["unit_agreement"]["agree"],
+                     "result_agrees": result["unit_agreement"]["result_agrees"],
                      "differing_fields": sorted(result["differences"]),
                      "result": "agree" if not result["differences"] else "differ"})
     return rows
@@ -453,29 +464,30 @@ def render(data):
     out += ["", "## 6. Agreement", "",
             "Cases and models with two or more harness runs on %s and on the same build (the first 8 characters of the manifest hash), compared by `scripts/compare_runs.py`." % cur, ""]
     if data["agreement"]:
-        out += [md_row(["Case", "Model", "Build", "Runs", "Distinct results", "Result", "Parts that agree", "Proposed-line result", "Fields that differ"]),
+        out += [md_row(["Case", "Model", "Build", "Runs", "Distinct results", "Result", "Units that agree", "Proposed-line result", "Fields that differ"]),
                 md_row(["---"] * 9)]
         for r in data["agreement"]:
-            parts = "%d of %d" % (r["parts_agree"], r["parts"]) if "parts" in r else "-"
+            units = "%d of %d" % (r["units_agree"], r["units"]) if "units" in r else "-"
             out.append(md_row([r["case"], r["model"], r["build"], r["runs"], r.get("distinct", "-"), r["result"],
-                               parts, {True: "same", False: "differs", None: "-"}[r.get("result_agrees")],
+                               units, {True: "same", False: "differs", None: "-"}[r.get("result_agrees")],
                                ", ".join(r.get("differing_fields", [])) or "-"]))
-        total = sum(r.get("parts", 0) for r in data["agreement"])
-        agree = sum(r.get("parts_agree", 0) for r in data["agreement"])
-        out += ["", "Parts that agree, all rows above: **%d of %d**%s." % (
+        total = sum(r.get("units", 0) for r in data["agreement"])
+        agree = sum(r.get("units_agree", 0) for r in data["agreement"])
+        out += ["", "Units that agree, all rows above: **%d of %d**%s." % (
             agree, total, " (%d%%)" % round(100 * agree / total) if total else "")]
         for build in sorted({r["build"] for r in data["agreement"]}):
             rows = [r for r in data["agreement"] if r["build"] == build]
-            t_build = sum(r.get("parts", 0) for r in rows)
-            a_build = sum(r.get("parts_agree", 0) for r in rows)
+            t_build = sum(r.get("units", 0) for r in rows)
+            a_build = sum(r.get("units_agree", 0) for r in rows)
             out += ["", "Build %s: **%d of %d**%s." % (
                 build, a_build, t_build, " (%d%%)" % round(100 * a_build / t_build) if t_build else "")]
         out += ["",
-            "A part is an entry that any run lists, or the result of a proposed line. It agrees if every run lists it with the "
-            "same placement (see the header of `scripts/compare_runs.py`). The strict column, \"Result\", needs every compared "
-            "field to match. Condition 4 of [STABILITY.md](../STABILITY.md) gates on the placement of the units that every run lists. This table does not show that measure yet."]
+            "A unit is a numbered unit of the form. It agrees if every run puts it in the same section, with the same placement, "
+            "line, and route (see the header of `scripts/compare_runs.py`). The result of a proposed line has its own column. "
+            "The strict column, \"Result\", needs every compared field to match. Condition 4 of [STABILITY.md](../STABILITY.md) uses this table."]
     else:
-        out.append("No case and model has two or more runs on %s." % cur)
+        out.append("No case and model has two or more runs on %s. The table counts the current version only. For the agreement of "
+                   "0.9.1, read this file at tag v0.9.1." % cur)
     return "\n".join(out) + "\n"
 
 

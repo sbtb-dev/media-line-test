@@ -16,10 +16,10 @@ Terms are used the same way in every file.
 | **venue** | The place or surface where the ad appears, such as a game, a site, or a screen. |
 | **host** | Any party that runs the venue, serves or sells the ad, or is paid on the buy. A venue can have more than one host. A count by any host is a host count. |
 | **buyer** | The brand whose plan the answer is written for. An answer has one buyer. |
-| **payer** | The party that pays for a part. One text can hold parts with different payers. |
-| **part** | A thing in a text that some party pays for or gets, before it has a line. |
-| **source** | The exact words of the input that a part comes from. |
-| **reading** | The list of what the text holds, before any part has a line. Each row has exact words of the input and a kind. The user confirms or corrects it. |
+| **payer** | The party that pays for a part. One offer can hold parts with different payers. |
+| **part** | A thing in an offer that some party pays for or gets, before it has a line. In the input form, each part is a numbered unit. |
+| **input form** | The facts of one offer or one proposed line, for one buyer. It is the only input of the skill. It names no line. |
+| **checked form** | The input form after the script `check_form.py` accepted it. The script adds IDs, and it adds the units of a label. It changes no fact. |
 | **label** | A word a seller puts on an offer in place of a unit, such as "gaming." |
 | **media engagement** | What people do with the venue or the format. The venue produces it with any brand, or with none. |
 | **brand engagement** | What people do because the brand is there. |
@@ -28,7 +28,7 @@ Terms are used the same way in every file.
 | **comparison** | A reading that sets the brand's result beside a result with the venue held constant. Only the difference is the brand's. |
 | **record** | Conditions written in the order before the buy: the unit, the exposed population, a comparison, and a verifier. |
 | **verifier** | A party that checks the record. It is not the seller, and it is none of the hosts (N-10). |
-| **skill** | A folder with a file `SKILL.md`, a data file, and a script. A host loads it to do a task. Here, the skill applies the line test. |
+| **skill** | A folder with a file `SKILL.md`, data files, and scripts. A host loads it to do a task. Here, the skill applies the line test. |
 | **ID** | A fixed label for one mapping row, note, check, requirement, scope item, second rule, or form step, such as M-10. An ID is never reused. |
 | **on paper** | The description of a boundary passes the test. The evidence is the description. |
 | **in practice** | Data, records, or an audit show that the boundary works. |

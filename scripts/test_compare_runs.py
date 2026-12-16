@@ -16,274 +16,118 @@ import compare_runs as cr  # noqa: E402
 
 
 def base_answer():
-    with open(os.path.join(ROOT, "tests", "check_fixtures", "pass", "pass_reading_confirmed.json"),
-              encoding="utf-8") as handle:
-        data = json.load(handle)
-    data = {k: v for k, v in data.items() if not k.startswith("_")}
-    data["items"].append({
-        "item": "A creator series", "format": "creator", "line": "Creator", "compare_with": "Other creator units",
-        "cite": ["M-14"], "source": ["a creator series with the players"]})
-    data["no_native_line"] = [{
-        "item": "Challenges", "route": "neither", "cite": ["M-28"], "source": ["challenges built around the brand"]}]
-    data["judgment_calls"] = [{
-        "item": "A creator series", "gap": "The text does not say who makes the series.", "reading": "As creator media.",
-        "cite": ["M-14"]}]
-    return data
+    return {
+        "version": "x", "input_type": "offer", "buyer": "Example Brand",
+        "items": [{"unit": 1, "item": "Onsite placements", "format_id": "U-12", "price_basis_id": "not_stated",
+                   "line": "Retail media", "compare_with": "Other onsite units", "cite": ["M-10", "N-2"]},
+                  {"unit": 2, "item": "A creator series", "format_id": "U-06", "price_basis_id": "not_stated",
+                   "line": "Creator", "compare_with": "Other creator units", "cite": ["M-07"]}],
+        "no_native_line": [{"unit": 3, "item": "Challenges", "route": "neither", "cite": ["M-28"]}],
+        "outside_the_test": [{"unit": 4, "item": "A fee", "cite": ["S-6.2"]}],
+        "not_bought": [{"unit": 5, "item": "A past takeover", "payer": "Viewers", "cite": ["S-6.7"]}],
+        "judgment_calls": [{"unit": 2, "gap": "The form does not say who makes the series.",
+                            "reading": "As creator media.", "cite": ["M-07"]}],
+        "to_confirm": []}
 
 
 def proposed():
     return {"version": "x", "input_type": "proposed_line",
-            "items": [{"item": "A gaming line", "line": "Each unit in its own line", "cite": ["N-2"]}],
+            "items": [{"unit": 1, "item": "Display sold under the label", "line": "Display", "cite": ["N-2"]}],
             "result": {"value": "Placed", "cite": ["F-1"]}, "judgment_calls": []}
 
 
-class PartAgreement(unittest.TestCase):
-    def test_same_answers_agree_in_every_part(self):
-        pa = cr.part_agreement([base_answer(), copy.deepcopy(base_answer())])
-        self.assertEqual(pa["agree"], pa["parts"])
-        self.assertEqual(pa["share"], 1.0)
-        self.assertEqual(pa["disagree"], [])
+def changed(change, answer=None):
+    a = answer or base_answer()
+    b = copy.deepcopy(a)
+    change(b)
+    return [a, b]
 
-    def test_text_and_order_do_not_matter(self):
-        a = base_answer()
-        b = copy.deepcopy(a)
-        b["items"].reverse()
-        b["items"][0]["item"] = "other words"
-        b["items"][0]["compare_with"] = "other words"
-        self.assertEqual(cr.part_agreement([a, b])["share"], 1.0)
 
-    def test_a_different_line_is_one_part_that_does_not_agree(self):
-        a = base_answer()
-        b = copy.deepcopy(a)
-        b["items"][0]["line"] = "Video"
-        pa = cr.part_agreement([a, b])
-        self.assertEqual(pa["parts"] - pa["agree"], 1)
-        self.assertLess(pa["share"], 1.0)
+class UnitAgreement(unittest.TestCase):
+    def agreement(self, change, answer=None):
+        ua = cr.unit_agreement(changed(change, answer))
+        return ua["agree"], ua["units"], ua["disagree"]
 
-    def test_a_part_that_one_run_lacks_does_not_agree(self):
-        a = base_answer()
-        b = copy.deepcopy(a)
-        removed = b["items"].pop()
-        pa = cr.part_agreement([a, b])
-        self.assertEqual(pa["parts"] - pa["agree"], 1)
-        self.assertTrue(any(removed["source"][0].lower() in name for name in pa["disagree"]))
+    def test_text_order_and_cites_do_not_matter(self):
+        def change(b):
+            b["items"].reverse()
+            b["items"][0].update(item="other words", compare_with="other words", cite=["N-7"])
+        self.assertEqual(self.agreement(change), (5, 5, []))
 
-    def test_placed_against_unplaced_does_not_agree(self):
-        a = base_answer()
-        b = copy.deepcopy(a)
-        b["items"][0]["unplaced"] = True
-        self.assertEqual(cr.part_agreement([a, b])["parts"] - cr.part_agreement([a, b])["agree"], 1)
+    def test_each_part_of_the_placement_counts(self):
+        for change, unit in ((lambda b: b["items"][0].update(line="Video"), 1),
+                             (lambda b: b["items"][0].update(unplaced=True), 1),
+                             (lambda b: b["no_native_line"][0].update(route="record"), 3)):
+            self.assertEqual(self.agreement(change), (4, 5, [unit]))
 
-    def test_the_result_of_a_proposed_line_is_a_part(self):
-        a, b = proposed(), proposed()
-        self.assertEqual(cr.part_agreement([a, b])["share"], 1.0)
-        b["result"]["value"] = "Not a boundary"
-        b["result"]["failed_step"] = "F-2"
-        pa = cr.part_agreement([a, b])
-        self.assertIn("result", pa["disagree"])
+    def test_a_unit_that_moves_to_another_section_counts_once(self):
+        self.assertEqual(self.agreement(lambda b: b["not_bought"].append(b["items"].pop(0))), (4, 5, [1]))
 
-    def test_the_case_09_shape(self):
-        # Three items placed in one run, one unplaced item in the other: the result
-        # agrees, the items do not.
-        a = {"items": [{"item": "d", "line": "Display"}, {"item": "v", "line": "Video"}],
-             "result": {"value": "Placed"}}
-        b = {"items": [{"item": "units", "unplaced": True, "reason": "x"}], "result": {"value": "Placed"}}
-        pa = cr.part_agreement([a, b])
-        self.assertEqual((pa["agree"], pa["parts"]), (1, 4))
-        self.assertNotIn("result", pa["disagree"])
+    def test_a_unit_that_one_run_lacks_does_not_agree(self):
+        self.assertEqual(self.agreement(lambda b: b["items"].pop(0)), (4, 5, [1]))
 
-    def offer(self, *entries):
-        return {"input_type": "offer", "items": [
-            {"item": "x", "line": line, "source": [quote]} for quote, line in entries]}
+    def test_a_unit_with_two_entries_does_not_agree(self):
+        self.assertEqual(self.agreement(lambda b: b["not_bought"].append({"unit": 1}))[2], ["1 (again)"])
 
-    def test_quotes_cut_at_other_points_are_the_same_part(self):
-        a = self.offer(("You can have a display banner on the home screen of the game.", "Display"))
-        b = self.offer(("a display banner on the home screen of the game", "Display"))
-        pa = cr.part_agreement([a, b])
-        self.assertEqual((pa["parts"], pa["agree"]), (1, 1))
+    def test_the_result_of_a_proposed_line_is_apart(self):
+        a, b = changed(lambda b: b["result"].update(value="Not a boundary", failed_step="F-2"), proposed())
+        ua = cr.unit_agreement([a, b])
+        self.assertEqual((ua["agree"], ua["units"], ua["result_agrees"]), (1, 1, False))
+        self.assertTrue(cr.unit_agreement([a, a])["result_agrees"])
+        self.assertIsNone(cr.unit_agreement([base_answer(), base_answer()])["result_agrees"])
 
-    def test_the_same_part_with_another_line_does_not_agree(self):
-        a = self.offer(("targeted with our first-party gaming audience data", "That line's targeting"))
-        b = self.offer(("targeted with our first-party gaming audience data", "Display or video, by format"))
-        pa = cr.part_agreement([a, b])
-        self.assertEqual((pa["parts"], pa["agree"]), (1, 0))
+    def test_no_unit_in_any_run(self):
+        a = dict(proposed(), items=[])
+        self.assertEqual(cr.unit_agreement([a, a])["share"], 1.0)
 
-    def test_different_quotes_are_different_parts(self):
-        a = self.offer(("display banners on other sites", "Display"), ("video spots on other sites", "Video"))
-        b = self.offer(("display banners on other sites", "Display"))
-        pa = cr.part_agreement([a, b])
-        self.assertEqual((pa["parts"], pa["agree"]), (2, 1))
+    def test_three_runs_need_all_three(self):
+        a, b = changed(lambda b: b["items"][0].update(line="Video"))
+        self.assertEqual(cr.unit_agreement([a, a, b])["disagree"], [1])
 
-    def test_two_parts_of_one_run_are_not_merged(self):
-        a = self.offer(("display banners and video spots", "Display"), ("video spots", "Video"))
-        b = self.offer(("display banners and video spots", "Display"), ("video spots", "Video"))
-        pa = cr.part_agreement([a, b])
-        self.assertEqual((pa["parts"], pa["agree"]), (2, 2))
-
-    def test_a_short_quote_is_too_small_to_match(self):
-        a = self.offer(("ads", "Display"))
-        b = self.offer(("ads and more words of the input", "Display"))
-        pa = cr.part_agreement([a, b])
-        self.assertEqual(pa["parts"], 2)
-
-    def test_overlapping_quotes_of_two_parts_can_be_taken_for_one_not_caught(self):
-        # Known limit: a part whose quote holds the quote of another part, in another run
-        # with only one of them, is matched with the first group that fits.
-        a = self.offer(("display banners on other sites and video spots", "Display"))
-        b = self.offer(("video spots", "Video"))
-        pa = cr.part_agreement([a, b])
-        self.assertEqual((pa["parts"], pa["agree"]), (1, 0))  # one part, with two lines
-
-    def test_compare_answers_carries_the_measure(self):
-        result = cr.compare_answers([base_answer(), copy.deepcopy(base_answer())])
-        self.assertEqual(result["part_agreement"]["share"], 1.0)
+    def test_an_answer_from_before_0_10_0_is_an_error(self):
+        old = {"items": [{"item": "x", "line": "Display", "source": ["words"]}]}
+        with self.assertRaises(cr.CompareError) as ctx:
+            cr.compare_answers([old, old])
+        self.assertIn("v0.9.1", str(ctx.exception))
 
 
 class Signature(unittest.TestCase):
     def differs(self, change, answer=None):
-        a = answer or base_answer()
-        b = copy.deepcopy(a)
-        change(b)
-        result = cr.compare_answers([a, b])
-        return result["differences"], result
+        return sorted(cr.compare_answers(changed(change, answer))["differences"])
 
     def test_identical_answers_agree(self):
         result = cr.compare_answers([base_answer(), base_answer()])
         self.assertEqual((result["runs"], result["distinct"], result["differences"]), (2, 1, {}))
+        self.assertEqual(result["unit_agreement"]["share"], 1.0)
 
     def test_free_text_and_order_can_differ(self):
         def change(b):
-            b["items"][0]["item"] = "Hub placements"
-            b["items"][0]["compare_with"] = "Something else"
-            b["items"][1]["item"] = "Series"
             b["items"].reverse()
+            b["items"][0].update(item="Series", compare_with="Something else")
+            b["items"][1]["cite"].reverse()
             b["to_confirm"] = ["Anything"]
-            b["not_bought"][0]["item"] = "The old takeover"
-            b["no_native_line"][0]["item"] = "Brand challenges"
-        diff, _ = self.differs(change)
-        self.assertEqual(diff, {})
+        self.assertEqual(self.differs(change), [])
 
-    def test_a_different_line_is_a_difference(self):
-        diff, result = self.differs(lambda b: b["items"][0].update(line="Display"))
-        self.assertEqual(len(diff), 1)
-        self.assertIn(".line", list(diff)[0])
-        self.assertEqual(result["distinct"], 2)
+    def test_each_field_that_must_be_the_same(self):
+        for change, field in ((lambda b: b["items"][0].update(line="Display"), "unit 1.line"),
+                              (lambda b: b["items"][0].update(format_id="U-01"), "unit 1.format_id"),
+                              (lambda b: b["items"][0].update(price_basis_id="P-01"), "unit 1.price_basis_id"),
+                              (lambda b: b["items"][0]["cite"].append("N-7"), "unit 1.cite"),
+                              (lambda b: b["no_native_line"][0].update(route="record"), "unit 3.route"),
+                              (lambda b: b.update(buyer="Another brand"), "buyer")):
+            self.assertEqual(self.differs(change), [field])
+        self.assertIn("unit 1.section", self.differs(lambda b: b["not_bought"].append(b["items"].pop(0))))
+        self.assertIn("unit 1.place", self.differs(lambda b: b["items"][0].update(unplaced=True)))
 
-    def test_a_different_section_is_a_difference(self):
-        def change(b):
-            b["outside_the_test"].append(b["items"].pop(1))
-        diff, _ = self.differs(change)
-        self.assertTrue(any(k.startswith("part[") for k in diff))
-        self.assertIn("split.items", diff)
-
-    def test_placed_against_unplaced_is_a_difference(self):
-        diff, _ = self.differs(lambda b: b["items"][0].update(unplaced=True))
-        self.assertTrue(any(k.endswith(".place") for k in diff))
-
-    def test_a_different_route(self):
-        diff, _ = self.differs(lambda b: b["no_native_line"][0].update(route="a record"))
-        self.assertTrue(any(k.endswith(".route") for k in diff))
-
-    def test_a_different_cite_set(self):
-        diff, _ = self.differs(lambda b: b["items"][0]["cite"].append("N-2"))
-        self.assertTrue(any(k.endswith(".cite") for k in diff))
-
-    def test_the_order_of_cites_does_not_matter(self):
-        def change(b):
-            b["items"][0]["cite"] = ["N-2", "M-10"]
-        a = base_answer()
-        a["items"][0]["cite"] = ["M-10", "N-2"]
-        b = copy.deepcopy(a)
-        change(b)
-        self.assertEqual(cr.compare_answers([a, b])["differences"], {})
-
-    def test_a_different_source_set(self):
-        diff, _ = self.differs(lambda b: b["items"][0]["source"].append("a new quote"))
-        self.assertIn("split.items", diff)
-
-    def test_not_a_part_and_its_reason(self):
-        diff, _ = self.differs(lambda b: b["not_a_part"][0].update(reason="context"))
-        self.assertIn("split.not_a_part", diff)
-
-    def test_reading_status_and_corrections(self):
-        diff, _ = self.differs(lambda b: b["reading"].update(status="not_confirmed"))
-        self.assertIn("reading.status", diff)
-        diff, _ = self.differs(lambda b: b["reading"].update(corrections=[
-            {"quote": "x", "was": "offered", "now": "claim", "by": "user"}]))
-        self.assertIn("reading.corrections", diff)
-
-    def test_buyer(self):
-        diff, _ = self.differs(lambda b: b.update(buyer="Another brand"))
-        self.assertIn("buyer", diff)
-
-    def test_buyer_words_with_no_name_are_one_role(self):
-        for a, b in [("Your brand", "The brand addressed as \"you\""),
-                     ("Your company (the brand addressed as you)", "Your brand (not named)"),
-                     ("The brand that the text addresses as \"you\" (not named)", "Your brand")]:
-            self.assertEqual(cr.buyer_role(a), cr.buyer_role(b), (a, b))
-
-    def test_buyer_not_stated_and_names_stay_apart(self):
-        self.assertNotEqual(cr.buyer_role("not stated"), cr.buyer_role("Your brand"))
-        self.assertNotEqual(cr.buyer_role("T-Mobile"), cr.buyer_role("Your brand"))
-        self.assertNotEqual(cr.buyer_role("T-Mobile (the brand addressed as you)"), cr.buyer_role("Your brand"))
-        diff, _ = self.differs(lambda b: b.update(buyer="not stated"), dict(base_answer(), buyer="Your brand"))
-        self.assertIn("buyer", diff)
-
-    def test_buyer_the_advertiser_and_the_company_are_not_told_apart_not_caught(self):
-        # Known limit: "brand", "company", "advertiser" and "client" are generic words.
-        # Two answers that name the addressed party with different ones read as the same.
-        self.assertEqual(cr.buyer_role("Your advertiser"), cr.buyer_role("Your company"))
-
-    def test_proposed_line_parts_are_matched_by_line(self):
-        a = {"items": [{"item": "In-game display sold under the label", "line": "Display", "cite": ["N-2"]}]}
-        b = {"items": [{"item": "Display units of the label", "line": "Display", "cite": ["N-2"]}]}
-        self.assertEqual(cr.compare_answers([a, b])["differences"], {})
-
-    def test_proposed_line_with_a_different_split_differs(self):
-        a = {"items": [{"item": "Display", "line": "Display", "cite": ["N-2"]},
-                       {"item": "Video", "line": "Video", "cite": ["N-2"]}]}
-        b = {"items": [{"item": "Units", "line": "Each unit in its own line", "cite": ["N-2"]}]}
-        diff = cr.compare_answers([a, b])["differences"]
-        self.assertTrue(any("line: display" in k for k in diff))
-        self.assertTrue(any("each unit in its own line" in k for k in diff))
-
-    def test_a_quote_on_a_proposed_line_part_is_not_part_of_its_name(self):
-        a = {"input_type": "proposed_line", "result": {"value": "Placed"},
-             "items": [{"item": "d", "line": "Display", "source": ["It holds display, video"]}]}
-        b = {"input_type": "proposed_line", "result": {"value": "Placed"},
-             "items": [{"item": "d", "line": "Display"}]}
-        c = {"input_type": "proposed_line", "result": {"value": "Placed"},
-             "items": [{"item": "d", "line": "Display", "source": ["display, video, and audio units"]}]}
-        self.assertEqual(cr.part_agreement([a, b, c])["share"], 1.0)
-        self.assertEqual(cr.compare_answers([a, b, c])["differences"], {})
-
-    def test_the_result_is_reported_apart(self):
-        a, b = proposed(), proposed()
-        self.assertTrue(cr.part_agreement([a, b])["result_agrees"])
-        b["result"]["value"] = "Not a boundary"
-        self.assertFalse(cr.part_agreement([a, b])["result_agrees"])
-        self.assertIsNone(cr.part_agreement([base_answer(), base_answer()])["result_agrees"])
-
-    def test_an_offer_part_still_uses_its_quote(self):
-        a = {"input_type": "offer", "items": [{"item": "d", "line": "Display", "source": ["first quote"]}]}
-        b = {"input_type": "offer", "items": [{"item": "d", "line": "Display", "source": ["second quote"]}]}
-        self.assertEqual(cr.part_agreement([a, b])["agree"], 0)
-
-    def test_proposed_line_with_no_line_uses_the_item_text(self):
-        self.assertEqual(cr.entry_key({"item": "A thing"}), "item: a thing")
-
-    def test_proposed_line_result_and_failed_step(self):
-        diff, _ = self.differs(lambda b: b["result"].update(value="Not a boundary"), proposed())
-        self.assertIn("result.value", diff)
-        diff, _ = self.differs(lambda b: b["result"].update(failed_step="F-2"), proposed())
-        self.assertIn("result.failed_step", diff)
-        diff, _ = self.differs(lambda b: b["result"]["cite"].append("F-2"), proposed())
-        self.assertIn("result.cite", diff)
+    def test_the_result_of_a_proposed_line(self):
+        for change, field in ((lambda b: b["result"].update(value="Not a boundary"), "result.value"),
+                              (lambda b: b["result"].update(failed_step="F-2"), "result.failed_step"),
+                              (lambda b: b["result"]["cite"].append("F-2"), "result.cite")):
+            self.assertEqual(self.differs(change, proposed()), [field])
 
     def test_three_answers_count_distinct_results(self):
-        a, b, c = base_answer(), base_answer(), base_answer()
-        c["items"][0]["line"] = "Display"
-        result = cr.compare_answers([a, b, c])
+        a, c = changed(lambda b: b["items"][0].update(line="Display"))
+        result = cr.compare_answers([a, a, c])
         self.assertEqual((result["runs"], result["distinct"]), (3, 2))
 
     def test_one_answer_is_an_error(self):
@@ -292,7 +136,7 @@ class Signature(unittest.TestCase):
 
 
 class Judgment(unittest.TestCase):
-    PIN = [{"source_key": "creator series", "gap_words": ["who makes"], "status": "draft"}]
+    PIN = [{"unit": 2, "gap_words": ["who makes"], "status": "draft"}]
 
     def test_the_number_of_judgment_calls_is_not_compared(self):
         a, b = base_answer(), base_answer()
@@ -317,7 +161,7 @@ class Judgment(unittest.TestCase):
         a, b, c = base_answer(), base_answer(), base_answer()
         c["judgment_calls"] = []
         result = cr.compare_answers([a, b, c])
-        self.assertEqual(list(result["unpinned_judgment_calls"].values()), [2])
+        self.assertEqual(result["unpinned_judgment_calls"], {"unit 2": 2})
         self.assertEqual(result["differences"], {})
         pinned = cr.compare_answers([a, b, c], self.PIN)
         self.assertEqual(pinned["unpinned_judgment_calls"], {})
@@ -335,7 +179,7 @@ class Judgment(unittest.TestCase):
 
     def test_compare_case_pin_with_no_part(self):
         lines, bad = compare_case.compare(base_answer(), {"judgment_calls": [
-            {"source_key": "no such words", "gap_words": ["x"], "status": "draft"}]})
+            {"unit": 9, "gap_words": ["x"], "status": "draft"}]})
         self.assertEqual(bad, 1)
         self.assertIn("no part found", lines[0])
 
@@ -350,7 +194,7 @@ class Judgment(unittest.TestCase):
 
 
 class RunFolders(unittest.TestCase):
-    def make_run(self, folder, name, answers, model="m1", manifest="a" * 64, input_sha="i", sampling=None):
+    def make_run(self, folder, name, answers, model="m1", manifest="a" * 64, form_sha="i", sampling=None):
         run = os.path.join(folder, name)
         os.makedirs(run)
         with open(os.path.join(run, "stamp.json"), "w") as handle:
@@ -360,7 +204,7 @@ class RunFolders(unittest.TestCase):
             rep = os.path.join(run, "harness", "case-1", "rep-%d" % number)
             os.makedirs(rep)
             with open(os.path.join(rep, "record.json"), "w") as handle:
-                json.dump({"key_fields": {"input_sha256": input_sha, "reply_sha256": None}}, handle)
+                json.dump({"key_fields": {"form_sha256": form_sha, "reply_sha256": None}}, handle)
             with open(os.path.join(rep, "answer.json"), "w") as handle:
                 json.dump(answer, handle)
         return run
@@ -385,7 +229,7 @@ class RunFolders(unittest.TestCase):
     def test_stamps_that_differ_are_refused(self):
         with tempfile.TemporaryDirectory() as folder:
             one = self.make_run(folder, "r1", [base_answer()])
-            for field, kwargs in (("manifest_hash", {"manifest": "b" * 64}), ("input_sha256", {"input_sha": "z"}),
+            for field, kwargs in (("manifest_hash", {"manifest": "b" * 64}), ("form_sha256", {"form_sha": "z"}),
                                   ("sampling", {"sampling": {"top_p": 1}})):
                 two = self.make_run(folder, "r-" + field, [base_answer()], **kwargs)
                 text, code = cr.report(cr.collect([one, two]), folder)
@@ -416,6 +260,13 @@ class RunFolders(unittest.TestCase):
                 json.dump(fixed, handle)
             self.assertEqual(cr.report(cr.collect([run]), folder)[1], 1)
             self.assertEqual(cr.report(cr.collect([run], first=True), folder)[1], 0)
+
+    def test_old_answers_are_refused(self):
+        with tempfile.TemporaryDirectory() as folder:
+            old = {"items": [{"item": "x", "line": "Display"}]}
+            text, code = cr.report(cr.collect([self.make_run(folder, "r1", [old, old])]), folder)
+            self.assertEqual(code, 1)
+            self.assertIn("REFUSED: an entry of items has no unit number", text)
 
     def test_pins_from_the_cases_folder(self):
         with tempfile.TemporaryDirectory() as folder:

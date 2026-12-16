@@ -9,16 +9,18 @@ Standard library only. Python 3.9 or later. The build makes no network call. The
 ## What a run does
 
 1. **Context.** The harness builds the system text from the files of the skill folder, in a fixed order (`context.py`), and adds the protocol text (`protocol.md`).
-2. **Turn 1.** It sends the input of the case. The model returns its reading (an offer only) and its questions, in fenced blocks.
-3. **It saves** the input file and the reading file, with a time stamp in `events.jsonl`, before it sends anything else.
-4. **Turn 2.** It sends the `reply.md` of the case, or one fixed sentence that says no user is present. The model returns the answer as one JSON block.
-5. **The first-message check.** It runs `scripts/check_first_message.py` on turn 1 and records the findings. It does not change the result of `check.py`. The skill in a host has no such check.
-6. **The check.** It runs `check.py` with `--input` and, for an offer, `--reading`.
+2. **The form check.** It runs `check_form.py` on the form of the case, before any call. A case with no form, or with a bad form, stops the run. It saves the form and the checked form.
+3. **Turn 1.** It sends the checked form, and the notices of the form check. It never sends the seller's text. The model returns its questions as one fenced block. If it has no question, it returns the answer, and there is no turn 2.
+4. **Turn 2.** It sends the `fact_reply.md` of the case, or one fixed sentence that says no user is present. The model returns the answer as one JSON block.
+5. **The first-message check.** If turn 1 holds questions, it runs `scripts/check_first_message.py` on it and records the findings. It does not change the result of `check.py`. The skill in a host has no such check.
+6. **The check.** It runs `check.py` with `--form` and the checked form.
 7. **One correction round, at most** (`SKILL.md` step 9). If the check reports errors, it sends them once. It keeps the first answer and the corrected answer as two files. The record has the pass rate of each.
 
-A proposed line has no reading. The turns are the same.
+An answer in the same message as questions is a failure (`answer_with_questions`). An empty list of questions with no answer gets the sentence that says no user is present.
 
-The protocol text adds no rule and no example. It says: you cannot write files or run scripts; give the reading as one JSON block and the questions as one JSON list; wait; then give the answer as one JSON block. The harness reads fenced blocks from plain text. It uses no structured-output feature. Its SHA-256 is in every run (`stamp.json`).
+The harness runs the skill only. It does not run the helper (`media-line-form`).
+
+The protocol text adds no rule and no example. It says: you cannot write files or run scripts; the form check has run; give questions as one JSON list, and wait; give the answer as one JSON block. The harness reads fenced blocks from plain text. It uses no structured-output feature. Its SHA-256 is in every run (`stamp.json`).
 
 To compare the answers of repeated runs, use `python3 -B scripts/compare_runs.py <run-folder>`.
 
@@ -55,7 +57,7 @@ Every limit is hard. The config must set each one. The harness has no default th
 |---|---|---|
 | Dry run | `--execute` | Without it: the plan, with no call |
 | Calls for each run | `max_calls` | Stop. A retry and the count of the context also count as calls. |
-| Calls for each case run | fixed: 3 | Turn 1, turn 2, one correction |
+| Calls for each case run | fixed: 3 | The questions, the answer, one correction. Two if there is no question. |
 | Output tokens | `max_output_tokens` | Sent as `max_tokens` on every call |
 | Input size | `max_input_tokens` | Stop before the first call. The harness measures the context with the adapter, or estimates it. |
 | Token budget | `token_budget` | Stop. It is checked before each call, with the highest possible cost of the next call. |
@@ -73,7 +75,7 @@ The estimate of tokens before a call is cautious: 3 bytes for each token. After 
 
 ## Resume
 
-A run key is: manifest hash, protocol hash, vendor, model, sampling values, case, input hash, reply hash, and repetition number. If a finished record with that key is in the folder, the harness skips the call. A case run that a limit stopped has no finished record. The next run does it again, in a folder beside the first (`rep-1-a2`).
+A run key is: manifest hash, protocol hash, vendor, model, sampling values, case, form hash, reply hash, and repetition number. If a finished record with that key is in the folder, the harness skips the call. A case run that a limit stopped has no finished record. The next run does it again, in a folder beside the first (`rep-1-a2`).
 
 A file is never overwritten. A resumed run adds files and changes none: it writes `stamp.resume-2.json` and `RESULTS.resume-2.md`.
 
@@ -88,11 +90,11 @@ stamp.json          version, manifest hash, source commit, protocol hash, harnes
                     "provenance" says which values the harness observed, which came from the
                     config, and which came from the vendor's response.
 harness/<case>/rep-<n>/
-    input.md  reading.json  questions.json
-    turn1.response.md        the first message
-    turn2.sent.md            the reply that was sent
-    turn2.response.md  answer.json  check.txt
-    turn3.sent.md  turn3.response.md  answer.corrected.json  check.corrected.txt   (if the check failed)
+    form.txt  form_check.txt  checked_form.json
+    turn1.sent.md  turn1.response.md
+    questions.json  turn2.sent.md  turn2.response.md           (if turn 1 holds questions)
+    answer.json  check.txt
+    turn<n>.sent.md  turn<n>.response.md  answer.corrected.json  check.corrected.txt   (if the check failed)
     calls.jsonl              each call: stop reason, token counts, model returned
     events.jsonl             the order of events, with time stamps
     record.json              the key, the result, the pass of each answer
@@ -122,8 +124,10 @@ The `anthropic` adapter takes the API version from `adapter_options.api_version`
 
 ## Cases
 
-- **Folder cases:** `input.md` and `reply.md`, each without its first heading line. A folder case is an offer.
-- **Numbered cases 01 to 31:** one file each. The harness takes the quoted text of the "Input" section, and the type from the `**Type:**` line. It does not move or edit these files.
+- **Folder cases:** `form.txt`, and `fact_reply.md` (optional) without its first heading line. A folder case is an offer.
+- **Numbered cases 01 to 31:** `NN-name.form.txt`, and `NN-name.fact_reply.md` (optional). The type comes from the `**Type:**` line of `NN-name.md`, and the form must have the same type.
+- **The seller's text** (`input.md`, or the "Input" section) and `reply.md` are for the helper. The harness does not send them.
+- **A case with no form** is listed in the coverage report, but it cannot be run. On 0.10.0, only the three smoke cases have a form. The other forms come next.
 - **Case lists** are in the config. The list `smoke` holds three short cases: `08-gaming-line-in-every-plan`, `09-mobile-gaming-line` (proposed lines), and `16-publisher-pays-brand` (an offer).
 
 ## Tests

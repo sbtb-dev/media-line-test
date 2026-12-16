@@ -102,7 +102,8 @@ def results_text(stamp, rows, run_dir, title):
              "## How the runs were made", "",
              "- %s" % THIRD_PATH,
              "- The harness gave the model the files of the skill folder, in a fixed order, and a short protocol text. "
-             "It saved the input file and the reading file, ran `check.py` on the answer, and sent the errors once if there were any (SKILL.md step 9).",
+             "It ran `check_form.py` on the form of the case, and gave the model the checked form only, never a seller's text. "
+             "It ran `check.py` on the answer, and sent the errors once if there were any (SKILL.md step 9).",
              "- **Vendor and model.** `%s`, requested `%s`, returned `%s`. Sampling values, as sent: `%s`."
              % (stamp["vendor"], stamp["model_requested"], ", ".join(stamp["model_returned"]) or "not recorded",
                 json.dumps(stamp["sampling"], sort_keys=True)),

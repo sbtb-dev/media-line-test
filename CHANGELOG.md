@@ -8,7 +8,7 @@ This repository uses semantic versions.
 
 ## 0.10.0 — not released
 
-Reason: the answer format will name each unit by an ID, so that runs can be compared by unit, and so that a schema check can read an answer. This section grows with each stage. `VERSION` changes when the answer format changes.
+Reason: the answer format will name each unit by an ID, so that runs can be compared by unit, and so that a schema check can read an answer. This section grows with each stage. `VERSION` changed in stage 3 of the input form, with the answer format.
 
 **Stage 1: the unit data**
 
@@ -34,6 +34,50 @@ Reason: the answers of repeated runs differ mostly in the reading and the split.
 - **Two aliases removed from `data/units.yaml`:** "performance" (U-14) and "retail media" (U-12). Each is the name of a line. A user must not choose a line through a format word (I-14).
 - **The schema rejects an evidence field in a unit of a proposed line.** `forms/INPUT_FORM.md` already said that these fields go in the proposal.
 - **No change to the skill folder.** The build will copy the script and the unit list into it when the skill takes a form.
+
+**The input form, stage 3: the skill takes a form**
+
+Reason: on 0.9.1, three runs of one text agreed on 60 of 95 parts. Most differences came from the reading and the split of the text, not from the placement. A filled form fixes the split and the facts before a run. `VERSION` is 0.10.0 from this stage, because the answer format changes.
+
+No rule, note, check, requirement, scope item, second rule, form step, or mapping row changes.
+
+- **The only input of the skill and the prompt is a filled form** (`forms/INPUT_FORM.md`). The skill runs `check_form.py`, shows the errors, and stops if there is one. It does not repair a form. It places from the checked form.
+- **The pointer.** If the input is free text, the skill does not place it and does not draft a form. It names the helper skill, `media-line-form`. The helper is the next stage. It does not exist yet.
+- **The reading is removed from the skill:** the table of quotes, the confirm step, the corrections, the input file, and the reading file. The helper will hold this work.
+- **The fact round stays.** It has three questions at most. The skill asks only for a field that the form gives as "not stated", and only if the answer can change where a unit goes.
+- **Each unit of the form has exactly one entry in the answer,** with its number. The skill does not add, split, or merge units. If one unit holds things for different lines and no row covers them together, it is unplaced (S-6.1), and the answer asks for one unit for each thing.
+- **Instructions.** I-19, I-20, I-21, and I-22 are retired. I-24 (one answer for one form) and I-25 (use only the filled form) are new. I-1, I-2, I-3, I-7, I-11, I-13, I-14, I-15, I-17, I-18, and I-23 have new text. The list in `prompt/INSTRUCTIONS.md` now has bullets in place of numbers, because the IDs have gaps.
+- **The answer format.** New: `prepared_by`, `form_sha256`, `seller_text_in_conversation`, `unit` on every entry, judgment call, and question, and `format_id` and `price_basis_id` on each item. Removed: `buyer_source`, `source`, `not_a_part`, `reading`, and `format`. The `fact` of a question is now the name of a field of the form, so `parts` and `inputs` are gone, `host` is `hosts`, and `reward_branding` is `reward_branded`.
+- **The end statements** now say whether the form check ran, that the answer rests on the form as submitted, and who prepared the form. They also say if a seller's text was in the conversation. No script can check that last statement.
+- **The glossary** has "input form" and "checked form". "Source" and "reading" are removed.
+- **Three aliases added to `data/units.yaml`** (U-14): "install offer", "offerwall", and "shoppable link".
+
+Errors of `check.py` that are removed:
+
+- every error about a quote: `source`, and a quote that is not in the input or is too short;
+- every error about `not_a_part`, and the error for a sentence that no quote covers;
+- every error about `reading`, the corrections, and the reading file;
+- the error for `buyer_source`, and the error for the same `item` text in two entries. The unit number replaces that text.
+
+The options `--input` and `--reading` are gone. A quote can no longer hold a price, because the answer has no quotes of the seller. The one exception is the text of an instruction that the answer reports as ignored.
+
+Errors that are new:
+
+- `unit` is missing or is not a number, a unit has two entries, a unit of the form has no entry, or an entry names a unit that the form does not have;
+- `prepared_by`, `form_sha256`, or `seller_text_in_conversation` has a bad value;
+- the type, `prepared_by`, the hash, the buyer, the hosts, the counter, the price basis, or the payer differs from the form. A fact can differ if the form says "not stated" and the user answered a question about it;
+- `format_id` or `price_basis_id` is not the one that the form or the cited row gives;
+- a question asks for a fact that the form states, or there are more than three;
+- the section of a unit conflicts with its payer, its payment, or its status in the form;
+- the form has no units, and the answer asks nothing.
+
+**Earlier answers that this affects (STABILITY.md, section 4): all of them.** Each answer of 0.9.1 and earlier fails the check of 0.10.0. The 137 saved answers in `tests/` were tested: none passes. They were right under the rules of their time, and they are not edited. Use the check at tag v0.9.1 for them. The same is true for `compare_runs.py`: it now matches by unit number, so it refuses an earlier answer.
+
+- **The harness** (0.2.0) gives the model the checked form only, never a seller's text. It runs the form check before any call. A run has one turn if there is no question. An answer in the same message as a question is a failure. A user's reply is in `fact_reply.md`.
+- **A case needs a form to run.** Cases 08, 09, and 16 have one, as drafts. The other 43 cases cannot run until they have a form.
+- **`compare_runs.py`** measures the share of units that every run puts in the same section, placement, line, and route. The result of a proposed line is apart. **`compare_case.py`** can find an entry by `unit`, and it can check `outside_the_test`.
+- **`check_first_message.py`** has no rule for the reading. It reads only a message that holds questions.
+- **Not tested with a model.** No model run was made in this stage. Nothing here shows that runs agree more. The expected values are drafts until the cases have forms.
 
 ## 0.9.1 — 2026-12-13
 

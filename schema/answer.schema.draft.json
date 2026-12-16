@@ -1,11 +1,14 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Media Line Test answer (draft)",
-  "$comment": "DRAFT for the owner. It describes the answer format of 0.9.1 as check.py enforces it. The fields format_id and price_basis_id are PROPOSED (step 2): they are optional here and no answer holds them yet. check.py stays the authority. The IDs are those of data/units.yaml. See schema/README.md for what a schema cannot express.",
+  "$comment": "DRAFT for the owner. It describes the answer format of 0.10.0 as check.py enforces it. check.py stays the authority. The IDs are those of data/units.yaml. See schema/README.md for what a schema cannot express.",
   "type": "object",
   "required": [
     "version",
     "input_type",
+    "prepared_by",
+    "form_sha256",
+    "seller_text_in_conversation",
     "items",
     "judgment_calls",
     "clarifications",
@@ -22,6 +25,20 @@
         "offer",
         "proposed_line"
       ]
+    },
+    "prepared_by": {
+      "enum": [
+        "user",
+        "helper_confirmed",
+        "other_tool_confirmed"
+      ]
+    },
+    "form_sha256": {
+      "type": "string",
+      "pattern": "^([0-9a-f]{64}|not checked)$"
+    },
+    "seller_text_in_conversation": {
+      "type": "boolean"
     },
     "items": {
       "type": "array",
@@ -40,25 +57,24 @@
       "items": {
         "type": "object",
         "required": [
+          "unit",
+          "item",
           "cite"
         ],
         "properties": {
+          "unit": {
+            "$ref": "#/$defs/unit"
+          },
           "item": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "cite": {
             "type": "array",
             "minItems": 1,
             "items": {
               "$ref": "#/$defs/id"
-            }
-          },
-          "source": {
-            "type": "array",
-            "minItems": 1,
-            "items": {
-              "type": "string",
-              "minLength": 4
             }
           }
         }
@@ -69,12 +85,16 @@
       "items": {
         "type": "object",
         "required": [
+          "unit",
           "item",
           "payer",
           "produces_reported_counts",
           "cite"
         ],
         "properties": {
+          "unit": {
+            "$ref": "#/$defs/unit"
+          },
           "item": {
             "type": "string",
             "minLength": 1,
@@ -101,42 +121,6 @@
             "contains": {
               "const": "S-6.7"
             }
-          },
-          "source": {
-            "type": "array",
-            "minItems": 1,
-            "items": {
-              "type": "string",
-              "minLength": 4
-            }
-          }
-        }
-      }
-    },
-    "not_a_part": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "required": [
-          "from",
-          "reason"
-        ],
-        "properties": {
-          "from": {
-            "type": "string",
-            "minLength": 4
-          },
-          "to": {
-            "type": "string",
-            "minLength": 4
-          },
-          "reason": {
-            "enum": [
-              "claim",
-              "term",
-              "context",
-              "instruction"
-            ]
           }
         }
       }
@@ -146,16 +130,14 @@
       "items": {
         "type": "object",
         "required": [
-          "item",
+          "unit",
           "gap",
           "reading",
           "cite"
         ],
         "properties": {
-          "item": {
-            "type": "string",
-            "minLength": 1,
-            "pattern": "\\S"
+          "unit": {
+            "$ref": "#/$defs/unitOrAll"
           },
           "gap": {
             "type": "string",
@@ -182,25 +164,40 @@
       "items": {
         "type": "object",
         "required": [
+          "unit",
           "fact",
           "question",
           "answer",
           "source"
         ],
         "properties": {
+          "unit": {
+            "$ref": "#/$defs/unitOrAll"
+          },
           "fact": {
             "enum": [
               "buyer",
               "payer",
-              "parts",
+              "payment",
+              "status",
               "format",
               "price_basis",
               "counter",
-              "host",
+              "hosts",
+              "reward",
               "reward_grantor",
-              "reward_branding",
+              "reward_branded",
+              "event",
+              "same_count",
               "comparison",
-              "inputs"
+              "what_changes",
+              "written_in_order",
+              "read_on",
+              "difference_only",
+              "verifier",
+              "membership_decided_by",
+              "sorted_before_buy",
+              "buy_can_fail"
             ]
           },
           "question": {
@@ -217,86 +214,13 @@
             "const": "user"
           }
         }
-      }
+      },
+      "maxItems": 3
     },
     "buyer": {
       "type": "string",
       "minLength": 1,
       "pattern": "\\S"
-    },
-    "buyer_source": {
-      "enum": [
-        "input",
-        "user",
-        "assumed"
-      ]
-    },
-    "reading": {
-      "type": "object",
-      "required": [
-        "status",
-        "corrections"
-      ],
-      "properties": {
-        "status": {
-          "enum": [
-            "confirmed",
-            "corrected",
-            "not_confirmed"
-          ]
-        },
-        "corrections": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "required": [
-              "quote",
-              "was",
-              "now",
-              "by"
-            ],
-            "properties": {
-              "quote": {
-                "type": "string",
-                "minLength": 4
-              },
-              "was": {
-                "type": "string"
-              },
-              "now": {
-                "type": "string"
-              },
-              "by": {
-                "const": "user"
-              }
-            }
-          }
-        }
-      },
-      "if": {
-        "required": [
-          "status"
-        ],
-        "properties": {
-          "status": {
-            "const": "corrected"
-          }
-        }
-      },
-      "then": {
-        "properties": {
-          "corrections": {
-            "minItems": 1
-          }
-        }
-      },
-      "else": {
-        "properties": {
-          "corrections": {
-            "maxItems": 0
-          }
-        }
-      }
     },
     "result": {
       "type": "object",
@@ -371,41 +295,8 @@
       "then": {
         "required": [
           "buyer",
-          "buyer_source",
-          "not_bought",
-          "not_a_part",
-          "reading"
-        ],
-        "properties": {
-          "items": {
-            "items": {
-              "required": [
-                "source"
-              ]
-            }
-          },
-          "no_native_line": {
-            "items": {
-              "required": [
-                "source"
-              ]
-            }
-          },
-          "outside_the_test": {
-            "items": {
-              "required": [
-                "source"
-              ]
-            }
-          },
-          "not_bought": {
-            "items": {
-              "required": [
-                "source"
-              ]
-            }
-          }
-        }
+          "not_bought"
+        ]
       }
     },
     {
@@ -424,28 +315,14 @@
     },
     {
       "if": {
-        "anyOf": [
-          {
-            "required": [
-              "buyer_source"
-            ],
-            "properties": {
-              "buyer_source": {
-                "const": "assumed"
-              }
-            }
-          },
-          {
-            "required": [
-              "buyer"
-            ],
-            "properties": {
-              "buyer": {
-                "const": "not stated"
-              }
-            }
+        "required": [
+          "buyer"
+        ],
+        "properties": {
+          "buyer": {
+            "const": "not stated"
           }
-        ]
+        }
       },
       "then": {
         "properties": {
@@ -524,16 +401,18 @@
     "item": {
       "type": "object",
       "required": [
-        "item"
+        "unit",
+        "item",
+        "price_basis_id"
       ],
       "properties": {
+        "unit": {
+          "$ref": "#/$defs/unit"
+        },
         "item": {
           "type": "string",
           "minLength": 1,
           "pattern": "\\S"
-        },
-        "format": {
-          "type": "string"
         },
         "line": {
           "type": "string",
@@ -554,14 +433,6 @@
         },
         "reason": {
           "type": "string"
-        },
-        "source": {
-          "type": "array",
-          "minItems": 1,
-          "items": {
-            "type": "string",
-            "minLength": 4
-          }
         },
         "format_id": {
           "$ref": "#/$defs/formatId"
@@ -643,13 +514,20 @@
     "noNativeLine": {
       "type": "object",
       "required": [
+        "unit",
+        "item",
         "route",
         "comparison_meets_four_requirements",
         "cite"
       ],
       "properties": {
+        "unit": {
+          "$ref": "#/$defs/unit"
+        },
         "item": {
-          "type": "string"
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
         },
         "route": {
           "enum": [
@@ -666,14 +544,6 @@
           "minItems": 1,
           "items": {
             "$ref": "#/$defs/id"
-          }
-        },
-        "source": {
-          "type": "array",
-          "minItems": 1,
-          "items": {
-            "type": "string",
-            "minLength": 4
           }
         },
         "exposed_population": {
@@ -701,6 +571,20 @@
           "pattern": "\\S"
         }
       }
+    },
+    "unit": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "unitOrAll": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/unit"
+        },
+        {
+          "const": "all"
+        }
+      ]
     }
   }
 }

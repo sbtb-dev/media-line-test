@@ -1,7 +1,7 @@
 # Source of the unit list: formats (U-) and price bases (P-). A unit is a format plus its price basis.
 # Same simple format as data/mapping.yaml: values are JSON strings or lists.
 # An ID is never reused and never renumbered. A removed entry stays with status "retired".
-# scripts/check_form.py reads this file. The skill and check.py do not read it yet.
+# scripts/check_form.py and the check.py of the skill read this file. The build copies it into the skill.
 # The build writes mapping/UNIT_LIST.md from it.
 # An alias is a word for a format. It must not name a line only, such as "performance": a user
 # must not choose a line through it (I-14).
@@ -82,7 +82,7 @@ others:
     title: "Action offer (install, offerwall, shoppable link)"
     status: "active"
     mapping_rows: ["M-18"]
-    aliases: []
+    aliases: ["install offer", "offerwall", "shoppable link"]
   - id: "U-15"
     title: "License of game IP for products"
     status: "active"

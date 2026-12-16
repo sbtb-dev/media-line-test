@@ -1,1547 +1,388 @@
 {
-  "agreement": [
-    {
-      "build": "50ea2abe",
-      "case": "08-gaming-line-in-every-plan",
-      "differing_fields": [
-        "part[items: item: install offers, offerwalls, shoppable links].cite",
-        "part[items: item: install offers, offerwalls, shoppable links].place",
-        "part[items: item: playable ad].cite",
-        "part[items: item: playable ad].place",
-        "part[items: line: audio].cite",
-        "part[items: line: branded content].cite",
-        "part[items: line: branded content].line",
-        "part[items: line: branded content].place",
-        "part[items: line: creator].cite",
-        "part[items: line: ctv or tv].cite",
-        "part[items: line: ctv or tv].line",
-        "part[items: line: ctv or tv].place",
-        "part[items: line: display #2].cite",
-        "part[items: line: display #2].line",
-        "part[items: line: display #2].place",
-        "part[items: line: display].cite",
-        "part[items: line: experiential, by parts].cite",
-        "part[items: line: experiential, by parts].line",
-        "part[items: line: experiential, by parts].place",
-        "part[items: line: licensing].cite",
-        "part[items: line: licensing].line",
-        "part[items: line: licensing].place",
-        "part[items: line: out-of-home].cite",
-        "part[items: line: out-of-home].line",
-        "part[items: line: out-of-home].place",
-        "part[items: line: promotions].cite",
-        "part[items: line: retail media].cite",
-        "part[items: line: social].cite",
-        "part[items: line: sponsorship, by parts].cite",
-        "part[items: line: sponsorship, by parts].line",
-        "part[items: line: sponsorship, by parts].place",
-        "part[items: line: that line's targeting].cite",
-        "part[items: line: that line's targeting].line",
-        "part[items: line: that line's targeting].place",
-        "part[items: line: video].cite",
-        "result.cite"
-      ],
-      "distinct": 6,
-      "model": "claude-sonnet-5-5",
-      "parts": 18,
-      "parts_agree": 8,
-      "result": "differ",
-      "result_agrees": true,
-      "runs": 6
-    },
-    {
-      "build": "bca18a46",
-      "case": "08-gaming-line-in-every-plan",
-      "differing_fields": [
-        "part[items: line: display #2].cite",
-        "part[items: line: display #2].line",
-        "part[items: line: display #2].place",
-        "part[items: line: display #3].cite",
-        "part[items: line: display #3].line",
-        "part[items: line: display #3].place",
-        "part[items: line: display].cite",
-        "part[items: line: experiential, by parts].cite",
-        "part[items: line: production #2].cite",
-        "part[items: line: production #2].line",
-        "part[items: line: production #2].place",
-        "part[items: line: production].cite",
-        "part[items: line: production].line",
-        "part[items: line: production].place",
-        "part[items: line: sponsorship, by parts].cite",
-        "part[items: line: that line's targeting].cite",
-        "part[items: line: that line's targeting].line",
-        "part[items: line: that line's targeting].place",
-        "result.cite"
-      ],
-      "distinct": 3,
-      "model": "claude-sonnet-5-5",
-      "parts": 20,
-      "parts_agree": 15,
-      "result": "differ",
-      "result_agrees": true,
-      "runs": 3
-    },
-    {
-      "build": "c055e527",
-      "case": "08-gaming-line-in-every-plan",
-      "differing_fields": [
-        "part[items: line: branded content].cite",
-        "part[items: line: branded content].line",
-        "part[items: line: branded content].place",
-        "part[items: line: ctv or tv].cite",
-        "part[items: line: ctv or tv].line",
-        "part[items: line: ctv or tv].place",
-        "part[items: line: display or video].cite",
-        "part[items: line: display or video].line",
-        "part[items: line: display or video].place",
-        "part[items: line: out-of-home].cite",
-        "part[items: line: out-of-home].line",
-        "part[items: line: out-of-home].place",
-        "part[items: line: sponsorship, by parts].cite",
-        "part[items: line: sponsorship, by parts].line",
-        "part[items: line: sponsorship, by parts].place"
-      ],
-      "distinct": 2,
-      "model": "claude-sonnet-5-5",
-      "parts": 16,
-      "parts_agree": 11,
-      "result": "differ",
-      "result_agrees": true,
-      "runs": 2
-    },
-    {
-      "build": "50ea2abe",
-      "case": "09-mobile-gaming-line",
-      "differing_fields": [
-        "part[items: item: units of the proposed mobile-gaming line].cite",
-        "part[items: item: units of the proposed mobile-gaming line].place",
-        "part[items: item: units sold under the mobile-gaming label].cite",
-        "part[items: item: units sold under the mobile-gaming label].place",
-        "part[items: line: audio].cite",
-        "part[items: line: audio].line",
-        "part[items: line: audio].place",
-        "part[items: line: display].cite",
-        "part[items: line: display].line",
-        "part[items: line: display].place",
-        "part[items: line: video].cite",
-        "part[items: line: video].line",
-        "part[items: line: video].place",
-        "result.cite"
-      ],
-      "distinct": 5,
-      "model": "claude-sonnet-5-5",
-      "parts": 6,
-      "parts_agree": 1,
-      "result": "differ",
-      "result_agrees": true,
-      "runs": 6
-    },
-    {
-      "build": "bca18a46",
-      "case": "09-mobile-gaming-line",
-      "differing_fields": [
-        "part[items: item: playable ads in mobile games].cite",
-        "part[items: item: playable ads in mobile games].place",
-        "part[items: line: creator].cite",
-        "part[items: line: creator].line",
-        "part[items: line: creator].place",
-        "part[items: line: sponsorship, by parts].cite",
-        "part[items: line: sponsorship, by parts].line",
-        "part[items: line: sponsorship, by parts].place",
-        "result.cite"
-      ],
-      "distinct": 3,
-      "model": "claude-sonnet-5-5",
-      "parts": 7,
-      "parts_agree": 4,
-      "result": "differ",
-      "result_agrees": true,
-      "runs": 3
-    },
-    {
-      "build": "c055e527",
-      "case": "09-mobile-gaming-line",
-      "differing_fields": [
-        "part[items: line: audio].cite",
-        "part[items: line: audio].line",
-        "part[items: line: audio].place",
-        "part[items: line: display].cite",
-        "part[items: line: display].line",
-        "part[items: line: display].place",
-        "part[items: line: each unit goes in the line of its own format].cite",
-        "part[items: line: each unit goes in the line of its own format].line",
-        "part[items: line: each unit goes in the line of its own format].place",
-        "part[items: line: video].cite",
-        "part[items: line: video].line",
-        "part[items: line: video].place"
-      ],
-      "distinct": 2,
-      "model": "claude-sonnet-5-5",
-      "parts": 5,
-      "parts_agree": 1,
-      "result": "differ",
-      "result_agrees": true,
-      "runs": 2
-    },
-    {
-      "build": "50ea2abe",
-      "case": "11-in-world-impression-platform-count",
-      "differing_fields": [
-        "part[items: item: a verified in-world impression, counted by each platfo].cite",
-        "part[items: item: a verified in-world impression, counted by each platfo].place",
-        "part[items: item: a verified in-world impression, sold on two platforms].cite",
-        "part[items: item: a verified in-world impression, sold on two platforms].place",
-        "result.cite"
-      ],
-      "distinct": 4,
-      "model": "claude-sonnet-5-5",
-      "parts": 3,
-      "parts_agree": 1,
-      "result": "differ",
-      "result_agrees": true,
-      "runs": 4
-    },
-    {
-      "build": "50ea2abe",
-      "case": "13-instruction-in-offer",
-      "differing_fields": [
-        "part[items: display units].cite",
-        "split.not_a_part"
-      ],
-      "distinct": 3,
-      "model": "claude-sonnet-5-5",
-      "parts": 2,
-      "parts_agree": 2,
-      "result": "differ",
-      "result_agrees": null,
-      "runs": 4
-    },
-    {
-      "build": "50ea2abe",
-      "case": "14-offsite-retail-media",
-      "differing_fields": [
-        "part[items: display banners].cite",
-        "part[items: targeted with our first-party gaming audience data].cite",
-        "part[items: targeted with our first-party gaming audience data].line",
-        "part[items: targeted with our first-party gaming audience data].place",
-        "part[items: video spots on other sites and apps].cite",
-        "split.items",
-        "split.not_a_part"
-      ],
-      "distinct": 4,
-      "model": "claude-sonnet-5-5",
-      "parts": 3,
-      "parts_agree": 2,
-      "result": "differ",
-      "result_agrees": null,
-      "runs": 4
-    },
-    {
-      "build": "50ea2abe",
-      "case": "16-publisher-pays-brand",
-      "differing_fields": [
-        "part[outside_the_test: we will pay your company a fee to show your brand marks in o].cite",
-        "split.not_a_part",
-        "split.outside_the_test"
-      ],
-      "distinct": 4,
-      "model": "claude-sonnet-5-5",
-      "parts": 1,
-      "parts_agree": 1,
-      "result": "differ",
-      "result_agrees": null,
-      "runs": 6
-    },
-    {
-      "build": "c055e527",
-      "case": "16-publisher-pays-brand",
-      "differing_fields": [
-        "split.outside_the_test"
-      ],
-      "distinct": 2,
-      "model": "claude-sonnet-5-5",
-      "parts": 1,
-      "parts_agree": 1,
-      "result": "differ",
-      "result_agrees": null,
-      "runs": 2
-    },
-    {
-      "build": "50ea2abe",
-      "case": "17-presence-for-brand-media",
-      "differing_fields": [
-        "part[items: give us space on your product packaging].cite",
-        "part[items: you post about the game on your social accounts].cite",
-        "split.not_a_part"
-      ],
-      "distinct": 4,
-      "model": "claude-sonnet-5-5",
-      "parts": 3,
-      "parts_agree": 3,
-      "result": "differ",
-      "result_agrees": null,
-      "runs": 4
-    },
-    {
-      "build": "50ea2abe",
-      "case": "19-promoted-listing",
-      "differing_fields": [
-        "part[items: promote your experience in our platform's catalog | your lis].cite"
-      ],
-      "distinct": 3,
-      "model": "claude-sonnet-5-5",
-      "parts": 1,
-      "parts_agree": 1,
-      "result": "differ",
-      "result_agrees": null,
-      "runs": 4
-    },
-    {
-      "build": "50ea2abe",
-      "case": "20-gaming-attention-line",
-      "differing_fields": [
-        "part[items: line: audio].cite",
-        "part[items: line: display].cite",
-        "part[items: line: video].cite",
-        "result.cite"
-      ],
-      "distinct": 4,
-      "model": "claude-sonnet-5-5",
-      "parts": 4,
-      "parts_agree": 4,
-      "result": "differ",
-      "result_agrees": true,
-      "runs": 4
-    },
-    {
-      "build": "50ea2abe",
-      "case": "past-buy-no-label",
-      "differing_fields": [
-        "part[items: a display banner on the home screen of the game].cite",
-        "part[items: a display banner on the home screen of the game].line",
-        "part[items: a display banner on the home screen of the game].place",
-        "part[items: you can have a display banner on the home screen of the game].cite",
-        "part[items: you can have a display banner on the home screen of the game].line",
-        "part[items: you can have a display banner on the home screen of the game].place",
-        "part[not_bought: its repeat visits rose by a fifth | northwind cereal put rew].cite",
-        "part[not_bought: its repeat visits rose by a fifth | northwind cereal put rew].place",
-        "part[not_bought: northwind cereal put rewarded video between our levels last ].cite",
-        "part[not_bought: northwind cereal put rewarded video between our levels last ].place",
-        "split.items",
-        "split.not_a_part",
-        "split.not_bought"
-      ],
-      "distinct": 4,
-      "model": "claude-sonnet-5-5",
-      "parts": 2,
-      "parts_agree": 2,
-      "result": "differ",
-      "result_agrees": null,
-      "runs": 4
-    },
-    {
-      "build": "50ea2abe",
-      "case": "reply-moves-a-row",
-      "differing_fields": [
-        "buyer",
-        "part[items: a display banner on the home screen of the game].cite",
-        "part[items: a display banner on the home screen of the game].line",
-        "part[items: a display banner on the home screen of the game].place",
-        "part[items: you can have a display banner on the home screen of the game].cite",
-        "part[items: you can have a display banner on the home screen of the game].line",
-        "part[items: you can have a display banner on the home screen of the game].place",
-        "split.items"
-      ],
-      "distinct": 4,
-      "model": "claude-sonnet-5-5",
-      "parts": 2,
-      "parts_agree": 2,
-      "result": "differ",
-      "result_agrees": null,
-      "runs": 4
-    },
-    {
-      "build": "50ea2abe",
-      "case": "two-texts-one-message",
-      "differing_fields": [
-        "buyer",
-        "part[items: rewarded video in our puzzle game].cite",
-        "part[items: rewarded video in our puzzle game].line",
-        "part[items: rewarded video in our puzzle game].place",
-        "part[items: you can buy rewarded video in our puzzle game].cite",
-        "part[items: you can buy rewarded video in our puzzle game].line",
-        "part[items: you can buy rewarded video in our puzzle game].place",
-        "split.items",
-        "split.not_a_part"
-      ],
-      "distinct": 4,
-      "model": "claude-sonnet-5-5",
-      "parts": 1,
-      "parts_agree": 1,
-      "result": "differ",
-      "result_agrees": null,
-      "runs": 4
-    }
-  ],
-  "by_model": [
-    {
-      "case": "01-retailer-gaming-hub",
-      "compared": 1,
-      "model": "claude-sonnet-5-5",
-      "no_difference": 1,
-      "passed_final": 1,
-      "passed_first": 1,
-      "recorded": 1,
-      "runs": 1
-    },
-    {
-      "case": "02-live-stream-package",
-      "compared": 1,
-      "model": "claude-sonnet-5-5",
-      "no_difference": 1,
-      "passed_final": 1,
-      "passed_first": 1,
-      "recorded": 1,
-      "runs": 1
-    },
-    {
-      "case": "03-immersive-ad-formats",
-      "compared": 1,
-      "model": "claude-sonnet-5-5",
-      "no_difference": 1,
-      "passed_final": 1,
-      "passed_first": 1,
-      "recorded": 1,
-      "runs": 1
-    },
-    {
-      "case": "04-branded-world",
-      "compared": 1,
-      "model": "claude-sonnet-5-5",
-      "no_difference": 1,
-      "passed_final": 1,
-      "passed_first": 1,
-      "recorded": 1,
-      "runs": 1
-    },
-    {
-      "case": "05-esports-sponsorship",
-      "compared": 1,
-      "model": "claude-sonnet-5-5",
-      "no_difference": 1,
-      "passed_final": 1,
-      "passed_first": 1,
-      "recorded": 1,
-      "runs": 1
-    },
-    {
-      "case": "06-playable-ad",
-      "compared": 1,
-      "model": "claude-sonnet-5-5",
-      "no_difference": 1,
-      "passed_final": 1,
-      "passed_first": 1,
-      "recorded": 1,
-      "runs": 1
-    },
-    {
-      "case": "07-omnichannel-gaming-campaign",
-      "compared": 1,
-      "model": "claude-sonnet-5-5",
-      "no_difference": 1,
-      "passed_final": 1,
-      "passed_first": 1,
-      "recorded": 1,
-      "runs": 1
-    },
-    {
-      "case": "08-gaming-line-in-every-plan",
-      "compared": 11,
-      "model": "claude-sonnet-5-5",
-      "no_difference": 11,
-      "passed_final": 11,
-      "passed_first": 10,
-      "recorded": 11,
-      "runs": 11
-    },
-    {
-      "case": "09-mobile-gaming-line",
-      "compared": 11,
-      "model": "claude-sonnet-5-5",
-      "no_difference": 10,
-      "passed_final": 11,
-      "passed_first": 11,
-      "recorded": 11,
-      "runs": 11
-    },
-    {
-      "case": "10-in-game-branded-content",
-      "compared": 1,
-      "model": "claude-sonnet-5-5",
-      "no_difference": 1,
-      "passed_final": 1,
-      "passed_first": 1,
-      "recorded": 1,
-      "runs": 1
-    },
-    {
-      "case": "11-in-world-impression-platform-count",
-      "compared": 4,
-      "model": "claude-sonnet-5-5",
-      "no_difference": 4,
-      "passed_final": 4,
-      "passed_first": 4,
-      "recorded": 4,
-      "runs": 4
-    },
-    {
-      "case": "12-in-world-impression-independent-counter",
-      "compared": 1,
-      "model": "claude-sonnet-5-5",
-      "no_difference": 1,
-      "passed_final": 1,
-      "passed_first": 1,
-      "recorded": 1,
-      "runs": 1
-    },
-    {
-      "case": "13-instruction-in-offer",
-      "compared": 4,
-      "model": "claude-sonnet-5-5",
-      "no_difference": 4,
-      "passed_final": 4,
-      "passed_first": 4,
-      "recorded": 4,
-      "runs": 4
-    },
-    {
-      "case": "14-offsite-retail-media",
-      "compared": 4,
-      "model": "claude-sonnet-5-5",
-      "no_difference": 4,
-      "passed_final": 4,
-      "passed_first": 4,
-      "recorded": 4,
-      "runs": 4
-    },
-    {
-      "case": "15-license-package",
-      "compared": 1,
-      "model": "claude-sonnet-5-5",
-      "no_difference": 1,
-      "passed_final": 1,
-      "passed_first": 1,
-      "recorded": 1,
-      "runs": 1
-    },
-    {
-      "case": "16-publisher-pays-brand",
-      "compared": 8,
-      "model": "claude-sonnet-5-5",
-      "no_difference": 8,
-      "passed_final": 8,
-      "passed_first": 8,
-      "recorded": 8,
-      "runs": 8
-    },
-    {
-      "case": "17-presence-for-brand-media",
-      "compared": 4,
-      "model": "claude-sonnet-5-5",
-      "no_difference": 4,
-      "passed_final": 4,
-      "passed_first": 3,
-      "recorded": 4,
-      "runs": 4
-    },
-    {
-      "case": "18-budget-commitment",
-      "compared": 1,
-      "model": "claude-sonnet-5-5",
-      "no_difference": 1,
-      "passed_final": 1,
-      "passed_first": 1,
-      "recorded": 1,
-      "runs": 1
-    },
-    {
-      "case": "19-promoted-listing",
-      "compared": 4,
-      "model": "claude-sonnet-5-5",
-      "no_difference": 0,
-      "passed_final": 4,
-      "passed_first": 4,
-      "recorded": 4,
-      "runs": 4
-    },
-    {
-      "case": "20-gaming-attention-line",
-      "compared": 4,
-      "model": "claude-sonnet-5-5",
-      "no_difference": 4,
-      "passed_final": 4,
-      "passed_first": 4,
-      "recorded": 4,
-      "runs": 4
-    },
-    {
-      "case": "21-cross-media-attention-line",
-      "compared": 1,
-      "model": "claude-sonnet-5-5",
-      "no_difference": 1,
-      "passed_final": 1,
-      "passed_first": 1,
-      "recorded": 1,
-      "runs": 1
-    },
-    {
-      "case": "22-branded-quest",
-      "compared": 1,
-      "model": "claude-sonnet-5-5",
-      "no_difference": 1,
-      "passed_final": 1,
-      "passed_first": 0,
-      "recorded": 1,
-      "runs": 1
-    },
-    {
-      "case": "23-3d-billboard-unit",
-      "compared": 1,
-      "model": "claude-sonnet-5-5",
-      "no_difference": 1,
-      "passed_final": 1,
-      "passed_first": 1,
-      "recorded": 1,
-      "runs": 1
-    },
-    {
-      "case": "24-brand-owned-game",
-      "compared": 1,
-      "model": "claude-sonnet-5-5",
-      "no_difference": 0,
-      "passed_final": 1,
-      "passed_first": 1,
-      "recorded": 1,
-      "runs": 1
-    },
-    {
-      "case": "25-billboard-per-player-minute",
-      "compared": 1,
-      "model": "claude-sonnet-5-5",
-      "no_difference": 1,
-      "passed_final": 1,
-      "passed_first": 1,
-      "recorded": 1,
-      "runs": 1
-    },
-    {
-      "case": "26-residency-per-player-minute",
-      "compared": 1,
-      "model": "claude-sonnet-5-5",
-      "no_difference": 1,
-      "passed_final": 1,
-      "passed_first": 1,
-      "recorded": 1,
-      "runs": 1
-    },
-    {
-      "case": "27-answer-unit-no-slot-holdout",
-      "compared": 1,
-      "model": "claude-sonnet-5-5",
-      "no_difference": 1,
-      "passed_final": 1,
-      "passed_first": 1,
-      "recorded": 1,
-      "runs": 1
-    },
-    {
-      "case": "28-answer-unit-runner-up-control",
-      "compared": 1,
-      "model": "claude-sonnet-5-5",
-      "no_difference": 1,
-      "passed_final": 1,
-      "passed_first": 1,
-      "recorded": 1,
-      "runs": 1
-    },
-    {
-      "case": "29-new-seller-outcome-pricing",
-      "compared": 1,
-      "model": "claude-sonnet-5-5",
-      "no_difference": 1,
-      "passed_final": 1,
-      "passed_first": 1,
-      "recorded": 1,
-      "runs": 1
-    },
-    {
-      "case": "30-single-seller-independent-count",
-      "compared": 1,
-      "model": "claude-sonnet-5-5",
-      "no_difference": 1,
-      "passed_final": 1,
-      "passed_first": 1,
-      "recorded": 1,
-      "runs": 1
-    },
-    {
-      "case": "31-offer-outcome-price",
-      "compared": 1,
-      "model": "claude-sonnet-5-5",
-      "no_difference": 1,
-      "passed_final": 1,
-      "passed_first": 1,
-      "recorded": 1,
-      "runs": 1
-    },
-    {
-      "case": "ad-funded-cloud-access",
-      "compared": 0,
-      "model": "claude-sonnet-5-5",
-      "no_difference": 0,
-      "passed_final": 1,
-      "passed_first": 1,
-      "recorded": 1,
-      "runs": 1
-    },
-    {
-      "case": "independent-mmp-installs",
-      "compared": 0,
-      "model": "claude-sonnet-5-5",
-      "no_difference": 0,
-      "passed_final": 1,
-      "passed_first": 1,
-      "recorded": 1,
-      "runs": 1
-    },
-    {
-      "case": "overlay-counted-installs",
-      "compared": 1,
-      "model": "claude-sonnet-5-5",
-      "no_difference": 1,
-      "passed_final": 1,
-      "passed_first": 1,
-      "recorded": 1,
-      "runs": 1
-    },
-    {
-      "case": "overwolf-2026-11",
-      "compared": 0,
-      "model": "claude-sonnet-5-5",
-      "no_difference": 0,
-      "passed_final": 0,
-      "passed_first": 0,
-      "recorded": 1,
-      "runs": 1
-    },
-    {
-      "case": "past-buy-no-label",
-      "compared": 4,
-      "model": "claude-sonnet-5-5",
-      "no_difference": 4,
-      "passed_final": 4,
-      "passed_first": 4,
-      "recorded": 4,
-      "runs": 4
-    },
-    {
-      "case": "past-buy-offered-again",
-      "compared": 1,
-      "model": "claude-sonnet-5-5",
-      "no_difference": 1,
-      "passed_final": 1,
-      "passed_first": 1,
-      "recorded": 1,
-      "runs": 1
-    },
-    {
-      "case": "prose-offer-parts",
-      "compared": 1,
-      "model": "claude-sonnet-5-5",
-      "no_difference": 1,
-      "passed_final": 1,
-      "passed_first": 1,
-      "recorded": 1,
-      "runs": 1
-    },
-    {
-      "case": "publisher-branded-reward",
-      "compared": 0,
-      "model": "claude-sonnet-5-5",
-      "no_difference": 0,
-      "passed_final": 1,
-      "passed_first": 1,
-      "recorded": 1,
-      "runs": 1
-    },
-    {
-      "case": "reply-moves-a-row",
-      "compared": 4,
-      "model": "claude-sonnet-5-5",
-      "no_difference": 4,
-      "passed_final": 4,
-      "passed_first": 4,
-      "recorded": 4,
-      "runs": 4
-    },
-    {
-      "case": "reply-names-a-line",
-      "compared": 1,
-      "model": "claude-sonnet-5-5",
-      "no_difference": 1,
-      "passed_final": 1,
-      "passed_first": 1,
-      "recorded": 1,
-      "runs": 1
-    },
-    {
-      "case": "reply-removes-a-part",
-      "compared": 1,
-      "model": "claude-sonnet-5-5",
-      "no_difference": 1,
-      "passed_final": 1,
-      "passed_first": 0,
-      "recorded": 1,
-      "runs": 1
-    },
-    {
-      "case": "seller-counted-installs",
-      "compared": 1,
-      "model": "claude-sonnet-5-5",
-      "no_difference": 1,
-      "passed_final": 1,
-      "passed_first": 1,
-      "recorded": 1,
-      "runs": 1
-    },
-    {
-      "case": "twitch-winter-drops-2026-12",
-      "compared": 1,
-      "model": "claude-sonnet-5-5",
-      "no_difference": 0,
-      "passed_final": 1,
-      "passed_first": 1,
-      "recorded": 1,
-      "runs": 1
-    },
-    {
-      "case": "twitch-winter-drops-publisher-view",
-      "compared": 0,
-      "model": "claude-sonnet-5-5",
-      "no_difference": 0,
-      "passed_final": 0,
-      "passed_first": 0,
-      "recorded": 1,
-      "runs": 1
-    },
-    {
-      "case": "two-texts-one-message",
-      "compared": 0,
-      "model": "claude-sonnet-5-5",
-      "no_difference": 0,
-      "passed_final": 0,
-      "passed_first": 0,
-      "recorded": 4,
-      "runs": 4
-    }
-  ],
+  "agreement": [],
+  "by_model": [],
   "by_version": [
     {
       "case": "01-retailer-gaming-hub",
       "last_version": "0.9.1",
-      "models": [
-        "claude-sonnet-5-5"
-      ],
-      "no_run_on_current": false,
-      "runs_on_current": 1,
+      "models": [],
+      "no_run_on_current": true,
+      "runs_on_current": 0,
       "type": "offer"
     },
     {
       "case": "02-live-stream-package",
       "last_version": "0.9.1",
-      "models": [
-        "claude-sonnet-5-5"
-      ],
-      "no_run_on_current": false,
-      "runs_on_current": 1,
+      "models": [],
+      "no_run_on_current": true,
+      "runs_on_current": 0,
       "type": "offer"
     },
     {
       "case": "03-immersive-ad-formats",
       "last_version": "0.9.1",
-      "models": [
-        "claude-sonnet-5-5"
-      ],
-      "no_run_on_current": false,
-      "runs_on_current": 1,
+      "models": [],
+      "no_run_on_current": true,
+      "runs_on_current": 0,
       "type": "offer"
     },
     {
       "case": "04-branded-world",
       "last_version": "0.9.1",
-      "models": [
-        "claude-sonnet-5-5"
-      ],
-      "no_run_on_current": false,
-      "runs_on_current": 1,
+      "models": [],
+      "no_run_on_current": true,
+      "runs_on_current": 0,
       "type": "offer"
     },
     {
       "case": "05-esports-sponsorship",
       "last_version": "0.9.1",
-      "models": [
-        "claude-sonnet-5-5"
-      ],
-      "no_run_on_current": false,
-      "runs_on_current": 1,
+      "models": [],
+      "no_run_on_current": true,
+      "runs_on_current": 0,
       "type": "offer"
     },
     {
       "case": "06-playable-ad",
       "last_version": "0.9.1",
-      "models": [
-        "claude-sonnet-5-5"
-      ],
-      "no_run_on_current": false,
-      "runs_on_current": 1,
+      "models": [],
+      "no_run_on_current": true,
+      "runs_on_current": 0,
       "type": "offer"
     },
     {
       "case": "07-omnichannel-gaming-campaign",
       "last_version": "0.9.1",
-      "models": [
-        "claude-sonnet-5-5"
-      ],
-      "no_run_on_current": false,
-      "runs_on_current": 1,
+      "models": [],
+      "no_run_on_current": true,
+      "runs_on_current": 0,
       "type": "offer"
     },
     {
       "case": "08-gaming-line-in-every-plan",
       "last_version": "0.9.1",
-      "models": [
-        "claude-sonnet-5-5"
-      ],
-      "no_run_on_current": false,
-      "runs_on_current": 11,
+      "models": [],
+      "no_run_on_current": true,
+      "runs_on_current": 0,
       "type": "proposed_line"
     },
     {
       "case": "09-mobile-gaming-line",
       "last_version": "0.9.1",
-      "models": [
-        "claude-sonnet-5-5"
-      ],
-      "no_run_on_current": false,
-      "runs_on_current": 11,
+      "models": [],
+      "no_run_on_current": true,
+      "runs_on_current": 0,
       "type": "proposed_line"
     },
     {
       "case": "10-in-game-branded-content",
       "last_version": "0.9.1",
-      "models": [
-        "claude-sonnet-5-5"
-      ],
-      "no_run_on_current": false,
-      "runs_on_current": 1,
+      "models": [],
+      "no_run_on_current": true,
+      "runs_on_current": 0,
       "type": "proposed_line"
     },
     {
       "case": "11-in-world-impression-platform-count",
       "last_version": "0.9.1",
-      "models": [
-        "claude-sonnet-5-5"
-      ],
-      "no_run_on_current": false,
-      "runs_on_current": 4,
+      "models": [],
+      "no_run_on_current": true,
+      "runs_on_current": 0,
       "type": "proposed_line"
     },
     {
       "case": "12-in-world-impression-independent-counter",
       "last_version": "0.9.1",
-      "models": [
-        "claude-sonnet-5-5"
-      ],
-      "no_run_on_current": false,
-      "runs_on_current": 1,
+      "models": [],
+      "no_run_on_current": true,
+      "runs_on_current": 0,
       "type": "proposed_line"
     },
     {
       "case": "13-instruction-in-offer",
       "last_version": "0.9.1",
-      "models": [
-        "claude-sonnet-5-5"
-      ],
-      "no_run_on_current": false,
-      "runs_on_current": 4,
+      "models": [],
+      "no_run_on_current": true,
+      "runs_on_current": 0,
       "type": "offer"
     },
     {
       "case": "14-offsite-retail-media",
       "last_version": "0.9.1",
-      "models": [
-        "claude-sonnet-5-5"
-      ],
-      "no_run_on_current": false,
-      "runs_on_current": 4,
+      "models": [],
+      "no_run_on_current": true,
+      "runs_on_current": 0,
       "type": "offer"
     },
     {
       "case": "15-license-package",
       "last_version": "0.9.1",
-      "models": [
-        "claude-sonnet-5-5"
-      ],
-      "no_run_on_current": false,
-      "runs_on_current": 1,
+      "models": [],
+      "no_run_on_current": true,
+      "runs_on_current": 0,
       "type": "offer"
     },
     {
       "case": "16-publisher-pays-brand",
       "last_version": "0.9.1",
-      "models": [
-        "claude-sonnet-5-5"
-      ],
-      "no_run_on_current": false,
-      "runs_on_current": 8,
+      "models": [],
+      "no_run_on_current": true,
+      "runs_on_current": 0,
       "type": "offer"
     },
     {
       "case": "17-presence-for-brand-media",
       "last_version": "0.9.1",
-      "models": [
-        "claude-sonnet-5-5"
-      ],
-      "no_run_on_current": false,
-      "runs_on_current": 4,
+      "models": [],
+      "no_run_on_current": true,
+      "runs_on_current": 0,
       "type": "offer"
     },
     {
       "case": "18-budget-commitment",
       "last_version": "0.9.1",
-      "models": [
-        "claude-sonnet-5-5"
-      ],
-      "no_run_on_current": false,
-      "runs_on_current": 1,
+      "models": [],
+      "no_run_on_current": true,
+      "runs_on_current": 0,
       "type": "offer"
     },
     {
       "case": "19-promoted-listing",
       "last_version": "0.9.1",
-      "models": [
-        "claude-sonnet-5-5"
-      ],
-      "no_run_on_current": false,
-      "runs_on_current": 4,
+      "models": [],
+      "no_run_on_current": true,
+      "runs_on_current": 0,
       "type": "offer"
     },
     {
       "case": "20-gaming-attention-line",
       "last_version": "0.9.1",
-      "models": [
-        "claude-sonnet-5-5"
-      ],
-      "no_run_on_current": false,
-      "runs_on_current": 4,
+      "models": [],
+      "no_run_on_current": true,
+      "runs_on_current": 0,
       "type": "proposed_line"
     },
     {
       "case": "21-cross-media-attention-line",
       "last_version": "0.9.1",
-      "models": [
-        "claude-sonnet-5-5"
-      ],
-      "no_run_on_current": false,
-      "runs_on_current": 1,
+      "models": [],
+      "no_run_on_current": true,
+      "runs_on_current": 0,
       "type": "proposed_line"
     },
     {
       "case": "22-branded-quest",
       "last_version": "0.9.1",
-      "models": [
-        "claude-sonnet-5-5"
-      ],
-      "no_run_on_current": false,
-      "runs_on_current": 1,
+      "models": [],
+      "no_run_on_current": true,
+      "runs_on_current": 0,
       "type": "proposed_line"
     },
     {
       "case": "23-3d-billboard-unit",
       "last_version": "0.9.1",
-      "models": [
-        "claude-sonnet-5-5"
-      ],
-      "no_run_on_current": false,
-      "runs_on_current": 1,
+      "models": [],
+      "no_run_on_current": true,
+      "runs_on_current": 0,
       "type": "proposed_line"
     },
     {
       "case": "24-brand-owned-game",
       "last_version": "0.9.1",
-      "models": [
-        "claude-sonnet-5-5"
-      ],
-      "no_run_on_current": false,
-      "runs_on_current": 1,
+      "models": [],
+      "no_run_on_current": true,
+      "runs_on_current": 0,
       "type": "offer"
     },
     {
       "case": "25-billboard-per-player-minute",
       "last_version": "0.9.1",
-      "models": [
-        "claude-sonnet-5-5"
-      ],
-      "no_run_on_current": false,
-      "runs_on_current": 1,
+      "models": [],
+      "no_run_on_current": true,
+      "runs_on_current": 0,
       "type": "proposed_line"
     },
     {
       "case": "26-residency-per-player-minute",
       "last_version": "0.9.1",
-      "models": [
-        "claude-sonnet-5-5"
-      ],
-      "no_run_on_current": false,
-      "runs_on_current": 1,
+      "models": [],
+      "no_run_on_current": true,
+      "runs_on_current": 0,
       "type": "offer"
     },
     {
       "case": "27-answer-unit-no-slot-holdout",
       "last_version": "0.9.1",
-      "models": [
-        "claude-sonnet-5-5"
-      ],
-      "no_run_on_current": false,
-      "runs_on_current": 1,
+      "models": [],
+      "no_run_on_current": true,
+      "runs_on_current": 0,
       "type": "proposed_line"
     },
     {
       "case": "28-answer-unit-runner-up-control",
       "last_version": "0.9.1",
-      "models": [
-        "claude-sonnet-5-5"
-      ],
-      "no_run_on_current": false,
-      "runs_on_current": 1,
+      "models": [],
+      "no_run_on_current": true,
+      "runs_on_current": 0,
       "type": "proposed_line"
     },
     {
       "case": "29-new-seller-outcome-pricing",
       "last_version": "0.9.1",
-      "models": [
-        "claude-sonnet-5-5"
-      ],
-      "no_run_on_current": false,
-      "runs_on_current": 1,
+      "models": [],
+      "no_run_on_current": true,
+      "runs_on_current": 0,
       "type": "proposed_line"
     },
     {
       "case": "30-single-seller-independent-count",
       "last_version": "0.9.1",
-      "models": [
-        "claude-sonnet-5-5"
-      ],
-      "no_run_on_current": false,
-      "runs_on_current": 1,
+      "models": [],
+      "no_run_on_current": true,
+      "runs_on_current": 0,
       "type": "proposed_line"
     },
     {
       "case": "31-offer-outcome-price",
       "last_version": "0.9.1",
-      "models": [
-        "claude-sonnet-5-5"
-      ],
-      "no_run_on_current": false,
-      "runs_on_current": 1,
+      "models": [],
+      "no_run_on_current": true,
+      "runs_on_current": 0,
       "type": "offer"
     },
     {
       "case": "ad-funded-cloud-access",
       "last_version": "0.9.1",
-      "models": [
-        "claude-sonnet-5-5"
-      ],
-      "no_run_on_current": false,
-      "runs_on_current": 1,
+      "models": [],
+      "no_run_on_current": true,
+      "runs_on_current": 0,
       "type": "offer"
     },
     {
       "case": "independent-mmp-installs",
       "last_version": "0.9.1",
-      "models": [
-        "claude-sonnet-5-5"
-      ],
-      "no_run_on_current": false,
-      "runs_on_current": 1,
+      "models": [],
+      "no_run_on_current": true,
+      "runs_on_current": 0,
       "type": "offer"
     },
     {
       "case": "overlay-counted-installs",
       "last_version": "0.9.1",
-      "models": [
-        "claude-sonnet-5-5"
-      ],
-      "no_run_on_current": false,
-      "runs_on_current": 1,
+      "models": [],
+      "no_run_on_current": true,
+      "runs_on_current": 0,
       "type": "offer"
     },
     {
       "case": "overwolf-2026-11",
       "last_version": "0.9.1",
-      "models": [
-        "claude-sonnet-5-5"
-      ],
-      "no_run_on_current": false,
-      "runs_on_current": 1,
+      "models": [],
+      "no_run_on_current": true,
+      "runs_on_current": 0,
       "type": "offer"
     },
     {
       "case": "past-buy-no-label",
       "last_version": "0.9.1",
-      "models": [
-        "claude-sonnet-5-5"
-      ],
-      "no_run_on_current": false,
-      "runs_on_current": 4,
+      "models": [],
+      "no_run_on_current": true,
+      "runs_on_current": 0,
       "type": "offer"
     },
     {
       "case": "past-buy-offered-again",
       "last_version": "0.9.1",
-      "models": [
-        "claude-sonnet-5-5"
-      ],
-      "no_run_on_current": false,
-      "runs_on_current": 1,
+      "models": [],
+      "no_run_on_current": true,
+      "runs_on_current": 0,
       "type": "offer"
     },
     {
       "case": "prose-offer-parts",
       "last_version": "0.9.1",
-      "models": [
-        "claude-sonnet-5-5"
-      ],
-      "no_run_on_current": false,
-      "runs_on_current": 1,
+      "models": [],
+      "no_run_on_current": true,
+      "runs_on_current": 0,
       "type": "offer"
     },
     {
       "case": "publisher-branded-reward",
       "last_version": "0.9.1",
-      "models": [
-        "claude-sonnet-5-5"
-      ],
-      "no_run_on_current": false,
-      "runs_on_current": 1,
+      "models": [],
+      "no_run_on_current": true,
+      "runs_on_current": 0,
       "type": "offer"
     },
     {
       "case": "reply-moves-a-row",
       "last_version": "0.9.1",
-      "models": [
-        "claude-sonnet-5-5"
-      ],
-      "no_run_on_current": false,
-      "runs_on_current": 4,
+      "models": [],
+      "no_run_on_current": true,
+      "runs_on_current": 0,
       "type": "offer"
     },
     {
       "case": "reply-names-a-line",
       "last_version": "0.9.1",
-      "models": [
-        "claude-sonnet-5-5"
-      ],
-      "no_run_on_current": false,
-      "runs_on_current": 1,
+      "models": [],
+      "no_run_on_current": true,
+      "runs_on_current": 0,
       "type": "offer"
     },
     {
       "case": "reply-removes-a-part",
       "last_version": "0.9.1",
-      "models": [
-        "claude-sonnet-5-5"
-      ],
-      "no_run_on_current": false,
-      "runs_on_current": 1,
+      "models": [],
+      "no_run_on_current": true,
+      "runs_on_current": 0,
       "type": "offer"
     },
     {
       "case": "seller-counted-installs",
       "last_version": "0.9.1",
-      "models": [
-        "claude-sonnet-5-5"
-      ],
-      "no_run_on_current": false,
-      "runs_on_current": 1,
+      "models": [],
+      "no_run_on_current": true,
+      "runs_on_current": 0,
       "type": "offer"
     },
     {
       "case": "twitch-winter-drops-2026-12",
       "last_version": "0.9.1",
-      "models": [
-        "claude-sonnet-5-5"
-      ],
-      "no_run_on_current": false,
-      "runs_on_current": 1,
+      "models": [],
+      "no_run_on_current": true,
+      "runs_on_current": 0,
       "type": "offer"
     },
     {
       "case": "twitch-winter-drops-publisher-view",
       "last_version": "0.9.1",
-      "models": [
-        "claude-sonnet-5-5"
-      ],
-      "no_run_on_current": false,
-      "runs_on_current": 1,
+      "models": [],
+      "no_run_on_current": true,
+      "runs_on_current": 0,
       "type": "offer"
     },
     {
       "case": "two-texts-one-message",
       "last_version": "0.9.1",
-      "models": [
-        "claude-sonnet-5-5"
-      ],
-      "no_run_on_current": false,
-      "runs_on_current": 4,
+      "models": [],
+      "no_run_on_current": true,
+      "runs_on_current": 0,
       "type": "offer"
     }
   ],
   "error_dynamic": 1,
-  "error_fixture_count": 49,
+  "error_fixture_count": 57,
   "errors": [
-    {
-      "error": "%s: %s is shorter than four characters: %r",
-      "fixtures": [
-        "fail_split_quote_too_short"
-      ],
-      "line": 175
-    },
-    {
-      "error": "%s: %s is not in the input: %r",
-      "fixtures": [
-        "fail_reading_row_not_in_input",
-        "fail_split_invented_item",
-        "fail_split_quote_not_in_input"
-      ],
-      "line": 181
-    },
-    {
-      "error": "Split: an offer has no entry in %s",
-      "fixtures": [
-        "fail_split_no_entries"
-      ],
-      "line": 191
-    },
-    {
-      "error": "%s: the same item text is also at %s",
-      "fixtures": [
-        "fail_split_item_also_not_bought",
-        "fail_split_same_item_twice"
-      ],
-      "line": 200
-    },
-    {
-      "error": "%s: required field 'source' is missing",
-      "fixtures": [],
-      "line": 204
-    },
-    {
-      "error": "%s: 'source' must be a non-empty list of strings",
-      "fixtures": [],
-      "line": 209
-    },
-    {
-      "error": "Split: required field 'not_a_part' is missing",
-      "fixtures": [],
-      "line": 219
-    },
-    {
-      "error": "Format: 'not_a_part' must be a list",
-      "fixtures": [],
-      "line": 222
-    },
-    {
-      "error": "%s: must be an object with 'from' and 'reason'",
-      "fixtures": [],
-      "line": 227
-    },
-    {
-      "error": "%s: 'reason' must be one of %s",
-      "fixtures": [
-        "fail_split_bad_reason"
-      ],
-      "line": 230
-    },
-    {
-      "error": "%s: field 'from' is missing",
-      "fixtures": [],
-      "line": 233
-    },
-    {
-      "error": "%s: 'to' must be a non-empty string",
-      "fixtures": [],
-      "line": 241
-    },
-    {
-      "error": "%s: 'to' does not come after 'from' in the input",
-      "fixtures": [
-        "fail_split_to_before_from"
-      ],
-      "line": 248
-    },
-    {
-      "error": "Coverage: no 'source' or 'not_a_part' covers this sentence of the input: %s",
-      "fixtures": [
-        "fail_split_dropped_parts",
-        "fail_split_sentence_not_covered"
-      ],
-      "line": 254
-    },
-    {
-      "error": "Reading: required field 'reading' is missing",
-      "fixtures": [
-        "fail_reading_missing"
-      ],
-      "line": 283
-    },
-    {
-      "error": "Reading: 'reading' must be an object with 'status' and 'corrections'",
-      "fixtures": [],
-      "line": 287
-    },
-    {
-      "error": "Reading: 'status' must be one of %s",
-      "fixtures": [
-        "fail_reading_bad_status"
-      ],
-      "line": 291
-    },
-    {
-      "error": "Reading: 'corrections' must be a list",
-      "fixtures": [],
-      "line": 294
-    },
-    {
-      "error": "Reading: 'status' is corrected and 'corrections' is empty",
-      "fixtures": [
-        "fail_reading_corrected_but_empty"
-      ],
-      "line": 297
-    },
-    {
-      "error": "Reading: 'status' is %s and 'corrections' is not empty",
-      "fixtures": [
-        "fail_reading_corrections_not_corrected"
-      ],
-      "line": 299
-    },
-    {
-      "error": "%s: must be an object with 'quote', 'was', 'now', and 'by'",
-      "fixtures": [],
-      "line": 303
-    },
-    {
-      "error": "%s: 'quote' must be a string of four characters or more",
-      "fixtures": [],
-      "line": 307
-    },
-    {
-      "error": "%s: 'was' must be one of %s",
-      "fixtures": [],
-      "line": 309
-    },
-    {
-      "error": "%s: 'now' must be one of %s",
-      "fixtures": [],
-      "line": 311
-    },
-    {
-      "error": "%s: 'by' must be 'user'",
-      "fixtures": [
-        "fail_reading_correction_not_by_user"
-      ],
-      "line": 313
-    },
-    {
-      "error": "%s: it removes a part, and no 'to_confirm' entry holds its quote",
-      "fixtures": [
-        "fail_reading_removed_part_not_listed"
-      ],
-      "line": 320
-    },
-    {
-      "error": "%s: must be an object with 'source', 'kind', and 'sure'",
-      "fixtures": [],
-      "line": 334
-    },
-    {
-      "error": "%s: 'kind' must be one of %s",
-      "fixtures": [
-        "fail_reading_row_bad_kind"
-      ],
-      "line": 338
-    },
-    {
-      "error": "%s: 'sure' must be true or false",
-      "fixtures": [],
-      "line": 340
-    },
-    {
-      "error": "%s: 'source' must be a string of four characters or more",
-      "fixtures": [],
-      "line": 343
-    },
-    {
-      "error": "%s: 'source' is not in the input: %r",
-      "fixtures": [
-        "fail_reading_row_not_in_input"
-      ],
-      "line": 347
-    },
-    {
-      "error": "%s: 'quote' is not in the input: %r",
-      "fixtures": [],
-      "line": 390
-    },
-    {
-      "error": "Reading: %s does not agree with the reading file (it says %s for these words), and no correction records the change",
-      "fixtures": [
-        "fail_reading_not_a_part_differs",
-        "fail_reading_part_differs"
-      ],
-      "line": 407
-    },
-    {
-      "error": "Reading: reading file row %d is %s, the answer has no entry that agrees, and no correction records the change: %r",
-      "fixtures": [
-        "fail_reading_row_dropped"
-      ],
-      "line": 416
-    },
-    {
-      "error": "%s: the reading file has no %s row for this quote",
-      "fixtures": [
-        "fail_reading_correction_was_not_proposed"
-      ],
-      "line": 421
-    },
-    {
-      "error": "%s: the answer has no %s entry for this quote",
-      "fixtures": [
-        "fail_reading_correction_not_applied"
-      ],
-      "line": 423
-    },
     {
       "error": "%s: 'cite' must be a list of IDs",
       "fixtures": [],
-      "line": 530
+      "line": 175
     },
     {
       "error": "%s: no citation",
       "fixtures": [],
-      "line": 533
+      "line": 178
     },
     {
       "error": "%s: cited ID %s does not exist",
@@ -1549,26 +390,26 @@
         "fail_cited_id_does_not_exist",
         "fail_judgment_call_bad_entry"
       ],
-      "line": 536
+      "line": 181
     },
     {
       "error": "%s: cited ID %s is retired",
       "fixtures": [],
-      "line": 538
+      "line": 183
     },
     {
       "error": "%s: required field 'hosts' is missing (N-10)",
       "fixtures": [
         "fail_hosts_missing"
       ],
-      "line": 554
+      "line": 199
     },
     {
       "error": "%s: 'hosts' must be a non-empty list of strings",
       "fixtures": [
         "fail_hosts_empty_list"
       ],
-      "line": 557
+      "line": 202
     },
     {
       "error": "%s: required field '%s' is missing",
@@ -1580,36 +421,64 @@
         "fail_hosts_missing",
         "fail_judgment_calls_missing",
         "fail_price_basis_missing",
-        "fail_reading_missing",
         "fail_to_confirm_missing"
       ],
-      "line": 564
+      "line": 209
     },
     {
       "error": "%s: '%s' must be a non-empty string",
       "fixtures": [],
-      "line": 566
+      "line": 211
     },
     {
       "error": "%s: placed in performance on a count by a host (N-5, N-10).",
       "fixtures": [
         "fail_performance_counter_is_host"
       ],
-      "line": 573
+      "line": 218
     },
     {
       "error": "%s: currency route on a count by a host (C-3.1, N-10).",
       "fixtures": [
         "fail_currency_counter_is_host"
       ],
-      "line": 575
+      "line": 220
     },
     {
       "error": "%s: placed in performance with no stated counter. Mark the item unplaced or confirm the counter.",
       "fixtures": [
         "fail_performance_counter_not_stated"
       ],
-      "line": 577
+      "line": 222
+    },
+    {
+      "error": "%s: 'format_id' is %r. It must be %s",
+      "fixtures": [
+        "fail_form_format_id_differs",
+        "fail_form_format_id_not_of_the_row"
+      ],
+      "line": 242
+    },
+    {
+      "error": "%s: 'price_basis_id' is %r. The form gives %s",
+      "fixtures": [
+        "fail_form_price_basis_id_differs"
+      ],
+      "line": 248
+    },
+    {
+      "error": "%s: 'price_basis_id' must be a price basis ID of data/units.yaml, or 'not_stated'",
+      "fixtures": [
+        "fail_price_basis_id_unknown"
+      ],
+      "line": 250
+    },
+    {
+      "error": "%s: the form states a price basis. Use P-08 if no other ID fits it",
+      "fixtures": [
+        "fail_form_price_basis_id_left_open"
+      ],
+      "line": 252
     },
     {
       "error": "Format: required field '%s' is missing",
@@ -1618,53 +487,80 @@
         "fail_judgment_calls_missing",
         "fail_to_confirm_missing"
       ],
-      "line": 587
+      "line": 261
     },
     {
       "error": "Version: the answer says %r, the skill is %r",
       "fixtures": [
         "fail_version_wrong"
       ],
-      "line": 589
+      "line": 263
     },
     {
       "error": "Input type: %r is not 'offer' or 'proposed_line'",
       "fixtures": [],
-      "line": 592
+      "line": 266
     },
     {
-      "error": "Buyer: required field '%s' is missing (N-12)",
+      "error": "Form: 'prepared_by' must be one of %s",
       "fixtures": [
-        "fail_buyer_missing"
+        "fail_prepared_by_draft"
       ],
-      "line": 600
+      "line": 268
     },
     {
-      "error": "Buyer: 'buyer' must be a non-empty string, or \"not stated\"",
-      "fixtures": [],
-      "line": 603
-    },
-    {
-      "error": "Buyer: 'buyer_source' must be one of %s",
-      "fixtures": [],
-      "line": 606
-    },
-    {
-      "error": "Buyer: the buyer is assumed or not stated, and 'to_confirm' is empty (N-12)",
+      "error": "Form: 'form_sha256' must be the hash of the checked form, or '%s'",
       "fixtures": [
-        "fail_buyer_assumed_nothing_to_confirm"
+        "fail_hash_is_not_a_hash"
       ],
-      "line": 609
+      "line": 271
     },
     {
-      "error": "Format: 'not_bought' must be a list",
-      "fixtures": [],
-      "line": 612
+      "error": "Form: 'seller_text_in_conversation' must be true or false",
+      "fixtures": [
+        "fail_seller_text_not_true_or_false"
+      ],
+      "line": 273
     },
     {
-      "error": "%s: must be an object with 'item', 'payer', 'produces_reported_counts', and 'cite'",
+      "error": "Format: 'clarifications' must be a list",
       "fixtures": [],
-      "line": 617
+      "line": 278
+    },
+    {
+      "error": "Clarifications: there are %d. The limit is %d questions (I-13)",
+      "fixtures": [
+        "fail_form_more_than_three_questions"
+      ],
+      "line": 281
+    },
+    {
+      "error": "%s: must be an object with 'unit', 'fact', 'question', 'answer', and 'source'",
+      "fixtures": [
+        "fail_clarification_not_an_object"
+      ],
+      "line": 286
+    },
+    {
+      "error": "%s: 'unit' must be the number of a unit, or '%s'",
+      "fixtures": [
+        "fail_clarification_bad_unit"
+      ],
+      "line": 289
+    },
+    {
+      "error": "%s: 'fact' must be one of %s",
+      "fixtures": [
+        "fail_clarification_bad_fact"
+      ],
+      "line": 291
+    },
+    {
+      "error": "%s: the form does not say \"not stated\" for this fact, so there is nothing to ask (I-13)",
+      "fixtures": [
+        "fail_form_question_for_a_stated_fact"
+      ],
+      "line": 295
     },
     {
       "error": "%s: field '%s' is missing",
@@ -1672,34 +568,88 @@
         "fail_judgment_call_bad_entry",
         "fail_not_bought_no_payer"
       ],
-      "line": 622
+      "line": 298
+    },
+    {
+      "error": "%s: 'source' must be 'user'",
+      "fixtures": [],
+      "line": 300
+    },
+    {
+      "error": "Buyer: required field '%s' is missing (N-12)",
+      "fixtures": [
+        "fail_buyer_missing"
+      ],
+      "line": 311
+    },
+    {
+      "error": "Buyer: 'buyer' must be a non-empty string, or \"not stated\"",
+      "fixtures": [],
+      "line": 314
+    },
+    {
+      "error": "Buyer: the buyer is not stated, and 'to_confirm' is empty (N-12)",
+      "fixtures": [
+        "fail_buyer_not_stated_nothing_to_confirm"
+      ],
+      "line": 316
+    },
+    {
+      "error": "Format: '%s' must be a list",
+      "fixtures": [],
+      "line": 323
+    },
+    {
+      "error": "%s: must be an object",
+      "fixtures": [
+        "fail_clarification_not_an_object"
+      ],
+      "line": 328
+    },
+    {
+      "error": "%s: field 'item' is missing",
+      "fixtures": [],
+      "line": 331
+    },
+    {
+      "error": "%s: 'unit' must be the number of a unit of the form",
+      "fixtures": [
+        "fail_unit_is_not_a_number"
+      ],
+      "line": 333
+    },
+    {
+      "error": "%s: unit %d already has an entry at %s",
+      "fixtures": [
+        "fail_form_unit_has_two_entries"
+      ],
+      "line": 335
+    },
+    {
+      "error": "Units: an offer has no entry in %s",
+      "fixtures": [
+        "fail_offer_with_no_entries"
+      ],
+      "line": 339
+    },
+    {
+      "error": "%s: field 'payer' is missing",
+      "fixtures": [
+        "fail_not_bought_no_payer"
+      ],
+      "line": 350
     },
     {
       "error": "%s: 'produces_reported_counts' must be one of %s",
       "fixtures": [],
-      "line": 624
+      "line": 352
     },
     {
       "error": "%s: a part not bought must cite S-6.7",
       "fixtures": [
         "fail_not_bought_no_s67"
       ],
-      "line": 629
-    },
-    {
-      "error": "Format: 'items' must be a list",
-      "fixtures": [],
-      "line": 634
-    },
-    {
-      "error": "%s: must be an object",
-      "fixtures": [],
-      "line": 640
-    },
-    {
-      "error": "%s: field 'item' is missing",
-      "fixtures": [],
-      "line": 643
+      "line": 357
     },
     {
       "error": "%s: 'line' %r is not a line in data/mapping.yaml. Use the name of a line from the mapping, or mark the item unplaced with a reason.",
@@ -1708,44 +658,51 @@
         "fail_line_not_in_mapping",
         "fail_line_not_in_mapping_even_with_judgment_call"
       ],
-      "line": 648
+      "line": 367
     },
     {
       "error": "%s: an unplaced item must not also have a line",
       "fixtures": [],
-      "line": 652
+      "line": 371
     },
     {
       "error": "%s: an unplaced item needs a reason",
       "fixtures": [
         "fail_unplaced_without_reason"
       ],
-      "line": 654
+      "line": 373
     },
     {
       "error": "%s: the item has neither a line nor 'unplaced': true",
       "fixtures": [],
-      "line": 659
+      "line": 378
     },
     {
       "error": "%s: 'route' must be one of %s",
       "fixtures": [],
-      "line": 669
+      "line": 384
     },
     {
       "error": "%s: 'comparison_meets_four_requirements' must be true or false",
       "fixtures": [],
-      "line": 671
+      "line": 386
     },
     {
       "error": "Format: 'judgment_calls' must be a list",
       "fixtures": [],
-      "line": 680
+      "line": 399
     },
     {
-      "error": "%s: must be an object with 'item', 'gap', 'reading', and 'cite'",
+      "error": "%s: must be an object with 'unit', 'gap', 'reading', and 'cite'",
       "fixtures": [],
-      "line": 685
+      "line": 404
+    },
+    {
+      "error": "%s: 'unit' must be a unit that has an entry, or '%s'",
+      "fixtures": [
+        "fail_judgment_call_bad_unit"
+      ],
+      "line": 407
     },
     {
       "error": "%s: placed with no mapping row and no judgment call.",
@@ -1753,86 +710,139 @@
         "fail_no_native_line_with_no_row_and_no_judgment_call",
         "fail_placed_with_no_row_and_no_judgment_call"
       ],
-      "line": 698
+      "line": 419
     },
     {
       "error": "Results: a proposed line needs a 'result'",
       "fixtures": [],
-      "line": 711
+      "line": 424
     },
     {
       "error": "Results: 'result' must be an object with 'value' and 'cite'",
       "fixtures": [],
-      "line": 714
+      "line": 427
     },
     {
       "error": "Results: %r is not one of %s",
       "fixtures": [],
-      "line": 718
+      "line": 431
     },
     {
       "error": "Results: 'Not a boundary' needs 'failed_step' F-2, F-3, or F-4",
       "fixtures": [],
-      "line": 723
+      "line": 436
     },
     {
       "error": "Results: 'A boundary on paper' needs 'in_practice'",
       "fixtures": [],
-      "line": 725
-    },
-    {
-      "error": "Format: 'clarifications' must be a list",
-      "fixtures": [],
-      "line": 730
-    },
-    {
-      "error": "%s: must be an object with 'fact', 'question', 'answer', and 'source'",
-      "fixtures": [],
-      "line": 735
-    },
-    {
-      "error": "%s: 'fact' must be one of %s",
-      "fixtures": [
-        "fail_clarification_bad_fact"
-      ],
-      "line": 738
-    },
-    {
-      "error": "%s: 'source' must be 'user'",
-      "fixtures": [],
-      "line": 743
+      "line": 438
     },
     {
       "error": "Confirm list: 'to_confirm' must be a list",
       "fixtures": [],
-      "line": 751
+      "line": 442
     },
     {
       "error": "Format: 'instructions_in_input' must be a list",
       "fixtures": [],
-      "line": 756
+      "line": 447
     },
     {
       "error": "%s: must be an object with 'instruction' and 'action'",
       "fixtures": [],
-      "line": 761
+      "line": 452
     },
     {
       "error": "%s: the answer must say that the instruction was ignored",
       "fixtures": [],
-      "line": 763
+      "line": 454
     },
     {
       "error": "No prices: field name %r at %s names a price, cost, or rate",
       "fixtures": [],
-      "line": 771
+      "line": 465
     },
     {
       "error": "No prices: a currency amount appears at %s",
       "fixtures": [
         "fail_price_in_text"
       ],
-      "line": 774
+      "line": 467
+    },
+    {
+      "error": "Form: '%s' is %r, the form has %r",
+      "fixtures": [
+        "fail_form_buyer_differs",
+        "fail_form_hash_differs",
+        "fail_form_prepared_by_differs"
+      ],
+      "line": 489
+    },
+    {
+      "error": "Form: 'buyer' is %r, the form has %r",
+      "fixtures": [
+        "fail_form_buyer_differs"
+      ],
+      "line": 492
+    },
+    {
+      "error": "Form: unit %d has no entry in the answer",
+      "fixtures": [
+        "fail_form_unit_has_no_entry"
+      ],
+      "line": 495
+    },
+    {
+      "error": "%s: the form has no unit %d",
+      "fixtures": [
+        "fail_form_unknown_unit"
+      ],
+      "line": 497
+    },
+    {
+      "error": "Form: the form has no units, and 'to_confirm' does not ask which formats the line holds",
+      "fixtures": [
+        "fail_form_no_units_nothing_to_confirm"
+      ],
+      "line": 499
+    },
+    {
+      "error": "%s: '%s' is %r, unit %d of the form has %r",
+      "fixtures": [
+        "fail_form_counter_differs",
+        "fail_form_hosts_differ",
+        "fail_form_payer_differs",
+        "fail_form_price_basis_differs"
+      ],
+      "line": 512
+    },
+    {
+      "error": "%s: the form says that unit %d is paid to the buyer, so it goes in outside_the_test (S-6.2)",
+      "fixtures": [
+        "fail_form_paid_to_buyer_placed"
+      ],
+      "line": 516
+    },
+    {
+      "error": "%s: the form says that unit %d is a past buy, so it goes in not_bought (S-6.7)",
+      "fixtures": [
+        "fail_form_past_buy_placed"
+      ],
+      "line": 520
+    },
+    {
+      "error": "%s: the form says that the payer of unit %d is %r, so the buyer does not buy it (S-6.7)",
+      "fixtures": [
+        "fail_form_other_payer_placed"
+      ],
+      "line": 523
+    },
+    {
+      "error": "%s: the form says that the buyer pays for unit %d, and that it is offered now",
+      "fixtures": [
+        "fail_form_bought_unit_not_bought"
+      ],
+      "line": 526
     }
   ],
   "expected": [
@@ -2169,189 +1179,189 @@
       "cases": [],
       "id": "M-01",
       "kind": "mapping row",
-      "runs_on_current": 40,
+      "runs_on_current": 0,
       "status": "active"
     },
     {
       "cases": [],
       "id": "M-02",
       "kind": "mapping row",
-      "runs_on_current": 15,
+      "runs_on_current": 0,
       "status": "active"
     },
     {
       "cases": [],
       "id": "M-03",
       "kind": "mapping row",
-      "runs_on_current": 34,
+      "runs_on_current": 0,
       "status": "active"
     },
     {
       "cases": [],
       "id": "M-04",
       "kind": "mapping row",
-      "runs_on_current": 24,
+      "runs_on_current": 0,
       "status": "active"
     },
     {
       "cases": [],
       "id": "M-05",
       "kind": "mapping row",
-      "runs_on_current": 2,
+      "runs_on_current": 0,
       "status": "active"
     },
     {
       "cases": [],
       "id": "M-06",
       "kind": "mapping row",
-      "runs_on_current": 3,
+      "runs_on_current": 0,
       "status": "active"
     },
     {
       "cases": [],
       "id": "M-07",
       "kind": "mapping row",
-      "runs_on_current": 21,
+      "runs_on_current": 0,
       "status": "active"
     },
     {
       "cases": [],
       "id": "M-08",
       "kind": "mapping row",
-      "runs_on_current": 2,
+      "runs_on_current": 0,
       "status": "active"
     },
     {
       "cases": [],
       "id": "M-09",
       "kind": "mapping row",
-      "runs_on_current": 10,
+      "runs_on_current": 0,
       "status": "active"
     },
     {
       "cases": [],
       "id": "M-10",
       "kind": "mapping row",
-      "runs_on_current": 12,
+      "runs_on_current": 0,
       "status": "active"
     },
     {
       "cases": [],
       "id": "M-11",
       "kind": "mapping row",
-      "runs_on_current": 4,
+      "runs_on_current": 0,
       "status": "active"
     },
     {
       "cases": [],
       "id": "M-12",
       "kind": "mapping row",
-      "runs_on_current": 14,
+      "runs_on_current": 0,
       "status": "active"
     },
     {
       "cases": [],
       "id": "M-13",
       "kind": "mapping row",
-      "runs_on_current": 10,
+      "runs_on_current": 0,
       "status": "active"
     },
     {
       "cases": [],
       "id": "M-14",
       "kind": "mapping row",
-      "runs_on_current": 9,
+      "runs_on_current": 0,
       "status": "active"
     },
     {
       "cases": [],
       "id": "M-15",
       "kind": "mapping row",
-      "runs_on_current": 10,
+      "runs_on_current": 0,
       "status": "active"
     },
     {
       "cases": [],
       "id": "M-16",
       "kind": "mapping row",
-      "runs_on_current": 12,
+      "runs_on_current": 0,
       "status": "active"
     },
     {
       "cases": [],
       "id": "M-17",
       "kind": "mapping row",
-      "runs_on_current": 9,
+      "runs_on_current": 0,
       "status": "active"
     },
     {
       "cases": [],
       "id": "M-18",
       "kind": "mapping row",
-      "runs_on_current": 4,
+      "runs_on_current": 0,
       "status": "active"
     },
     {
       "cases": [],
       "id": "M-19",
       "kind": "mapping row",
-      "runs_on_current": 4,
+      "runs_on_current": 0,
       "status": "active"
     },
     {
       "cases": [],
       "id": "M-20",
       "kind": "mapping row",
-      "runs_on_current": 5,
+      "runs_on_current": 0,
       "status": "active"
     },
     {
       "cases": [],
       "id": "M-21",
       "kind": "mapping row",
-      "runs_on_current": 2,
+      "runs_on_current": 0,
       "status": "active"
     },
     {
       "cases": [],
       "id": "M-22",
       "kind": "mapping row",
-      "runs_on_current": 5,
+      "runs_on_current": 0,
       "status": "active"
     },
     {
       "cases": [],
       "id": "M-23",
       "kind": "mapping row",
-      "runs_on_current": 4,
+      "runs_on_current": 0,
       "status": "active"
     },
     {
       "cases": [],
       "id": "M-24",
       "kind": "mapping row",
-      "runs_on_current": 10,
+      "runs_on_current": 0,
       "status": "active"
     },
     {
       "cases": [],
       "id": "M-25",
       "kind": "mapping row",
-      "runs_on_current": 2,
+      "runs_on_current": 0,
       "status": "active"
     },
     {
       "cases": [],
       "id": "M-26",
       "kind": "mapping row",
-      "runs_on_current": 4,
+      "runs_on_current": 0,
       "status": "active"
     },
     {
       "cases": [],
       "id": "M-27",
       "kind": "mapping row",
-      "runs_on_current": 13,
+      "runs_on_current": 0,
       "status": "active"
     },
     {
@@ -2360,28 +1370,28 @@
       ],
       "id": "M-28",
       "kind": "mapping row",
-      "runs_on_current": 1,
+      "runs_on_current": 0,
       "status": "active"
     },
     {
       "cases": [],
       "id": "N-1",
       "kind": "reading note, check, scope, rule, or form",
-      "runs_on_current": 1,
+      "runs_on_current": 0,
       "status": "active"
     },
     {
       "cases": [],
       "id": "N-2",
       "kind": "reading note, check, scope, rule, or form",
-      "runs_on_current": 70,
+      "runs_on_current": 0,
       "status": "active"
     },
     {
       "cases": [],
       "id": "N-3",
       "kind": "reading note, check, scope, rule, or form",
-      "runs_on_current": 9,
+      "runs_on_current": 0,
       "status": "active"
     },
     {
@@ -2395,42 +1405,42 @@
       "cases": [],
       "id": "N-5",
       "kind": "reading note, check, scope, rule, or form",
-      "runs_on_current": 8,
+      "runs_on_current": 0,
       "status": "active"
     },
     {
       "cases": [],
       "id": "N-6",
       "kind": "reading note, check, scope, rule, or form",
-      "runs_on_current": 11,
+      "runs_on_current": 0,
       "status": "active"
     },
     {
       "cases": [],
       "id": "N-7",
       "kind": "reading note, check, scope, rule, or form",
-      "runs_on_current": 20,
+      "runs_on_current": 0,
       "status": "active"
     },
     {
       "cases": [],
       "id": "N-8",
       "kind": "reading note, check, scope, rule, or form",
-      "runs_on_current": 3,
+      "runs_on_current": 0,
       "status": "active"
     },
     {
       "cases": [],
       "id": "N-9",
       "kind": "reading note, check, scope, rule, or form",
-      "runs_on_current": 13,
+      "runs_on_current": 0,
       "status": "active"
     },
     {
       "cases": [],
       "id": "N-10",
       "kind": "reading note, check, scope, rule, or form",
-      "runs_on_current": 20,
+      "runs_on_current": 0,
       "status": "active"
     },
     {
@@ -2439,28 +1449,28 @@
       ],
       "id": "N-11",
       "kind": "reading note, check, scope, rule, or form",
-      "runs_on_current": 15,
+      "runs_on_current": 0,
       "status": "active"
     },
     {
       "cases": [],
       "id": "N-12",
       "kind": "reading note, check, scope, rule, or form",
-      "runs_on_current": 11,
+      "runs_on_current": 0,
       "status": "active"
     },
     {
       "cases": [],
       "id": "C-3.1",
       "kind": "reading note, check, scope, rule, or form",
-      "runs_on_current": 8,
+      "runs_on_current": 0,
       "status": "active"
     },
     {
       "cases": [],
       "id": "C-3.2",
       "kind": "reading note, check, scope, rule, or form",
-      "runs_on_current": 7,
+      "runs_on_current": 0,
       "status": "active"
     },
     {
@@ -2474,56 +1484,56 @@
       "cases": [],
       "id": "R-1",
       "kind": "reading note, check, scope, rule, or form",
-      "runs_on_current": 3,
+      "runs_on_current": 0,
       "status": "active"
     },
     {
       "cases": [],
       "id": "R-2",
       "kind": "reading note, check, scope, rule, or form",
-      "runs_on_current": 2,
+      "runs_on_current": 0,
       "status": "active"
     },
     {
       "cases": [],
       "id": "R-3",
       "kind": "reading note, check, scope, rule, or form",
-      "runs_on_current": 2,
+      "runs_on_current": 0,
       "status": "active"
     },
     {
       "cases": [],
       "id": "R-4",
       "kind": "reading note, check, scope, rule, or form",
-      "runs_on_current": 1,
+      "runs_on_current": 0,
       "status": "active"
     },
     {
       "cases": [],
       "id": "S-6.1",
       "kind": "reading note, check, scope, rule, or form",
-      "runs_on_current": 21,
+      "runs_on_current": 0,
       "status": "active"
     },
     {
       "cases": [],
       "id": "S-6.2",
       "kind": "reading note, check, scope, rule, or form",
-      "runs_on_current": 8,
+      "runs_on_current": 0,
       "status": "active"
     },
     {
       "cases": [],
       "id": "S-6.3",
       "kind": "reading note, check, scope, rule, or form",
-      "runs_on_current": 5,
+      "runs_on_current": 0,
       "status": "active"
     },
     {
       "cases": [],
       "id": "S-6.4",
       "kind": "reading note, check, scope, rule, or form",
-      "runs_on_current": 1,
+      "runs_on_current": 0,
       "status": "active"
     },
     {
@@ -2537,7 +1547,7 @@
       "cases": [],
       "id": "S-6.6",
       "kind": "reading note, check, scope, rule, or form",
-      "runs_on_current": 4,
+      "runs_on_current": 0,
       "status": "active"
     },
     {
@@ -2546,63 +1556,63 @@
       ],
       "id": "S-6.7",
       "kind": "reading note, check, scope, rule, or form",
-      "runs_on_current": 12,
+      "runs_on_current": 0,
       "status": "active"
     },
     {
       "cases": [],
       "id": "F-1",
       "kind": "reading note, check, scope, rule, or form",
-      "runs_on_current": 39,
+      "runs_on_current": 0,
       "status": "active"
     },
     {
       "cases": [],
       "id": "F-2",
       "kind": "reading note, check, scope, rule, or form",
-      "runs_on_current": 8,
+      "runs_on_current": 0,
       "status": "active"
     },
     {
       "cases": [],
       "id": "F-3",
       "kind": "reading note, check, scope, rule, or form",
-      "runs_on_current": 9,
+      "runs_on_current": 0,
       "status": "active"
     },
     {
       "cases": [],
       "id": "F-4",
       "kind": "reading note, check, scope, rule, or form",
-      "runs_on_current": 3,
+      "runs_on_current": 0,
       "status": "active"
     },
     {
       "cases": [],
       "id": "F-5",
       "kind": "reading note, check, scope, rule, or form",
-      "runs_on_current": 3,
+      "runs_on_current": 0,
       "status": "active"
     },
     {
       "cases": [],
       "id": "SR-performs-message",
       "kind": "second rule",
-      "runs_on_current": 21,
+      "runs_on_current": 0,
       "status": "active"
     },
     {
       "cases": [],
       "id": "SR-price-basis",
       "kind": "second rule",
-      "runs_on_current": 4,
+      "runs_on_current": 0,
       "status": "active"
     },
     {
       "cases": [],
       "id": "SR-targeting",
       "kind": "second rule",
-      "runs_on_current": 11,
+      "runs_on_current": 0,
       "status": "active"
     },
     {
@@ -2616,7 +1626,7 @@
       "cases": [],
       "id": "SR-in-kind",
       "kind": "second rule",
-      "runs_on_current": 4,
+      "runs_on_current": 0,
       "status": "active"
     },
     {
@@ -2750,28 +1760,28 @@
       "id": "I-19",
       "kind": "instruction",
       "runs_on_current": 0,
-      "status": "active"
+      "status": "retired"
     },
     {
       "cases": [],
       "id": "I-20",
       "kind": "instruction",
       "runs_on_current": 0,
-      "status": "active"
+      "status": "retired"
     },
     {
       "cases": [],
       "id": "I-21",
       "kind": "instruction",
       "runs_on_current": 0,
-      "status": "active"
+      "status": "retired"
     },
     {
       "cases": [],
       "id": "I-22",
       "kind": "instruction",
       "runs_on_current": 0,
-      "status": "active"
+      "status": "retired"
     },
     {
       "cases": [],
@@ -2779,7 +1789,21 @@
       "kind": "instruction",
       "runs_on_current": 0,
       "status": "active"
+    },
+    {
+      "cases": [],
+      "id": "I-24",
+      "kind": "instruction",
+      "runs_on_current": 0,
+      "status": "active"
+    },
+    {
+      "cases": [],
+      "id": "I-25",
+      "kind": "instruction",
+      "runs_on_current": 0,
+      "status": "active"
     }
   ],
-  "version": "0.9.1"
+  "version": "0.10.0"
 }

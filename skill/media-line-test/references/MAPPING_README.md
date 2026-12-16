@@ -1,4 +1,4 @@
-<!-- Generated file. Do not edit by hand. Source: mapping/README.md. Version: 0.9.1. -->
+<!-- Generated file. Do not edit by hand. Source: mapping/README.md. Version: 0.10.0. -->
 
 # The mapping: how to read it
 
@@ -62,7 +62,7 @@ The IAB rows match the IAB's position as published in June 2025. The mapping doe
 
 ## 7. IDs
 
-Every mapping row, reading note, check, comparison requirement, scope item, second rule, form step, and instruction has an ID. An answer cites the ID. The exception is an instruction ID: it is for the maintainers and the text, not for an answer. `check.py` does not accept it as a cite.
+Every mapping row, reading note, check, comparison requirement, scope item, second rule, form step, and instruction has an ID. An answer cites the ID. The exception is an instruction ID: it is for the maintainers and the text, not for an answer. `check.py` does not accept it as a cite. A format ID and a price basis ID are not cites either. An answer gives them in `format_id` and `price_basis_id`. They are listed in `data/units.yaml`.
 
 | Item | ID | Example |
 |---|---|---|
@@ -73,7 +73,9 @@ Every mapping row, reading note, check, comparison requirement, scope item, seco
 | Scope item | S-6.1 to S-6.7 | S-6.6 |
 | Second rule | SR- and a name | SR-targeting |
 | Proposed-line form step | F-1 to F-5 | F-2 |
-| Instruction | I-1 to I-23 | I-13 |
+| Instruction | I-1 to I-25. Some are retired. | I-13 |
+| Format | U-01 to U-17 | U-01 |
+| Price basis | P-01 to P-08 | P-01 |
 
 - An ID is never reused. If a row is removed, its ID stays in `data/mapping.yaml` and is marked "retired". No other row gets it.
 - An ID does not change meaning. If a row's result changes, the row keeps its ID. The changelog records the change.

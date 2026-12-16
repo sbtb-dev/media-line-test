@@ -2,9 +2,9 @@
 
 # Unit list
 
-A **unit** is a format plus its price basis ([GLOSSARY.md](../GLOSSARY.md)). The skill and `check.py` do not read this list yet.
+A **unit** is a format plus its price basis ([GLOSSARY.md](../GLOSSARY.md)). `check_form.py` uses this list to give a form its IDs. `check.py` uses it to check the IDs of an answer.
 
-The format of an item is the format of the mapping row that the item cites.
+If the form names no format, the format of a unit is the format of the mapping row that the answer cites.
 
 ## Formats
 
@@ -23,7 +23,7 @@ The format of an item is the format of the mapping row that the item cites.
 | U-11 | Promotion | M-16 | promotion, promotions |
 | U-12 | Retail onsite placement | M-10 | onsite placement |
 | U-13 | Promoted listing | M-19 | promoted listing, sponsored listing |
-| U-14 | Action offer (install, offerwall, shoppable link) | M-18 |  |
+| U-14 | Action offer (install, offerwall, shoppable link) | M-18 | install offer, offerwall, shoppable link |
 | U-15 | License of game IP for products | M-20 | licensing, license, packaging space |
 | U-16 | Production | M-21, M-25 | production |
 | U-17 | Brand study | M-26 | measurement, study |
@@ -45,8 +45,8 @@ Rows with no format: M-09, M-17, M-22, M-23, M-24, M-27, M-28. They are bundles,
 
 ## Special values
 
-- `not_stated`: the input names no format, or no price basis.
-- `not_listed`: the input names a format that is not in the list.
+- `not_stated`: the form names no format, or no price basis.
+- `not_listed`: the form names a format that is not in the list.
 
 ## What a label holds
 

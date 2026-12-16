@@ -1,12 +1,14 @@
-<!-- Generated file. Do not edit by hand. Source: forms/PROPOSED_LINE_FORM.md. Version: 0.9.1. -->
+<!-- Generated file. Do not edit by hand. Source: forms/PROPOSED_LINE_FORM.md. Version: 0.10.0. -->
 
 # Proposed-line form
 
-Use this form for anyone who describes a line. The line can use an existing label, a new label, or be a seller's proposal.
+Use this form to answer an input form of the type `proposed_line` (INPUT_FORM.md). The line can use an existing label, a new label, or be a seller's proposal. Every fact of the input form is a claim.
 
-A proposed line needs no buyer, but apply reading note 12 (N-12) if the text names payments by more than one party.
+A proposed line needs no buyer, but apply reading note 12 (N-12) if the form names payments by more than one party.
 
-A proposed line that only names a label has no parts in the text. Its units come from the mapping (F-1). The `source` field is then optional.
+A proposed line can name only a label. Then the form check takes its units from the entry of the label in `data/units.yaml`. Place each of these units, and list under what to confirm which formats the line holds. Do not choose units yourself. If the label has no entry, there are no units to place. For a venue label or an audience label, the result is still **Placed** (F-1). Ask under what to confirm which formats the line holds.
+
+Give each unit of the form exactly one entry, with its number. Do not add, split, or merge units.
 
 Work the steps in order. Stop at the first step that gives a result.
 
@@ -32,7 +34,7 @@ The form never returns "a line" from a description. Practice must show it (see "
 
 ## Hosts, counters, and judgment calls
 
-- Name the hosts and the counter for each unit that the result depends on. A venue can have more than one host (N-10). A count by any host is a host count. State the hosts, the counter, and the price basis in the answer, so that the answer shows how it read each term. If you cannot name a host, the counter, or the price basis, write "not stated" and list the question under what to confirm.
+- Name the hosts and the counter for each unit that the result depends on. A venue can have more than one host (N-10). A count by any host is a host count. Copy the hosts, the counter, and the price basis from the form to the answer, so that the answer shows how it read each term. If you cannot name a host, the counter, or the price basis, write "not stated" and list the question under what to confirm.
 - After the result, list every judgment call. A placement rests on a judgment call when no row, note, or rule states the reading for this case. For each, give the item, the gap, the reading used, and the IDs it rests on. If there is none, say so. An empty list means that every placement rests on a stated row, note, or rule.
 
 A result applies to the description given. It is not a verdict on any seller or on any buy.

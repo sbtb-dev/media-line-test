@@ -1,10 +1,15 @@
 {
   "version": "@VERSION",
   "input_type": "proposed_line",
+  "prepared_by": "user",
+  "form_sha256": "not checked",
+  "seller_text_in_conversation": false,
   "items": [
     {
+      "unit": 1,
       "item": "A mobile-gaming line",
-      "format": "many",
+      "format_id": "not_stated",
+      "price_basis_id": "not_stated",
       "line": "  display ",
       "compare_with": "The same unit from other sellers",
       "cite": [
@@ -20,7 +25,7 @@
   },
   "judgment_calls": [
     {
-      "item": "A mobile-gaming line",
+      "unit": 1,
       "gap": "No mapping row names a gaming line.",
       "reading": "The label holds units that already have lines.",
       "cite": [

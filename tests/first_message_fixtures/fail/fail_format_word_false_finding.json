@@ -1,0 +1,10 @@
+{
+  "message": "I have read the form.\n\n```json questions\n[\n  \"Is the unit Display?\"\n]\n```\n",
+  "questions": [
+    "Is the unit Display?"
+  ],
+  "_expect_checks": [
+    "question_line_name"
+  ],
+  "_note": "A false finding (I-14): the question asks for the format, and Display is also the name of a line."
+}

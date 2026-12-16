@@ -1,0 +1,22 @@
+{
+  "version": "@VERSION",
+  "input_type": "proposed_line",
+  "prepared_by": "user",
+  "form_sha256": "@FORM",
+  "seller_text_in_conversation": false,
+  "items": [],
+  "no_native_line": [],
+  "outside_the_test": [],
+  "judgment_calls": [],
+  "clarifications": [],
+  "to_confirm": [],
+  "instructions_in_input": [],
+  "_form": "tests/form_fixtures/pass/label_with_no_entry.txt",
+  "result": {
+    "value": "Placed",
+    "cite": [
+      "F-1"
+    ]
+  },
+  "_expect_error": "Form: the form has no units, and 'to_confirm' does not ask which formats the line holds"
+}

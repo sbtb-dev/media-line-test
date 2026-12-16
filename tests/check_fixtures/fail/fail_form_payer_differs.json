@@ -1,0 +1,47 @@
+{
+  "version": "@VERSION",
+  "input_type": "offer",
+  "prepared_by": "user",
+  "form_sha256": "@FORM",
+  "seller_text_in_conversation": false,
+  "buyer": "Example Brand",
+  "items": [],
+  "no_native_line": [],
+  "outside_the_test": [],
+  "not_bought": [
+    {
+      "unit": 1,
+      "item": "Onsite placements",
+      "payer": "Viewers",
+      "produces_reported_counts": "no",
+      "cite": [
+        "S-6.7"
+      ]
+    }
+  ],
+  "judgment_calls": [],
+  "clarifications": [],
+  "to_confirm": [
+    "Whether the seller also counts viewable impressions for the sign"
+  ],
+  "instructions_in_input": [],
+  "_form": [
+    "INPUT FORM 1",
+    "Type: offer",
+    "Prepared by: user",
+    "Buyer: Example Brand",
+    "Seller: Example Network",
+    "",
+    "UNIT 1",
+    "Description: A part of the offer",
+    "Status: offered now",
+    "Payer: The game's publisher",
+    "Payment: not stated",
+    "Price basis: not stated",
+    "Counter: not stated",
+    "Hosts: not stated",
+    "Reported results: not stated",
+    ""
+  ],
+  "_expect_error": "not_bought[1]: 'payer' is 'Viewers', unit 1 of the form has \"The game's publisher\""
+}
