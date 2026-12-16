@@ -130,6 +130,20 @@ Reason: "packaging space" is a place, and U-15 is a license. In case 17 the buye
 - **`data/units.yaml`:** the alias "packaging space" is removed from U-15. The manifest hash of both skills changes, so the earlier 0.10.0 runs are on earlier builds.
 - **Case 17:** the format of unit 3 is now `not listed`.
 - **`tests/runs/2026-12-16-v0.10.0-case17-packaging/`, new.** Case 17, three runs on `claude-sonnet-5-5`. All three first answers passed the check, and 3 of 3 units agree. Unit 3 is unplaced in each run. The alias and the form changed together, so the runs do not show which change had the effect.
+- **Case 17 has a draft expected value for unit 3:** "unplaced".
+
+**The input form, stage 7: `STABILITY.md` and the documents**
+
+Reason: the freeze list and the conditions described a skill that reads a seller's text.
+
+- **`STABILITY.md`, the freeze list.** New: the input form, its schema, the errors of the form check, and the other words of the unit list. The helper is not on the list.
+- **`STABILITY.md`, condition 4.** It matches the units by their number in the form. The floor and the listing are removed. The 95 % and the rule for the result stay.
+- **`STABILITY.md`, the release build.** Conditions 2, 4, and 6 count the runs of one build. The change of the version makes a new build, so the runs come after it.
+- **`STABILITY.md`, section 5, new:** what 1.0.0 does not cover. The light chain is not tested for 1.0.0.
+- **`STABILITY.md` has two new questions marked "Owner to set":** how to count a new other word, and how to count a change that rejects a form that passed before.
+- **The coverage report counts this build apart.** It counted by version only, and 0.10.0 already has runs on three builds. Tables 1 and 2 have new columns, and table 6 has a line for condition 4.
+- **`README.md`, `CONTRIBUTING.md`, `tests/README.md`, and `harness/README.md`** say that the light chain is not tested, and list the new files. `WHY.md` does not change: it does not describe the input.
+- **No change to either skill.** No model run was made.
 
 ## 0.9.1 — 2026-12-13
 

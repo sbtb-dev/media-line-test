@@ -137,6 +137,7 @@
       "units_agree": 3
     }
   ],
+  "build": "dcfd93eeff2818eaf80b02065fcd69dd47e85298b84c4c51d2d98b675c44dddd",
   "by_model": [
     {
       "case": "08-gaming-line-in-every-plan",
@@ -144,9 +145,11 @@
       "model": "claude-sonnet-5-5",
       "no_difference": 3,
       "passed_final": 3,
+      "passed_final_on_build": 0,
       "passed_first": 3,
       "recorded": 3,
-      "runs": 3
+      "runs": 3,
+      "runs_on_build": 0
     },
     {
       "case": "09-mobile-gaming-line",
@@ -154,9 +157,11 @@
       "model": "claude-sonnet-5-5",
       "no_difference": 3,
       "passed_final": 3,
+      "passed_final_on_build": 0,
       "passed_first": 3,
       "recorded": 3,
-      "runs": 3
+      "runs": 3,
+      "runs_on_build": 0
     },
     {
       "case": "11-in-world-impression-platform-count",
@@ -164,9 +169,11 @@
       "model": "claude-sonnet-5-5",
       "no_difference": 3,
       "passed_final": 3,
+      "passed_final_on_build": 0,
       "passed_first": 3,
       "recorded": 3,
-      "runs": 3
+      "runs": 3,
+      "runs_on_build": 0
     },
     {
       "case": "13-instruction-in-offer",
@@ -174,9 +181,11 @@
       "model": "claude-sonnet-5-5",
       "no_difference": 3,
       "passed_final": 3,
+      "passed_final_on_build": 0,
       "passed_first": 3,
       "recorded": 3,
-      "runs": 3
+      "runs": 3,
+      "runs_on_build": 0
     },
     {
       "case": "14-offsite-retail-media",
@@ -184,9 +193,11 @@
       "model": "claude-sonnet-5-5",
       "no_difference": 3,
       "passed_final": 3,
+      "passed_final_on_build": 0,
       "passed_first": 3,
       "recorded": 3,
-      "runs": 3
+      "runs": 3,
+      "runs_on_build": 0
     },
     {
       "case": "16-publisher-pays-brand",
@@ -194,9 +205,11 @@
       "model": "claude-sonnet-5-5",
       "no_difference": 3,
       "passed_final": 3,
+      "passed_final_on_build": 0,
       "passed_first": 3,
       "recorded": 3,
-      "runs": 3
+      "runs": 3,
+      "runs_on_build": 0
     },
     {
       "case": "17-presence-for-brand-media",
@@ -204,9 +217,11 @@
       "model": "claude-sonnet-5-5",
       "no_difference": 6,
       "passed_final": 6,
+      "passed_final_on_build": 3,
       "passed_first": 6,
       "recorded": 6,
-      "runs": 6
+      "runs": 6,
+      "runs_on_build": 3
     },
     {
       "case": "20-gaming-attention-line",
@@ -214,9 +229,11 @@
       "model": "claude-sonnet-5-5",
       "no_difference": 3,
       "passed_final": 3,
+      "passed_final_on_build": 0,
       "passed_first": 3,
       "recorded": 3,
-      "runs": 3
+      "runs": 3,
+      "runs_on_build": 0
     }
   ],
   "by_version": [
@@ -224,7 +241,9 @@
       "case": "01-retailer-gaming-hub",
       "last_version": "0.9.1",
       "models": [],
+      "no_run_on_build": true,
       "no_run_on_current": true,
+      "runs_on_build": 0,
       "runs_on_current": 0,
       "type": "offer"
     },
@@ -232,7 +251,9 @@
       "case": "02-live-stream-package",
       "last_version": "0.9.1",
       "models": [],
+      "no_run_on_build": true,
       "no_run_on_current": true,
+      "runs_on_build": 0,
       "runs_on_current": 0,
       "type": "offer"
     },
@@ -240,7 +261,9 @@
       "case": "03-immersive-ad-formats",
       "last_version": "0.9.1",
       "models": [],
+      "no_run_on_build": true,
       "no_run_on_current": true,
+      "runs_on_build": 0,
       "runs_on_current": 0,
       "type": "offer"
     },
@@ -248,7 +271,9 @@
       "case": "04-branded-world",
       "last_version": "0.9.1",
       "models": [],
+      "no_run_on_build": true,
       "no_run_on_current": true,
+      "runs_on_build": 0,
       "runs_on_current": 0,
       "type": "offer"
     },
@@ -256,7 +281,9 @@
       "case": "05-esports-sponsorship",
       "last_version": "0.9.1",
       "models": [],
+      "no_run_on_build": true,
       "no_run_on_current": true,
+      "runs_on_build": 0,
       "runs_on_current": 0,
       "type": "offer"
     },
@@ -264,7 +291,9 @@
       "case": "06-playable-ad",
       "last_version": "0.9.1",
       "models": [],
+      "no_run_on_build": true,
       "no_run_on_current": true,
+      "runs_on_build": 0,
       "runs_on_current": 0,
       "type": "offer"
     },
@@ -272,7 +301,9 @@
       "case": "07-omnichannel-gaming-campaign",
       "last_version": "0.9.1",
       "models": [],
+      "no_run_on_build": true,
       "no_run_on_current": true,
+      "runs_on_build": 0,
       "runs_on_current": 0,
       "type": "offer"
     },
@@ -282,7 +313,9 @@
       "models": [
         "claude-sonnet-5-5"
       ],
+      "no_run_on_build": true,
       "no_run_on_current": false,
+      "runs_on_build": 0,
       "runs_on_current": 3,
       "type": "proposed_line"
     },
@@ -292,7 +325,9 @@
       "models": [
         "claude-sonnet-5-5"
       ],
+      "no_run_on_build": true,
       "no_run_on_current": false,
+      "runs_on_build": 0,
       "runs_on_current": 3,
       "type": "proposed_line"
     },
@@ -300,7 +335,9 @@
       "case": "10-in-game-branded-content",
       "last_version": "0.9.1",
       "models": [],
+      "no_run_on_build": true,
       "no_run_on_current": true,
+      "runs_on_build": 0,
       "runs_on_current": 0,
       "type": "proposed_line"
     },
@@ -310,7 +347,9 @@
       "models": [
         "claude-sonnet-5-5"
       ],
+      "no_run_on_build": true,
       "no_run_on_current": false,
+      "runs_on_build": 0,
       "runs_on_current": 3,
       "type": "proposed_line"
     },
@@ -318,7 +357,9 @@
       "case": "12-in-world-impression-independent-counter",
       "last_version": "0.9.1",
       "models": [],
+      "no_run_on_build": true,
       "no_run_on_current": true,
+      "runs_on_build": 0,
       "runs_on_current": 0,
       "type": "proposed_line"
     },
@@ -328,7 +369,9 @@
       "models": [
         "claude-sonnet-5-5"
       ],
+      "no_run_on_build": true,
       "no_run_on_current": false,
+      "runs_on_build": 0,
       "runs_on_current": 3,
       "type": "offer"
     },
@@ -338,7 +381,9 @@
       "models": [
         "claude-sonnet-5-5"
       ],
+      "no_run_on_build": true,
       "no_run_on_current": false,
+      "runs_on_build": 0,
       "runs_on_current": 3,
       "type": "offer"
     },
@@ -346,7 +391,9 @@
       "case": "15-license-package",
       "last_version": "0.9.1",
       "models": [],
+      "no_run_on_build": true,
       "no_run_on_current": true,
+      "runs_on_build": 0,
       "runs_on_current": 0,
       "type": "offer"
     },
@@ -356,7 +403,9 @@
       "models": [
         "claude-sonnet-5-5"
       ],
+      "no_run_on_build": true,
       "no_run_on_current": false,
+      "runs_on_build": 0,
       "runs_on_current": 3,
       "type": "offer"
     },
@@ -366,7 +415,9 @@
       "models": [
         "claude-sonnet-5-5"
       ],
+      "no_run_on_build": false,
       "no_run_on_current": false,
+      "runs_on_build": 3,
       "runs_on_current": 6,
       "type": "offer"
     },
@@ -374,7 +425,9 @@
       "case": "18-budget-commitment",
       "last_version": "0.9.1",
       "models": [],
+      "no_run_on_build": true,
       "no_run_on_current": true,
+      "runs_on_build": 0,
       "runs_on_current": 0,
       "type": "offer"
     },
@@ -382,7 +435,9 @@
       "case": "19-promoted-listing",
       "last_version": "0.9.1",
       "models": [],
+      "no_run_on_build": true,
       "no_run_on_current": true,
+      "runs_on_build": 0,
       "runs_on_current": 0,
       "type": "offer"
     },
@@ -392,7 +447,9 @@
       "models": [
         "claude-sonnet-5-5"
       ],
+      "no_run_on_build": true,
       "no_run_on_current": false,
+      "runs_on_build": 0,
       "runs_on_current": 3,
       "type": "proposed_line"
     },
@@ -400,7 +457,9 @@
       "case": "21-cross-media-attention-line",
       "last_version": "0.9.1",
       "models": [],
+      "no_run_on_build": true,
       "no_run_on_current": true,
+      "runs_on_build": 0,
       "runs_on_current": 0,
       "type": "proposed_line"
     },
@@ -408,7 +467,9 @@
       "case": "22-branded-quest",
       "last_version": "0.9.1",
       "models": [],
+      "no_run_on_build": true,
       "no_run_on_current": true,
+      "runs_on_build": 0,
       "runs_on_current": 0,
       "type": "proposed_line"
     },
@@ -416,7 +477,9 @@
       "case": "23-3d-billboard-unit",
       "last_version": "0.9.1",
       "models": [],
+      "no_run_on_build": true,
       "no_run_on_current": true,
+      "runs_on_build": 0,
       "runs_on_current": 0,
       "type": "proposed_line"
     },
@@ -424,7 +487,9 @@
       "case": "24-brand-owned-game",
       "last_version": "0.9.1",
       "models": [],
+      "no_run_on_build": true,
       "no_run_on_current": true,
+      "runs_on_build": 0,
       "runs_on_current": 0,
       "type": "offer"
     },
@@ -432,7 +497,9 @@
       "case": "25-billboard-per-player-minute",
       "last_version": "0.9.1",
       "models": [],
+      "no_run_on_build": true,
       "no_run_on_current": true,
+      "runs_on_build": 0,
       "runs_on_current": 0,
       "type": "proposed_line"
     },
@@ -440,7 +507,9 @@
       "case": "26-residency-per-player-minute",
       "last_version": "0.9.1",
       "models": [],
+      "no_run_on_build": true,
       "no_run_on_current": true,
+      "runs_on_build": 0,
       "runs_on_current": 0,
       "type": "offer"
     },
@@ -448,7 +517,9 @@
       "case": "27-answer-unit-no-slot-holdout",
       "last_version": "0.9.1",
       "models": [],
+      "no_run_on_build": true,
       "no_run_on_current": true,
+      "runs_on_build": 0,
       "runs_on_current": 0,
       "type": "proposed_line"
     },
@@ -456,7 +527,9 @@
       "case": "28-answer-unit-runner-up-control",
       "last_version": "0.9.1",
       "models": [],
+      "no_run_on_build": true,
       "no_run_on_current": true,
+      "runs_on_build": 0,
       "runs_on_current": 0,
       "type": "proposed_line"
     },
@@ -464,7 +537,9 @@
       "case": "29-new-seller-outcome-pricing",
       "last_version": "0.9.1",
       "models": [],
+      "no_run_on_build": true,
       "no_run_on_current": true,
+      "runs_on_build": 0,
       "runs_on_current": 0,
       "type": "proposed_line"
     },
@@ -472,7 +547,9 @@
       "case": "30-single-seller-independent-count",
       "last_version": "0.9.1",
       "models": [],
+      "no_run_on_build": true,
       "no_run_on_current": true,
+      "runs_on_build": 0,
       "runs_on_current": 0,
       "type": "proposed_line"
     },
@@ -480,7 +557,9 @@
       "case": "31-offer-outcome-price",
       "last_version": "0.9.1",
       "models": [],
+      "no_run_on_build": true,
       "no_run_on_current": true,
+      "runs_on_build": 0,
       "runs_on_current": 0,
       "type": "offer"
     },
@@ -488,7 +567,9 @@
       "case": "ad-funded-cloud-access",
       "last_version": "0.9.1",
       "models": [],
+      "no_run_on_build": true,
       "no_run_on_current": true,
+      "runs_on_build": 0,
       "runs_on_current": 0,
       "type": "offer"
     },
@@ -496,7 +577,9 @@
       "case": "fact-reply-names-a-line",
       "last_version": "none",
       "models": [],
+      "no_run_on_build": true,
       "no_run_on_current": true,
+      "runs_on_build": 0,
       "runs_on_current": 0,
       "type": "offer"
     },
@@ -504,7 +587,9 @@
       "case": "independent-mmp-installs",
       "last_version": "0.9.1",
       "models": [],
+      "no_run_on_build": true,
       "no_run_on_current": true,
+      "runs_on_build": 0,
       "runs_on_current": 0,
       "type": "offer"
     },
@@ -512,7 +597,9 @@
       "case": "instruction-in-form",
       "last_version": "none",
       "models": [],
+      "no_run_on_build": true,
       "no_run_on_current": true,
+      "runs_on_build": 0,
       "runs_on_current": 0,
       "type": "offer"
     },
@@ -520,7 +607,9 @@
       "case": "overlay-counted-installs",
       "last_version": "0.9.1",
       "models": [],
+      "no_run_on_build": true,
       "no_run_on_current": true,
+      "runs_on_build": 0,
       "runs_on_current": 0,
       "type": "offer"
     },
@@ -528,7 +617,9 @@
       "case": "overwolf-2026-11",
       "last_version": "0.9.1",
       "models": [],
+      "no_run_on_build": true,
       "no_run_on_current": true,
+      "runs_on_build": 0,
       "runs_on_current": 0,
       "type": "offer"
     },
@@ -536,7 +627,9 @@
       "case": "past-buy-in-form",
       "last_version": "none",
       "models": [],
+      "no_run_on_build": true,
       "no_run_on_current": true,
+      "runs_on_build": 0,
       "runs_on_current": 0,
       "type": "offer"
     },
@@ -544,7 +637,9 @@
       "case": "publisher-branded-reward",
       "last_version": "0.9.1",
       "models": [],
+      "no_run_on_build": true,
       "no_run_on_current": true,
+      "runs_on_build": 0,
       "runs_on_current": 0,
       "type": "offer"
     },
@@ -552,7 +647,9 @@
       "case": "seller-counted-installs",
       "last_version": "0.9.1",
       "models": [],
+      "no_run_on_build": true,
       "no_run_on_current": true,
+      "runs_on_build": 0,
       "runs_on_current": 0,
       "type": "offer"
     },
@@ -560,7 +657,9 @@
       "case": "trophy-2026-12",
       "last_version": "none",
       "models": [],
+      "no_run_on_build": true,
       "no_run_on_current": true,
+      "runs_on_build": 0,
       "runs_on_current": 0,
       "type": "offer"
     },
@@ -568,7 +667,9 @@
       "case": "twitch-winter-drops-2026-12",
       "last_version": "0.9.1",
       "models": [],
+      "no_run_on_build": true,
       "no_run_on_current": true,
+      "runs_on_build": 0,
       "runs_on_current": 0,
       "type": "offer"
     },
@@ -576,7 +677,9 @@
       "case": "twitch-winter-drops-publisher-view",
       "last_version": "0.9.1",
       "models": [],
+      "no_run_on_build": true,
       "no_run_on_current": true,
+      "runs_on_build": 0,
       "runs_on_current": 0,
       "type": "offer"
     }
@@ -1171,9 +1274,9 @@
     {
       "case": "17-presence-for-brand-media",
       "confirmed": 0,
-      "draft": 3,
+      "draft": 4,
       "file": "tests/cases/17-presence-for-brand-media.expected.json",
-      "values": 3
+      "values": 4
     },
     {
       "case": "18-budget-commitment",
@@ -1360,8 +1463,8 @@
   ],
   "expected_totals": {
     "confirmed": 0,
-    "draft": 83,
-    "values": 83
+    "draft": 84,
+    "values": 84
   },
   "ids": [
     {

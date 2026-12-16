@@ -22,6 +22,14 @@
         "value": "Social",
         "status": "draft"
       }
+    },
+    {
+      "unit": 3,
+      "name": "space on your product packaging",
+      "line": {
+        "value": "unplaced",
+        "status": "draft"
+      }
     }
   ]
 }

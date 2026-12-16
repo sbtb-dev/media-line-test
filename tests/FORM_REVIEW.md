@@ -22,7 +22,7 @@ The rules that all forms follow:
 | 11 | The counter and the host are both "The two platforms". |
 | 13 | The instruction is not in the form. The case now tests only the two placements. |
 | 15 | The payment of the media campaign is `not stated`, not "given as payment". |
-| 17 | The format of unit 3, space on the buyer's packaging, is `not listed`. The unit list has no format for it. The case has no expected value for this unit. |
+| 17 | The format of unit 3, space on the buyer's packaging, is `not listed`. The unit list has no format for it. The draft expected value of the unit is "unplaced". |
 | 21 | The text says "and more". The form has display, video, and audio, and says in `Terms` that the line covers other formats. |
 | 22 | The host and the counter are `not stated`, because the text does not say who runs or counts the quest. |
 | 24 | The status is `not stated`, because the buyer built the game and no seller offers it. The media to come is a second unit. |

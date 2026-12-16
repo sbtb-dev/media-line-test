@@ -5,7 +5,7 @@ The report reads the repository only. It makes no network call. The build runs i
 Both files are generated. Do not edit them by hand. The output has no date and no
 time stamp, so running it twice changes no file.
 
-It holds six tables: cases by version, cases by model, expected values, IDs, check
+It holds six tables: cases by version and build, cases by model, expected values, IDs, check
 errors, and agreement between runs. Old run folders have no stamp.json. The report
 reads their version and model from RESULTS.md where it can. Where it cannot, it
 writes "not recorded". It does not guess.
@@ -39,6 +39,7 @@ check = load(os.path.join(ROOT, "skill", "media-line-test", "scripts", "check.py
 check_form = load(os.path.join(HERE, "check_form.py"), "check_form")
 compare_runs = load(os.path.join(HERE, "compare_runs.py"), "compare_runs")
 from harness import cases as cases_mod  # noqa: E402
+from harness import context as context_mod  # noqa: E402
 
 
 def read(path):
@@ -52,6 +53,12 @@ def version_key(text):
 
 def current_version():
     return read("VERSION").strip()
+
+
+def current_build():
+    """The manifest hash of the skill folder as it is now. One version can have more than
+    one build before its release. The conditions of STABILITY.md are for one build."""
+    return context_mod.manifest_hash(ROOT)
 
 
 # -- runs ------------------------------------------------------------------------
@@ -118,7 +125,7 @@ def read_runs(case_names):
                     entries.append({"case": stem, "record": None, "answer": None,
                                     "count": count["json"] or 1, "where": "%s/%s" % (folder, sub)})
         runs.append({"folder": folder, "version": version, "models": models, "harness": bool(stamp),
-                     "entries": entries})
+                     "build": stamp.get("manifest_hash") if stamp else None, "entries": entries})
     return runs
 
 
@@ -128,11 +135,11 @@ def run_count(entry):
 
 # -- table 1 and 2 --------------------------------------------------------------
 
-def table_by_version(cases, runs, current):
+def table_by_version(cases, runs, current, build=None):
     rows = []
     for case in cases:
         versions = []
-        current_runs = 0
+        current_runs = build_runs = 0
         models = set()
         for run in runs:
             for entry in run["entries"]:
@@ -142,15 +149,17 @@ def table_by_version(cases, runs, current):
                     versions.append(run["version"])
                 if run["version"] == current:
                     current_runs += run_count(entry)
+                    if build and run.get("build") == build:
+                        build_runs += run_count(entry)
                     models.update(run["models"])
         rows.append({"case": case.name, "type": case.type,
                      "last_version": max(versions, key=version_key) if versions else "none",
-                     "runs_on_current": current_runs, "models": sorted(models),
-                     "no_run_on_current": current_runs == 0})
+                     "runs_on_current": current_runs, "runs_on_build": build_runs, "models": sorted(models),
+                     "no_run_on_current": current_runs == 0, "no_run_on_build": build_runs == 0})
     return rows
 
 
-def table_by_model(runs, current):
+def table_by_model(runs, current, build=None):
     cells = {}
     for run in runs:
         if run["version"] != current:
@@ -158,9 +167,13 @@ def table_by_model(runs, current):
         for entry in run["entries"]:
             for model in run["models"]:
                 cell = cells.setdefault((entry["case"], model), {"runs": 0, "passed_first": 0, "passed_final": 0,
-                                                                  "no_difference": 0, "compared": 0, "recorded": 0})
+                                                                  "no_difference": 0, "compared": 0, "recorded": 0,
+                                                                  "runs_on_build": 0, "passed_final_on_build": 0})
                 cell["runs"] += run_count(entry)
                 record = entry.get("record")
+                if build and run.get("build") == build:
+                    cell["runs_on_build"] += run_count(entry)
+                    cell["passed_final_on_build"] += bool(record and record.get("final_pass"))
                 if record:
                     cell["recorded"] += 1
                     cell["passed_first"] += bool(record.get("first_pass"))
@@ -410,25 +423,30 @@ def render(data):
            "Where it does not, the report says \"not recorded\".", ""]
 
     out += ["## 1. Cases by version", "",
+            "**This build** is the skill folder as it is now: manifest hash `%s` (the first 8 characters). A version that is not released can have more than one build. "
+            "Conditions 2, 4, and 6 of [STABILITY.md](../STABILITY.md) count the runs of the release build only." % data["build"][:8], "",
+            "Cases with no run on this build: **%d of %d**." % (
+                sum(1 for r in data["by_version"] if r["no_run_on_build"]), len(data["by_version"])), "",
             "Cases with no run on the current version (%s): **%d of %d**." % (
                 cur, sum(1 for r in data["by_version"] if r["no_run_on_current"]), len(data["by_version"])), "",
-            md_row(["Case", "Type", "Last version with a run", "Runs on %s" % cur, "Models of those runs", "Mark"]),
-            md_row(["---"] * 6)]
+            md_row(["Case", "Type", "Last version with a run", "Runs on %s" % cur, "Runs on this build", "Models of the runs on %s" % cur, "Mark"]),
+            md_row(["---"] * 7)]
     for r in data["by_version"]:
-        out.append(md_row([r["case"], r["type"], r["last_version"], r["runs_on_current"],
-                           ", ".join(r["models"]) or "-", "NO RUN ON CURRENT VERSION" if r["no_run_on_current"] else ""]))
+        out.append(md_row([r["case"], r["type"], r["last_version"], r["runs_on_current"], r["runs_on_build"],
+                           ", ".join(r["models"]) or "-", "NO RUN ON CURRENT VERSION" if r["no_run_on_current"] else
+                           "NO RUN ON THIS BUILD" if r["no_run_on_build"] else ""]))
 
     out += ["", "## 2. Cases by model", "", "Current version only. Only harness runs record whether a run passed the check and what `compare_case.py` found. "
             "A run from an old-style folder counts as a run, and its columns say \"not recorded\".", ""]
     if data["by_model"]:
         out += [md_row(["Case", "Model", "Runs", "Passed the check (first answer)", "Passed the check (after correction)",
-                        "No difference in compare_case.py"]), md_row(["---"] * 6)]
+                        "No difference in compare_case.py", "Runs on this build", "Passed on this build (after correction)"]), md_row(["---"] * 8)]
         for r in data["by_model"]:
             rec = r["recorded"]
             out.append(md_row([r["case"], r["model"], r["runs"],
                                r["passed_first"] if rec else NOT_RECORDED, r["passed_final"] if rec else NOT_RECORDED,
                                ("%d of %d compared" % (r["no_difference"], r["compared"])) if r["compared"] else
-                               ("no expected values to compare" if rec else NOT_RECORDED)]))
+                               ("no expected values to compare" if rec else NOT_RECORDED), r["runs_on_build"], r["passed_final_on_build"]]))
     else:
         out.append("No run is recorded on %s." % cur)
 
@@ -473,7 +491,15 @@ def render(data):
                                ", ".join(r.get("differing_fields", [])) or "-"]))
         total = sum(r.get("units", 0) for r in data["agreement"])
         agree = sum(r.get("units_agree", 0) for r in data["agreement"])
-        out += ["", "Units that agree, all rows above: **%d of %d**%s." % (
+        now = [r for r in data["agreement"] if r["build"] == data["build"][:8] and r["runs"] >= 3]
+        t_now = sum(r.get("units", 0) for r in now)
+        a_now = sum(r.get("units_agree", 0) for r in now)
+        out += ["", "**For condition 4, this build (%s):** cases with three or more runs: %d of %d. Units that agree in them: **%d of %d**%s. "
+                "Proposed lines with the same result: %d of %d." % (
+                    data["build"][:8], len({r["case"] for r in now}), len(data["by_version"]), a_now, t_now,
+                    " (%d%%)" % (100 * a_now // t_now) if t_now else "",
+                    sum(1 for r in now if r.get("result_agrees")), sum(1 for r in now if r.get("result_agrees") is not None)),
+                "", "Units that agree, all rows above, all builds: **%d of %d**%s. This number is not for condition 4." % (
             agree, total, " (%d%%)" % round(100 * agree / total) if total else "")]
         for build in sorted({r["build"] for r in data["agreement"]}):
             rows = [r for r in data["agreement"] if r["build"] == build]
@@ -484,7 +510,7 @@ def render(data):
         out += ["",
             "A unit is a numbered unit of the form. It agrees if every run puts it in the same section, with the same placement, "
             "line, and route (see the header of `scripts/compare_runs.py`). The result of a proposed line has its own column. "
-            "The strict column, \"Result\", needs every compared field to match. Condition 4 of [STABILITY.md](../STABILITY.md) uses this table."]
+            "The strict column, \"Result\", needs every compared field to match. It does not gate."]
     else:
         out.append("No case and model has two or more runs on %s. The table counts the current version only. For the agreement of "
                    "0.9.1, read this file at tag v0.9.1." % cur)
@@ -493,15 +519,16 @@ def render(data):
 
 def build():
     current = current_version()
+    this_build = current_build()
     names = cases_mod.all_case_names(ROOT)
     cases = [cases_mod.load_case(ROOT, n) for n in names]
     runs = read_runs(set(names))
     expected = expected_values(cases)
     rows, totals = table_expected(expected)
     errors, dynamic, fixtures = table_errors(current)
-    return {"version": current,
-            "by_version": table_by_version(cases, runs, current),
-            "by_model": table_by_model(runs, current),
+    return {"version": current, "build": this_build,
+            "by_version": table_by_version(cases, runs, current, this_build),
+            "by_model": table_by_model(runs, current, this_build),
             "expected": rows, "expected_totals": totals,
             "ids": table_ids(expected, runs, current),
             "errors": errors, "error_dynamic": dynamic, "error_fixture_count": fixtures,

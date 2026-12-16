@@ -18,7 +18,7 @@ Standard library only. Python 3.9 or later. The build makes no network call. The
 
 An answer in the same message as questions is a failure (`answer_with_questions`). An empty list of questions with no answer gets the sentence that says no user is present.
 
-The harness runs the skill only. It does not run the helper (`media-line-form`).
+The harness runs the skill only. It does not run the helper (`media-line-form`). It does not test the light chain (the helper and then the skill in one conversation).
 
 The protocol text adds no rule and no example. It says: you cannot write files or run scripts; the form check has run; give questions as one JSON list, and wait; give the answer as one JSON block. The harness reads fenced blocks from plain text. It uses no structured-output feature. Its SHA-256 is in every run (`stamp.json`).
 

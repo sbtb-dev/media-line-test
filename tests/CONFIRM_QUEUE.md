@@ -8,7 +8,7 @@ This worksheet is for the owner. It lists each draft expected value, and what ea
 
 **What it does not show.** A run that agrees with a draft value does not show that the value is right. A model's answer is not a record. Only the owner sets `"status": "confirmed"`, by hand, in the `expected.json` file. This script never changes an `expected.json` file. See `CONTRIBUTING.md`.
 
-Draft values: **83**. With at least one run on 0.10.0: **15**. With no run: **68**.
+Draft values: **84**. With at least one run on 0.10.0: **16**. With no run: **68**.
 
 ## Values with runs
 
@@ -42,6 +42,17 @@ Draft values: **83**. With at least one run on 0.10.0: **15**. With no run: **68
   - claude-sonnet-5-5, 2026-12-16-v0.10.0-case17-packaging/17-presence-for-brand-media/rep-2: agrees. line match
   - claude-sonnet-5-5, 2026-12-16-v0.10.0-case17-packaging/17-presence-for-brand-media/rep-3: agrees. line match
   - claude-sonnet-5-5, 2026-12-16-v0.10.0-form-stage6/17-presence-for-brand-media/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-16-v0.10.0-form-stage6/17-presence-for-brand-media/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-16-v0.10.0-form-stage6/17-presence-for-brand-media/rep-3: agrees. line match
+
+### 17-presence-for-brand-media: space on your product packaging, `line`
+
+- File: `tests/cases/17-presence-for-brand-media.expected.json`. Draft value: `unplaced`.
+- Runs: 6. In agreement: 5.
+  - claude-sonnet-5-5, 2026-12-16-v0.10.0-case17-packaging/17-presence-for-brand-media/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-16-v0.10.0-case17-packaging/17-presence-for-brand-media/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-16-v0.10.0-case17-packaging/17-presence-for-brand-media/rep-3: agrees. line match
+  - claude-sonnet-5-5, 2026-12-16-v0.10.0-form-stage6/17-presence-for-brand-media/rep-1: DIFFERS. line MISMATCH (answer: Licensing)
   - claude-sonnet-5-5, 2026-12-16-v0.10.0-form-stage6/17-presence-for-brand-media/rep-2: agrees. line match
   - claude-sonnet-5-5, 2026-12-16-v0.10.0-form-stage6/17-presence-for-brand-media/rep-3: agrees. line match
 

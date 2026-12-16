@@ -64,6 +64,29 @@ class Reports(unittest.TestCase):
         self.assertEqual(old[1]["last_version"], "0.8.0")
         self.assertTrue(old[1]["no_run_on_current"])
 
+    def test_runs_of_an_earlier_build_are_counted_apart(self):
+        cases = [cov.cases_mod.load_case(ROOT, n) for n in ("seller-counted-installs", "overwolf-2026-11")]
+        runs = [dict(run("seller-counted-installs", {}), build="old"),
+                dict(run("overwolf-2026-11", {}), build="old"), dict(run("overwolf-2026-11", {}, folder="f2"), build="new")]
+        rows = cov.table_by_version(cases, runs, CURRENT, "new")
+        self.assertEqual([(r["runs_on_current"], r["runs_on_build"], r["no_run_on_build"]) for r in rows],
+                         [(1, 0, True), (2, 1, False)])
+        by_model = {r["case"]: r for r in cov.table_by_model(runs, CURRENT, "new")}
+        self.assertEqual((by_model["overwolf-2026-11"]["runs"], by_model["overwolf-2026-11"]["runs_on_build"],
+                          by_model["overwolf-2026-11"]["passed_final_on_build"]), (2, 1, 1))
+        self.assertEqual(by_model["seller-counted-installs"]["runs_on_build"], 0)
+
+    def test_the_line_for_condition_4_reads_this_build_only(self):
+        data = cov.build()
+        row = {"case": "c", "model": "m", "distinct": 1, "differing_fields": [], "result": "agree", "result_agrees": None}
+        data["build"] = "aaaaaaaa1"
+        data["agreement"] = [dict(row, build="aaaaaaaa", runs=3, units=20, units_agree=19),
+                             dict(row, build="aaaaaaaa", runs=2, units=5, units_agree=0),
+                             dict(row, build="bbbbbbbb", runs=3, units=5, units_agree=0)]
+        self.assertIn("Units that agree in them: **19 of 20** (95%)", cov.render(data))
+        data["agreement"][0].update(units=1000, units_agree=949)  # 94.9 % must not show as 95 %
+        self.assertIn("**949 of 1000** (94%)", cov.render(data))
+
     def test_table_2_counts_passes_and_differences(self):
         good = {"first_pass": True, "final_pass": True, "compare": {"differences": 0}, "key_fields": {}}
         bad = {"first_pass": False, "final_pass": True, "compare": {"differences": 2}, "key_fields": {}}
