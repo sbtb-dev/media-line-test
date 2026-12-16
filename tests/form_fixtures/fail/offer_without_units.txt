@@ -1,0 +1,4 @@
+INPUT FORM 1
+Type: offer
+Prepared by: user
+Buyer: Example Brand

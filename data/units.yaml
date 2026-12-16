@@ -1,7 +1,10 @@
 # Source of the unit list: formats (U-) and price bases (P-). A unit is a format plus its price basis.
 # Same simple format as data/mapping.yaml: values are JSON strings or lists.
 # An ID is never reused and never renumbered. A removed entry stays with status "retired".
-# The skill and check.py do not read this file yet. The build writes mapping/UNIT_LIST.md from it.
+# scripts/check_form.py reads this file. The skill and check.py do not read it yet.
+# The build writes mapping/UNIT_LIST.md from it.
+# An alias is a word for a format. It must not name a line only, such as "performance": a user
+# must not choose a line through it (I-14).
 schema: 1
 # Special values of format_id and price_basis_id. They are not IDs.
 special_formats: ["not_stated", "not_listed"]
@@ -69,7 +72,7 @@ others:
     title: "Retail onsite placement"
     status: "active"
     mapping_rows: ["M-10"]
-    aliases: ["retail media", "onsite placement"]
+    aliases: ["onsite placement"]
   - id: "U-13"
     title: "Promoted listing"
     status: "active"
@@ -79,7 +82,7 @@ others:
     title: "Action offer (install, offerwall, shoppable link)"
     status: "active"
     mapping_rows: ["M-18"]
-    aliases: ["performance"]
+    aliases: []
   - id: "U-15"
     title: "License of game IP for products"
     status: "active"

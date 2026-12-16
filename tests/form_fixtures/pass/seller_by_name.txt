@@ -1,0 +1,16 @@
+INPUT FORM 1
+Type: offer
+Prepared by: user
+Buyer: Example Brand
+Seller: Northwind Games
+
+UNIT 1
+Description: A display banner on the home screen of the game
+Format: display
+Status: offered now
+Payer: buyer
+Payment: money
+Price basis: P-01
+Counter: Northwind Games
+Hosts: northwind games; The game's publisher
+Quote: a banner on the home screen, $5 for each thousand

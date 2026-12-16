@@ -1,6 +1,6 @@
-# Input form: a draft
+# Input form
 
-**Status: a draft for the owner, for 0.10.0.** No script and no skill reads it yet. The schema is [schema/input_form.schema.draft.json](../schema/input_form.schema.draft.json).
+**Status: for 0.10.0, not released.** The owner accepted the fields on 2026-12-15. The form check reads the form. The skill does not read it yet. The schema is [schema/input_form.schema.draft.json](../schema/input_form.schema.draft.json).
 
 The input form holds the facts of one offer or one proposed line, for one buyer. It is the only input of the skill. It is not the offer form or the proposed-line form, which say how to place and how to answer.
 
@@ -20,7 +20,7 @@ The form names no line and no route. It asks for the facts that decide them.
 |---|---|---|
 | `input_form` | Yes | `1`, the version of the form |
 | `type` | Yes | `offer` or `proposed_line` |
-| `prepared_by` | Yes | `user`, `helper_confirmed`, `other_tool_confirmed`, or `draft`. The form check will reject `draft`: a person must confirm it first. |
+| `prepared_by` | Yes | `user`, `helper_confirmed`, `other_tool_confirmed`, or `draft`. The form check rejects `draft`: a person must confirm it first. |
 | `buyer` | Offer: yes. Proposed line: no. | A name, or `not stated` (N-12) |
 | `seller` | No | A name, or `not stated` |
 | `terms` | No | Words. Terms that apply to all units, such as one price for all. |
@@ -77,7 +77,7 @@ For a proposed line only.
 | `sorted_before_buy` | If `event` or `comparison` is stated | `yes`, `no`, or `not stated` |
 | `buy_can_fail` | If `event` or `comparison` is stated | `yes`, `no`, or `not stated` |
 
-If the proposal names only a label, leave the units empty. The script will take the units from the entry of the label in `data/units.yaml`. If the label has no entry, the form passes with a notice and has no units.
+If the proposal names only a label, leave the units empty. The form check takes the units from the entry of the label in `data/units.yaml`. If the label has no entry, the form passes with a notice and has no units.
 
 ## Evidence
 
@@ -155,16 +155,47 @@ Hosts: not stated
 | A "trip line" in a transit app, with a comparison. Invented for this file. | Proposed line | [txt](examples/trip-line.proposed-line.txt) | [json](examples/trip-line.proposed-line.json) |
 | A mobile-gaming line. It names only a label. | Proposed line | [txt](examples/mobile-gaming.proposed-line.txt) | [json](examples/mobile-gaming.proposed-line.json) |
 
-## What the schema cannot express
+## The form check
 
-Only the form check script can find these:
+`python3 scripts/check_form.py <form-file> --out <checked-form-file>`
 
-- that a format word or an ID is in `data/units.yaml`;
-- that the unit numbers have no gap and no repeat;
-- that `reward_of` names a unit that exists, and that a branded reward has its own unit;
-- that `hosts` does not mix `not stated` with a name;
-- that `prepared_by` is not `draft`;
-- that no field except `quote` holds an amount of money;
-- that the input is a form, and not free text.
+The script reads a form in either format. It does not repair a form. If the form has an error, it names the error, the part, and the field, and it writes no checked form.
 
-Nothing can show that a fact is right, or that the split is right. The person who confirms the form owns both.
+| Error | When |
+|---|---|
+| `not_a_form` | The input is free text, or JSON with no `input_form`. The message names the helper skill, media-line-form. |
+| `bad_json` | The JSON cannot be read |
+| `form_version` | The version is not 1 |
+| `bad_line` | A line of the plain text is not a field, a heading, a comment, or a continued line |
+| `indented_field` | A field line starts with two spaces, so it would join the line above |
+| `repeated_field` | A field is there twice |
+| `unknown_field` | The field does not exist in this part |
+| `missing_field` | A required field is missing or empty |
+| `bad_type` | A value has the wrong type, such as a text where a list is needed |
+| `bad_value` | A field with fixed values has another value |
+| `wrong_word` | A word such as `none`, "unknown", or "n/a" is in a field that cannot hold it. As a name, it could pass for a party that is not a host. |
+| `draft` | `prepared_by` is `draft` |
+| `proposal_in_offer` | An offer has a proposal part |
+| `no_units` | An offer has no unit |
+| `unit_numbers` | The unit numbers have a gap or a repeat |
+| `text_length` | A description or a quote is too short or too long |
+| `unknown_format` | The format is not in the unit list |
+| `unknown_price_basis` | The price basis ID does not exist |
+| `hosts_mixed` | `hosts` has `not stated` beside a name |
+| `hosts_separator` | Two hosts are in one name, with a comma or "and" between them. The script finds this only if one of the two is a fixed word or the counter. |
+| `reward_of` | `reward_of` does not name a different unit with a branded reward |
+| `reward_needs_unit` | A branded reward has no unit of its own |
+| `evidence_place` | In a proposed line, an evidence field is in a unit |
+| `amount` | A field other than `quote` holds an amount of money |
+
+If the form has no error, the script writes the **checked form**. It is JSON. It is the form with these changes only:
+
+- `buyer` or `seller` stands in place of the name that the form gives to that party.
+- A format word of the unit list has its ID in `format_id`. A price basis ID or title has its ID in `price_basis_id`. Other words for a price basis stay as they are, with no ID.
+- A proposal that names only a label has the units of the label. The lookup ignores only case, spaces, and hyphens. If the label has no entry, there is a notice and no units.
+- The quotes are left out.
+- `form_sha256` is the hash of the facts. The same facts in plain text and in JSON have the same hash.
+
+The [schema](../schema/input_form.schema.draft.json) describes a form in JSON. The script is the authority: it also finds the errors that a schema cannot express, such as a word that is not in the unit list.
+
+Nothing can show that a fact is right, or that the split is right. The person who confirms the form owns both. The script cannot find a host that the form omits.

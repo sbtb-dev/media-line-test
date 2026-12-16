@@ -13,7 +13,8 @@ Run it through scripts/build.sh. Steps, in order:
    tests/CONFIRM_QUEUE.md (scripts/confirm_queue.py).
 8. Run scripts/test_check.py and tests/run_check_tests.py.
 9. Run the harness tests (harness/tests/). They use the fake adapter. No network.
-10. Run scripts/test_compare_runs.py, scripts/test_first_message.py, and scripts/test_coverage.py.
+10. Run the tests of the other scripts: test_compare_runs.py, test_first_message.py,
+    test_coverage.py, test_units.py, and test_check_form.py.
 
 Standard library only. No network. Running it twice changes no file.
 """
@@ -59,7 +60,7 @@ ID_SCAN_FILES = [
     "skill/media-line-test/SKILL.md", "tests/README.md", "README.md", "CONTRIBUTING.md", "GLOSSARY.md", "prompt/INSTRUCTIONS.md",
     "line-test/RULE.md", "line-test/APPLIED.md", "mapping/README.md",
     "mapping/MAPPING.md", "forms/OFFER_FORM.md", "forms/PROPOSED_LINE_FORM.md",
-    "mapping/UNIT_LIST.md", "schema/README.md", "STABILITY.md",
+    "mapping/UNIT_LIST.md", "schema/README.md", "STABILITY.md", "forms/INPUT_FORM.md",
 ]
 ID_TOKEN = re.compile(r"\b(M-\d{2}|N-\d+|C-\d\.\d|R-\d|S-\d\.\d|SR-[a-z]+(?:-[a-z]+)*|F-\d|I-\d+|U-\d{2}|P-\d{2})\b")
 
@@ -470,7 +471,8 @@ def main():
              ("12", "scripts/test_compare_runs.py", [path("scripts/test_compare_runs.py")]),
              ("13", "scripts/test_first_message.py", [path("scripts/test_first_message.py")]),
              ("14", "scripts/test_coverage.py", [path("scripts/test_coverage.py")]),
-             ("15", "scripts/test_units.py", [path("scripts/test_units.py")])]
+             ("15", "scripts/test_units.py", [path("scripts/test_units.py")]),
+             ("16", "scripts/test_check_form.py", [path("scripts/test_check_form.py")])]
     for number, label, args in steps:
         print("%s. running %s" % (number, label))
         result = subprocess.run([sys.executable, "-B"] + args, cwd=ROOT, env=env)

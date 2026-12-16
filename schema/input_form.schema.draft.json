@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Media Line Test input form (draft)",
-  "$comment": "DRAFT for the owner, 0.10.0. No script and no skill reads it yet. forms/INPUT_FORM.md explains the fields.",
+  "$comment": "DRAFT for 0.10.0. The owner accepted the fields on 2026-12-15. scripts/check_form.py is the authority. forms/INPUT_FORM.md explains the fields. The schema describes a form in JSON with the fixed words in one spelling.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -87,7 +87,23 @@
   "else": {
     "required": [
       "proposal"
-    ]
+    ],
+    "properties": {
+      "units": {
+        "items": {
+          "properties": {
+            "event": false,
+            "same_count": false,
+            "comparison": false,
+            "what_changes": false,
+            "written_in_order": false,
+            "read_on": false,
+            "difference_only": false,
+            "verifier": false
+          }
+        }
+      }
+    }
   },
   "$defs": {
     "words": {

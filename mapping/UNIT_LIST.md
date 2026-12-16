@@ -21,9 +21,9 @@ The format of an item is the format of the mapping row that the item cites.
 | U-09 | Out-of-home screen | M-14 | out-of-home |
 | U-10 | Branded content | M-15 | branded content |
 | U-11 | Promotion | M-16 | promotion, promotions |
-| U-12 | Retail onsite placement | M-10 | retail media, onsite placement |
+| U-12 | Retail onsite placement | M-10 | onsite placement |
 | U-13 | Promoted listing | M-19 | promoted listing, sponsored listing |
-| U-14 | Action offer (install, offerwall, shoppable link) | M-18 | performance |
+| U-14 | Action offer (install, offerwall, shoppable link) | M-18 |  |
 | U-15 | License of game IP for products | M-20 | licensing, license, packaging space |
 | U-16 | Production | M-21, M-25 | production |
 | U-17 | Brand study | M-26 | measurement, study |

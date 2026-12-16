@@ -32,6 +32,10 @@ Two cases test the split (I-19 and I-20). Their expected values are drafts.
 - **`scripts/compare_runs.py`** compares two or more answers to the same input, with the same reply, on the same build and the same model. It refuses to compare answers whose stamps differ. It reads harness runs (`stamp.json`). Old run folders have no stamp, so it cannot compare them. See the script for the fields that must be the same and the fields that can differ. Run: `python3 -B scripts/test_compare_runs.py` (the build runs it).
 - **A pinned judgment call.** An `expected.json` file can hold a list `judgment_calls`. Each pin has `source_key` (words of the input in the `source` of a part), `gap_words` (words that the `gap` must hold), and `status`. `compare_case.py` and `compare_runs.py` count a run that does not flag a pinned judgment call as a difference. A judgment call that no case pins is not a difference. `compare_runs.py` lists it, with the number of runs that flagged it. No case has a pin yet.
 
+### Tests of the form check
+
+`python3 -B scripts/test_check_form.py` (the build runs it) tests `scripts/check_form.py` on the files in [form_fixtures/](form_fixtures/). Each file in `fail/` must give one error only: the one that `EXPECTED.json` names. Each error of the script must have a fail fixture. Each file in `pass/` must pass. `NOTES.json` says what it shows. A name that ends in `not_caught` is a known miss. The tests also compare the script with the schema, and with the field list in [forms/INPUT_FORM.md](../forms/INPUT_FORM.md).
+
 ### Cases with a scripted reply
 
 A case folder can hold `reply.md`: the user's answer to the confirm step (I-21 and I-22). The run gets the input first. It shows its reading and asks. Then it gets the reply, without the heading. Do not give the reply with the input. A run on a case with no `reply.md` has no user, so its reading status is `not_confirmed`.

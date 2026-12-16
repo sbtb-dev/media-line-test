@@ -1,0 +1,14 @@
+{
+  "offer_with_a_quoted_price.txt": "The quote holds an amount. The checked form has no quote.",
+  "offer_json.json": "A short offer in JSON.",
+  "layout_is_free.txt": "Comments, case, underscores, a continued line, and Windows line ends.",
+  "seller_by_name.txt": "The host and the counter are the seller by name. The checked form says seller for both.",
+  "label_with_no_entry.txt": "The label gaming has no entry. The form passes with a notice and no units.",
+  "label_spelling.txt": "The label differs from the entry only in case and hyphen.",
+  "label_and_units.txt": "The form lists a unit, so the script does not look up the label.",
+  "branded_reward_with_unit.txt": "A branded reward with a unit of its own.",
+  "no_comparison.txt": "none is a fact: no other field is required.",
+  "host_omitted_not_caught.txt": "KNOWN MISS: the seller counts and is not in the hosts. The script cannot know that the form omits a host.",
+  "two_things_in_one_unit_not_caught.txt": "KNOWN MISS: the description holds two things.",
+  "line_name_in_description_not_caught.txt": "KNOWN MISS: the description names a line. The skill must not use it (I-14)."
+}

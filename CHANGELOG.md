@@ -26,6 +26,15 @@ Reason: the answers of repeated runs differ mostly in the reading and the split.
 - **`forms/examples/`, new.** Four filled examples, each in both formats.
 - **No change to the skill,** `check.py`, or the text that the model reads. No script reads the form yet.
 
+**The input form, stage 2: the form check**
+
+- **`scripts/check_form.py`, new.** It reads a form in plain text or JSON, names each missing or bad field, and writes a checked form. It does not repair a form. It has 24 errors. Each has a code, and each has a fail fixture in `tests/form_fixtures/`.
+- **The pointer to the helper.** Free text gives the error `not_a_form`, which names the helper skill, media-line-form. The helper does not exist yet.
+- **The lookup of a label.** A proposal that names only a label takes its units from `data/units.yaml`. A label with no entry gives a notice and no units.
+- **Two aliases removed from `data/units.yaml`:** "performance" (U-14) and "retail media" (U-12). Each is the name of a line. A user must not choose a line through a format word (I-14).
+- **The schema rejects an evidence field in a unit of a proposed line.** `forms/INPUT_FORM.md` already said that these fields go in the proposal.
+- **No change to the skill folder.** The build will copy the script and the unit list into it when the skill takes a form.
+
 ## 0.9.1 — 2026-12-13
 
 Reason: seven weaknesses block a 1.0.0 release (no CI, moving instruction numbers, drafts, few runs, one vendor, three unchecked rules, no freeze policy). 0.9.1 builds the tools that remove them. It does not release 1.0.0. No rule, note, check, requirement, scope item, second rule, form step, or mapping row changes. No placement result changes.

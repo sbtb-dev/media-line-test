@@ -18,6 +18,6 @@
 
 # Input form schema: a draft
 
-**Status: a draft for the owner, for 0.10.0.** `input_form.schema.draft.json` is a JSON Schema (2020-12) for the form that the skill will take as its only input. No script and no skill reads it yet. [forms/INPUT_FORM.md](../forms/INPUT_FORM.md) lists the fields, and what this schema cannot express.
+**Status: for 0.10.0, not released.** The owner accepted the fields on 2026-12-15. `input_form.schema.draft.json` is a JSON Schema (2020-12) for the form that the skill will take as its only input. [forms/INPUT_FORM.md](../forms/INPUT_FORM.md) lists the fields. `scripts/check_form.py` is the authority. It does not read this schema. A test fails if the fields, the required fields, or the fixed values of the two differ.
 
 **Tested.** The four examples in `forms/examples/` are valid under the schema, and the plain text and the JSON of each example hold the same data.
