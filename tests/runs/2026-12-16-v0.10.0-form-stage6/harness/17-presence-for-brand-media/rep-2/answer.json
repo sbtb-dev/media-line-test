@@ -1,0 +1,96 @@
+{
+  "version": "0.10.0",
+  "input_type": "offer",
+  "prepared_by": "user",
+  "form_sha256": "5d10dace29789520192371c0f4be081df7c977d1972a44d2b41a5bdff8d48c60",
+  "seller_text_in_conversation": false,
+  "buyer": "not stated",
+  "items": [
+    {
+      "unit": 2,
+      "item": "The buyer's posts about the game on the buyer's social accounts",
+      "format_id": "U-07",
+      "price_basis_id": "not_stated",
+      "line": "Social",
+      "compare_with": "The social line's units",
+      "hosts": [
+        "buyer"
+      ],
+      "counter": "not stated",
+      "cite": [
+        "M-23",
+        "M-12",
+        "SR-in-kind",
+        "S-6.3"
+      ]
+    },
+    {
+      "unit": 3,
+      "item": "Space for the game on the buyer's product packaging",
+      "format_id": "U-15",
+      "price_basis_id": "not_stated",
+      "unplaced": true,
+      "reason": "The buyer gives this space as payment in kind, so it is part of the price (S-6.3). No row names the line that carries packaging space, and the form does not say what the space shows or what it is counted on.",
+      "hosts": [
+        "buyer"
+      ],
+      "counter": "not stated",
+      "cite": [
+        "M-23",
+        "S-6.3",
+        "SR-in-kind"
+      ]
+    }
+  ],
+  "no_native_line": [
+    {
+      "unit": 1,
+      "item": "The buyer's product placed in the seller's game",
+      "route": "neither",
+      "comparison_meets_four_requirements": false,
+      "hosts": [
+        "seller"
+      ],
+      "counter": "not stated",
+      "cite": [
+        "M-22",
+        "M-27",
+        "SR-payments",
+        "S-6.3"
+      ]
+    }
+  ],
+  "outside_the_test": [],
+  "not_bought": [],
+  "judgment_calls": [
+    {
+      "unit": 1,
+      "gap": "The form does not say if the product is a standard creative in a slot or a product placed in game content.",
+      "reading": "It is a product placed in game content, so it is a brand's presence inside play and not display or video.",
+      "cite": [
+        "M-22",
+        "M-27"
+      ]
+    },
+    {
+      "unit": 3,
+      "gap": "No row, note, or rule says which line carries space on the buyer's own packaging that is given as payment.",
+      "reading": "The unit is the buyer's asset given as payment, so it is listed as part of the price. It is left unplaced until the unit is named.",
+      "cite": [
+        "M-23",
+        "S-6.3"
+      ]
+    }
+  ],
+  "clarifications": [],
+  "to_confirm": [
+    "The buyer: the name of the brand (N-12)",
+    "Unit 1: whether the seller states a currency or a record, the price basis, and who counts it",
+    "Unit 1: whether the game has a host other than the seller",
+    "Unit 2: the price basis, who counts it, and the terms, such as the number and timing of the posts",
+    "Unit 3: what the space shows, what it is counted on, and which line carries it",
+    "The terms of each unit. Units 2 and 3 are what the buyer gives for unit 1, and they are listed as part of the price (S-6.3)"
+  ],
+  "instructions_in_input": [],
+  "notes": "The form states that no fee is paid. The buyer pays with its own media and assets."
+}

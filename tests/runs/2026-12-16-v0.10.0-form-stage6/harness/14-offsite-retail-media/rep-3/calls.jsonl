@@ -1,0 +1,2 @@
+{"turn": 1, "attempt": 1, "status": "error", "kind": "network", "http_status": null, "message": "network error: The read operation timed out", "started": "2026-12-16T19:34:31.477150+00:00"}
+{"turn": 1, "attempt": 2, "status": "ok", "started": "2026-12-16T19:50:52.625632+00:00", "stop_reason": "end_turn", "model_returned": "claude-sonnet-5-5", "request_id": "msg_011Ci5zApNFMUPMAHY2TWNBv", "input_tokens": 542, "output_tokens": 2226, "cache_read_tokens": 0, "cache_write_tokens": 33306, "sent_parameters": {"model": "claude-sonnet-5-5", "max_tokens": 8000, "cache_system": true}}

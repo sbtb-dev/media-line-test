@@ -117,6 +117,12 @@ Reason: the skill takes only a form, so each placement case needs one. A case th
 
 - **`trophy-2026-12`, new:** an offer from the public page of a seller, as a summary. A brand funds a reward for a moment in a game and pays for each conversion. Reason: three rows can fit (M-16, M-18, and M-28), the text names no counter, and two fixed fees could be read as units. All values are drafts. There are now 43 placement cases. This case has no run yet.
 
+**The input form, stage 6: the runs**
+
+- **`tests/runs/2026-12-16-v0.10.0-form-stage6/`, new.** Cases 11, 13, 14, 17, and 20, three runs each on `claude-sonnet-5-5`. All 15 first answers passed the check, with no difference from the draft values. 10 of 11 units agree (91%). On 0.9.1, the same five cases had 12 of 15 parts that agree (80%), with four runs each. The two numbers do not count the same thing: a part came from the reading of the run, and a unit comes from the form.
+- **The one unit that differs:** unit 3 of case 17, space on the buyer's packaging. One run placed it in Licensing, and two left it unplaced.
+- **One call timed out** because the computer went to sleep in the run. The harness tried it again. No record was changed.
+
 ## 0.9.1 — 2026-12-13
 
 Reason: seven weaknesses block a 1.0.0 release (no CI, moving instruction numbers, drafts, few runs, one vendor, three unchecked rules, no freeze policy). 0.9.1 builds the tools that remove them. It does not release 1.0.0. No rule, note, check, requirement, scope item, second rule, form step, or mapping row changes. No placement result changes.

@@ -1,0 +1,40 @@
+{
+  "key": "11709fe490c66fdb27058f611f7ef68e86d04f0d67ac69fcde2c3af6f05d6ca1",
+  "key_fields": {
+    "manifest_hash": "5deaa89c24c84c7df532b2ba6d67e0cda56ee5a92520b8baae22318eae308308",
+    "protocol_hash": "c3e432ddca16896bae72a1935b990cc253d21d86188f190969d18ec8618f25fc",
+    "messages_hash": "823259277b373d3e2f651896064df541c4a1d19aa877d315ced9751dab060c81",
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "sampling": {},
+    "case": "14-offsite-retail-media",
+    "form_sha256": "bf726d41da39660b22fc4c1b79e94e660f29e5ea5969978d48a0374155d12a75",
+    "reply_sha256": null,
+    "repetition": 3
+  },
+  "case": "14-offsite-retail-media",
+  "type": "offer",
+  "repetition": 3,
+  "attempt": 1,
+  "turns": 1,
+  "first_pass": true,
+  "final_pass": true,
+  "failure": null,
+  "status": "complete",
+  "questions": 0,
+  "compare": {
+    "answer": "answer.json",
+    "differences": 0,
+    "lines": [
+      "display banners found: Display banners on other sites and apps; line match",
+      "video spots    found: Video spots on other sites and apps; line match"
+    ]
+  },
+  "tokens": {
+    "input": 542,
+    "output": 2226,
+    "cache_read": 0,
+    "cache_write": 33306
+  },
+  "attempts_of_calls": 2
+}
