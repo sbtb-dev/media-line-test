@@ -11,15 +11,20 @@ THIRD_PATH = ("A harness run is a third path, beside the skill in a host and the
               "It does not show that the other two paths give the same answer.")
 
 
-def git_info(root):
+def git_info(root, run_dir=None):
+    """The commit, and if the working tree is clean. The run's own new folder does not count."""
     def run(*args):
         try:
             out = subprocess.run(["git"] + list(args), cwd=root, capture_output=True, text=True, check=True)
             return out.stdout.strip()
         except (OSError, subprocess.CalledProcessError):
             return None
-    return {"commit": run("rev-parse", "HEAD"),
-            "working_tree_clean": (run("status", "--porcelain") == "") if run("rev-parse", "HEAD") else None}
+    paths = ["--", "."]
+    if run_dir and os.path.realpath(run_dir).startswith(os.path.realpath(root) + os.sep):
+        paths.append(":(exclude)" + os.path.relpath(os.path.realpath(run_dir), os.path.realpath(root)))
+    commit = run("rev-parse", "HEAD")
+    return {"commit": commit,
+            "working_tree_clean": (run("status", "--porcelain", *paths) == "") if commit else None}
 
 
 def next_name(run_dir, stem, ext):
@@ -50,7 +55,7 @@ def read_records(run_dir):
 
 
 def build_stamp(runner, version, started, ended, stop):
-    git = git_info(runner.root)
+    git = git_info(runner.root, runner.run_dir)
     budget = runner.budget
     cfg = runner.cfg
     stamp = {

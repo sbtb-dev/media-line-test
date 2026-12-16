@@ -629,13 +629,11 @@ class CompareCase(unittest.TestCase):
         for pin, differences in (({"unit": 1, "gap_words": ["no row"]}, 0), ({"unit": 2, "gap_words": ["no row"]}, 1)):
             self.assertEqual(compare_case.compare(answer, {"judgment_calls": [pin]})[1], differences, pin)
 
-    def test_answer_examples_match_their_expected_values(self):
-        for case in ("overwolf-2026-11", "twitch-winter-drops-2026-12"):
-            loaded = []
-            for name in ("answer_example.json", "expected.json"):
-                with open(os.path.join(ROOT, "tests", "cases", case, name), encoding="utf-8") as handle:
-                    loaded.append(json.load(handle))
-            self.assertEqual(compare_case.compare(*loaded)[1], 0, case)
+    def test_the_name_of_an_expected_item_is_only_for_the_report(self):
+        answer = {"items": [{"unit": 1, "item": "A banner", "line": "Display"}]}
+        lines, bad = compare_case.compare(answer, {"items": [{"unit": 1, "name": "the ad", "line": {"value": "Display"}}]})
+        self.assertEqual(bad, 0)
+        self.assertTrue(lines[0].startswith("the ad"), lines)
 
 
 class DataFile(unittest.TestCase):

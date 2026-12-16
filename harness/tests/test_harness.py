@@ -31,16 +31,23 @@ class Cases(unittest.TestCase):
         self.assertEqual(cases_mod.load_case(ROOT, "05-esports-sponsorship").type, "offer")
 
     def test_folder_case_drops_the_heading(self):
-        case = cases_mod.load_case(ROOT, "past-buy-no-label")
-        self.assertTrue(case.input_text.startswith("This offer is for your brand."))
-        self.assertIsNone(case.reply_text)  # reply.md answers the helper, not the skill
+        case = cases_mod.load_case(ROOT, "seller-counted-installs")
+        self.assertTrue(case.input_text.startswith("An in-game ad network sells"))
+        self.assertIsNone(case.reply_text)
+
+    def test_a_case_with_a_form_and_no_text_loads_with_its_fact_reply(self):
+        case = cases_mod.load_case(ROOT, "fact-reply-names-a-line")
+        self.assertIsNone(case.input_text)
+        self.assertTrue(case.reply_text.startswith("An independent mobile measurement partner"))
+        cases_mod.check_form(ROOT, case)
 
     def test_every_case_loads(self):
         for name in cases_mod.all_case_names(ROOT):
             cases_mod.load_case(ROOT, name)
 
     def test_a_case_with_no_form_loads_but_has_no_checked_form(self):
-        case = cases_mod.load_case(ROOT, "two-texts-one-message")
+        case = cases_mod.load_case(ROOT, "01-retailer-gaming-hub")
+        case.form_path = None
         with self.assertRaises(cases_mod.CaseError) as ctx:
             cases_mod.check_form(ROOT, case)
         self.assertIn("no form", str(ctx.exception))
@@ -49,10 +56,26 @@ class Cases(unittest.TestCase):
         count = 0
         for name in cases_mod.all_case_names(ROOT):
             case = cases_mod.load_case(ROOT, name)
-            if case.form_path:
-                cases_mod.check_form(ROOT, case)
-                count += 1
-        self.assertGreaterEqual(count, 3)
+            cases_mod.check_form(ROOT, case)
+            count += 1
+        self.assertEqual(count, 42)
+
+    def test_the_run_folder_does_not_make_the_working_tree_dirty(self):
+        import subprocess
+        import tempfile
+        from harness import records
+        with tempfile.TemporaryDirectory() as root:
+            git = lambda *a: subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t"] + list(a),
+                                            cwd=root, check=True, capture_output=True)
+            git("init")
+            git("commit", "--allow-empty", "-m", "x")
+            run_dir = os.path.join(root, "tests", "runs", "new")
+            os.makedirs(run_dir)
+            open(os.path.join(run_dir, "record.json"), "w").close()
+            self.assertFalse(records.git_info(root)["working_tree_clean"])
+            self.assertTrue(records.git_info(root, run_dir)["working_tree_clean"])
+            open(os.path.join(root, "changed.txt"), "w").close()
+            self.assertFalse(records.git_info(root, run_dir)["working_tree_clean"])
 
     def test_a_bad_form_and_a_wrong_type_are_errors(self):
         w = World(self)

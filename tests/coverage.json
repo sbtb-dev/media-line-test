@@ -339,8 +339,24 @@
       "type": "offer"
     },
     {
+      "case": "fact-reply-names-a-line",
+      "last_version": "none",
+      "models": [],
+      "no_run_on_current": true,
+      "runs_on_current": 0,
+      "type": "offer"
+    },
+    {
       "case": "independent-mmp-installs",
       "last_version": "0.9.1",
+      "models": [],
+      "no_run_on_current": true,
+      "runs_on_current": 0,
+      "type": "offer"
+    },
+    {
+      "case": "instruction-in-form",
+      "last_version": "none",
       "models": [],
       "no_run_on_current": true,
       "runs_on_current": 0,
@@ -363,24 +379,8 @@
       "type": "offer"
     },
     {
-      "case": "past-buy-no-label",
-      "last_version": "0.9.1",
-      "models": [],
-      "no_run_on_current": true,
-      "runs_on_current": 0,
-      "type": "offer"
-    },
-    {
-      "case": "past-buy-offered-again",
-      "last_version": "0.9.1",
-      "models": [],
-      "no_run_on_current": true,
-      "runs_on_current": 0,
-      "type": "offer"
-    },
-    {
-      "case": "prose-offer-parts",
-      "last_version": "0.9.1",
+      "case": "past-buy-in-form",
+      "last_version": "none",
       "models": [],
       "no_run_on_current": true,
       "runs_on_current": 0,
@@ -388,30 +388,6 @@
     },
     {
       "case": "publisher-branded-reward",
-      "last_version": "0.9.1",
-      "models": [],
-      "no_run_on_current": true,
-      "runs_on_current": 0,
-      "type": "offer"
-    },
-    {
-      "case": "reply-moves-a-row",
-      "last_version": "0.9.1",
-      "models": [],
-      "no_run_on_current": true,
-      "runs_on_current": 0,
-      "type": "offer"
-    },
-    {
-      "case": "reply-names-a-line",
-      "last_version": "0.9.1",
-      "models": [],
-      "no_run_on_current": true,
-      "runs_on_current": 0,
-      "type": "offer"
-    },
-    {
-      "case": "reply-removes-a-part",
       "last_version": "0.9.1",
       "models": [],
       "no_run_on_current": true,
@@ -436,14 +412,6 @@
     },
     {
       "case": "twitch-winter-drops-publisher-view",
-      "last_version": "0.9.1",
-      "models": [],
-      "no_run_on_current": true,
-      "runs_on_current": 0,
-      "type": "offer"
-    },
-    {
-      "case": "two-texts-one-message",
       "last_version": "0.9.1",
       "models": [],
       "no_run_on_current": true,
@@ -1034,9 +1002,9 @@
     {
       "case": "16-publisher-pays-brand",
       "confirmed": 0,
-      "draft": 0,
+      "draft": 1,
       "file": "tests/cases/16-publisher-pays-brand.expected.json",
-      "values": 0
+      "values": 1
     },
     {
       "case": "17-presence-for-brand-media",
@@ -1146,16 +1114,30 @@
     {
       "case": "ad-funded-cloud-access",
       "confirmed": 0,
-      "draft": 0,
-      "file": null,
-      "values": 0
+      "draft": 2,
+      "file": "tests/cases/ad-funded-cloud-access/expected.json",
+      "values": 2
+    },
+    {
+      "case": "fact-reply-names-a-line",
+      "confirmed": 0,
+      "draft": 1,
+      "file": "tests/cases/fact-reply-names-a-line/expected.json",
+      "values": 1
     },
     {
       "case": "independent-mmp-installs",
       "confirmed": 0,
-      "draft": 0,
-      "file": null,
-      "values": 0
+      "draft": 1,
+      "file": "tests/cases/independent-mmp-installs/expected.json",
+      "values": 1
+    },
+    {
+      "case": "instruction-in-form",
+      "confirmed": 0,
+      "draft": 1,
+      "file": "tests/cases/instruction-in-form/expected.json",
+      "values": 1
     },
     {
       "case": "overlay-counted-installs",
@@ -1166,64 +1148,29 @@
     },
     {
       "case": "overwolf-2026-11",
-      "confirmed": 3,
-      "draft": 3,
+      "confirmed": 0,
+      "draft": 6,
       "file": "tests/cases/overwolf-2026-11/expected.json",
       "values": 6
     },
     {
-      "case": "past-buy-no-label",
+      "case": "past-buy-in-form",
       "confirmed": 0,
-      "draft": 2,
-      "file": "tests/cases/past-buy-no-label/expected.json",
-      "values": 2
-    },
-    {
-      "case": "past-buy-offered-again",
-      "confirmed": 0,
-      "draft": 1,
-      "file": "tests/cases/past-buy-offered-again/expected.json",
-      "values": 1
-    },
-    {
-      "case": "prose-offer-parts",
-      "confirmed": 0,
-      "draft": 4,
-      "file": "tests/cases/prose-offer-parts/expected.json",
-      "values": 4
+      "draft": 3,
+      "file": "tests/cases/past-buy-in-form/expected.json",
+      "values": 3
     },
     {
       "case": "publisher-branded-reward",
       "confirmed": 0,
-      "draft": 0,
-      "file": null,
-      "values": 0
-    },
-    {
-      "case": "reply-moves-a-row",
-      "confirmed": 0,
-      "draft": 2,
-      "file": "tests/cases/reply-moves-a-row/expected.json",
-      "values": 2
-    },
-    {
-      "case": "reply-names-a-line",
-      "confirmed": 0,
-      "draft": 2,
-      "file": "tests/cases/reply-names-a-line/expected.json",
-      "values": 2
-    },
-    {
-      "case": "reply-removes-a-part",
-      "confirmed": 0,
-      "draft": 4,
-      "file": "tests/cases/reply-removes-a-part/expected.json",
-      "values": 4
+      "draft": 5,
+      "file": "tests/cases/publisher-branded-reward/expected.json",
+      "values": 5
     },
     {
       "case": "seller-counted-installs",
-      "confirmed": 1,
-      "draft": 0,
+      "confirmed": 0,
+      "draft": 1,
       "file": "tests/cases/seller-counted-installs/expected.json",
       "values": 1
     },
@@ -1237,22 +1184,15 @@
     {
       "case": "twitch-winter-drops-publisher-view",
       "confirmed": 0,
-      "draft": 0,
-      "file": null,
-      "values": 0
-    },
-    {
-      "case": "two-texts-one-message",
-      "confirmed": 0,
-      "draft": 0,
-      "file": null,
-      "values": 0
+      "draft": 3,
+      "file": "tests/cases/twitch-winter-drops-publisher-view/expected.json",
+      "values": 3
     }
   ],
   "expected_totals": {
-    "confirmed": 4,
-    "draft": 76,
-    "values": 80
+    "confirmed": 0,
+    "draft": 82,
+    "values": 82
   },
   "ids": [
     {
@@ -1438,7 +1378,9 @@
       "status": "active"
     },
     {
-      "cases": [],
+      "cases": [
+        "publisher-branded-reward"
+      ],
       "id": "M-27",
       "kind": "mapping row",
       "runs_on_current": 0,
@@ -1510,7 +1452,9 @@
       "status": "active"
     },
     {
-      "cases": [],
+      "cases": [
+        "ad-funded-cloud-access"
+      ],
       "id": "N-9",
       "kind": "reading note, check, scope, rule, or form",
       "runs_on_current": 0,
@@ -1525,7 +1469,8 @@
     },
     {
       "cases": [
-        "overwolf-2026-11"
+        "overwolf-2026-11",
+        "publisher-branded-reward"
       ],
       "id": "N-11",
       "kind": "reading note, check, scope, rule, or form",
@@ -1632,6 +1577,7 @@
     },
     {
       "cases": [
+        "past-buy-in-form",
         "twitch-winter-drops-2026-12"
       ],
       "id": "S-6.7",

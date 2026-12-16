@@ -14,6 +14,7 @@ An expected item has:
   unit          the number of the unit in the form. Use it for an answer of 0.10.0 or
                 later. With it, "outside_the_test" is also a value of line: the unit is
                 in outside_the_test.
+  name          optional. Words for the report. The script does not compare them.
   item_key      a phrase that must appear in the answer's "item" text
   source_key    for an answer from before 0.10.0: a phrase of the input that must appear in one of the entry's
                 "source" quotes. Use it in place of item_key where a run can
@@ -77,7 +78,7 @@ def plain(text):
 
 def label(spec):
     """The name of an expected item or a pin in a report."""
-    return spec.get("item_key") or spec.get("source_key") or "unit %s" % spec["unit"]
+    return spec.get("name") or spec.get("item_key") or spec.get("source_key") or "unit %s" % spec["unit"]
 
 
 def find_entries(answer, key=None, skip=(), source_key=None, unit=None):

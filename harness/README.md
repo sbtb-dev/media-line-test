@@ -124,10 +124,10 @@ The `anthropic` adapter takes the API version from `adapter_options.api_version`
 
 ## Cases
 
-- **Folder cases:** `form.txt`, and `fact_reply.md` (optional) without its first heading line. A folder case is an offer.
+- **Folder cases:** `form.txt`, with or without a seller's text in `input.md`, and `fact_reply.md` (optional) without its first heading line. A folder case is an offer.
 - **Numbered cases 01 to 31:** `NN-name.form.txt`, and `NN-name.fact_reply.md` (optional). The type comes from the `**Type:**` line of `NN-name.md`, and the form must have the same type.
-- **The seller's text** (`input.md`, or the "Input" section) and `reply.md` are for the helper. The harness does not send them.
-- **A case with no form** is listed in the coverage report, but it cannot be run. On 0.10.0, only the three smoke cases have a form. The other forms come next.
+- **The seller's text** (`input.md`, or the "Input" section) is for the helper. The harness does not send it. The cases of the helper are in `tests/helper_cases/`, and the harness does not read them.
+- **Every case has a form.** A case with no form is listed in the coverage report, but it cannot be run.
 - **Case lists** are in the config. The list `smoke` holds three short cases: `08-gaming-line-in-every-plan`, `09-mobile-gaming-line` (proposed lines), and `16-publisher-pays-brand` (an offer).
 
 ## Tests

@@ -17,7 +17,7 @@ Run it through scripts/build.sh. Steps, in order:
 8. Run scripts/test_check.py and tests/run_check_tests.py.
 9. Run the harness tests (harness/tests/). They use the fake adapter. No network.
 10. Run the tests of the other scripts: test_compare_runs.py, test_first_message.py,
-    test_coverage.py, test_units.py, test_check_form.py, and test_check_draft.py.
+    test_coverage.py, test_units.py, test_check_form.py, test_check_draft.py, and test_cases.py.
 
 Standard library only. No network. Running it twice changes no file.
 """
@@ -576,7 +576,8 @@ def main():
              ("14", "scripts/test_coverage.py", [path("scripts/test_coverage.py")]),
              ("15", "scripts/test_units.py", [path("scripts/test_units.py")]),
              ("16", "scripts/test_check_form.py", [path("scripts/test_check_form.py")]),
-             ("17", "scripts/test_check_draft.py", [path("scripts/test_check_draft.py")])]
+             ("17", "scripts/test_check_draft.py", [path("scripts/test_check_draft.py")]),
+             ("18", "scripts/test_cases.py", [path("scripts/test_cases.py")])]
     for number, label, args in steps:
         print("%s. running %s" % (number, label))
         result = subprocess.run([sys.executable, "-B"] + args, cwd=ROOT, env=env)

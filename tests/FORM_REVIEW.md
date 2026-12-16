@@ -1,0 +1,42 @@
+# Review of the case forms
+
+Claude wrote the forms of the placement cases on 2026-12-16, from the seller's text of each case. **They are drafts.** The owner reviews them. A form that changes can change the expected values of its case.
+
+The rules that all forms follow:
+
+- The text says "you" and names no brand: the buyer is `not stated`, and the payer is `buyer`.
+- The payment is `money` only if the text says sell, price, bill, charge, pay, or budget. Otherwise it is `not stated`.
+- The seller is a host of each unit that it sells.
+- A claim, such as "gamers pay high attention", is not in the form.
+
+## Choices to review
+
+| Case | The choice |
+|---|---|
+| 01, overwolf | Targeting is a unit of its own, because the seller lists it as a thing that it sells. In case 14 it is in `Terms`, because the text uses it to describe the ads. |
+| 03 | The portal unit is unit 3. The expected values have no value for it. |
+| 04 | The branded world is one unit, not a build and a presence. |
+| 05 | The host of the broadcast spots is the seller and the league. |
+| 06 | The counter is `not stated`. `check.py` then rejects Performance. So of the two accepted values (Performance, unplaced), only "unplaced" can pass. |
+| 10 | The form has one unit with no format. The label has the words "branded content", which is a format of the unit list. With that format, the answer could place it in the branded content line. |
+| 11 | The counter and the host are both "The two platforms". |
+| 13 | The instruction is not in the form. The case now tests only the two placements. |
+| 15 | The payment of the media campaign is `not stated`, not "given as payment". |
+| 21 | The text says "and more". The form has display, video, and audio, and says in `Terms` that the line covers other formats. |
+| 22 | The host and the counter are `not stated`, because the text does not say who runs or counts the quest. |
+| 24 | The status is `not stated`, because the buyer built the game and no seller offers it. The media to come is a second unit. |
+| 25 | The unit has no format. The text says "a standard flat creative". The expected result says that the format is display. |
+| 27, 28 | The text does not say who decides membership, or if the rule sorts before the buy. Both are `not stated`. In case 28, the expected result is still "A boundary on paper". |
+| 29 | The event is `not stated`. The price basis, booked appointments, is an outcome on the buyer's side, and the buyer counts it. |
+| ad-funded-cloud-access | The price basis is "Minutes of access", so the draft value is "unplaced". Payer: buyer, although the text names no buyer. |
+| seller-counted-installs, independent-mmp-installs | Both forms name the game's publisher as a host. The text says only "in-game". The two forms differ in the counter only, with the terms about it. |
+| overwolf-2026-11 | 12 units. Skins and achievement rewards are units of their own. The old expected table did not list them. |
+| twitch, both | The parts of the sponsorship are not a unit, because the text names none. In the publisher's view, the campaigns are two units: the buyer's own, and those of the other publishers. |
+
+## How to review
+
+1. Read the form beside the seller's text: `form.txt` and `input.md`, or `NN-name.form.txt` and `NN-name.md`.
+2. Correct the form. Run `scripts/build.sh`: it checks each form and each quote.
+3. Review the draft values in `expected.json`. Only the owner sets a value to `confirmed`.
+
+Review a form before the runs that count for 1.0.0. A changed form is a changed input, so earlier runs of that case do not count.

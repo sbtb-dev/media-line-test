@@ -1,0 +1,33 @@
+INPUT FORM 1
+Type: proposed line
+Prepared by: user
+
+PROPOSAL
+Label: gaming attention
+Reason: Each unit has an attention score from an accredited attention vendor, and a higher score earns a premium
+Event: not stated
+Comparison: not stated
+
+UNIT 1
+Description: Display units in games
+Format: display
+Price basis: not stated
+Counter: not stated
+Hosts: not stated
+Quote: It holds display, video, and audio units in games
+
+UNIT 2
+Description: Video units in games
+Format: video
+Price basis: not stated
+Counter: not stated
+Hosts: not stated
+Quote: It holds display, video, and audio units in games
+
+UNIT 3
+Description: Audio units in games
+Format: audio
+Price basis: not stated
+Counter: not stated
+Hosts: not stated
+Quote: It holds display, video, and audio units in games

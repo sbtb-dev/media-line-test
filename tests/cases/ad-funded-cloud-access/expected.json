@@ -1,0 +1,21 @@
+{
+  "case": "ad-funded-cloud-access",
+  "status": "draft",
+  "notes": "Values from expected.md, new in 0.10.0. The form counts the price in minutes of access, so the unit is unplaced. Every value is a draft. The owner confirms it before it counts.",
+  "items": [
+    {
+      "unit": 1,
+      "name": "ad block",
+      "line": {
+        "value": "unplaced",
+        "status": "draft"
+      },
+      "cites": {
+        "value": [
+          "N-9"
+        ],
+        "status": "draft"
+      }
+    }
+  ]
+}

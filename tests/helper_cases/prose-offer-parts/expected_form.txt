@@ -1,0 +1,56 @@
+INPUT FORM 1
+Type: offer
+Prepared by: draft
+Buyer: not stated
+Seller: not stated
+Terms: All units come at one price. The offer is for the spring season
+
+UNIT 1
+Description: Interstitial video that plays between the levels of the seller's mobile word game
+Format: video
+Status: offered now
+Payer: buyer
+Payment: money
+Price basis: not stated
+Counter: not stated
+Hosts: seller
+Where: Between the levels of the game
+Quote: you can have interstitial video that plays between levels
+
+UNIT 2
+Description: Rewarded video that a player chooses to watch
+Format: rewarded video
+Status: offered now
+Payer: buyer
+Payment: money
+Price basis: not stated
+Counter: not stated
+Hosts: seller
+Reward: An extra life
+Reward grantor: not stated
+Reward branded: not stated
+Quote: You can also have rewarded video, which a player chooses to watch for an extra life
+
+UNIT 3
+Description: A display banner on the home screen of the game
+Format: display
+Status: offered now
+Payer: buyer
+Payment: money
+Price basis: not stated
+Counter: not stated
+Hosts: seller
+Where: The home screen of the game
+Quote: A display banner of yours sits on the home screen of the game
+
+UNIT 4
+Description: A creator who streams the game talks about the buyer's product in one live session
+Format: creator
+Status: offered now
+Payer: buyer
+Payment: money
+Price basis: not stated
+Counter: not stated
+Hosts: seller
+Where: A live session
+Quote: a creator who streams the game will talk about your product in one live session

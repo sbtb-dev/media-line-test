@@ -9,11 +9,12 @@ This case tests N-12 and S-6.7. The case `twitch-winter-drops-publisher-view` is
 | Item | Result | Cites |
 |---|---|---|
 | Presenting sponsorship | Sponsorship, by parts. A judgment call: M-09 does not name a platform's event. | M-09, S-6.1 |
-| The parts of the sponsorship | Unplaced until the seller names them | S-6.6 |
 | Publishers' Drops campaigns | Not bought. Payer: not stated. Produces reported counts: not stated. | N-12, S-6.7 |
 | Subscriptions that viewers buy | Not bought. Payer: viewers. | N-12, S-6.7 |
 | Unbranded rewards | Not bought. Not M-16, not M-27. | N-11, S-6.7 |
 | `no_native_line` | Empty. The post names no T-Mobile mark inside play. | |
+
+The form has no unit for the parts of the sponsorship, because the text names none. An earlier version of this file listed them as an unplaced item.
 
 `to_confirm` asks:
 

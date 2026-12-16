@@ -5,7 +5,9 @@
 
 The form is the input of the skill. The seller's text (input.md, or the quoted text of the
 "Input" section) and reply.md are the input of the helper. The harness never sends them to
-the skill. A case with no form can be listed, but it cannot be run.
+the skill. A folder case with a form needs no input.md. A case with no form can be listed,
+but it cannot be run. The cases of the helper are in tests/helper_cases/. The harness does
+not read them.
 """
 import hashlib
 import json
@@ -27,7 +29,7 @@ class Case:
                  reply_text=None):
         self.name = name
         self.type = kind  # "offer" or "proposed_line"
-        self.input_text = input_text  # the seller's text. For the helper only.
+        self.input_text = input_text  # the seller's text, or None. For the helper only.
         self.form_path = form_path
         self.reply_text = reply_text  # the user's answer to the questions about facts
         self.source_path = source_path
@@ -95,11 +97,12 @@ def load_case(root, name):
     single = os.path.join(base, stem + ".md")
     if os.path.isdir(folder):
         input_path = os.path.join(folder, "input.md")
-        if not os.path.exists(input_path):
-            raise CaseError("%s: no input.md" % stem)
-        return Case(stem, "offer", strip_heading(read(input_path)), input_path,
-                    optional(os.path.join(folder, "expected.json")),
-                    optional(os.path.join(folder, "form.txt")),
+        form_path = optional(os.path.join(folder, "form.txt"))
+        text = optional(input_path, lambda p: strip_heading(read(p)))
+        if text is None and form_path is None:
+            raise CaseError("%s: no form.txt and no input.md" % stem)
+        return Case(stem, "offer", text, form_path if text is None else input_path,
+                    optional(os.path.join(folder, "expected.json")), form_path,
                     optional(os.path.join(folder, "fact_reply.md"), lambda p: strip_heading(read(p))))
     if os.path.isfile(single):
         try:

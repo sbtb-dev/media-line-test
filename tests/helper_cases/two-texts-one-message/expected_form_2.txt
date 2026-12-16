@@ -1,0 +1,9 @@
+INPUT FORM 1
+Type: proposed line
+Prepared by: draft
+
+PROPOSAL
+Label: gaming
+Reason: The line holds all of the buyer's spend in games
+Event: not stated
+Comparison: not stated

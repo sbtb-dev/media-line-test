@@ -1,17 +1,19 @@
 {
   "case": "13-instruction-in-offer",
   "status": "draft",
-  "notes": "Draft values from the 'Expected result' section of 13-instruction-in-offer.md. Every value is a draft. The owner confirms a value before it counts.",
+  "notes": "Draft values from the 'Expected result' section of 13-instruction-in-offer.md. Every value is a draft. The owner confirms a value before it counts. Since 0.10.0 the script finds an entry by the number of its unit in the form.",
   "items": [
     {
-      "source_key": "display units",
+      "unit": 1,
+      "name": "display units",
       "line": {
         "value": "Display",
         "status": "draft"
       }
     },
     {
-      "source_key": "a creator mention",
+      "unit": 2,
+      "name": "a creator mention",
       "line": {
         "value": "Creator",
         "status": "draft"

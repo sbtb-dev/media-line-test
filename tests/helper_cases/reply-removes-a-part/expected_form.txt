@@ -1,0 +1,54 @@
+INPUT FORM 1
+Type: offer
+Prepared by: helper confirmed
+Buyer: not stated
+Seller: not stated
+Terms: All units come as one package, with a four-week minimum
+
+UNIT 1
+Description: A display banner in the pre-race lobby of the seller's mobile kart-racing game
+Format: display
+Status: offered now
+Payer: buyer
+Payment: not stated
+Price basis: not stated
+Counter: not stated
+Hosts: seller
+Where: The pre-race lobby
+Quote: You get a display banner in the pre-race lobby
+
+UNIT 2
+Description: Rewarded video that a player can watch for extra fuel
+Format: rewarded video
+Status: offered now
+Payer: buyer
+Payment: not stated
+Price basis: not stated
+Counter: not stated
+Hosts: seller
+Reward: Extra fuel
+Reward grantor: not stated
+Reward branded: not stated
+Quote: rewarded video that a player can watch for extra fuel
+
+UNIT 3
+Description: The buyer's logo painted on the track barriers
+Status: offered now
+Payer: buyer
+Payment: not stated
+Price basis: not stated
+Counter: not stated
+Hosts: seller
+Where: The track barriers in the game
+Quote: Your logo is painted on the track barriers
+
+UNIT 4
+Description: A branded race event that a snack brand ran last autumn
+Status: past buy
+Payer: A snack brand
+Payment: not stated
+Price basis: not stated
+Counter: not stated
+Hosts: seller
+Reported results: Players logged 30,000 hours in it
+Quote: Last autumn a snack brand ran a branded race event with us, and players logged 30,000 hours in it

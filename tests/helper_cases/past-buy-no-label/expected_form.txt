@@ -1,0 +1,29 @@
+INPUT FORM 1
+Type: offer
+Prepared by: helper confirmed
+Buyer: not stated
+Seller: not stated
+
+UNIT 1
+Description: A display banner on the home screen of the seller's mobile puzzle game
+Format: display
+Status: offered now
+Payer: buyer
+Payment: not stated
+Price basis: not stated
+Counter: not stated
+Hosts: seller
+Where: The home screen of the game
+Quote: You can have a display banner on the home screen of the game
+
+UNIT 2
+Description: Rewarded video between the levels of the game last summer
+Format: rewarded video
+Status: past buy
+Payer: Northwind Cereal
+Payment: not stated
+Price basis: not stated
+Counter: not stated
+Hosts: seller
+Reported results: Its repeat visits rose by a fifth
+Quote: Northwind Cereal put rewarded video between our levels last summer, and its repeat visits rose by a fifth

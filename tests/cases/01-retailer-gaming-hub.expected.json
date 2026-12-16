@@ -1,38 +1,43 @@
 {
   "case": "01-retailer-gaming-hub",
   "status": "draft",
-  "notes": "Draft values from the 'Expected result' section of 01-retailer-gaming-hub.md. Every value is a draft. The owner confirms a value before it counts.",
+  "notes": "Draft values from the 'Expected result' section of 01-retailer-gaming-hub.md. Every value is a draft. The owner confirms a value before it counts. Since 0.10.0 the script finds an entry by the number of its unit in the form.",
   "items": [
     {
-      "source_key": "onsite placements",
+      "unit": 1,
+      "name": "onsite placements",
       "line": {
         "value": "Retail media",
         "status": "draft"
       }
     },
     {
-      "source_key": "creator content",
+      "unit": 2,
+      "name": "creator content",
       "line": {
         "value": "Creator",
         "status": "draft"
       }
     },
     {
-      "source_key": "social amplification",
+      "unit": 3,
+      "name": "social amplification",
       "line": {
         "value": "Social",
         "status": "draft"
       }
     },
     {
-      "source_key": "sweepstakes",
+      "unit": 4,
+      "name": "sweepstakes",
       "line": {
         "value": "Promotions",
         "status": "draft"
       }
     },
     {
-      "source_key": "in-store events",
+      "unit": 5,
+      "name": "in-store events",
       "line": {
         "value": "Experiential",
         "status": "draft"

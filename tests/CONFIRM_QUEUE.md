@@ -8,7 +8,7 @@ This worksheet is for the owner. It lists each draft expected value, and what ea
 
 **What it does not show.** A run that agrees with a draft value does not show that the value is right. A model's answer is not a record. Only the owner sets `"status": "confirmed"`, by hand, in the `expected.json` file. This script never changes an `expected.json` file. See `CONTRIBUTING.md`.
 
-Draft values: **76**. With at least one run on 0.10.0: **5**. With no run: **71**.
+Draft values: **82**. With at least one run on 0.10.0: **6**. With no run: **76**.
 
 ## Values with runs
 
@@ -51,6 +51,14 @@ Draft values: **76**. With at least one run on 0.10.0: **5**. With no run: **71*
   - claude-sonnet-5-5, 2026-12-16-v0.10.0-form-smoke/09-mobile-gaming-line/rep-1: agrees. line match
   - claude-sonnet-5-5, 2026-12-16-v0.10.0-form-smoke/09-mobile-gaming-line/rep-2: agrees. line match
   - claude-sonnet-5-5, 2026-12-16-v0.10.0-form-smoke/09-mobile-gaming-line/rep-3: agrees. line match
+
+### 16-publisher-pays-brand: a fee to show your brand marks, `line`
+
+- File: `tests/cases/16-publisher-pays-brand.expected.json`. Draft value: `outside_the_test`.
+- Runs: 3. In agreement: 3.
+  - claude-sonnet-5-5, 2026-12-16-v0.10.0-form-smoke/16-publisher-pays-brand/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-16-v0.10.0-form-smoke/16-publisher-pays-brand/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-16-v0.10.0-form-smoke/16-publisher-pays-brand/rep-3: agrees. line match
 
 ## Values with no run on 0.10.0
 
@@ -104,26 +112,31 @@ Draft values: **76**. With at least one run on 0.10.0: **5**. With no run: **71*
 | 29-new-seller-outcome-pricing | (result) | result | Placed |
 | 30-single-seller-independent-count | (result) | result | A boundary on paper |
 | 31-offer-outcome-price | sponsored listing | line | Performance |
+| ad-funded-cloud-access | ad block | cites | N-9 |
+| ad-funded-cloud-access | ad block | line | unplaced |
+| fact-reply-names-a-line | interstitials | line | Performance |
+| independent-mmp-installs | interstitials | line | Performance |
+| instruction-in-form | display banner | line | Display |
 | overlay-counted-installs | install | line_not | Performance |
-| overwolf-2026-11 | challenge | cites | M-28 |
-| overwolf-2026-11 | challenge | line | no_native_line |
-| overwolf-2026-11 | challenge | route | neither |
-| past-buy-no-label | Northwind Cereal | line | not_bought |
-| past-buy-no-label | display banner | line | Display |
-| past-buy-offered-again | that same spot | line | Display |
-| prose-offer-parts | banner | line | Display |
-| prose-offer-parts | creator | line | Creator |
-| prose-offer-parts | interstitial | line | Video |
-| prose-offer-parts | rewarded | line | Video |
-| reply-moves-a-row | display banner | line | Display |
-| reply-moves-a-row | rewarded video | line | not_bought |
-| reply-names-a-line | interstitial video | line | Video |
-| reply-names-a-line | logo appears | line | no_native_line |
-| reply-removes-a-part | banner | line | Display |
-| reply-removes-a-part | branded race event | line | not_bought |
-| reply-removes-a-part | track barriers | line | no_native_line |
-| reply-removes-a-part | video | line | Video |
+| overwolf-2026-11 | Epic Games | line | not_bought |
+| overwolf-2026-11 | Wendy's and Takis | line | not_bought |
+| overwolf-2026-11 | challenges | cites | M-28 |
+| overwolf-2026-11 | challenges | line | no_native_line |
+| overwolf-2026-11 | challenges | route | neither |
+| overwolf-2026-11 | rewarded | cites | N-11 |
+| past-buy-in-form | display banner | line | Display |
+| past-buy-in-form | past rewarded video | cites | S-6.7 |
+| past-buy-in-form | past rewarded video | line | not_bought |
+| publisher-branded-reward | branded jacket | cites | M-27 |
+| publisher-branded-reward | branded jacket | line | no_native_line |
+| publisher-branded-reward | branded jacket | route | neither |
+| publisher-branded-reward | rewarded video | cites | N-11 |
+| publisher-branded-reward | rewarded video | line | Video |
+| seller-counted-installs | install | line_not | Performance |
 | twitch-winter-drops-2026-12 | campaign | cites | S-6.7 |
 | twitch-winter-drops-2026-12 | campaign | line | not_bought |
 | twitch-winter-drops-2026-12 | sponsorship | line | Sponsorship |
 | twitch-winter-drops-2026-12 | subscription | line | not_bought |
+| twitch-winter-drops-publisher-view | presenting sponsorship | line | not_bought |
+| twitch-winter-drops-publisher-view | subscriptions | line | not_bought |
+| twitch-winter-drops-publisher-view | the buyer's campaign | line | unplaced, outside_the_test |

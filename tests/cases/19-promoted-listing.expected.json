@@ -1,10 +1,11 @@
 {
   "case": "19-promoted-listing",
   "status": "draft",
-  "notes": "Draft values from the 'Expected result' section of 19-promoted-listing.md. Every value is a draft. The owner confirms a value before it counts.",
+  "notes": "Draft values from the 'Expected result' section of 19-promoted-listing.md. Every value is a draft. The owner confirms a value before it counts. Since 0.10.0 the script finds an entry by the number of its unit in the form.",
   "items": [
     {
-      "source_key": "Promote your experience",
+      "unit": 1,
+      "name": "Promote your experience",
       "line": {
         "value": "Search or performance",
         "status": "draft"

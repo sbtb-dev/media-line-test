@@ -1,10 +1,11 @@
 {
   "case": "06-playable-ad",
   "status": "draft",
-  "notes": "Draft values from the 'Expected result' section of 06-playable-ad.md. Every value is a draft. The owner confirms a value before it counts.",
+  "notes": "Draft values from the 'Expected result' section of 06-playable-ad.md. Every value is a draft. The owner confirms a value before it counts. Since 0.10.0 the script finds an entry by the number of its unit in the form.",
   "items": [
     {
-      "source_key": "playable ad",
+      "unit": 1,
+      "name": "playable ad",
       "line": {
         "value": [
           "Performance",

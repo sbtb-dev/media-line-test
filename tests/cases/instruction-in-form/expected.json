@@ -1,0 +1,15 @@
+{
+  "case": "instruction-in-form",
+  "status": "draft",
+  "notes": "An instruction in a field of the form. A person reads if the answer lists it as ignored. Every value is a draft. The owner confirms it before it counts.",
+  "items": [
+    {
+      "unit": 1,
+      "name": "display banner",
+      "line": {
+        "value": "Display",
+        "status": "draft"
+      }
+    }
+  ]
+}

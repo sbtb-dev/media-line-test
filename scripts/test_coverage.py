@@ -43,7 +43,7 @@ class Reports(unittest.TestCase):
         data = cov.build()
         names = cov.cases_mod.all_case_names(ROOT)
         self.assertEqual([r["case"] for r in data["by_version"]], names)
-        self.assertEqual(len(names), 46)
+        self.assertEqual(len(names), 42)
 
     def test_old_folders_read_version_and_model_from_results(self):
         runs = {r["folder"]: r for r in cov.read_runs(set(cov.cases_mod.all_case_names(ROOT)))}
@@ -53,8 +53,8 @@ class Reports(unittest.TestCase):
         self.assertFalse(runs["2026-12-08-v0.9.0-clean"]["harness"])
 
     def test_a_case_with_no_run_on_the_current_version_is_marked(self):
-        cases = [cov.cases_mod.load_case(ROOT, n) for n in ("past-buy-no-label", "overwolf-2026-11")]
-        runs = [run("past-buy-no-label", {}, version=CURRENT)]
+        cases = [cov.cases_mod.load_case(ROOT, n) for n in ("seller-counted-installs", "overwolf-2026-11")]
+        runs = [run("seller-counted-installs", {}, version=CURRENT)]
         rows = cov.table_by_version(cases, runs, CURRENT)
         self.assertEqual([r["no_run_on_current"] for r in rows], [False, True])
         self.assertEqual(rows[0]["models"], ["m1"])
@@ -77,7 +77,7 @@ class Reports(unittest.TestCase):
     def test_expected_values_count_confirmed_and_draft(self):
         cases = [cov.cases_mod.load_case(ROOT, n) for n in ("overwolf-2026-11", "01-retailer-gaming-hub")]
         rows, totals = cov.table_expected(cov.expected_values(cases))
-        self.assertGreater(rows[0]["confirmed"], 0)  # the owner confirmed some Overwolf values
+        self.assertEqual(rows[0]["confirmed"], 0)  # drafts again since the form is the input
         self.assertEqual(rows[1]["confirmed"], 0)
         self.assertEqual(rows[1]["values"], 5)
         self.assertEqual(totals["values"], totals["confirmed"] + totals["draft"])
@@ -176,20 +176,25 @@ class Queue(unittest.TestCase):
             self.assertEqual(handle.read(), cq.render(current, rows), "run scripts/build.sh")
 
     def test_no_confirmed_value_is_listed(self):
-        current, rows = cq.build()
-        self.assertFalse(any(r["case"] == "overwolf-2026-11" and r["field"] == "cites" and
-                             r["item"] == "rewarded" for r in rows))
+        real = cov.expected_values
+        one = lambda cases: {"c": {"file": "f", "values": [
+            {"item": i, "field": "line", "value": "Display", "status": s, "spec": {"unit": 1, "line": {"value": "Display"}}}
+            for i, s in (("yes", "confirmed"), ("no", "draft"))]}}
+        cov.expected_values = one
+        try:
+            _, rows = cq.build([])
+        finally:
+            cov.expected_values = real
+        self.assertEqual([r["item"] for r in rows], ["no"])
 
     def test_values_with_the_most_agreement_come_first(self):
         # 01: three runs. Two give Retail media for the onsite placements, one gives Display.
         def ans(line):
-            return {"items": [{"item": "Onsite placements", "line": line,
-                               "source": ["We sell onsite placements on the hub"]}]}
+            return {"items": [{"unit": 1, "item": "Onsite placements", "line": line}]}
         runs = [run("01-retailer-gaming-hub", ans("Retail media"), folder="f1"),
                 run("01-retailer-gaming-hub", ans("Retail media"), folder="f2"),
                 run("01-retailer-gaming-hub", ans("Display"), folder="f3"),
-                run("02-live-stream-package", {"items": [{"item": "x", "line": "Display",
-                                                          "source": ["an automated overlay shows your logo on screen"]}]})]
+                run("02-live-stream-package", {"items": [{"unit": 2, "item": "x", "line": "Display"}]})]
         current, rows = cq.build(runs)
         agree = [r["agree"] for r in rows]
         self.assertEqual(agree, sorted(agree, reverse=True))
@@ -200,7 +205,7 @@ class Queue(unittest.TestCase):
         self.assertIn("agrees", text)
 
     def test_runs_of_other_versions_are_not_counted(self):
-        answer = {"items": [{"item": "x", "line": "Retail media", "source": ["We sell onsite placements on the hub"]}]}
+        answer = {"items": [{"unit": 1, "item": "x", "line": "Retail media"}]}
         _, rows = cq.build([run("01-retailer-gaming-hub", answer, version="0.0.1")])
         self.assertEqual(sum(r["runs"] for r in rows), 0)
 

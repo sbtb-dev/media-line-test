@@ -99,6 +99,20 @@ Reason: the skill takes only a filled form, and most users start with a seller's
 - **The answer example in `SKILL.md`** has the new hosts and another judgment call for unit 2. The old one said that the form does not name the host.
 - **The manifest hash of `media-line-test` changes.** The runs of `2026-12-16-v0.10.0-form-smoke` are on the build before this change (`8efc8158`). No rule and no check changes.
 
+**The input form, stage 5: the tests**
+
+Reason: the skill takes only a form, so each placement case needs one. A case that tests only the reading of a text now tests the helper.
+
+- **Each placement case has a form.** There are 42 cases: the 31 numbered cases, 8 folders that were there, and 3 new ones. The forms of cases 08, 09, and 16 did not change. Claude wrote the forms as drafts. `tests/FORM_REVIEW.md`, new, lists the choices that the owner must review.
+- **Seven cases moved to `tests/helper_cases/`:** `prose-offer-parts`, `two-texts-one-message`, `past-buy-no-label`, `past-buy-offered-again`, `reply-names-a-line`, `reply-moves-a-row`, and `reply-removes-a-part`. Each has an expected form. Their expected results are now about the form and not about a line. Their old `expected.json` files are removed: they held placements.
+- **Three new cases with a form and no seller's text:** `instruction-in-form`, `past-buy-in-form`, and `fact-reply-names-a-line` (the first case with a `fact_reply.md`).
+- **Expected values.** Each value now finds its entry by the number of the unit. The four confirmed values (three in `overwolf-2026-11`, one in `seller-counted-installs`) are drafts again, because the input changed. New draft values: `ad-funded-cloud-access`, `independent-mmp-installs`, `publisher-branded-reward`, `twitch-winter-drops-publisher-view`, case 16, and the three new cases.
+- **`compare_case.py`** accepts `name`, words for the report only.
+- **`scripts/test_cases.py`, new.** The build runs it. It tests that each case has a good form, that each quote is in the text, and that no expected value conflicts with the form.
+- **One test removed:** the comparison of two old `answer_example.json` files with the expected values. Those answers have no unit numbers.
+- **The harness** runs a case that has a form and no seller's text. It also had a fault: `working_tree_clean` in a stamp was always `false`, because the harness counted its own new run folder. It is corrected. Old stamps are not edited.
+- **No change to either skill.** No model run was made.
+
 ## 0.9.1 — 2026-12-13
 
 Reason: seven weaknesses block a 1.0.0 release (no CI, moving instruction numbers, drafts, few runs, one vendor, three unchecked rules, no freeze policy). 0.9.1 builds the tools that remove them. It does not release 1.0.0. No rule, note, check, requirement, scope item, second rule, form step, or mapping row changes. No placement result changes.

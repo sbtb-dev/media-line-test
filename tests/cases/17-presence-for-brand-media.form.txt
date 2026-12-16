@@ -1,0 +1,41 @@
+INPUT FORM 1
+Type: offer
+Prepared by: user
+Buyer: not stated
+Seller: not stated
+Terms: No fee is paid
+
+UNIT 1
+Description: The buyer's product placed in the seller's game
+Status: offered now
+Payer: buyer
+Payment: in kind
+Price basis: not stated
+Counter: not stated
+Hosts: seller
+Where: The seller's game
+Quote: We will place your product in our game
+
+UNIT 2
+Description: The buyer's posts about the game on the buyer's social accounts
+Format: social posts
+Status: offered now
+Payer: buyer
+Payment: given as payment
+Price basis: not stated
+Counter: not stated
+Hosts: buyer
+Where: The buyer's social accounts
+Quote: you post about the game on your social accounts
+
+UNIT 3
+Description: Space for the game on the buyer's product packaging
+Format: packaging space
+Status: offered now
+Payer: buyer
+Payment: given as payment
+Price basis: not stated
+Counter: not stated
+Hosts: buyer
+Where: The buyer's product packaging
+Quote: give us space on your product packaging

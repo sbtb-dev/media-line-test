@@ -1,6 +1,15 @@
 {
   "case": "16-publisher-pays-brand",
   "status": "draft",
-  "notes": "Draft values from the 'Expected result' section of 16-publisher-pays-brand.md. Every value is a draft. The owner confirms a value before it counts. This case expects 'outside the test'. compare_case.py cannot check that section, so the case has no value.",
-  "items": []
+  "notes": "Draft value from the 'Expected result' section of 16-publisher-pays-brand.md. The owner confirms it before it counts. Since 0.10.0 the script finds an entry by the number of its unit in the form.",
+  "items": [
+    {
+      "unit": 1,
+      "name": "a fee to show your brand marks",
+      "line": {
+        "value": "outside_the_test",
+        "status": "draft"
+      }
+    }
+  ]
 }

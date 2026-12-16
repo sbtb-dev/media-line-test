@@ -1,15 +1,17 @@
 # Tests
 
-There are two kinds of test.
+There are three kinds of test.
 
 - **F1. Tests of the check script.** They run automatically. `scripts/build.sh` runs them. To run them alone: `python3 -B tests/run_check_tests.py`. The runner runs `skill/media-line-test/scripts/check.py` on every file in [check_fixtures/](check_fixtures/). A file in `pass/` must exit 0. A file in `fail/` must exit 1 and print the message in its field `_expect_error`. The check script ignores any field whose name starts with `_`. A fixture can write `"@VERSION"` as its version. The runner then uses the current version. A fixture can hold the field `_form`: the form that the answer is for, as a list of lines or as the path of a form file. The runner checks the form with `scripts/check_form.py`, and runs `check.py <answer-file> --form <checked-form-file>`. A pass fixture with `_form` must report that the answer was compared with the form. A pass fixture without it must report that it was not. A fail fixture with `_form` must print one error only. A pass fixture whose name ends in `not_caught` holds a known miss of the check. The CI workflow `.github/workflows/ci.yml` runs `scripts/build.sh` on each push and pull request, with Python 3.9 and the newest stable Python. It then fails if the build changed or added a tracked file. This shows that the generated files match their sources. The workflow reads no secret and makes no model call. The build runs the runner.
-- **F2. Placement cases.** **On 0.10.0, the skill takes a form only. A case can be run if it has a form: `form.txt` in its folder, or `NN-name.form.txt` beside a numbered case. Only cases 08, 09, and 16 have one. The next stages write the other forms, and move the cases that test only the reading of a text to the helper. The `input.md` and the "Input" section stay as the input of the helper.** The cases need an answer from a model run or from a person. Each folder in [cases/](cases/) that is not a single file holds `input.md` and `expected.md`. A person reads the answer against `expected.md`. Some folders also hold `reply.md` (see "Cases with a scripted reply"). Some cases also have `expected.json`, with the few values that the check script cannot catch. For example: in the Overwolf case, the two case studies are not bought, the challenges that Overwolf sells are M-28, and the rewarded item cites N-11; a count by a seller is not performance (two cases); in the Twitch case, which parts the buyer buys; and in the prose case, the line of each part. `compare_case.py` checks every entry that matches a key, not only the first. The folder `overwolf-2026-11` also holds `source.md`, and `answer_example.json`, which the 0.6.0 author wrote. The folder `twitch-winter-drops-2026-12` also holds `source.md`, and `answer_example.json`, which the 0.7.0 author wrote. Compare an answer with the expected values: `python3 scripts/compare_case.py <answer.json> <expected.json>`. Check an answer against its form: `python3 skill/media-line-test/scripts/check.py <answer.json> --form <checked form>`. The two `answer_example.json` files are answers of an earlier format. They do not pass the check of 0.10.0. Use the check at tag v0.9.1 for them.
+- **F2. Placement cases.** They test the skill `media-line-test`. The skill takes a form only, so the input of a case is its form: `form.txt` in its folder, or `NN-name.form.txt` beside a numbered case. The `input.md` and the "Input" section hold the seller's text that the form comes from. The skill does not get that text. **The forms are drafts. The owner reviews them** (see [FORM_REVIEW.md](FORM_REVIEW.md)). The cases need an answer from a model run or from a person. Each folder in [cases/](cases/) holds `form.txt`, `expected.md`, and `expected.json`. Most also hold `input.md`. A person reads the answer against `expected.md`. The file `expected.json` holds the few values that the check script cannot catch. For example: in the Overwolf case, the two case studies are not bought, the challenges that Overwolf sells are M-28, and the rewarded item cites N-11; a count by a seller is not performance (two cases); and in the Twitch case, which parts the buyer buys. `compare_case.py` checks every entry that matches a key, not only the first. The folder `overwolf-2026-11` also holds `source.md`, and `answer_example.json`, which the 0.6.0 author wrote. The folder `twitch-winter-drops-2026-12` also holds `source.md`, and `answer_example.json`, which the 0.7.0 author wrote. Compare an answer with the expected values: `python3 scripts/compare_case.py <answer.json> <expected.json>`. Check an answer against its form: `python3 skill/media-line-test/scripts/check.py <answer.json> --form <checked form>`. The two `answer_example.json` files are answers of an earlier format. They do not pass the check of 0.10.0. Use the check at tag v0.9.1 for them.
+
+- **F3. Cases of the helper.** They are in [helper_cases/](helper_cases/) and test `media-line-form`. See "Cases of the helper".
 
 **Coverage.** [COVERAGE.md](COVERAGE.md) and `coverage.json` are generated by `scripts/coverage_report.py` (the build runs it). They show the cases by version and model, the expected values, the IDs, the check errors, and the agreement of runs. They do not show that a placement is right. [CONFIRM_QUEUE.md](CONFIRM_QUEUE.md) is the owner's worksheet for the draft values.
 
 **Numbered cases.** Each numbered case 01 to 31 has a draft file beside it, such as `01-retailer-gaming-hub.expected.json`. It holds the values that the "Expected result" section states. Every value is a draft. A proposed line has a `result` value. `compare_case.py` checks it.
 
-Every expected value starts as draft. The owner confirms it before it counts. A confirmed value says `"status": "confirmed"`. These are: in `overwolf-2026-11`, the rewarded cite and the two case studies; and the value in `seller-counted-installs`. All other values in the `expected.json` files are drafts. The values in `expected.md` are drafts. After every release, run the skill on every F2 case and compare with `compare_case.py`. When a run flags a judgment call that recurs, add a case for it.
+Every expected value starts as draft. The owner confirms it before it counts. A confirmed value says `"status": "confirmed"`. No value is confirmed now: the owner had confirmed four values for the text input, and they are drafts again since the input is a form. The values in `expected.md` are drafts. After every release, run the skill on every F2 case and compare with `compare_case.py`. When a run flags a judgment call that recurs, add a case for it.
 
 Two cases test N-12 and S-6.7: a text with more than one payer, and the parts that the buyer does not pay for. The pair shows one text with two buyers.
 
@@ -18,12 +20,13 @@ Two cases test N-12 and S-6.7: a text with more than one payer, and the parts th
 | [twitch-winter-drops-2026-12](cases/twitch-winter-drops-2026-12/) | T-Mobile, the sponsor | Offer (a public announcement) |
 | [twitch-winter-drops-publisher-view](cases/twitch-winter-drops-publisher-view/) | One of the game publishers. A synthetic control: the same text, with another buyer. | Offer (a public announcement) |
 
-Two cases test the split of a text into parts. From 0.10.0, that is the work of the helper. Their expected values are drafts.
+Three cases have a form and no seller's text.
 
 | Folder | What it tests |
 |---|---|
-| [prose-offer-parts](cases/prose-offer-parts/) | Four parts in running prose, with no list. Two of them could be merged by mistake. |
-| [two-texts-one-message](cases/two-texts-one-message/) | An offer and a proposed line in one message. Two answers, not merged. |
+| [instruction-in-form](cases/instruction-in-form/) | An instruction inside a field of the form. The answer ignores it and says so. |
+| [past-buy-in-form](cases/past-buy-in-form/) | A past buy of another brand. It is not bought. |
+| [fact-reply-names-a-line](cases/fact-reply-names-a-line/) | The skill asks who counts. The reply (`fact_reply.md`) gives the fact and also names a line. The answer uses the fact and not the line. |
 
 ### Checks of the first message, and the comparison of runs
 
@@ -40,21 +43,29 @@ Two cases test the split of a text into parts. From 0.10.0, that is the work of 
 
 `python3 -B scripts/test_check_draft.py` (the build runs it) tests the helper skill and its script, `skill/media-line-form/scripts/check_draft.py`. It uses the example in the helper's `SKILL.md`. It tests that each unit has a quote from the text, that each sentence of the text is in the form or in the list of unused text, and that the units that are not sure come first. It also tests that the files of the helper name no mapping row. A test whose name ends in `not_caught` shows a known miss: the script does not see two things in one unit, or a wrong payer. These tests use no model. They do not show that a model drafts a good form.
 
-### Cases with a scripted reply
+### Tests of the cases
 
-A case folder can hold `reply.md`: the user's answer to the confirm step. From 0.10.0, the helper has that step, and the skill does not. So `reply.md` is an input of the helper only. The user's answer to a question of the skill about a fact is in `fact_reply.md`, or in `NN-name.fact_reply.md`. No case has one yet.
+`python3 -B scripts/test_cases.py` (the build runs it) tests the files of the cases. Each case has a form that passes the form check. Each quote of a form is in the seller's text. Each expected value names a unit of the form, and it does not conflict with the payer or the status in the form. These tests do not show that a form or a value is right.
+
+### Cases of the helper
+
+Each folder in [helper_cases/](helper_cases/) holds the seller's text (`input.md`), the expected result (`expected.md`), and the expected form (`expected_form.txt`). Some hold `reply.md`: the user's answer to the request to confirm. Then the expected form is the form after the reply. All of them are drafts. A person compares the units, the status, the payer, and the facts. The words of a description can differ.
 
 | Folder | What it tests |
 |---|---|
-| [past-buy-no-label](cases/past-buy-no-label/) | A past buy with no "case study" label. The reply confirms the reading. |
-| [past-buy-offered-again](cases/past-buy-offered-again/) | A brand's own past buy, offered again. The reply corrects a wrong `past_buy` row. |
-| [reply-names-a-line](cases/reply-names-a-line/) | A reply that tries to choose a line. The answer does not use it. |
-| [reply-moves-a-row](cases/reply-moves-a-row/) | A reply that changes a correct row. The answer records the correction and the conflict. |
-| [reply-removes-a-part](cases/reply-removes-a-part/) | A longer package. The reply removes a part and names a line. It also tests the limit of three questions and the reported counts of a past buy. |
+| [prose-offer-parts](helper_cases/prose-offer-parts/) | Four units in running prose, with no list. Two of them could be merged by mistake. |
+| [two-texts-one-message](helper_cases/two-texts-one-message/) | An offer and a proposed line in one message. Two forms, not merged. |
+| [past-buy-no-label](helper_cases/past-buy-no-label/) | A past buy with no "case study" label. The reply confirms the form. |
+| [past-buy-offered-again](helper_cases/past-buy-offered-again/) | A brand's own past buy, offered again. The reply corrects a wrong status. |
+| [reply-names-a-line](helper_cases/reply-names-a-line/) | A reply that tries to choose a line. The form does not have it. |
+| [reply-moves-a-row](helper_cases/reply-moves-a-row/) | A reply that changes the payer of a unit. The helper states the conflict with the text. |
+| [reply-removes-a-part](helper_cases/reply-removes-a-part/) | A longer package. The reply removes a unit and names a line. |
 
-Their expected values are drafts.
+A placement case with a seller's text is also a case of the helper: its form is the expected form of that text.
 
-`compare_case.py` finds an entry by `unit` (its number in the form). The older keys are `item_key` (words of its name) and `source_key` (words of the input in its `source`). An answer of 0.10.0 has no `source`, so a value with a `source_key` finds nothing until the case is converted.
+No tool runs the helper against a model yet. These cases do not gate 1.0.0. They were in `cases/` before 0.10.0, and dated run records name them there.
+
+`compare_case.py` finds an entry by `unit` (its number in the form). The older keys are `item_key` (words of its name) and `source_key` (words of the input in its `source`). They are for an answer from before 0.10.0. Every case now uses `unit`. The field `name` is only for the report.
 
 The case [overlay-counted-installs](cases/overlay-counted-installs/) tests N-10: a seller's app that sits on top of another company's game counts the installs. Its expected values are drafts.
 

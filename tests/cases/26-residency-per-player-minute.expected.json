@@ -1,10 +1,11 @@
 {
   "case": "26-residency-per-player-minute",
   "status": "draft",
-  "notes": "Draft values from the 'Expected result' section of 26-residency-per-player-minute.md. Every value is a draft. The owner confirms a value before it counts.",
+  "notes": "Draft values from the 'Expected result' section of 26-residency-per-player-minute.md. Every value is a draft. The owner confirms a value before it counts. Since 0.10.0 the script finds an entry by the number of its unit in the form.",
   "items": [
     {
-      "source_key": "one sign in a dockside district",
+      "unit": 1,
+      "name": "one sign in a dockside district",
       "line": {
         "value": "unplaced",
         "status": "draft"

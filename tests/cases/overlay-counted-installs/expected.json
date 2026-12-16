@@ -1,10 +1,11 @@
 {
   "case": "overlay-counted-installs",
   "status": "draft",
-  "notes": "Only the value that the check script cannot catch is pinned. A person reads the hosts and the counter against expected.md.",
+  "notes": "Only the value that the check script cannot catch is pinned. A person reads the hosts and the counter against expected.md. Since 0.10.0 the script finds an entry by the number of its unit in the form.",
   "items": [
     {
-      "item_key": "install",
+      "unit": 1,
+      "name": "install",
       "line_not": {
         "value": [
           "Performance"
