@@ -605,6 +605,16 @@ compare_case = importlib.util.module_from_spec(compare_spec)
 compare_spec.loader.exec_module(compare_case)
 
 
+class CompareFailedStep(unittest.TestCase):
+    def test_the_failed_step_is_compared_if_the_case_names_one(self):
+        answer = {"result": {"value": "Not a boundary", "failed_step": "F-2"}}
+        for step, bad in (("F-2", 0), ("F-3", 1), (None, 0)):
+            result = {"value": "Not a boundary", "status": "draft"}
+            if step:
+                result["failed_step"] = step
+            self.assertEqual(compare_case.compare(answer, {"result": result})[1], bad, step)
+
+
 class CompareCase(unittest.TestCase):
     ANSWER = {"items": [{"item": "A challenge product", "line": "Display"}],
               "not_bought": [{"item": "Past challenge by Wendy's"}]}

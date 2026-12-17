@@ -27,7 +27,11 @@ The rules that all forms follow:
 | 22 | The host and the counter are `not stated`, because the text does not say who runs or counts the quest. |
 | 24 | The status is `not stated`, because the buyer built the game and no seller offers it. The media to come is a second unit. |
 | 25 | The unit has no format. The text says "a standard flat creative". The expected result says that the format is display. |
-| 27, 28 | The text does not say who decides membership, or if the rule sorts before the buy. Both are `not stated`. In case 28, the expected result is still "A boundary on paper". |
+| 27 | The text does not say who decides membership, or if the rule sorts before the buy. Both are `not stated`. The case fails at F-3, so they do not decide it. |
+| 28 | The text has a new sentence: the terms decide what enters the line, and not the seller. `Membership decided by` and `Sorted before buy` now state it. Without it, the case fails at F-4. |
+| 15 | Unit 2, the logo on a billboard, has no `Slot`. The description names a billboard, so the draft line is Display. |
+| 25, 26 | `Slot` is `yes`: the texts name a standard flat creative, and one flat design that the buyer supplies. |
+| display-per-click-also-sold | Claude wrote the text and the form. `Also sold by` names a news site. |
 | 29 | The event is `not stated`. The price basis, booked appointments, is an outcome on the buyer's side, and the buyer counts it. |
 | ad-funded-cloud-access | The price basis is "Minutes of access", so the draft value is "unplaced". Payer: buyer, although the text names no buyer. |
 | seller-counted-installs, independent-mmp-installs | Both forms name the game's publisher as a host. The text says only "in-game". The two forms differ in the counter only, with the terms about it. |

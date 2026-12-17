@@ -8,13 +8,14 @@ Use this form to answer an input form of the type `offer` ([INPUT_FORM.md](INPUT
 |---|---|
 | **1. What it is** | The units of the form: number, description, format, and price basis. |
 | **2. Where each unit goes** | Its line and what to compare it with. Cite the ID of the mapping row, the reading note, or the scope item. Each payment goes to its own line. Any attention claim is compared in that line. List each unit that is unplaced, with the reason, and each unit that is outside the test. |
-| **3. What has no native line** | A brand's presence or objectives inside play (M-27, M-28). Which route the form states: a currency, a record, or neither. Any engagement count is labeled media engagement unless a comparison comes with it. |
+| **3. What has no native line** | A brand's presence or objectives inside play (M-27, M-28). Which route the form states: a currency (an event), a record (a comparison), or neither. Any engagement count is labeled media engagement unless a comparison comes with it. |
 | **4. What to confirm** | Missing units, price bases, currencies, and terms, and claims to check with the seller |
-| **5. Judgment calls** | Each placement that rests on a reading that no row, note, or rule states for this case. For each: the item, the gap, the reading used, and the IDs it rests on. If there is none, say so. |
+| **5. Judgment calls** | Each placement that rests on a reading that no row, note, rule, or decision term states for this case. For each: the item, the gap, the reading used, and the IDs it rests on. If there is none, say so. |
 | **6. What this buyer does not buy** | Units with another payer or no payer, and past buys (N-12, S-6.7). For each: the unit, the payer, and whether it produces counts reported to the buyer. |
 
 Rules for the form:
 
+- Use the tests in [DECISION_TERMS.md](../line-test/DECISION_TERMS.md).
 - Cite the ID of a mapping row, a reading note, or a scope item for every placement, for example M-10. Where a second rule decides, cite its ID too, for example SR-targeting. If none applies, write "unplaced" and say what information is missing.
 - Place each unit by what the payment buys, not by the name of the deal (rule, section 6.1). If a unit is outside the test, write "outside the test" and cite the ID of the scope item.
 - Give one answer for one input form. Give each unit of the form exactly one entry, with its number. Do not add, split, or merge units.
@@ -31,7 +32,7 @@ Rules for the form:
 - A brand's objectives inside play (M-28) are treated like a brand's presence inside play (M-27). They go under part 3. Report the route. Label any engagement count, such as hours of challenge play, as media engagement unless a comparison comes with it. A reward given only to players who take part in the brand's objective is a second change, and it breaks R-1.
 - Name the hosts and the counter for each item that the result depends on. A venue can have more than one host (N-10). Where the rule asks for "a party that is not the host," the party must be none of the hosts. A count by any host is a host count. State the hosts, the counter, and the price basis in the answer, so that the answer shows how it read each term. If you cannot name a host, the counter, or the price basis, write "not stated" and list the question under part 4.
 - Name a branded reward and who grants it (N-11). List the grantor under part 4.
-- Mark every judgment call under part 5. A placement rests on a judgment call when no row, note, or rule states the reading for this case. An empty part 5 means that every placement rests on a stated row, note, or rule.
+- Mark every judgment call under part 5. A placement rests on a judgment call when no row, note, rule, or decision term states the reading for this case. An empty part 5 means that every placement rests on a stated row, note, rule, or decision term.
 - Give no price, no recommendation, and no ranking of sellers.
 
 ## Filled example

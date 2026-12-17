@@ -42,7 +42,9 @@ Make one unit for each thing that is paid for separately, and for each format. A
 | `payment` | Offer: yes. Proposed line: no. | See the next table |
 | `status` | Offer: yes. Proposed line: no. | `offered_now`, `past_buy`, or `not stated` |
 | `format` | No | A format ID such as U-01, a word from [the unit list](../mapping/UNIT_LIST.md), `not stated`, or `not listed` |
+| `also_sold_by` | No | Words, `none`, or `not stated`. Another seller, outside this venue, that sells the same format on the same price basis. Fill it in if you know that the price basis is normal for the format. It is a claim. |
 | `where` | No | Words. The surface or the place. |
+| `slot` | No | `yes`, `no`, or `not stated`. For a unit inside a game: can another buyer's creative take the same place, with no change to the game? |
 | `reward` | No | Words, `none`, or `not stated`. What a player gets for taking part. |
 | `reward_grantor` | If `reward` is stated | `buyer`, `seller`, a name, or `not stated` |
 | `reward_branded` | If `reward` is stated | `yes`, `no`, or `not stated`. Does the reward carry the buyer's marks? If yes, the reward needs its own unit. |

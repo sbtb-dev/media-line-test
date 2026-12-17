@@ -28,7 +28,7 @@ An ID does not change when an instruction moves or leaves the list. So the IDs a
 - [I-9] **Write short sentences.** Use plain words. Use tables to compare.
 - [I-10] **The register is not included.** Where a row says "See the register," do not describe or name any boundary. Say only that the route is a record.
 - [I-11] **State the hosts, the counter, and the price basis.** Copy them from the form, with the same words, for each unit that the result depends on. A venue can have more than one host (N-10). Where the rule asks for "a party that is not the host," the party must be none of the hosts. If the form says "not stated," write "not stated" and list the question under "what to confirm." If the description shows a host that the form does not list, do not add it. List it under "what to confirm." For a branded reward, also list who grants it (N-11).
-- [I-12] **Mark every judgment call.** When a placement rests on a reading that no row, note, or rule states for this case, add an entry to `judgment_calls`. An empty list means that every placement rests on a stated row, note, or rule.
+- [I-12] **Mark every judgment call.** When a placement rests on a reading that no row, note, rule, or decision term states for this case, add an entry to `judgment_calls`. An empty list means that every placement rests on a stated row, note, or rule.
 - [I-13] **Ask only for a fact that the form does not state.** Ask in one round, before the answer. Ask only for a field that says "not stated," and only when the answer can change where a unit goes. Ask no more than three questions. Each question asks for one fact of one unit, or for one fact of the whole form, such as the buyer. Do not ask the user to confirm the form. List every other open fact under "what to confirm." If no open fact can change where a unit goes, ask nothing.
 - [I-14] **Never ask which line a unit goes in.** Never offer lines to choose from. If the form or the user names a line, do not use it as a fact. Say that you did not use it.
 - [I-15] **The user's answer is a claim.** It fills the field that the form left open, for this answer only. The form does not change. If the answer conflicts with another fact of the form, use the form, state both, and list the conflict under "what to confirm."
@@ -57,7 +57,7 @@ The test is general. It is not specific to any one type of media. The mapping ap
 The notes do not change the rule. They say how to apply it.
 
 1. **Order.** [N-1] The first sentence applies first. The second sentence applies only to a unit the first cannot place, or to a venue that changes the unit.
-2. **Format and unit.** [N-2] A unit is a format plus its price basis: what is shown, and what the price is counted on. A new venue does not change the format. It changes the unit only if it changes the price basis. Deal terms do not change the unit. Route, timing, guarantees, fees, bundling, and rewards (N-11) are deal terms, and they are compared within the line. A line can predict its terms, but a term alone does not make a new unit. Attention does not change the unit. Attention is a property of the delivery, and it is compared within the line.
+2. **Format and unit.** [N-2] A unit is a format plus its price basis: what is shown, and what the price is counted on. A new venue does not change the format. It changes the unit only if it changes the price basis. Deal terms do not change the unit. Buying route, timing, guarantees, fees, bundling, and rewards (N-11) are deal terms, and they are compared within the line. A line can predict its terms, but a term alone does not make a new unit. Attention does not change the unit. Attention is a property of the delivery, and it is compared within the line.
 3. **Two routes.** [N-3] A line predicts the unit, the terms, and the return in one of two ways:
    - **Currency:** the same defined event, counted the same way by every seller, by a party that is not the host (N-10).
    - **Record:** conditions written in the order before the buy. The conditions state the unit, the exposed population, a comparison that separates the brand from the venue, and a verifier (N-10).
@@ -140,7 +140,7 @@ A description can pass only the first stage.
 | **On paper** | Does the proposal state a route, sort items before the buy, keep membership away from the seller, and allow a buy to fail? | The description |
 | **In practice** | Does a counter that is not a host (N-10) count the same event across sellers? Do the records show a difference from the comparison? | Data, records, audit |
 
-Existing lines are the reference the test places units against. The test does not re-examine them. Some existing lines are organized by route or by data, not by unit. The test does not re-examine them. It also does not accept a new line on the same basis.
+Existing lines are the reference the test places units against. The test does not re-examine them. Some existing lines are organized by buying route or by data, not by unit. The test does not re-examine them. It also does not accept a new line on the same basis.
 
 Law can stop a route in practice. For example, rules on data about children can prevent a record. The test does not judge compliance. A route that cannot be run lawfully does not pass in practice.
 
@@ -153,6 +153,52 @@ Law can stop a route in practice. For example, rules on data about children can 
 5. **Collaborations with no media buy.** [S-6.5] A collaboration between two owners of entertainment properties, where neither party buys media, is outside the test.
 6. **Commitments before units.** [S-6.6] A commitment of money to a seller before the units are named cannot be placed. It is unplaced until the seller names the units.
 7. **Parts the buyer does not pay for.** [S-6.7] A part that another party pays for, or that no party pays for, is not placed in the buyer's plan. It is not "unplaced." List it as not bought, and name its payer. Such a part can still produce the counts that a seller reports to the buyer. A reward that brings people to the venue is an example. Say so. Those counts are media engagement (C-3.2). The part is placed when the test is applied for its own payer. Money paid to the brand stays outside the test (S-6.2).
+
+# Decision terms
+
+A decision term is a word or a phrase that decides a result. Each one has a test here. The field of the input form decides it. Use the test, and not your own reading of the word.
+
+- A reading that a test decides is not a judgment call.
+- "Not stated" also covers a field that the form leaves out.
+- If the description decides a term, do not ask the user for the field.
+- These tests apply the rule and the notes. They do not change them. They have no IDs: cite the note, the row, or the step.
+
+## Routes and steps
+
+| Term | Field | Yes | No | Not stated |
+|---|---|---|---|---|
+| **The form states the currency route** (F-2, N-3) | `event` | The field names an event. It is sufficient that the event has a name and no definition. | `none` | No |
+| **The form states the record route** (F-2, N-3) | `comparison` | The field names a comparison. | `none` | No |
+| **The currency route passes** (F-3, C-3.1) | `event`, `counter`, `hosts`, `same_count` | All are true: the event is defined, the counter is none of the hosts, and every other seller can count the event in the same way. | One is not true | It does not pass |
+| **The record route passes** (F-3, C-3.2) | `what_changes`, `written_in_order`, `read_on`, `difference_only`, `verifier` | All are true: R-1 to R-4 are met, and the verifier is not the seller and is none of the hosts. | One is not true | It does not pass |
+| **The venue is held constant** (R-1) | `what_changes` | Only the brand changes, or only the advertiser that fills the same unit. | Anything else changes: the slot, the unit, the reward, the mechanic, or the traffic. Random choice of the groups does not repair this. | Not met |
+| **The boundary sorts, and a buy can fail** (F-4, N-4) | `membership_decided_by`, `sorted_before_buy`, `buy_can_fail` | All are true: a party other than the seller, or a stated rule, decides membership; it sorts before the buy; a buy can fail. | One is not true | Not met |
+
+- **Stating a route is not passing it.** A form that states an event which a host counts states the currency route (F-2), and the route fails at F-3.
+- If the form states both routes, one route that passes is sufficient at F-3.
+- If a condition is not met because a fact is not stated, name the fact under what to confirm.
+
+## Units
+
+| Term | Field | Yes | No | Not stated |
+|---|---|---|---|---|
+| **A standard creative in a slot** (M-01), and not a brand's presence inside play (M-27) | `slot`, `format`, `description` | The swap test: another buyer's creative can take the same place, with no change to the game. Examples: a banner, a sign, a billboard, a video spot. | It cannot. Examples: a branded world, a product that a character uses, a skin, a quest, a branded object. | Use a stated format: display, video, audio, portal, and playable (U-01 to U-05) are standard creatives. If there is none, use the thing that the description names. If it names neither, ask. With no answer, the unit is unplaced. |
+| **The creator performs the brand's message** (SR-performs-message) | `format`, `description` | A person in the content says, shows, or uses the product for the brand. A stated format of creator work (U-06) is sufficient. | A graphic or a link, with no act by the person | Ask. With no answer, unplaced. |
+| **Branded content** (M-15), and not a presence (M-27) | `where`, `description` | An article, a video, or a page of a publisher | Content inside the game | Ask. With no answer, unplaced. |
+| **An interstitial** (M-01) | `format` | Display, if the form states no format | Video, if the form states a video format (M-03) | Display |
+| **The buyer's own social posts** (M-12, M-23) | `payment` | `given_as_payment`: the line is Social. Cite M-23. | Another payment: the line is Social. Cite M-12. | Social. Cite M-12. |
+| **A venue label or an audience label** (F-1) | `label` | The label names where the ad is, or who sees it. Example: "gaming". | It names a format, a method, or an event. Example: "branded content". | Not possible: the field is required |
+
+## Prices and counts
+
+| Term | Field | Yes | No | Not stated |
+|---|---|---|---|---|
+| **The format's own price basis** (SR-price-basis, N-9) | `price_basis`, `also_sold_by` | The mapping row names it. Or `also_sold_by` names another seller of the same format on the same price basis. | Neither is true. A measure of time or attention is never the format's own (N-9). | Use the row only |
+| **An outcome on the buyer's side** (N-5) | `price_basis` | An event in the buyer's own product or business: an install of its app, a lead, a purchase, an appointment. | An event in a place that a host runs: a view, a click, a minute, a visit, an engagement with a post. | No |
+| **A party that is none of the hosts** (N-10) | `counter`, `verifier`, `hosts` | The form does not list the party under `hosts`. The buyer can be such a party. A party that is paid only to count is not a host. | The form lists it under `hosts`. | Not known. The condition is not met. |
+| **A different event, and not an adapted one** (N-8) | `event` | The event changes or drops a threshold of the line's price basis, such as the pixel share or the time. | It keeps each threshold and adds a condition for the venue, such as an angle or a screen size. | Different, if the event states no threshold |
+
+**A price basis that the user supplies.** `also_sold_by` is a claim of the form. If the line depends on it, place the unit in the format's line, add a judgment call, and list the claim under what to confirm. It does not apply to performance.
 
 # The mapping: how to read it
 
@@ -185,7 +231,7 @@ Every row states its support.
 
 - **Performs-the-message.** [SR-performs-message] In a live stream, if the creator performs the brand's message, the item is creator. If the brand's graphic is inserted without the creator's performance, it is display.
 - **Price basis of the buy.** [SR-price-basis] The price basis decides the line of every unit. Use the first statement that fits.
-  1. **The price is counted on the format's own price basis,** as its mapping row names it: the format's line. For performance, use statement 2. If the row names no price basis, use the one that the other sellers in that line use, and mark a judgment call.
+  1. **The price is counted on the format's own price basis,** as its mapping row names it: the format's line. For performance, use statement 2. If the form names another seller of the same format on the same price basis (`also_sold_by`), that price basis is the format's own too. Mark a judgment call, because it is a claim. This does not apply to a measure of time or attention (N-9).
   2. **The price is counted on an outcome on the buyer's side,** such as an install, a lead, or a purchase, by a party that is none of the hosts: performance, whatever the format (N-5, N-9, N-10).
   3. **The price is counted on any other measure, or on an outcome that a host counts:** apply N-9.
   4. **The price is counted on an outcome, and the counter is not stated:** unplaced. Ask who counts it.
@@ -211,6 +257,8 @@ A reward given only to players who take part in the brand's objective is a secon
 ## 4. Each "Test, direct" row rests on a fact
 
 Each "Test, direct" row rests on a fact about how a seller sells the item. The mapping supplies the question. The planner confirms the fact with the seller.
+
+The price bases that rows M-07, M-10, M-12, M-13, M-14, M-15, and M-19 name are the owner's choice of 2026-12-17, from general knowledge of these lines. No source was read for them. A user who knows another seller on another price basis can name it in the input form (`also_sold_by`).
 
 ## 5. The asterisk
 
@@ -258,15 +306,15 @@ Read the notes on scope, support labels, and second rules first.
 | M-04 | In-game audio | Audio | Completed listens | IAB (audio matrix) |
 | M-05 | Platform formats sold as "immersive" (image, video, portal units) | Display or video | The matching line's unit | Test, direct |
 | M-06 | Playable ad | Display, video, or performance, by the price basis of the buy | The matching line's unit | Test, after a second rule. Differs: IAB lists playables under Custom. |
-| M-07 | Creator package: mentions or integrations the creator performs | Creator | The creator line's units | Test, after a second rule |
+| M-07 | Creator package: mentions or integrations the creator performs | Creator | The creator line's units: a fixed price for each post or video, or a view | Test, after a second rule |
 | M-08 | Automated overlay in a live stream | Display | Viewable impressions | Test, after a second rule |
 | M-09 | Sponsorship and rights: esports teams, leagues, tournaments | Sponsorship, by parts | Each part separately | Test for the line, practice for the method. Differs: IAB lists sponsorship as a display, video, and custom format. |
-| M-10 | A retailer's onsite placements and hubs | Retail media | That retailer's other onsite units, and other retailers' onsite units | Test, direct |
+| M-10 | A retailer's onsite placements and hubs | Retail media | That retailer's other onsite units, and other retailers' onsite units, on a viewable impression or a click | Test, direct |
 | M-11 | A retailer's offsite media sold with its gaming audience data | Display or video, by format | That line's units. The data is targeting. | Test, after a second rule |
-| M-12 | Paid social inside a package | Social | The social line's units | Test, direct |
-| M-13 | CTV inside a gaming campaign; esports broadcast spots | CTV or TV | That line's currency | Test, direct |
-| M-14 | Screens at venues, conventions, launch events | Out-of-home | The out-of-home line's units | Test, direct |
-| M-15 | Sponsored content on gaming publishers | Branded content | That line's units | Test, direct |
+| M-12 | Paid social inside a package | Social | The social line's units: an impression, a video view, a click, or an engagement | Test, direct |
+| M-13 | CTV inside a gaming campaign; esports broadcast spots | CTV or TV | That line's currency: an impression or a completed view | Test, direct |
+| M-14 | Screens at venues, conventions, launch events | Out-of-home | The out-of-home line's units: an impression, or a fixed price for a period | Test, direct |
+| M-15 | Sponsored content on gaming publishers | Branded content | That line's units: a fixed price for each piece, or a view | Test, direct |
 | M-16 | Sweepstakes, codes, sampling | Promotions | Cost per entry or redemption | Test, direct |
 | M-17 | Launch events, tournaments, play spaces | Experiential, by parts | Each part separately | Test for the line, practice for the method |
 | M-18 | Install offers, offerwalls, shoppable links | Performance | Cost per install or action | Test, direct |
@@ -317,7 +365,7 @@ A final version of the guidelines is public. It is dated August 2022. It was rea
 | A record in the order, with a comparison that meets the four requirements | A line by the record route. See the register. |
 | Neither | Production plus delivery, on partnership terms. Engagement counts are reported as media engagement. |
 
-A standard creative in a slot is not a brand's presence inside play. This stays true if the seller leaves out the format, or counts the price on a measure other than the display or video price basis. Place the format by the first row (M-01). Place the price basis by reading note 9 (N-9): if it differs, the unit is unplaced.
+A standard creative in a slot is not a brand's presence inside play. The test: can another buyer's creative take the same place, with no change to the game? If yes, it is a standard creative in a slot. This stays true if the seller leaves out the format, or counts the price on a measure other than the display or video price basis. Place the format by the first row (M-01). Place the price basis by reading note 9 (N-9): if it differs, the unit is unplaced.
 
 
 # Unit list
@@ -420,7 +468,9 @@ Make one unit for each thing that is paid for separately, and for each format. A
 | `payment` | Offer: yes. Proposed line: no. | See the next table |
 | `status` | Offer: yes. Proposed line: no. | `offered_now`, `past_buy`, or `not stated` |
 | `format` | No | A format ID such as U-01, a word from the unit list, `not stated`, or `not listed` |
+| `also_sold_by` | No | Words, `none`, or `not stated`. Another seller, outside this venue, that sells the same format on the same price basis. Fill it in if you know that the price basis is normal for the format. It is a claim. |
 | `where` | No | Words. The surface or the place. |
+| `slot` | No | `yes`, `no`, or `not stated`. For a unit inside a game: can another buyer's creative take the same place, with no change to the game? |
 | `reward` | No | Words, `none`, or `not stated`. What a player gets for taking part. |
 | `reward_grantor` | If `reward` is stated | `buyer`, `seller`, a name, or `not stated` |
 | `reward_branded` | If `reward` is stated | `yes`, `no`, or `not stated`. Does the reward carry the buyer's marks? If yes, the reward needs its own unit. |
@@ -579,13 +629,14 @@ Use this form to answer an input form of the type `offer` (INPUT_FORM.md). It sa
 |---|---|
 | **1. What it is** | The units of the form: number, description, format, and price basis. |
 | **2. Where each unit goes** | Its line and what to compare it with. Cite the ID of the mapping row, the reading note, or the scope item. Each payment goes to its own line. Any attention claim is compared in that line. List each unit that is unplaced, with the reason, and each unit that is outside the test. |
-| **3. What has no native line** | A brand's presence or objectives inside play (M-27, M-28). Which route the form states: a currency, a record, or neither. Any engagement count is labeled media engagement unless a comparison comes with it. |
+| **3. What has no native line** | A brand's presence or objectives inside play (M-27, M-28). Which route the form states: a currency (an event), a record (a comparison), or neither. Any engagement count is labeled media engagement unless a comparison comes with it. |
 | **4. What to confirm** | Missing units, price bases, currencies, and terms, and claims to check with the seller |
-| **5. Judgment calls** | Each placement that rests on a reading that no row, note, or rule states for this case. For each: the item, the gap, the reading used, and the IDs it rests on. If there is none, say so. |
+| **5. Judgment calls** | Each placement that rests on a reading that no row, note, rule, or decision term states for this case. For each: the item, the gap, the reading used, and the IDs it rests on. If there is none, say so. |
 | **6. What this buyer does not buy** | Units with another payer or no payer, and past buys (N-12, S-6.7). For each: the unit, the payer, and whether it produces counts reported to the buyer. |
 
 Rules for the form:
 
+- Use the tests in DECISION_TERMS.md.
 - Cite the ID of a mapping row, a reading note, or a scope item for every placement, for example M-10. Where a second rule decides, cite its ID too, for example SR-targeting. If none applies, write "unplaced" and say what information is missing.
 - Place each unit by what the payment buys, not by the name of the deal (rule, section 6.1). If a unit is outside the test, write "outside the test" and cite the ID of the scope item.
 - Give one answer for one input form. Give each unit of the form exactly one entry, with its number. Do not add, split, or merge units.
@@ -602,7 +653,7 @@ Rules for the form:
 - A brand's objectives inside play (M-28) are treated like a brand's presence inside play (M-27). They go under part 3. Report the route. Label any engagement count, such as hours of challenge play, as media engagement unless a comparison comes with it. A reward given only to players who take part in the brand's objective is a second change, and it breaks R-1.
 - Name the hosts and the counter for each item that the result depends on. A venue can have more than one host (N-10). Where the rule asks for "a party that is not the host," the party must be none of the hosts. A count by any host is a host count. State the hosts, the counter, and the price basis in the answer, so that the answer shows how it read each term. If you cannot name a host, the counter, or the price basis, write "not stated" and list the question under part 4.
 - Name a branded reward and who grants it (N-11). List the grantor under part 4.
-- Mark every judgment call under part 5. A placement rests on a judgment call when no row, note, or rule states the reading for this case. An empty part 5 means that every placement rests on a stated row, note, or rule.
+- Mark every judgment call under part 5. A placement rests on a judgment call when no row, note, rule, or decision term states the reading for this case. An empty part 5 means that every placement rests on a stated row, note, rule, or decision term.
 - Give no price, no recommendation, and no ranking of sellers.
 
 ## Filled example
@@ -672,14 +723,14 @@ A proposed line can name only a label. Then the form check takes its units from 
 
 Give each unit of the form exactly one entry, with its number. Do not add, split, or merge units.
 
-Work the steps in order. Stop at the first step that gives a result.
+Work the steps in order. Stop at the first step that gives a result. DECISION_TERMS.md gives the test for each term.
 
 | Step | Question |
 |---|---|
 | F-1 | Do the units already have a line (first sentence of the rule)? If yes: **Placed.** Exception: if the proposal counts its price on a measure in place of the format's own price basis, such as attention or time, it claims a new price basis (reading notes 2, 6, and 9). Its units are then not the same units. Name the format and say that the price basis differs. Go to step 2 (F-2). Exception to the exception: a price counted on an outcome on the buyer's side, by a party that is not the host (N-10), is the performance price basis. The unit is **Placed** in performance, whatever its format (reading notes 5 and 9). Name the format under what to confirm. A line named for a venue or an audience, such as a gaming line or a mobile-gaming line, holds units that already have lines. Place each unit in its own line. The result is **Placed**. A claim of higher attention does not change this (reading note 2). A brand's presence or objectives inside play are the exception, because they have no native line (mapping, M-27 and M-28). They go to step 2 (F-2). Cite the ID of each reading note and mapping row that you use. |
-| F-2 | Does the proposal state a route: a currency or a record? If no: **Not a boundary.** Name what is missing. |
-| F-3 | Currency route: does it pass the exchange check, with a counter that is not a host (N-10)? A single seller can pass on paper if the conditions in check 3.1 (C-3.1) are met. Record route: does the comparison meet the four requirements? |
-| F-4 | Does the boundary sort items before the buy? Does someone other than the seller decide membership? Can a buy fail? |
+| F-2 | Does the proposal state a route: a currency or a record? It states the currency route if the form states an event, and the record route if the form states a comparison. If it states neither: **Not a boundary.** Name what is missing. Do not test here if the route passes. |
+| F-3 | Currency route: does it pass the exchange check, with a counter that is not a host (N-10)? A single seller can pass on paper if the conditions in check 3.1 (C-3.1) are met. Record route: does the comparison meet the four requirements, with a verifier that is not a host? If both routes are stated, one that passes is sufficient. A condition that is not stated is not met. |
+| F-4 | Does the boundary sort items before the buy? Does someone other than the seller decide membership? Can a buy fail? A condition that is not stated is not met. |
 | F-5 | If steps 2 to 4 (F-2 to F-4) pass: **A boundary on paper.** State what must be shown in practice. |
 
 ## Results
@@ -697,6 +748,6 @@ The form never returns "a line" from a description. Practice must show it (see "
 ## Hosts, counters, and judgment calls
 
 - Name the hosts and the counter for each unit that the result depends on. A venue can have more than one host (N-10). A count by any host is a host count. Copy the hosts, the counter, and the price basis from the form to the answer, so that the answer shows how it read each term. If you cannot name a host, the counter, or the price basis, write "not stated" and list the question under what to confirm.
-- After the result, list every judgment call. A placement rests on a judgment call when no row, note, or rule states the reading for this case. For each, give the item, the gap, the reading used, and the IDs it rests on. If there is none, say so. An empty list means that every placement rests on a stated row, note, or rule.
+- After the result, list every judgment call. A placement rests on a judgment call when no row, note, rule, or decision term states the reading for this case. For each, give the item, the gap, the reading used, and the IDs it rests on. If there is none, say so. An empty list means that every placement rests on a stated row, note, rule, or decision term.
 
 A result applies to the description given. It is not a verdict on any seller or on any buy.

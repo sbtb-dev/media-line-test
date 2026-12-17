@@ -12,6 +12,7 @@ A frozen item changes only in a new major version, or in a minor version with th
 |---|---|
 | The rule, both sentences | `line-test/RULE.md` |
 | The reading notes, the checks, the requirements, the scope items | `line-test/RULE.md` |
+| The decision terms: the test for each term that decides a result | `line-test/DECISION_TERMS.md` |
 | The mapping: the list of lines, each row's line, unit, and comparison basis, and the second rules | `data/mapping.yaml`, `mapping/` |
 | The input form: its fields, which are required, the values they take, and its two formats (plain text and JSON). | `forms/INPUT_FORM.md` |
 | The input form schema. A draft today. | `schema/input_form.schema.draft.json` |
@@ -39,6 +40,7 @@ A frozen item changes only in a new major version, or in a minor version with th
 - A change to the answer format or to an error of `check.py`.
 - A change to a field of the input form, to an error of `check_form.py`, or to what it writes in the checked form.
 - A change to the unit list: a format, a price basis, an other word, or what a label holds. The form check turns a word into an ID before the model reads the form. Example: "packaging space" gave a wrong format in case 17 until 0.10.0 removed it. A new other word is a minor change, as a new row is. **Set by the owner:** yes.
+- A change to a test in `line-test/DECISION_TERMS.md`.
 - A change to a definition in `GLOSSARY.md` that changes how a term is read.
 
 **These cannot alter a placement.** They are patches:
@@ -49,6 +51,8 @@ A frozen item changes only in a new major version, or in a minor version with th
 - A new test case, a new fixture, a new run record, or a new expected value.
 - A change to a generated report: `tests/COVERAGE.md`, `tests/coverage.json`, `tests/CONFIRM_QUEUE.md`.
 - A change to `README.md`, `WHY.md`, or `CONTRIBUTING.md` that does not change a rule.
+
+**When to stop changing the text before 1.0.0.** The owner set this on 2026-12-17. The text of the rule, the tests, the mapping, and the steps changes only if a result that condition 4 counts differs between runs, or if the owner finds a wrong result. A judgment call alone is not a reason. New kinds of offers will always appear, and "unplaced" and the judgment call are the correct answers for them.
 
 If you are not sure which list a change belongs to, treat it as a change that can alter a placement.
 

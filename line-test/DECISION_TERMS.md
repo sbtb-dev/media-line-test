@@ -1,0 +1,45 @@
+# Decision terms
+
+A decision term is a word or a phrase that decides a result. Each one has a test here. The field of the input form decides it. Use the test, and not your own reading of the word.
+
+- A reading that a test decides is not a judgment call.
+- "Not stated" also covers a field that the form leaves out.
+- If the description decides a term, do not ask the user for the field.
+- These tests apply the rule and the notes. They do not change them. They have no IDs: cite the note, the row, or the step.
+
+## Routes and steps
+
+| Term | Field | Yes | No | Not stated |
+|---|---|---|---|---|
+| **The form states the currency route** (F-2, N-3) | `event` | The field names an event. It is sufficient that the event has a name and no definition. | `none` | No |
+| **The form states the record route** (F-2, N-3) | `comparison` | The field names a comparison. | `none` | No |
+| **The currency route passes** (F-3, C-3.1) | `event`, `counter`, `hosts`, `same_count` | All are true: the event is defined, the counter is none of the hosts, and every other seller can count the event in the same way. | One is not true | It does not pass |
+| **The record route passes** (F-3, C-3.2) | `what_changes`, `written_in_order`, `read_on`, `difference_only`, `verifier` | All are true: R-1 to R-4 are met, and the verifier is not the seller and is none of the hosts. | One is not true | It does not pass |
+| **The venue is held constant** (R-1) | `what_changes` | Only the brand changes, or only the advertiser that fills the same unit. | Anything else changes: the slot, the unit, the reward, the mechanic, or the traffic. Random choice of the groups does not repair this. | Not met |
+| **The boundary sorts, and a buy can fail** (F-4, N-4) | `membership_decided_by`, `sorted_before_buy`, `buy_can_fail` | All are true: a party other than the seller, or a stated rule, decides membership; it sorts before the buy; a buy can fail. | One is not true | Not met |
+
+- **Stating a route is not passing it.** A form that states an event which a host counts states the currency route (F-2), and the route fails at F-3.
+- If the form states both routes, one route that passes is sufficient at F-3.
+- If a condition is not met because a fact is not stated, name the fact under what to confirm.
+
+## Units
+
+| Term | Field | Yes | No | Not stated |
+|---|---|---|---|---|
+| **A standard creative in a slot** (M-01), and not a brand's presence inside play (M-27) | `slot`, `format`, `description` | The swap test: another buyer's creative can take the same place, with no change to the game. Examples: a banner, a sign, a billboard, a video spot. | It cannot. Examples: a branded world, a product that a character uses, a skin, a quest, a branded object. | Use a stated format: display, video, audio, portal, and playable (U-01 to U-05) are standard creatives. If there is none, use the thing that the description names. If it names neither, ask. With no answer, the unit is unplaced. |
+| **The creator performs the brand's message** (SR-performs-message) | `format`, `description` | A person in the content says, shows, or uses the product for the brand. A stated format of creator work (U-06) is sufficient. | A graphic or a link, with no act by the person | Ask. With no answer, unplaced. |
+| **Branded content** (M-15), and not a presence (M-27) | `where`, `description` | An article, a video, or a page of a publisher | Content inside the game | Ask. With no answer, unplaced. |
+| **An interstitial** (M-01) | `format` | Display, if the form states no format | Video, if the form states a video format (M-03) | Display |
+| **The buyer's own social posts** (M-12, M-23) | `payment` | `given_as_payment`: the line is Social. Cite M-23. | Another payment: the line is Social. Cite M-12. | Social. Cite M-12. |
+| **A venue label or an audience label** (F-1) | `label` | The label names where the ad is, or who sees it. Example: "gaming". | It names a format, a method, or an event. Example: "branded content". | Not possible: the field is required |
+
+## Prices and counts
+
+| Term | Field | Yes | No | Not stated |
+|---|---|---|---|---|
+| **The format's own price basis** (SR-price-basis, N-9) | `price_basis`, `also_sold_by` | The mapping row names it. Or `also_sold_by` names another seller of the same format on the same price basis. | Neither is true. A measure of time or attention is never the format's own (N-9). | Use the row only |
+| **An outcome on the buyer's side** (N-5) | `price_basis` | An event in the buyer's own product or business: an install of its app, a lead, a purchase, an appointment. | An event in a place that a host runs: a view, a click, a minute, a visit, an engagement with a post. | No |
+| **A party that is none of the hosts** (N-10) | `counter`, `verifier`, `hosts` | The form does not list the party under `hosts`. The buyer can be such a party. A party that is paid only to count is not a host. | The form lists it under `hosts`. | Not known. The condition is not met. |
+| **A different event, and not an adapted one** (N-8) | `event` | The event changes or drops a threshold of the line's price basis, such as the pixel share or the time. | It keeps each threshold and adds a condition for the venue, such as an angle or a screen size. | Different, if the event states no threshold |
+
+**A price basis that the user supplies.** `also_sold_by` is a claim of the form. If the line depends on it, place the unit in the format's line, add a judgment call, and list the claim under what to confirm. It does not apply to performance.

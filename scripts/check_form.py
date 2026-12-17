@@ -84,7 +84,7 @@ EVIDENCE = ["event", "same_count", "comparison", "what_changes", "written_in_ord
 TOP_FIELDS = ["input_form", "type", "prepared_by", "buyer", "seller", "terms", "proposal", "units"]
 PROPOSAL_FIELDS = ["label", "reason"] + EVIDENCE + ["membership_decided_by", "sorted_before_buy", "buy_can_fail"]
 UNIT_FIELDS = ["unit", "description", "format", "status", "payer", "payment", "price_basis", "counter", "hosts",
-               "where", "reward", "reward_grantor", "reward_branded", "reward_of", "reported_results", "terms",
+               "also_sold_by", "where", "slot", "reward", "reward_grantor", "reward_branded", "reward_of", "reported_results", "terms",
                "quote"] + EVIDENCE
 
 YES_NO = ["yes", "no", NOT_STATED]
@@ -94,7 +94,7 @@ VALUES = {
     "status": ["offered_now", "past_buy", NOT_STATED],
     "payment": ["money", "in_kind", "given_as_payment", "paid_to_buyer", "none", NOT_STATED],
     "same_count": YES_NO, "written_in_order": YES_NO, "difference_only": YES_NO,
-    "reward_branded": YES_NO, "sorted_before_buy": YES_NO, "buy_can_fail": YES_NO,
+    "slot": YES_NO, "reward_branded": YES_NO, "sorted_before_buy": YES_NO, "buy_can_fail": YES_NO,
 }
 INTEGERS = {"reward_of"}
 LISTS = {"hosts", "quote"}
@@ -113,7 +113,7 @@ PROPOSAL_NEEDS = ["membership_decided_by", "sorted_before_buy", "buy_can_fail"]
 
 # Words with a fixed meaning, and the free-text fields that can hold them.
 FIXED_WORDS = {
-    "none": {"event", "comparison", "reward", "reported_results"},
+    "none": {"event", "comparison", "reward", "reported_results", "also_sold_by"},
     "no payer": {"payer"},
     "not listed": {"format"},
 }

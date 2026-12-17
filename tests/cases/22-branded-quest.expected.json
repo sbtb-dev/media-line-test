@@ -4,6 +4,7 @@
   "notes": "Draft value from the 'Expected result' section of 22-branded-quest.md. It is a draft. The owner confirms it before it counts.",
   "result": {
     "value": "Not a boundary",
-    "status": "draft"
+    "status": "draft",
+    "failed_step": "F-3"
   }
 }

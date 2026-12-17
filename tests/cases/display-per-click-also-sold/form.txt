@@ -1,0 +1,21 @@
+INPUT FORM 1
+Type: offer
+Prepared by: user
+Buyer: not stated
+Seller: not stated
+
+UNIT 1
+Description: A standard display banner on the menu screen of the game
+Format: display
+Status: offered now
+Payer: buyer
+Payment: money
+Price basis: Clicks on the banner
+Counter: seller
+Hosts: seller
+Also sold by: A national news site
+Where: The menu screen of the game
+Quote: We place your standard display banner on the menu screen of our game
+Quote: You pay for each click on the banner
+Quote: We count the clicks
+Quote: A national news site sells the same banner per click

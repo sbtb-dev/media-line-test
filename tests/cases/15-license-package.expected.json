@@ -15,11 +15,7 @@
       "unit": 2,
       "name": "logo appears on a billboard",
       "line": {
-        "value": "no_native_line",
-        "status": "draft"
-      },
-      "route": {
-        "value": "neither",
+        "value": "Display",
         "status": "draft"
       }
     },

@@ -37,6 +37,7 @@ An expected item has:
   counter       value: a string, or a list of strings (any one matches)
 For a proposed line, the file can hold a top-level "result": {"value": a string or a
 list of strings, "status": ...}. The answer's result.value must be one of them.
+It can also have "failed_step", such as "F-3". The answer's failed_step must be the same.
 The file can also hold a top-level list "judgment_calls": pinned judgment calls.
 Each pin has:
   unit          the number of the unit. Or source_key, for an answer from before 0.10.0:
@@ -194,6 +195,12 @@ def compare(answer, expected):
         ok = norm(got) in [norm(x) for x in as_list(value_of(expected["result"]))] if got is not None else False
         lines.append("%-14s %s" % ("result", "match" if ok else "MISMATCH (answer: %s)" % got))
         bad += not ok
+        step = expected["result"].get("failed_step") if isinstance(expected["result"], dict) else None
+        if step:
+            got = answer.get("result", {}).get("failed_step") if isinstance(answer.get("result"), dict) else None
+            ok = norm(got) == norm(step)
+            lines.append("%-14s %s" % ("failed_step", "match" if ok else "MISMATCH (answer: %s)" % got))
+            bad += not ok
     more, more_bad = check_pinned_judgment_calls(answer, expected.get("judgment_calls"))
     return lines + more, bad + more_bad
 

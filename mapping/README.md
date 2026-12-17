@@ -29,7 +29,7 @@ Every row states its support.
 
 - **Performs-the-message.** [SR-performs-message] In a live stream, if the creator performs the brand's message, the item is creator. If the brand's graphic is inserted without the creator's performance, it is display.
 - **Price basis of the buy.** [SR-price-basis] The price basis decides the line of every unit. Use the first statement that fits.
-  1. **The price is counted on the format's own price basis,** as its mapping row names it: the format's line. For performance, use statement 2. If the row names no price basis, use the one that the other sellers in that line use, and mark a judgment call.
+  1. **The price is counted on the format's own price basis,** as its mapping row names it: the format's line. For performance, use statement 2. If the form names another seller of the same format on the same price basis (`also_sold_by`), that price basis is the format's own too. Mark a judgment call, because it is a claim. This does not apply to a measure of time or attention (N-9).
   2. **The price is counted on an outcome on the buyer's side,** such as an install, a lead, or a purchase, by a party that is none of the hosts: performance, whatever the format (N-5, N-9, N-10).
   3. **The price is counted on any other measure, or on an outcome that a host counts:** apply N-9.
   4. **The price is counted on an outcome, and the counter is not stated:** unplaced. Ask who counts it.
@@ -55,6 +55,8 @@ A reward given only to players who take part in the brand's objective is a secon
 ## 4. Each "Test, direct" row rests on a fact
 
 Each "Test, direct" row rests on a fact about how a seller sells the item. The mapping supplies the question. The planner confirms the fact with the seller.
+
+The price bases that rows M-07, M-10, M-12, M-13, M-14, M-15, and M-19 name are the owner's choice of 2026-12-17, from general knowledge of these lines. No source was read for them. A user who knows another seller on another price basis can name it in the input form (`also_sold_by`).
 
 ## 5. The asterisk
 

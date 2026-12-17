@@ -13,15 +13,15 @@ Read the notes on scope, support labels, and second rules first.
 | M-04 | In-game audio | Audio | Completed listens | IAB (audio matrix) |
 | M-05 | Platform formats sold as "immersive" (image, video, portal units) | Display or video | The matching line's unit | Test, direct |
 | M-06 | Playable ad | Display, video, or performance, by the price basis of the buy | The matching line's unit | Test, after a second rule. Differs: IAB lists playables under Custom. |
-| M-07 | Creator package: mentions or integrations the creator performs | Creator | The creator line's units | Test, after a second rule |
+| M-07 | Creator package: mentions or integrations the creator performs | Creator | The creator line's units: a fixed price for each post or video, or a view | Test, after a second rule |
 | M-08 | Automated overlay in a live stream | Display | Viewable impressions | Test, after a second rule |
 | M-09 | Sponsorship and rights: esports teams, leagues, tournaments | Sponsorship, by parts | Each part separately | Test for the line, practice for the method. Differs: IAB lists sponsorship as a display, video, and custom format. |
-| M-10 | A retailer's onsite placements and hubs | Retail media | That retailer's other onsite units, and other retailers' onsite units | Test, direct |
+| M-10 | A retailer's onsite placements and hubs | Retail media | That retailer's other onsite units, and other retailers' onsite units, on a viewable impression or a click | Test, direct |
 | M-11 | A retailer's offsite media sold with its gaming audience data | Display or video, by format | That line's units. The data is targeting. | Test, after a second rule |
-| M-12 | Paid social inside a package | Social | The social line's units | Test, direct |
-| M-13 | CTV inside a gaming campaign; esports broadcast spots | CTV or TV | That line's currency | Test, direct |
-| M-14 | Screens at venues, conventions, launch events | Out-of-home | The out-of-home line's units | Test, direct |
-| M-15 | Sponsored content on gaming publishers | Branded content | That line's units | Test, direct |
+| M-12 | Paid social inside a package | Social | The social line's units: an impression, a video view, a click, or an engagement | Test, direct |
+| M-13 | CTV inside a gaming campaign; esports broadcast spots | CTV or TV | That line's currency: an impression or a completed view | Test, direct |
+| M-14 | Screens at venues, conventions, launch events | Out-of-home | The out-of-home line's units: an impression, or a fixed price for a period | Test, direct |
+| M-15 | Sponsored content on gaming publishers | Branded content | That line's units: a fixed price for each piece, or a view | Test, direct |
 | M-16 | Sweepstakes, codes, sampling | Promotions | Cost per entry or redemption | Test, direct |
 | M-17 | Launch events, tournaments, play spaces | Experiential, by parts | Each part separately | Test for the line, practice for the method |
 | M-18 | Install offers, offerwalls, shoppable links | Performance | Cost per install or action | Test, direct |
@@ -72,4 +72,4 @@ A final version of the guidelines is public. It is dated August 2022. It was rea
 | A record in the order, with a comparison that meets the four requirements | A line by the record route. See the register. |
 | Neither | Production plus delivery, on partnership terms. Engagement counts are reported as media engagement. |
 
-A standard creative in a slot is not a brand's presence inside play. This stays true if the seller leaves out the format, or counts the price on a measure other than the display or video price basis. Place the format by the first row (M-01). Place the price basis by reading note 9 (N-9): if it differs, the unit is unplaced.
+A standard creative in a slot is not a brand's presence inside play. The test: can another buyer's creative take the same place, with no change to the game? If yes, it is a standard creative in a slot. This stays true if the seller leaves out the format, or counts the price on a measure other than the display or video price basis. Place the format by the first row (M-01). Place the price basis by reading note 9 (N-9): if it differs, the unit is unplaced.

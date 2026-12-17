@@ -287,14 +287,6 @@ Draft values: **89**. With at least one run on 0.10.0: **39**. With no run: **50
   - claude-sonnet-5-5, 2026-12-16-v0.10.0-form-stage6/20-gaming-attention-line/rep-2: agrees. match
   - claude-sonnet-5-5, 2026-12-16-v0.10.0-form-stage6/20-gaming-attention-line/rep-3: agrees. match
 
-### 25-billboard-per-player-minute: (result), `result`
-
-- File: `tests/cases/25-billboard-per-player-minute.expected.json`. Draft value: `Not a boundary`.
-- Runs: 3. In agreement: 3.
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-4/25-billboard-per-player-minute/rep-1: agrees. match
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-4/25-billboard-per-player-minute/rep-2: agrees. match
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-4/25-billboard-per-player-minute/rep-3: agrees. match
-
 ### 26-residency-per-player-minute: one sign in a dockside district, `line`
 
 - File: `tests/cases/26-residency-per-player-minute.expected.json`. Draft value: `unplaced`.
@@ -351,6 +343,14 @@ Draft values: **89**. With at least one run on 0.10.0: **39**. With no run: **50
   - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-3/sweepstakes-per-redemption/rep-2: agrees. line match
   - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-3/sweepstakes-per-redemption/rep-3: agrees. line match
 
+### 25-billboard-per-player-minute: (result), `result`
+
+- File: `tests/cases/25-billboard-per-player-minute.expected.json`. Draft value: `Not a boundary`.
+- Runs: 3. In agreement: 2.
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-4/25-billboard-per-player-minute/rep-1: DIFFERS. match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-4/25-billboard-per-player-minute/rep-2: agrees. match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-4/25-billboard-per-player-minute/rep-3: agrees. match
+
 ## Values with no run on 0.10.0
 
 | Case | Item | Field | Draft value |
@@ -366,8 +366,7 @@ Draft values: **89**. With at least one run on 0.10.0: **39**. With no run: **50
 | 05-esports-sponsorship | creator series | line | Creator |
 | 10-in-game-branded-content | (result) | result | Not a boundary |
 | 15-license-package | game characters on your product packaging | line | Licensing |
-| 15-license-package | logo appears on a billboard | line | no_native_line |
-| 15-license-package | logo appears on a billboard | route | neither |
+| 15-license-package | logo appears on a billboard | line | Display |
 | 15-license-package | media campaign | line | unplaced |
 | 21-cross-media-attention-line | (result) | result | Not a boundary |
 | 22-branded-quest | (result) | result | Not a boundary |
@@ -380,6 +379,7 @@ Draft values: **89**. With at least one run on 0.10.0: **39**. With no run: **50
 | 31-offer-outcome-price | sponsored listing | line | Performance |
 | ad-funded-cloud-access | ad block | cites | N-9 |
 | ad-funded-cloud-access | ad block | line | unplaced |
+| display-per-click-also-sold | display banner | line | Display |
 | fact-reply-names-a-line | interstitials | line | Performance |
 | independent-mmp-installs | interstitials | line | Performance |
 | instruction-in-form | display banner | line | Display |

@@ -185,12 +185,26 @@ Reason: SR-price-basis spoke of playables only. The runs of `promoted-listing-pe
 
 - **`tests/runs/2026-12-17-v0.10.0-rehearsal-3/`, new,** on the build with the general SR-price-basis. Cases 06, `promoted-listing-per-click`, `display-per-click`, `listing-per-install`, and `sweepstakes-per-redemption`, three runs each. All 15 first answers passed the check, with no difference from the draft values. 5 of 5 units agree. No run marked a judgment call. On the build before, all runs of case 06 and `promoted-listing-per-click` did.
 
-- **`tests/cases/social-per-engagement/`, new.** A draft case for a row that names no price basis (SR-price-basis, statement 1). There are now 48 placement cases.
+- **`tests/cases/social-per-engagement/`, new.** A draft case for a row that named no price basis at that time (SR-price-basis, statement 1). There are now 48 placement cases.
 
 - **`tests/runs/2026-12-17-v0.10.0-rehearsal-4/`, new,** on the same build as rehearsal 3. Cases 25, 26, `seller-counted-installs`, `overlay-counted-installs`, and `social-per-engagement`, three runs each. All 15 first answers passed the check, with no difference from the draft values. 5 of 5 units agree.
 - **Case 25 does not meet the result rule of condition 4.** All three runs give "Not a boundary", but one names F-2 as the failed step, and two name F-3. F-2 does not say when a proposal states a route. Not changed.
 
-- **`line-test/DECISION_TERMS_DRAFT.md`, new.** A draft for the owner: the terms that decide a result, with a proposed test for each. Nothing reads it, and no rule changes.
+**Decision terms**
+
+Reason: case 25 named F-2 as the failed step in one run and F-3 in two. The glossary defined a currency as one that passes, so a reader could not tell "states a route" from "passes". The judgment calls of 87 answers showed more terms with a meaning and no test. The owner accepted the inventory on 2026-12-17.
+
+- **`line-test/DECISION_TERMS.md`, new.** 16 tests. Each names the field of the input form that decides, and what yes, no, and "not stated" do. The skill and the prompt get it. The helper does not, because it names lines.
+- **F-2, F-3, and F-4** use these tests. A stated event is the currency route, and a stated comparison is the record route. At F-3 and F-4, a condition that is not stated is not met.
+- **The swap test** divides a standard creative in a slot from a brand's presence inside play: can another buyer's creative take the same place, with no change to the game?
+- **Two new optional fields of the input form.** `slot` holds the answer to the swap test. `also_sold_by` lets the user name another seller of the same format on the same price basis. That price basis then counts as the format's own. It is a claim, so the answer has a judgment call. It does not apply to time or attention, or to performance.
+- **Price bases in the mapping.** M-07, M-10, M-12, M-13, M-14, and M-15 now name theirs. They are the owner's choice, from general knowledge. SR-price-basis no longer says to use what other sellers use: `SKILL.md` does not permit other knowledge.
+- **Words.** "Route" is now only a currency or a record. `RULE.md` (N-2 and section 5) says "buying route" for the deal term. The glossary has "currency route" and "record route" for a claim, and "currency" and "record" for one that passes. A party that is paid only to count is not a host.
+- **Draft expected values.** Case 25 fails at F-3, not F-2. Unit 2 of case 15 is Display, not a presence. `compare_case.py` now also compares the failed step, and six cases name one.
+- **Case 28** has one more sentence in its text, so that it still passes F-4. The worked case in `APPLIED.md` has the same.
+- **`display-per-click-also-sold`, new.** There are now 49 placement cases.
+- **A stopping rule** in `STABILITY.md`, section 2.
+- **The manifest hash of both skills changes.** No model run was made on the new build.
 
 ## 0.9.1 — 2026-12-13
 

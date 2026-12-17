@@ -13,8 +13,8 @@ Written in order: yes
 Read on: All eligible conversations in both groups
 Difference only: yes
 Verifier: An independent firm
-Membership decided by: not stated
-Sorted before buy: not stated
+Membership decided by: The terms in the order
+Sorted before buy: yes
 Buy can fail: yes
 
 UNIT 1

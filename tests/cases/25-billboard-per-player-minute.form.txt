@@ -18,6 +18,7 @@ Price basis: Player-minutes
 Counter: seller
 Hosts: seller
 Where: On an object in the game world
+Slot: yes
 Terms: It is not sold per thousand impressions
 Quote: Our in-game billboard is a standard flat creative on an object in the game world
 Quote: We sell it per player-minute

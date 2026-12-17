@@ -9,6 +9,6 @@
 ## Expected result
 
 - Characters on packaging: licensing. Compare on royalty, guarantee, term, and territory.
-- Logo inside the game: a brand's presence inside play. No native line. Route stated: neither. Report only. Production plus delivery, on partnership terms.
+- Logo on a billboard inside the game: display. A billboard is a slot: another buyer's creative can take the same place, with no change to the game (the swap test in `line-test/DECISION_TERMS.md`). Confirm this, and the price basis.
 - Media commitment: each unit goes to its own line, once the units are named. Until then, unplaced (scope 6.6).
 - Cite "payments, not deal names" (second rule; rule, section 6.1). The name "license package" does not place the parts.

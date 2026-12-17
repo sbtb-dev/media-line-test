@@ -351,9 +351,17 @@
           },
           "description": "Every host (N-10). buyer, seller, names, or one entry: not stated."
         },
+        "also_sold_by": {
+          "$ref": "#/$defs/words",
+          "description": "Another seller, outside this venue, that sells the same format on the same price basis. Or none. Or not stated. A claim."
+        },
         "where": {
           "$ref": "#/$defs/words",
           "description": "The surface or place where the unit appears."
+        },
+        "slot": {
+          "$ref": "#/$defs/yesNo",
+          "description": "Can another buyer's creative take the same place, with no change to the game?"
         },
         "reward": {
           "$ref": "#/$defs/words",

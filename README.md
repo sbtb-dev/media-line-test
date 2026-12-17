@@ -55,6 +55,7 @@ media-line-test/
 ├── .gitignore
 ├── line-test/
 │   ├── RULE.md
+│   ├── DECISION_TERMS.md
 │   └── APPLIED.md
 ├── mapping/
 │   ├── README.md
@@ -130,7 +131,7 @@ media-line-test/
 ```
 
 - [**WHY.md**](WHY.md) explains the problem: the high-attention claim.
-- [**line-test/**](line-test/) holds the rule, the reading notes, and the checks ([RULE.md](line-test/RULE.md)). It also holds worked cases ([APPLIED.md](line-test/APPLIED.md)).
+- [**line-test/**](line-test/) holds the rule, the reading notes, and the checks ([RULE.md](line-test/RULE.md)). [DECISION_TERMS.md](line-test/DECISION_TERMS.md) gives a test for each term that decides a result. It also holds worked cases ([APPLIED.md](line-test/APPLIED.md)).
 - [**mapping/**](mapping/) holds the test's results for items sold as gaming. [README.md](mapping/README.md) gives the scope, the support labels, the second rules, and the IDs. [MAPPING.md](mapping/MAPPING.md) holds the table. The table is generated from `data/mapping.yaml`. Do not edit it by hand.
 - [**data/**](data/) holds `mapping.yaml`. It is the source of the mapping table and lists every ID that an answer can cite. `instructions.yaml` lists the instruction IDs (I-1 to I-25). `helper_instructions.yaml` lists those of the helper skill (H-1 to H-25). `units.yaml` lists the formats, the price bases, and what a label holds.
 - [**forms/**](forms/) holds the [input form](forms/INPUT_FORM.md), which is the only input of the skill and the prompt. It also holds two answer forms, one for an offer and one for a proposed line.

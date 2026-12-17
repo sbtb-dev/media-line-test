@@ -47,7 +47,7 @@ PREPARED_BY = ("user", "helper_confirmed", "other_tool_confirmed")
 REPORTED_COUNTS = ("yes", "no", "not stated")
 MAX_QUESTIONS = 3
 # The fields of the form that a question can ask for (I-13).
-FACTS = ("buyer", "payer", "payment", "status", "format", "price_basis", "counter", "hosts", "reward",
+FACTS = ("buyer", "payer", "payment", "status", "format", "slot", "price_basis", "also_sold_by", "counter", "hosts", "reward",
          "reward_grantor", "reward_branded", "event", "same_count", "comparison", "what_changes",
          "written_in_order", "read_on", "difference_only", "verifier", "membership_decided_by",
          "sorted_before_buy", "buy_can_fail")

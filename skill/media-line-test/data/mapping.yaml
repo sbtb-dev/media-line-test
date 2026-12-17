@@ -64,7 +64,7 @@ rows:
   - id: "M-07"
     sold_as: "Creator package: mentions or integrations the creator performs"
     line: "Creator"
-    compare_on: "The creator line's units"
+    compare_on: "The creator line's units: a fixed price for each post or video, or a view"
     support: "Test, after a second rule"
     second_rules: ["SR-performs-message"]
     differs_from_iab: ""
@@ -88,7 +88,7 @@ rows:
   - id: "M-10"
     sold_as: "A retailer's onsite placements and hubs"
     line: "Retail media"
-    compare_on: "That retailer's other onsite units, and other retailers' onsite units"
+    compare_on: "That retailer's other onsite units, and other retailers' onsite units, on a viewable impression or a click"
     support: "Test, direct"
     second_rules: []
     differs_from_iab: ""
@@ -104,7 +104,7 @@ rows:
   - id: "M-12"
     sold_as: "Paid social inside a package"
     line: "Social"
-    compare_on: "The social line's units"
+    compare_on: "The social line's units: an impression, a video view, a click, or an engagement"
     support: "Test, direct"
     second_rules: []
     differs_from_iab: ""
@@ -112,7 +112,7 @@ rows:
   - id: "M-13"
     sold_as: "CTV inside a gaming campaign; esports broadcast spots"
     line: "CTV or TV"
-    compare_on: "That line's currency"
+    compare_on: "That line's currency: an impression or a completed view"
     support: "Test, direct"
     second_rules: []
     differs_from_iab: ""
@@ -120,7 +120,7 @@ rows:
   - id: "M-14"
     sold_as: "Screens at venues, conventions, launch events"
     line: "Out-of-home"
-    compare_on: "The out-of-home line's units"
+    compare_on: "The out-of-home line's units: an impression, or a fixed price for a period"
     support: "Test, direct"
     second_rules: []
     differs_from_iab: ""
@@ -128,7 +128,7 @@ rows:
   - id: "M-15"
     sold_as: "Sponsored content on gaming publishers"
     line: "Branded content"
-    compare_on: "That line's units"
+    compare_on: "That line's units: a fixed price for each piece, or a view"
     support: "Test, direct"
     second_rules: []
     differs_from_iab: ""

@@ -45,6 +45,7 @@ ROW_FIELDS = ("id", "sold_as", "line", "compare_on", "support", "second_rules",
 PROMPT_SOURCES = [
     "prompt/INSTRUCTIONS.md",
     "line-test/RULE.md",
+    "line-test/DECISION_TERMS.md",
     "mapping/README.md",
     "mapping/MAPPING.md",
     "mapping/UNIT_LIST.md",
@@ -56,6 +57,7 @@ PROMPT_SOURCES = [
 REFERENCES = [
     ("prompt/INSTRUCTIONS.md", "INSTRUCTIONS.md"),
     ("line-test/RULE.md", "RULE.md"),
+    ("line-test/DECISION_TERMS.md", "DECISION_TERMS.md"),
     ("mapping/README.md", "MAPPING_README.md"),
     ("mapping/MAPPING.md", "MAPPING.md"),
     ("forms/INPUT_FORM.md", "INPUT_FORM.md"),
@@ -72,7 +74,7 @@ HELPER_REFERENCES = [
 # Files that may cite IDs. Every ID in them must exist in the data file.
 ID_SCAN_FILES = [
     "skill/media-line-test/SKILL.md", "tests/README.md", "README.md", "CONTRIBUTING.md", "GLOSSARY.md", "prompt/INSTRUCTIONS.md",
-    "line-test/RULE.md", "line-test/APPLIED.md", "mapping/README.md",
+    "line-test/RULE.md", "line-test/DECISION_TERMS.md", "line-test/APPLIED.md", "mapping/README.md",
     "mapping/MAPPING.md", "forms/OFFER_FORM.md", "forms/PROPOSED_LINE_FORM.md",
     "mapping/UNIT_LIST.md", "schema/README.md", "STABILITY.md", "forms/INPUT_FORM.md",
     "prompt/HELPER_INSTRUCTIONS.md", "skill/media-line-form/SKILL.md",

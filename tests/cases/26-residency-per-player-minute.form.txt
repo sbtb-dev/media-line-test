@@ -13,6 +13,7 @@ Price basis: Player-minutes
 Counter: seller
 Hosts: seller
 Where: A dockside district in the world of the game
+Slot: yes
 Terms: Eight weeks. A floor and a cap on billable minutes. Below the floor, the term is extended at no charge. The seller quotes no rate for views. The buyer's team can check the method
 Event: One minute a player spends in the district while the sign is in render range
 Same count: not stated

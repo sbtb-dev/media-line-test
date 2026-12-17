@@ -32,7 +32,7 @@ Three cases have a form and no seller's text.
 
 The case [promoted-listing-per-click](cases/promoted-listing-per-click/) is the pair of case 19. The same listing has a price counted on clicks, so the line can be named.
 
-Three more cases test the statements of SR-price-basis: [display-per-click](cases/display-per-click/) (N-9 applies), [listing-per-install](cases/listing-per-install/) (performance), and [sweepstakes-per-redemption](cases/sweepstakes-per-redemption/) (promotions, not performance). The case [social-per-engagement](cases/social-per-engagement/) has a row that names no price basis.
+Three more cases test the statements of SR-price-basis: [display-per-click](cases/display-per-click/) (N-9 applies), [listing-per-install](cases/listing-per-install/) (performance), and [sweepstakes-per-redemption](cases/sweepstakes-per-redemption/) (promotions, not performance). The case [social-per-engagement](cases/social-per-engagement/) has a price per engagement, which the row names. The case [display-per-click-also-sold](cases/display-per-click-also-sold/) is the pair of `display-per-click`: the form names another seller on the same price basis (`also_sold_by`).
 
 The case [trophy-2026-12](cases/trophy-2026-12/) is a real offer that more than one row can fit. The owner has not chosen the row.
 

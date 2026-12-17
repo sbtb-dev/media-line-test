@@ -93,7 +93,7 @@ The result is Not a boundary (F-3). The follow-ups are media engagement.
 
 ## The same, with the runner-up in the slot (hypothetical)
 
-Suppose the control group sees a unit of the same format, size, and position. The advertiser that placed second in the auction fills it. Only the brand changes. R-1 to R-4 are met on paper.
+Suppose the control group sees a unit of the same format, size, and position. The advertiser that placed second in the auction fills it. Only the brand changes. R-1 to R-4 are met on paper. The terms of the order decide what enters the line, before the buy, and not the seller. So F-4 is met too.
 
 The result is A boundary on paper, by the record route. In practice, the records must show a difference from the control. The verifier reads that difference.
 

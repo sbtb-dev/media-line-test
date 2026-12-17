@@ -11,6 +11,7 @@ ORDER = [
     "SKILL.md",
     "references/INSTRUCTIONS.md",
     "references/RULE.md",
+    "references/DECISION_TERMS.md",
     "references/MAPPING_README.md",
     "references/MAPPING.md",
     "references/INPUT_FORM.md",

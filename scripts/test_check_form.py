@@ -8,6 +8,7 @@ pass fixture shows.
 import importlib.util
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -112,6 +113,25 @@ class CheckedForm(unittest.TestCase):
         self.assertNotEqual(one, two)
 
 
+class SlotAndAlsoSoldBy(unittest.TestCase):
+    def change(self, extra):
+        text = read(FIXTURES, "pass", "offer_with_a_quoted_price.txt")
+        return cf.check_form(text.replace("Payer: buyer", "Payer: buyer\n" + extra, 1), UNITS)
+
+    def test_they_are_in_the_checked_form(self):
+        errors, form, _ = self.change("Slot: Yes\nAlso sold by: A national news site")
+        self.assertEqual(errors, [])
+        self.assertEqual((form["units"][0]["slot"], form["units"][0]["also_sold_by"]), ("yes", "A national news site"))
+
+    def test_they_accept_the_fixed_words(self):
+        for extra in ("Slot: not stated", "Also sold by: none", "Also sold by: not stated"):
+            self.assertEqual(self.change(extra)[0], [], extra)
+
+    def test_they_reject_other_words(self):
+        for extra, code in (("Slot: maybe", "bad_value"), ("Also sold by: unknown", "wrong_word")):
+            self.assertEqual([e[0] for e in self.change(extra)[0]], [code], extra)
+
+
 class LabelLookup(unittest.TestCase):
     def test_the_units_come_from_the_entry(self):
         for name, folder in (("mobile-gaming.proposed-line.txt", EXAMPLES),
@@ -172,6 +192,17 @@ class SameAsTheOtherFiles(unittest.TestCase):
     def test_no_word_of_a_format_lets_the_user_choose_a_line(self):
         for word in ("performance", "retail media"):
             self.assertIsNone(cf.find_entry(UNITS["others"], "U-", word))
+
+    def test_each_decision_term_uses_fields_that_exist(self):
+        text = read(ROOT, "line-test", "DECISION_TERMS.md")
+        rows = [line.split(" | ") for line in text.split("\n") if line.startswith("| **")]
+        self.assertEqual(len(rows), 16)
+        for row in rows:
+            self.assertEqual(len(row), 5, row[0])  # term, field, yes, no, not stated
+            fields = re.findall(r"`([a-z_]+)`", row[1])
+            self.assertTrue(fields, row[0])
+            for field in fields:
+                self.assertIn(field, cf.UNIT_FIELDS + cf.PROPOSAL_FIELDS, row[0])
 
     def test_the_document_lists_each_field(self):
         text = read(ROOT, "forms", "INPUT_FORM.md")
