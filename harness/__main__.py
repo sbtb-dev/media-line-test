@@ -104,6 +104,9 @@ def main(argv=None, adapter_factory=None, now=None, root=None, credential_runner
                 folder = "%s-%d" % (base, n)
                 n += 1
         run_dir = os.path.join(runs, folder)
+        if args.resume and (os.path.basename(folder) != folder or not os.path.isdir(run_dir)):
+            raise config_mod.ConfigError("--resume needs the name of a folder in %s, without a path. "
+                                         "There is no such folder: %s" % (args.runs_dir, folder))
         rates = config_mod.read_rates(cfg.rates_file, root) if (cfg.rates_file and os.path.exists(
             os.path.join(root, cfg.rates_file) if not os.path.isabs(cfg.rates_file) else cfg.rates_file)) else None
         if (cfg.money_budget is not None or cfg.daily_money_limit is not None) and rates is None:

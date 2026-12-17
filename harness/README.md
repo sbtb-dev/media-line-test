@@ -40,7 +40,7 @@ python3 -B -m harness --list smoke --execute               # make the calls
 | `--list NAME`, `--cases A,B` | The cases: a named list from the config, or case names. |
 | `--model`, `--repetitions`, `--label` | Replace the value in the config. |
 | `--execute` | Make the calls. Without it the harness prints the plan and exits. |
-| `--resume FOLDER` | Use an existing folder of `tests/runs/`. Case runs that are done are skipped. |
+| `--resume FOLDER` | Use an existing folder of `tests/runs/`. Give the name only, without a path. The harness stops if there is no such folder. Case runs that are done are skipped. |
 | `--force-new` | Write to a new folder, even if the folder of this run exists. |
 
 Exit codes: `0` done. `2` a config or usage error. `3` a limit stopped the run. The harness writes what it has before it exits.

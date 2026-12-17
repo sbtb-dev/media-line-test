@@ -1,0 +1,42 @@
+{
+  "key": "1ac3bb29de42e96c66cb54aa94dafed53a8659fbc85cd541c1123e444389a0c3",
+  "key_fields": {
+    "manifest_hash": "0c9d5096ebed3d24b32021cc47223a1f2aff4d128894171aacca255c0b696242",
+    "protocol_hash": "c3e432ddca16896bae72a1935b990cc253d21d86188f190969d18ec8618f25fc",
+    "messages_hash": "823259277b373d3e2f651896064df541c4a1d19aa877d315ced9751dab060c81",
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "sampling": {},
+    "case": "publisher-branded-reward",
+    "form_sha256": "6ec26d83dc5b7b0924e1176eac5d23a07522bdef6240bf75da9637b87f406a4c",
+    "reply_sha256": null,
+    "repetition": 2
+  },
+  "case": "publisher-branded-reward",
+  "type": "offer",
+  "repetition": 2,
+  "attempt": 1,
+  "turns": 2,
+  "first_pass": true,
+  "final_pass": true,
+  "failure": null,
+  "status": "complete",
+  "questions": 2,
+  "first_message_findings": [],
+  "reply_sent": "no_user",
+  "compare": {
+    "answer": "answer.json",
+    "differences": 0,
+    "lines": [
+      "rewarded video found: Rewarded video; line match; cites present",
+      "branded jacket found: A branded in-game jacket with the buyer's logo, gi; line match; route match; cites present"
+    ]
+  },
+  "tokens": {
+    "input": 1169,
+    "output": 3012,
+    "cache_read": 75796,
+    "cache_write": 0
+  },
+  "attempts_of_calls": 2
+}

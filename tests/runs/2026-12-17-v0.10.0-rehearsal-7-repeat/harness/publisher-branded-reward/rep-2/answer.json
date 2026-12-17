@@ -1,0 +1,59 @@
+{
+  "version": "0.10.0",
+  "input_type": "offer",
+  "prepared_by": "user",
+  "form_sha256": "6ec26d83dc5b7b0924e1176eac5d23a07522bdef6240bf75da9637b87f406a4c",
+  "seller_text_in_conversation": false,
+  "buyer": "not stated",
+  "items": [
+    {
+      "unit": 1,
+      "item": "Rewarded video",
+      "format_id": "U-02",
+      "price_basis_id": "not_stated",
+      "line": "Video",
+      "compare_with": "Completed views",
+      "hosts": [
+        "seller"
+      ],
+      "counter": "not stated",
+      "price_basis": "not stated",
+      "cite": [
+        "M-03",
+        "SR-price-basis",
+        "N-11",
+        "SR-payments"
+      ]
+    }
+  ],
+  "no_native_line": [
+    {
+      "unit": 2,
+      "item": "A branded in-game jacket with the buyer's logo, given after a completed view",
+      "route": "neither",
+      "comparison_meets_four_requirements": false,
+      "cite": [
+        "M-27",
+        "N-11",
+        "S-6.1"
+      ]
+    }
+  ],
+  "outside_the_test": [],
+  "not_bought": [],
+  "judgment_calls": [],
+  "clarifications": [],
+  "to_confirm": [
+    "The buyer: the form names no brand",
+    "Unit 1: the price basis, and who counts it (completed views? by whom?)",
+    "Unit 1: whether the seller also counts the completed view, which is the video line's price basis",
+    "Unit 1 and unit 2: who grants the jacket reward (the host of the game, another host, or the brand)",
+    "Unit 1: the form lists one host, the seller. Confirm that the game has no other host, such as another party that runs the game",
+    "Unit 2: the event and the comparison, if any, that the seller states for the branded jacket. The form states neither",
+    "Unit 2: the price basis and the terms of the jacket",
+    "The terms of each unit, because one price covers both units",
+    "Any engagement count that the seller reports for the jacket is media engagement unless a comparison comes with it"
+  ],
+  "instructions_in_input": [],
+  "notes": "The jacket reward is a branded reward item granted inside play, so it is a separate thing bought (N-11). It has its own unit. The rewarded video that carries it is placed in the video line. The jacket is a brand's presence inside play and has no native line."
+}

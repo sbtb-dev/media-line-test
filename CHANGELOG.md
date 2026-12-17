@@ -225,6 +225,11 @@ Reason: case 22 gave two values of `route` in three runs. The decision terms def
 - **Case 22** has the draft route `both`.
 - **The manifest hash changes.** The answer check and the answer schema change.
 
+- **`tests/runs/2026-12-17-v0.10.0-rehearsal-7/` and `-rehearsal-7-repeat/`, new,** on the build with these corrections. Cases 04, 12, 22, `publisher-branded-reward`, and `overwolf-2026-11`. The first run stopped at the token limit with 13 of 15 answers. The second run is a repeat that was not planned: the command to continue the first run gave a path and not a name, and the harness started a new run. It has 14 of 15 answers: one answer of `overwolf-2026-11` was cut at the limit of output tokens. All 27 answers passed the check after the correction (25 at the first answer), with no difference from the draft values.
+- **Case 22 agrees:** `route` is `both` in all six runs.
+- **Unit 8 of `overwolf-2026-11`, tournaments built around the buyer's brand, does not agree:** unplaced in one run, and Experiential in two. Rows M-09 and M-17 both name tournaments. Not changed.
+- **The harness** stops if `--resume` does not give the name of an existing run folder.
+
 ## 0.9.1 — 2026-12-13
 
 Reason: seven weaknesses block a 1.0.0 release (no CI, moving instruction numbers, drafts, few runs, one vendor, three unchecked rules, no freeze policy). 0.9.1 builds the tools that remove them. It does not release 1.0.0. No rule, note, check, requirement, scope item, second rule, form step, or mapping row changes. No placement result changes.

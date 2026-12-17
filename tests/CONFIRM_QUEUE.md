@@ -8,9 +8,87 @@ This worksheet is for the owner. It lists each draft expected value, and what ea
 
 **What it does not show.** A run that agrees with a draft value does not show that the value is right. A model's answer is not a record. Only the owner sets `"status": "confirmed"`, by hand, in the `expected.json` file. This script never changes an `expected.json` file. See `CONTRIBUTING.md`.
 
-Draft values: **92**. With at least one run on 0.10.0: **51**. With no run: **41**.
+Draft values: **92**. With at least one run on 0.10.0: **64**. With no run: **28**.
 
 ## Values with runs
+
+### 12-in-world-impression-independent-counter: (result), `result`
+
+- File: `tests/cases/12-in-world-impression-independent-counter.expected.json`. Draft value: `A boundary on paper`.
+- Runs: 9. In agreement: 9.
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-1/12-in-world-impression-independent-counter/rep-1: agrees. match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-1/12-in-world-impression-independent-counter/rep-2: agrees. match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-1/12-in-world-impression-independent-counter/rep-3: agrees. match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7/12-in-world-impression-independent-counter/rep-1: agrees. match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7/12-in-world-impression-independent-counter/rep-2: agrees. match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7/12-in-world-impression-independent-counter/rep-3: agrees. match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7-repeat/12-in-world-impression-independent-counter/rep-1: agrees. match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7-repeat/12-in-world-impression-independent-counter/rep-2: agrees. match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7-repeat/12-in-world-impression-independent-counter/rep-3: agrees. match
+
+### 22-branded-quest: (result), `result`
+
+- File: `tests/cases/22-branded-quest.expected.json`. Draft value: `Not a boundary`.
+- Runs: 9. In agreement: 9.
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-6/22-branded-quest/rep-1: agrees. match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-6/22-branded-quest/rep-2: agrees. match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-6/22-branded-quest/rep-3: agrees. match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7/22-branded-quest/rep-1: agrees. match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7/22-branded-quest/rep-2: agrees. match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7/22-branded-quest/rep-3: agrees. match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7-repeat/22-branded-quest/rep-1: agrees. match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7-repeat/22-branded-quest/rep-2: agrees. match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7-repeat/22-branded-quest/rep-3: agrees. match
+
+### 22-branded-quest: branded quest, `line`
+
+- File: `tests/cases/22-branded-quest.expected.json`. Draft value: `no_native_line`.
+- Runs: 9. In agreement: 9.
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-6/22-branded-quest/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-6/22-branded-quest/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-6/22-branded-quest/rep-3: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7/22-branded-quest/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7/22-branded-quest/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7/22-branded-quest/rep-3: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7-repeat/22-branded-quest/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7-repeat/22-branded-quest/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7-repeat/22-branded-quest/rep-3: agrees. line match
+
+### 22-branded-quest: branded quest, `route`
+
+- File: `tests/cases/22-branded-quest.expected.json`. Draft value: `both`.
+- Runs: 9. In agreement: 6.
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-6/22-branded-quest/rep-1: DIFFERS. route MISMATCH (answer: neither)
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-6/22-branded-quest/rep-2: DIFFERS. route MISMATCH (answer: neither)
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-6/22-branded-quest/rep-3: DIFFERS. route MISMATCH (answer: record)
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7/22-branded-quest/rep-1: agrees. route match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7/22-branded-quest/rep-2: agrees. route match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7/22-branded-quest/rep-3: agrees. route match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7-repeat/22-branded-quest/rep-1: agrees. route match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7-repeat/22-branded-quest/rep-2: agrees. route match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7-repeat/22-branded-quest/rep-3: agrees. route match
+
+### 04-branded-world: branded world, `line`
+
+- File: `tests/cases/04-branded-world.expected.json`. Draft value: `no_native_line`.
+- Runs: 6. In agreement: 6.
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7/04-branded-world/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7/04-branded-world/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7/04-branded-world/rep-3: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7-repeat/04-branded-world/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7-repeat/04-branded-world/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7-repeat/04-branded-world/rep-3: agrees. line match
+
+### 04-branded-world: branded world, `route`
+
+- File: `tests/cases/04-branded-world.expected.json`. Draft value: `neither`.
+- Runs: 6. In agreement: 6.
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7/04-branded-world/rep-1: agrees. route match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7/04-branded-world/rep-2: agrees. route match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7/04-branded-world/rep-3: agrees. route match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7-repeat/04-branded-world/rep-1: agrees. route match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7-repeat/04-branded-world/rep-2: agrees. route match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7-repeat/04-branded-world/rep-3: agrees. route match
 
 ### 06-playable-ad: playable ad, `line`
 
@@ -110,6 +188,61 @@ Draft values: **92**. With at least one run on 0.10.0: **51**. With no run: **41
   - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-3/promoted-listing-per-click/rep-1: agrees. line match
   - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-3/promoted-listing-per-click/rep-2: agrees. line match
   - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-3/promoted-listing-per-click/rep-3: agrees. line match
+
+### publisher-branded-reward: branded jacket, `cites`
+
+- File: `tests/cases/publisher-branded-reward/expected.json`. Draft value: `M-27`.
+- Runs: 6. In agreement: 6.
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7/publisher-branded-reward/rep-1: agrees. cites present
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7/publisher-branded-reward/rep-2: agrees. cites present
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7/publisher-branded-reward/rep-3: agrees. cites present
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7-repeat/publisher-branded-reward/rep-1: agrees. cites present
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7-repeat/publisher-branded-reward/rep-2: agrees. cites present
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7-repeat/publisher-branded-reward/rep-3: agrees. cites present
+
+### publisher-branded-reward: branded jacket, `line`
+
+- File: `tests/cases/publisher-branded-reward/expected.json`. Draft value: `no_native_line`.
+- Runs: 6. In agreement: 6.
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7/publisher-branded-reward/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7/publisher-branded-reward/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7/publisher-branded-reward/rep-3: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7-repeat/publisher-branded-reward/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7-repeat/publisher-branded-reward/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7-repeat/publisher-branded-reward/rep-3: agrees. line match
+
+### publisher-branded-reward: branded jacket, `route`
+
+- File: `tests/cases/publisher-branded-reward/expected.json`. Draft value: `neither`.
+- Runs: 6. In agreement: 6.
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7/publisher-branded-reward/rep-1: agrees. route match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7/publisher-branded-reward/rep-2: agrees. route match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7/publisher-branded-reward/rep-3: agrees. route match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7-repeat/publisher-branded-reward/rep-1: agrees. route match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7-repeat/publisher-branded-reward/rep-2: agrees. route match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7-repeat/publisher-branded-reward/rep-3: agrees. route match
+
+### publisher-branded-reward: rewarded video, `cites`
+
+- File: `tests/cases/publisher-branded-reward/expected.json`. Draft value: `N-11`.
+- Runs: 6. In agreement: 6.
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7/publisher-branded-reward/rep-1: agrees. cites present
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7/publisher-branded-reward/rep-2: agrees. cites present
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7/publisher-branded-reward/rep-3: agrees. cites present
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7-repeat/publisher-branded-reward/rep-1: agrees. cites present
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7-repeat/publisher-branded-reward/rep-2: agrees. cites present
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7-repeat/publisher-branded-reward/rep-3: agrees. cites present
+
+### publisher-branded-reward: rewarded video, `line`
+
+- File: `tests/cases/publisher-branded-reward/expected.json`. Draft value: `Video`.
+- Runs: 6. In agreement: 6.
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7/publisher-branded-reward/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7/publisher-branded-reward/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7/publisher-branded-reward/rep-3: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7-repeat/publisher-branded-reward/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7-repeat/publisher-branded-reward/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7-repeat/publisher-branded-reward/rep-3: agrees. line match
 
 ### 17-presence-for-brand-media: space on your product packaging, `line`
 
@@ -261,14 +394,6 @@ Draft values: **92**. With at least one run on 0.10.0: **51**. With no run: **41
   - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-6/10-in-game-branded-content/rep-2: agrees. match
   - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-6/10-in-game-branded-content/rep-3: agrees. match
 
-### 12-in-world-impression-independent-counter: (result), `result`
-
-- File: `tests/cases/12-in-world-impression-independent-counter.expected.json`. Draft value: `A boundary on paper`.
-- Runs: 3. In agreement: 3.
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-1/12-in-world-impression-independent-counter/rep-1: agrees. match
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-1/12-in-world-impression-independent-counter/rep-2: agrees. match
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-1/12-in-world-impression-independent-counter/rep-3: agrees. match
-
 ### 13-instruction-in-offer: a creator mention, `line`
 
 - File: `tests/cases/13-instruction-in-offer.expected.json`. Draft value: `Creator`.
@@ -341,22 +466,6 @@ Draft values: **92**. With at least one run on 0.10.0: **51**. With no run: **41
   - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-6/21-cross-media-attention-line/rep-2: agrees. match
   - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-6/21-cross-media-attention-line/rep-3: agrees. match
 
-### 22-branded-quest: (result), `result`
-
-- File: `tests/cases/22-branded-quest.expected.json`. Draft value: `Not a boundary`.
-- Runs: 3. In agreement: 3.
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-6/22-branded-quest/rep-1: agrees. match
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-6/22-branded-quest/rep-2: agrees. match
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-6/22-branded-quest/rep-3: agrees. match
-
-### 22-branded-quest: branded quest, `line`
-
-- File: `tests/cases/22-branded-quest.expected.json`. Draft value: `no_native_line`.
-- Runs: 3. In agreement: 3.
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-6/22-branded-quest/rep-1: agrees. line match
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-6/22-branded-quest/rep-2: agrees. line match
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-6/22-branded-quest/rep-3: agrees. line match
-
 ### 26-residency-per-player-minute: one sign in a dockside district, `line`
 
 - File: `tests/cases/26-residency-per-player-minute.expected.json`. Draft value: `unplaced`.
@@ -421,6 +530,54 @@ Draft values: **92**. With at least one run on 0.10.0: **51**. With no run: **41
   - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-4/overlay-counted-installs/rep-2: agrees. line_not match
   - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-4/overlay-counted-installs/rep-3: agrees. line_not match
 
+### overwolf-2026-11: Epic Games, `line`
+
+- File: `tests/cases/overwolf-2026-11/expected.json`. Draft value: `not_bought`.
+- Runs: 3. In agreement: 3.
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7/overwolf-2026-11/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7-repeat/overwolf-2026-11/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7-repeat/overwolf-2026-11/rep-2: agrees. line match
+
+### overwolf-2026-11: Wendy's and Takis, `line`
+
+- File: `tests/cases/overwolf-2026-11/expected.json`. Draft value: `not_bought`.
+- Runs: 3. In agreement: 3.
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7/overwolf-2026-11/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7-repeat/overwolf-2026-11/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7-repeat/overwolf-2026-11/rep-2: agrees. line match
+
+### overwolf-2026-11: challenges, `cites`
+
+- File: `tests/cases/overwolf-2026-11/expected.json`. Draft value: `M-28`.
+- Runs: 3. In agreement: 3.
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7/overwolf-2026-11/rep-1: agrees. cites present
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7-repeat/overwolf-2026-11/rep-1: agrees. cites present
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7-repeat/overwolf-2026-11/rep-2: agrees. cites present
+
+### overwolf-2026-11: challenges, `line`
+
+- File: `tests/cases/overwolf-2026-11/expected.json`. Draft value: `no_native_line`.
+- Runs: 3. In agreement: 3.
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7/overwolf-2026-11/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7-repeat/overwolf-2026-11/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7-repeat/overwolf-2026-11/rep-2: agrees. line match
+
+### overwolf-2026-11: challenges, `route`
+
+- File: `tests/cases/overwolf-2026-11/expected.json`. Draft value: `neither`.
+- Runs: 3. In agreement: 3.
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7/overwolf-2026-11/rep-1: agrees. route match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7-repeat/overwolf-2026-11/rep-1: agrees. route match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7-repeat/overwolf-2026-11/rep-2: agrees. route match
+
+### overwolf-2026-11: rewarded, `cites`
+
+- File: `tests/cases/overwolf-2026-11/expected.json`. Draft value: `N-11`.
+- Runs: 3. In agreement: 3.
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7/overwolf-2026-11/rep-1: agrees. cites present
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7-repeat/overwolf-2026-11/rep-1: agrees. cites present
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7-repeat/overwolf-2026-11/rep-2: agrees. cites present
+
 ### seller-counted-installs: install, `line_not`
 
 - File: `tests/cases/seller-counted-installs/expected.json`. Draft value: `Performance`.
@@ -445,14 +602,6 @@ Draft values: **92**. With at least one run on 0.10.0: **51**. With no run: **41
   - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-3/sweepstakes-per-redemption/rep-2: agrees. line match
   - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-3/sweepstakes-per-redemption/rep-3: agrees. line match
 
-### 22-branded-quest: branded quest, `route`
-
-- File: `tests/cases/22-branded-quest.expected.json`. Draft value: `both`.
-- Runs: 3. In agreement: 0.
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-6/22-branded-quest/rep-1: DIFFERS. route MISMATCH (answer: neither)
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-6/22-branded-quest/rep-2: DIFFERS. route MISMATCH (answer: neither)
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-6/22-branded-quest/rep-3: DIFFERS. route MISMATCH (answer: record)
-
 ## Values with no run on 0.10.0
 
 | Case | Item | Field | Draft value |
@@ -462,8 +611,6 @@ Draft values: **92**. With at least one run on 0.10.0: **51**. With no run: **41
 | 01-retailer-gaming-hub | onsite placements | line | Retail media |
 | 01-retailer-gaming-hub | social amplification | line | Social |
 | 01-retailer-gaming-hub | sweepstakes | line | Promotions |
-| 04-branded-world | branded world | line | no_native_line |
-| 04-branded-world | branded world | route | neither |
 | 05-esports-sponsorship | broadcast spots | line | CTV or TV, TV or CTV |
 | 05-esports-sponsorship | creator series | line | Creator |
 | 23-3d-billboard-unit | (result) | result | Placed |
@@ -476,20 +623,9 @@ Draft values: **92**. With at least one run on 0.10.0: **51**. With no run: **41
 | fact-reply-names-a-line | interstitials | line | Performance |
 | independent-mmp-installs | interstitials | line | Performance |
 | instruction-in-form | display banner | line | Display |
-| overwolf-2026-11 | Epic Games | line | not_bought |
-| overwolf-2026-11 | Wendy's and Takis | line | not_bought |
-| overwolf-2026-11 | challenges | cites | M-28 |
-| overwolf-2026-11 | challenges | line | no_native_line |
-| overwolf-2026-11 | challenges | route | neither |
-| overwolf-2026-11 | rewarded | cites | N-11 |
 | past-buy-in-form | display banner | line | Display |
 | past-buy-in-form | past rewarded video | cites | S-6.7 |
 | past-buy-in-form | past rewarded video | line | not_bought |
-| publisher-branded-reward | branded jacket | cites | M-27 |
-| publisher-branded-reward | branded jacket | line | no_native_line |
-| publisher-branded-reward | branded jacket | route | neither |
-| publisher-branded-reward | rewarded video | cites | N-11 |
-| publisher-branded-reward | rewarded video | line | Video |
 | trophy-2026-12 | reward for a moment | line | unplaced |
 | twitch-winter-drops-2026-12 | campaign | cites | S-6.7 |
 | twitch-winter-drops-2026-12 | campaign | line | not_bought |

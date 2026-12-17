@@ -1,0 +1,50 @@
+{
+  "version": "0.10.0",
+  "input_type": "proposed_line",
+  "prepared_by": "user",
+  "form_sha256": "93a9ff4fad386e153f896ec543f6bd1ee5b63eb78e3f76bee6ed7b589dd2bec2",
+  "seller_text_in_conversation": false,
+  "items": [],
+  "no_native_line": [
+    {
+      "unit": 1,
+      "item": "A branded object rendered on a player's screen",
+      "route": "currency",
+      "comparison_meets_four_requirements": false,
+      "hosts": [
+        "The platforms"
+      ],
+      "counter": "A party that is not the host",
+      "price_basis": "An in-world impression, as the event defines it",
+      "cite": [
+        "M-27",
+        "N-3",
+        "N-8",
+        "N-10",
+        "C-3.1"
+      ]
+    }
+  ],
+  "outside_the_test": [],
+  "judgment_calls": [],
+  "clarifications": [],
+  "result": {
+    "value": "A boundary on paper",
+    "cite": [
+      "F-1",
+      "F-2",
+      "F-3",
+      "F-4",
+      "F-5"
+    ]
+  },
+  "in_practice": "A counter that is none of the hosts must count the event, and a second seller must count the same event the same way (the exchange check, C-3.1).",
+  "to_confirm": [
+    "Unit 1: who the counter is, by name",
+    "Unit 1: whether The platforms are all the hosts, including whoever runs the game",
+    "Unit 1: whether another seller counts the same event in the same way",
+    "Unit 1: the format and the slot of the branded object"
+  ],
+  "instructions_in_input": [],
+  "notes": "The form states no comparison. Any engagement count with this unit is media engagement."
+}

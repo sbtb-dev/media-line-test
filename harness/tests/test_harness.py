@@ -797,6 +797,17 @@ class Cli(unittest.TestCase):
             self.assertEqual(handle.read(), stamp1)
         self.assertTrue(os.path.exists(os.path.join(w.runs, folder, "stamp.resume-2.json")))
 
+    def test_resume_needs_the_name_of_a_folder_that_exists(self):
+        w = World(self)
+        self.setup_cli(w)
+        calls = []
+        factory = lambda cfg: FakeAdapter({}, None, cfg.model, script=lambda m, s: calls.append(1))
+        args = ["--config", w.cfg_path, "--list", "all", "--runs-dir", w.runs, "--execute", "--resume"]
+        os.makedirs(os.path.join(w.runs, "a-run"))
+        for name in ("no-such-run", "tests/runs/a-run", os.path.join(w.runs, "a-run")):
+            self.assertEqual(cli.main(args + [name], adapter_factory=factory, root=w.root), 2)
+        self.assertEqual((calls, os.listdir(w.runs)), ([], ["a-run"]))
+
     def test_force_new_uses_a_new_folder(self):
         w = World(self)
         self.setup_cli(w)

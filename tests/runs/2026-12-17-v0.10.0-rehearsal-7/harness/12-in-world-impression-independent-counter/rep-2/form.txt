@@ -1,0 +1,20 @@
+INPUT FORM 1
+Type: proposed line
+Prepared by: user
+
+PROPOSAL
+Label: in-world impression
+Event: A branded object is rendered on a player's screen at ten metres or less. It has no minimum pixel share and no minimum time
+Same count: yes
+Comparison: not stated
+Membership decided by: The definition of the event
+Sorted before buy: yes
+Buy can fail: yes
+
+UNIT 1
+Description: A branded object that is rendered on a player's screen
+Price basis: An in-world impression, as the event defines it
+Counter: A party that is not the host
+Hosts: The platforms
+Quote: An in-world impression is one event: a branded object is rendered on a player's screen at ten metres or less
+Quote: A party that is not the host counts it, the same way on every platform

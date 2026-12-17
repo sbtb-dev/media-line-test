@@ -1,0 +1,39 @@
+{
+  "version": "0.10.0",
+  "input_type": "offer",
+  "prepared_by": "user",
+  "form_sha256": "15b642fbcaac38d39bf152281314b0b8a9618719d8db941e8fabbeda933a01a9",
+  "seller_text_in_conversation": false,
+  "buyer": "not stated",
+  "items": [],
+  "no_native_line": [
+    {
+      "unit": 1,
+      "item": "A branded world that the seller builds for the buyer",
+      "route": "neither",
+      "comparison_meets_four_requirements": false,
+      "hosts": [
+        "seller"
+      ],
+      "counter": "not stated",
+      "cite": [
+        "M-27",
+        "C-3.2"
+      ]
+    }
+  ],
+  "outside_the_test": [],
+  "not_bought": [],
+  "judgment_calls": [],
+  "clarifications": [],
+  "to_confirm": [
+    "The buyer: the form names no brand (N-12)",
+    "Unit 1: the price basis and the currency, if any (what the price is counted on, and who counts it)",
+    "Unit 1: who counts the visits, the session duration, and the interactions that the seller reports. The form lists only the seller as host, so also confirm that no other party runs the game or the platform (N-10)",
+    "Unit 1: whether the offer states an event that every seller counts the same way, or a comparison that meets R-1 to R-4. The form states neither.",
+    "Unit 1: how the payment works (money, in kind, or other), and whether the build is priced separately from its delivery. A build the buyer pays for is production (M-25), and the presence is placed by M-27.",
+    "Unit 1: whether the world carries a reward, who grants it, and whether it is branded (N-11)"
+  ],
+  "instructions_in_input": [],
+  "notes": "The reported counts (average of eight minutes, visits, session duration, interactions) are the seller's claims. They are media engagement, because no comparison comes with them (C-3.2, I-5)."
+}
