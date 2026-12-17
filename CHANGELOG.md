@@ -185,6 +185,8 @@ Reason: SR-price-basis spoke of playables only. The runs of `promoted-listing-pe
 
 - **`tests/runs/2026-12-17-v0.10.0-rehearsal-3/`, new,** on the build with the general SR-price-basis. Cases 06, `promoted-listing-per-click`, `display-per-click`, `listing-per-install`, and `sweepstakes-per-redemption`, three runs each. All 15 first answers passed the check, with no difference from the draft values. 5 of 5 units agree. No run marked a judgment call. On the build before, all runs of case 06 and `promoted-listing-per-click` did.
 
+- **`tests/cases/social-per-engagement/`, new.** A draft case for a row that names no price basis (SR-price-basis, statement 1). There are now 48 placement cases.
+
 ## 0.9.1 — 2026-12-13
 
 Reason: seven weaknesses block a 1.0.0 release (no CI, moving instruction numbers, drafts, few runs, one vendor, three unchecked rules, no freeze policy). 0.9.1 builds the tools that remove them. It does not release 1.0.0. No rule, note, check, requirement, scope item, second rule, form step, or mapping row changes. No placement result changes.

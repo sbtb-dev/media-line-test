@@ -43,7 +43,7 @@ class Reports(unittest.TestCase):
         data = cov.build()
         names = cov.cases_mod.all_case_names(ROOT)
         self.assertEqual([r["case"] for r in data["by_version"]], names)
-        self.assertEqual(len(names), 47)
+        self.assertEqual(len(names), 48)
 
     def test_old_folders_read_version_and_model_from_results(self):
         runs = {r["folder"]: r for r in cov.read_runs(set(cov.cases_mod.all_case_names(ROOT)))}

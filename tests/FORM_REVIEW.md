@@ -33,6 +33,7 @@ The rules that all forms follow:
 | seller-counted-installs, independent-mmp-installs | Both forms name the game's publisher as a host. The text says only "in-game". The two forms differ in the counter only, with the terms about it. |
 | overwolf-2026-11 | 12 units. Skins and achievement rewards are units of their own. The old expected table did not list them. |
 | promoted-listing-per-click | The pair of case 19, written by Claude. The draft line is Search (SR-price-basis, M-19). |
+| social-per-engagement | Claude wrote the text and the form. The social network is a host and the counter. |
 | display-per-click, listing-per-install, sweepstakes-per-redemption | Claude wrote the texts and the forms. Each tests one statement of SR-price-basis. |
 | trophy-2026-12 | One unit. The two fixed fees are in `Terms`. The Wendy's and Chipotle campaigns are not units, because the text does not say that the seller ran them. The counter is `not stated`. The choice between three rows is open (see its `expected.md`). |
 | twitch, both | The parts of the sponsorship are not a unit, because the text names none. In the publisher's view, the campaigns are two units: the buyer's own, and those of the other publishers. |

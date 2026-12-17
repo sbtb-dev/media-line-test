@@ -1,0 +1,19 @@
+INPUT FORM 1
+Type: offer
+Prepared by: user
+Buyer: not stated
+Seller: not stated
+
+UNIT 1
+Description: Paid posts for the buyer's brand on a social network, as part of a gaming package
+Format: paid social
+Status: offered now
+Payer: buyer
+Payment: money
+Price basis: Engagements with the posts: likes, comments, and shares
+Counter: The social network
+Hosts: seller; The social network
+Where: The social network
+Quote: we run paid posts for your brand on a social network
+Quote: You pay for each engagement: a like, a comment, or a share
+Quote: The social network counts the engagements

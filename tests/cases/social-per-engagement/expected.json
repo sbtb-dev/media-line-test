@@ -1,0 +1,15 @@
+{
+  "case": "social-per-engagement",
+  "status": "draft",
+  "notes": "SR-price-basis, statement 1, for a row that names no price basis. Every value is a draft. The owner confirms it before it counts.",
+  "items": [
+    {
+      "unit": 1,
+      "name": "paid posts",
+      "line": {
+        "value": "Social",
+        "status": "draft"
+      }
+    }
+  ]
+}

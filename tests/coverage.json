@@ -1044,6 +1044,16 @@
       "type": "offer"
     },
     {
+      "case": "social-per-engagement",
+      "last_version": "none",
+      "models": [],
+      "no_run_on_build": true,
+      "no_run_on_current": true,
+      "runs_on_build": 0,
+      "runs_on_current": 0,
+      "type": "offer"
+    },
+    {
       "case": "sweepstakes-per-redemption",
       "last_version": "0.10.0",
       "models": [
@@ -1866,6 +1876,13 @@
       "values": 1
     },
     {
+      "case": "social-per-engagement",
+      "confirmed": 0,
+      "draft": 1,
+      "file": "tests/cases/social-per-engagement/expected.json",
+      "values": 1
+    },
+    {
       "case": "sweepstakes-per-redemption",
       "confirmed": 0,
       "draft": 1,
@@ -1896,8 +1913,8 @@
   ],
   "expected_totals": {
     "confirmed": 0,
-    "draft": 88,
-    "values": 88
+    "draft": 89,
+    "values": 89
   },
   "ids": [
     {
