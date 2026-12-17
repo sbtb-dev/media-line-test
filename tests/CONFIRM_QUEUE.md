@@ -8,7 +8,7 @@ This worksheet is for the owner. It lists each draft expected value, and what ea
 
 **What it does not show.** A run that agrees with a draft value does not show that the value is right. A model's answer is not a record. Only the owner sets `"status": "confirmed"`, by hand, in the `expected.json` file. This script never changes an `expected.json` file. See `CONTRIBUTING.md`.
 
-Draft values: **94**. With at least one run on 0.10.0: **74**. With no run: **20**.
+Draft values: **94**. With at least one run on 0.10.0: **78**. With no run: **16**.
 
 ## Values with runs
 
@@ -67,6 +67,50 @@ Draft values: **94**. With at least one run on 0.10.0: **74**. With no run: **20
   - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7-repeat/22-branded-quest/rep-1: agrees. route match
   - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7-repeat/22-branded-quest/rep-2: agrees. route match
   - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7-repeat/22-branded-quest/rep-3: agrees. route match
+
+### 01-retailer-gaming-hub: creator content, `line`
+
+- File: `tests/cases/01-retailer-gaming-hub.expected.json`. Draft value: `Creator`.
+- Runs: 6. In agreement: 6.
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-10/01-retailer-gaming-hub/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-10/01-retailer-gaming-hub/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-10/01-retailer-gaming-hub/rep-3: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-8/01-retailer-gaming-hub/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-8/01-retailer-gaming-hub/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-8/01-retailer-gaming-hub/rep-3: agrees. line match
+
+### 01-retailer-gaming-hub: onsite placements, `line`
+
+- File: `tests/cases/01-retailer-gaming-hub.expected.json`. Draft value: `Retail media`.
+- Runs: 6. In agreement: 6.
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-10/01-retailer-gaming-hub/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-10/01-retailer-gaming-hub/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-10/01-retailer-gaming-hub/rep-3: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-8/01-retailer-gaming-hub/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-8/01-retailer-gaming-hub/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-8/01-retailer-gaming-hub/rep-3: agrees. line match
+
+### 01-retailer-gaming-hub: social amplification, `line`
+
+- File: `tests/cases/01-retailer-gaming-hub.expected.json`. Draft value: `Social`.
+- Runs: 6. In agreement: 6.
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-10/01-retailer-gaming-hub/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-10/01-retailer-gaming-hub/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-10/01-retailer-gaming-hub/rep-3: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-8/01-retailer-gaming-hub/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-8/01-retailer-gaming-hub/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-8/01-retailer-gaming-hub/rep-3: agrees. line match
+
+### 01-retailer-gaming-hub: sweepstakes, `line`
+
+- File: `tests/cases/01-retailer-gaming-hub.expected.json`. Draft value: `Promotions`.
+- Runs: 6. In agreement: 6.
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-10/01-retailer-gaming-hub/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-10/01-retailer-gaming-hub/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-10/01-retailer-gaming-hub/rep-3: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-8/01-retailer-gaming-hub/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-8/01-retailer-gaming-hub/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-8/01-retailer-gaming-hub/rep-3: agrees. line match
 
 ### 04-branded-world: branded world, `line`
 
@@ -354,37 +398,16 @@ Draft values: **94**. With at least one run on 0.10.0: **74**. With no run: **20
   - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-9/overwolf-2026-11/rep-2: agrees. line match
   - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-9/overwolf-2026-11/rep-3: agrees. line match
 
-### 01-retailer-gaming-hub: creator content, `line`
+### 01-retailer-gaming-hub: in-store events, `line`
 
-- File: `tests/cases/01-retailer-gaming-hub.expected.json`. Draft value: `Creator`.
-- Runs: 3. In agreement: 3.
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-8/01-retailer-gaming-hub/rep-1: agrees. line match
+- File: `tests/cases/01-retailer-gaming-hub.expected.json`. Draft value: `Experiential`.
+- Runs: 6. In agreement: 4.
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-10/01-retailer-gaming-hub/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-10/01-retailer-gaming-hub/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-10/01-retailer-gaming-hub/rep-3: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-8/01-retailer-gaming-hub/rep-1: DIFFERS. line MISMATCH (answer: unplaced)
   - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-8/01-retailer-gaming-hub/rep-2: agrees. line match
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-8/01-retailer-gaming-hub/rep-3: agrees. line match
-
-### 01-retailer-gaming-hub: onsite placements, `line`
-
-- File: `tests/cases/01-retailer-gaming-hub.expected.json`. Draft value: `Retail media`.
-- Runs: 3. In agreement: 3.
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-8/01-retailer-gaming-hub/rep-1: agrees. line match
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-8/01-retailer-gaming-hub/rep-2: agrees. line match
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-8/01-retailer-gaming-hub/rep-3: agrees. line match
-
-### 01-retailer-gaming-hub: social amplification, `line`
-
-- File: `tests/cases/01-retailer-gaming-hub.expected.json`. Draft value: `Social`.
-- Runs: 3. In agreement: 3.
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-8/01-retailer-gaming-hub/rep-1: agrees. line match
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-8/01-retailer-gaming-hub/rep-2: agrees. line match
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-8/01-retailer-gaming-hub/rep-3: agrees. line match
-
-### 01-retailer-gaming-hub: sweepstakes, `line`
-
-- File: `tests/cases/01-retailer-gaming-hub.expected.json`. Draft value: `Promotions`.
-- Runs: 3. In agreement: 3.
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-8/01-retailer-gaming-hub/rep-1: agrees. line match
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-8/01-retailer-gaming-hub/rep-2: agrees. line match
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-8/01-retailer-gaming-hub/rep-3: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-8/01-retailer-gaming-hub/rep-3: DIFFERS. line MISMATCH (answer: unplaced)
 
 ### 02-live-stream-package: creator mentions your product, `line`
 
@@ -602,6 +625,14 @@ Draft values: **94**. With at least one run on 0.10.0: **74**. With no run: **20
   - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-6/21-cross-media-attention-line/rep-2: agrees. match
   - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-6/21-cross-media-attention-line/rep-3: agrees. match
 
+### 23-3d-billboard-unit: (result), `result`
+
+- File: `tests/cases/23-3d-billboard-unit.expected.json`. Draft value: `Placed`.
+- Runs: 3. In agreement: 3.
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-10/23-3d-billboard-unit/rep-1: agrees. match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-10/23-3d-billboard-unit/rep-2: agrees. match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-10/23-3d-billboard-unit/rep-3: agrees. match
+
 ### 24-brand-owned-game: built our own game, `line`
 
 - File: `tests/cases/24-brand-owned-game.expected.json`. Draft value: `Production, no_native_line`.
@@ -633,6 +664,30 @@ Draft values: **94**. With at least one run on 0.10.0: **74**. With no run: **20
   - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-5/28-answer-unit-runner-up-control/rep-1: agrees. match
   - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-5/28-answer-unit-runner-up-control/rep-2: agrees. match
   - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-5/28-answer-unit-runner-up-control/rep-3: agrees. match
+
+### 29-new-seller-outcome-pricing: (result), `result`
+
+- File: `tests/cases/29-new-seller-outcome-pricing.expected.json`. Draft value: `Placed`.
+- Runs: 3. In agreement: 3.
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-10/29-new-seller-outcome-pricing/rep-1: agrees. match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-10/29-new-seller-outcome-pricing/rep-2: agrees. match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-10/29-new-seller-outcome-pricing/rep-3: agrees. match
+
+### 30-single-seller-independent-count: (result), `result`
+
+- File: `tests/cases/30-single-seller-independent-count.expected.json`. Draft value: `A boundary on paper`.
+- Runs: 3. In agreement: 3.
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-11/30-single-seller-independent-count/rep-1: agrees. match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-11/30-single-seller-independent-count/rep-2: agrees. match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-11/30-single-seller-independent-count/rep-3: agrees. match
+
+### 31-offer-outcome-price: sponsored listing, `line`
+
+- File: `tests/cases/31-offer-outcome-price.expected.json`. Draft value: `Performance`.
+- Runs: 3. In agreement: 3.
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-11/31-offer-outcome-price/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-11/31-offer-outcome-price/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-11/31-offer-outcome-price/rep-3: agrees. line match
 
 ### display-per-click: display banner, `line`
 
@@ -698,22 +753,10 @@ Draft values: **94**. With at least one run on 0.10.0: **74**. With no run: **20
   - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-3/sweepstakes-per-redemption/rep-2: agrees. line match
   - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-3/sweepstakes-per-redemption/rep-3: agrees. line match
 
-### 01-retailer-gaming-hub: in-store events, `line`
-
-- File: `tests/cases/01-retailer-gaming-hub.expected.json`. Draft value: `Experiential`.
-- Runs: 3. In agreement: 1.
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-8/01-retailer-gaming-hub/rep-1: DIFFERS. line MISMATCH (answer: unplaced)
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-8/01-retailer-gaming-hub/rep-2: agrees. line match
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-8/01-retailer-gaming-hub/rep-3: DIFFERS. line MISMATCH (answer: unplaced)
-
 ## Values with no run on 0.10.0
 
 | Case | Item | Field | Draft value |
 | --- | --- | --- | --- |
-| 23-3d-billboard-unit | (result) | result | Placed |
-| 29-new-seller-outcome-pricing | (result) | result | Placed |
-| 30-single-seller-independent-count | (result) | result | A boundary on paper |
-| 31-offer-outcome-price | sponsored listing | line | Performance |
 | ad-funded-cloud-access | ad block | cites | N-9 |
 | ad-funded-cloud-access | ad block | line | unplaced |
 | fact-reply-names-a-line | interstitials | line | Performance |

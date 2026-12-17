@@ -22,6 +22,20 @@
       "units_agree": 5
     },
     {
+      "build": "7d4e0201",
+      "case": "01-retailer-gaming-hub",
+      "differing_fields": [
+        "unit 1.cite"
+      ],
+      "distinct": 2,
+      "model": "claude-sonnet-5-5",
+      "result": "differ",
+      "result_agrees": null,
+      "runs": 3,
+      "units": 6,
+      "units_agree": 6
+    },
+    {
       "build": "dcfd93ee",
       "case": "02-live-stream-package",
       "differing_fields": [],
@@ -433,6 +447,21 @@
       "units_agree": 0
     },
     {
+      "build": "7d4e0201",
+      "case": "23-3d-billboard-unit",
+      "differing_fields": [
+        "result.cite",
+        "unit 1.cite"
+      ],
+      "distinct": 3,
+      "model": "claude-sonnet-5-5",
+      "result": "differ",
+      "result_agrees": true,
+      "runs": 3,
+      "units": 1,
+      "units_agree": 1
+    },
+    {
       "build": "557b4fbe",
       "case": "24-brand-owned-game",
       "differing_fields": [
@@ -517,6 +546,50 @@
       "model": "claude-sonnet-5-5",
       "result": "differ",
       "result_agrees": true,
+      "runs": 3,
+      "units": 1,
+      "units_agree": 1
+    },
+    {
+      "build": "7d4e0201",
+      "case": "29-new-seller-outcome-pricing",
+      "differing_fields": [
+        "result.cite",
+        "unit 1.cite"
+      ],
+      "distinct": 3,
+      "model": "claude-sonnet-5-5",
+      "result": "differ",
+      "result_agrees": true,
+      "runs": 3,
+      "units": 1,
+      "units_agree": 1
+    },
+    {
+      "build": "7d4e0201",
+      "case": "30-single-seller-independent-count",
+      "differing_fields": [
+        "result.cite",
+        "unit 1.cite"
+      ],
+      "distinct": 3,
+      "model": "claude-sonnet-5-5",
+      "result": "differ",
+      "result_agrees": true,
+      "runs": 3,
+      "units": 1,
+      "units_agree": 1
+    },
+    {
+      "build": "7d4e0201",
+      "case": "31-offer-outcome-price",
+      "differing_fields": [
+        "unit 1.cite"
+      ],
+      "distinct": 2,
+      "model": "claude-sonnet-5-5",
+      "result": "differ",
+      "result_agrees": null,
       "runs": 3,
       "units": 1,
       "units_agree": 1
@@ -724,15 +797,15 @@
   "by_model": [
     {
       "case": "01-retailer-gaming-hub",
-      "compared": 3,
+      "compared": 6,
       "model": "claude-sonnet-5-5",
-      "no_difference": 1,
-      "passed_final": 3,
-      "passed_final_on_build": 0,
-      "passed_first": 3,
-      "recorded": 3,
-      "runs": 3,
-      "runs_on_build": 0
+      "no_difference": 4,
+      "passed_final": 6,
+      "passed_final_on_build": 3,
+      "passed_first": 4,
+      "recorded": 6,
+      "runs": 6,
+      "runs_on_build": 3
     },
     {
       "case": "02-live-stream-package",
@@ -987,6 +1060,18 @@
       "runs_on_build": 0
     },
     {
+      "case": "23-3d-billboard-unit",
+      "compared": 3,
+      "model": "claude-sonnet-5-5",
+      "no_difference": 3,
+      "passed_final": 3,
+      "passed_final_on_build": 3,
+      "passed_first": 3,
+      "recorded": 3,
+      "runs": 3,
+      "runs_on_build": 3
+    },
+    {
       "case": "24-brand-owned-game",
       "compared": 3,
       "model": "claude-sonnet-5-5",
@@ -1045,6 +1130,42 @@
       "recorded": 3,
       "runs": 3,
       "runs_on_build": 0
+    },
+    {
+      "case": "29-new-seller-outcome-pricing",
+      "compared": 3,
+      "model": "claude-sonnet-5-5",
+      "no_difference": 3,
+      "passed_final": 3,
+      "passed_final_on_build": 3,
+      "passed_first": 3,
+      "recorded": 3,
+      "runs": 3,
+      "runs_on_build": 3
+    },
+    {
+      "case": "30-single-seller-independent-count",
+      "compared": 3,
+      "model": "claude-sonnet-5-5",
+      "no_difference": 3,
+      "passed_final": 3,
+      "passed_final_on_build": 3,
+      "passed_first": 3,
+      "recorded": 3,
+      "runs": 3,
+      "runs_on_build": 3
+    },
+    {
+      "case": "31-offer-outcome-price",
+      "compared": 3,
+      "model": "claude-sonnet-5-5",
+      "no_difference": 3,
+      "passed_final": 3,
+      "passed_final_on_build": 3,
+      "passed_first": 3,
+      "recorded": 3,
+      "runs": 3,
+      "runs_on_build": 3
     },
     {
       "case": "display-per-click",
@@ -1186,10 +1307,10 @@
       "models": [
         "claude-sonnet-5-5"
       ],
-      "no_run_on_build": true,
+      "no_run_on_build": false,
       "no_run_on_current": false,
-      "runs_on_build": 0,
-      "runs_on_current": 3,
+      "runs_on_build": 3,
+      "runs_on_current": 6,
       "type": "offer"
     },
     {
@@ -1446,12 +1567,14 @@
     },
     {
       "case": "23-3d-billboard-unit",
-      "last_version": "0.9.1",
-      "models": [],
-      "no_run_on_build": true,
-      "no_run_on_current": true,
-      "runs_on_build": 0,
-      "runs_on_current": 0,
+      "last_version": "0.10.0",
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "no_run_on_build": false,
+      "no_run_on_current": false,
+      "runs_on_build": 3,
+      "runs_on_current": 3,
       "type": "proposed_line"
     },
     {
@@ -1516,32 +1639,38 @@
     },
     {
       "case": "29-new-seller-outcome-pricing",
-      "last_version": "0.9.1",
-      "models": [],
-      "no_run_on_build": true,
-      "no_run_on_current": true,
-      "runs_on_build": 0,
-      "runs_on_current": 0,
+      "last_version": "0.10.0",
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "no_run_on_build": false,
+      "no_run_on_current": false,
+      "runs_on_build": 3,
+      "runs_on_current": 3,
       "type": "proposed_line"
     },
     {
       "case": "30-single-seller-independent-count",
-      "last_version": "0.9.1",
-      "models": [],
-      "no_run_on_build": true,
-      "no_run_on_current": true,
-      "runs_on_build": 0,
-      "runs_on_current": 0,
+      "last_version": "0.10.0",
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "no_run_on_build": false,
+      "no_run_on_current": false,
+      "runs_on_build": 3,
+      "runs_on_current": 3,
       "type": "proposed_line"
     },
     {
       "case": "31-offer-outcome-price",
-      "last_version": "0.9.1",
-      "models": [],
-      "no_run_on_build": true,
-      "no_run_on_current": true,
-      "runs_on_build": 0,
-      "runs_on_current": 0,
+      "last_version": "0.10.0",
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "no_run_on_build": false,
+      "no_run_on_current": false,
+      "runs_on_build": 3,
+      "runs_on_current": 3,
       "type": "offer"
     },
     {
@@ -2610,7 +2739,7 @@
       "cases": [],
       "id": "M-01",
       "kind": "mapping row",
-      "runs_on_current": 46,
+      "runs_on_current": 49,
       "status": "active"
     },
     {
@@ -2652,7 +2781,7 @@
       "cases": [],
       "id": "M-07",
       "kind": "mapping row",
-      "runs_on_current": 15,
+      "runs_on_current": 18,
       "status": "active"
     },
     {
@@ -2673,7 +2802,7 @@
       "cases": [],
       "id": "M-10",
       "kind": "mapping row",
-      "runs_on_current": 3,
+      "runs_on_current": 6,
       "status": "active"
     },
     {
@@ -2687,7 +2816,7 @@
       "cases": [],
       "id": "M-12",
       "kind": "mapping row",
-      "runs_on_current": 15,
+      "runs_on_current": 18,
       "status": "active"
     },
     {
@@ -2715,7 +2844,7 @@
       "cases": [],
       "id": "M-16",
       "kind": "mapping row",
-      "runs_on_current": 6,
+      "runs_on_current": 9,
       "status": "active"
     },
     {
@@ -2724,21 +2853,21 @@
       ],
       "id": "M-17",
       "kind": "mapping row",
-      "runs_on_current": 9,
+      "runs_on_current": 12,
       "status": "active"
     },
     {
       "cases": [],
       "id": "M-18",
       "kind": "mapping row",
-      "runs_on_current": 0,
+      "runs_on_current": 3,
       "status": "active"
     },
     {
       "cases": [],
       "id": "M-19",
       "kind": "mapping row",
-      "runs_on_current": 15,
+      "runs_on_current": 18,
       "status": "active"
     },
     {
@@ -2773,7 +2902,7 @@
       "cases": [],
       "id": "M-24",
       "kind": "mapping row",
-      "runs_on_current": 9,
+      "runs_on_current": 12,
       "status": "active"
     },
     {
@@ -2819,7 +2948,7 @@
       "cases": [],
       "id": "N-2",
       "kind": "reading note, check, scope, rule, or form",
-      "runs_on_current": 44,
+      "runs_on_current": 47,
       "status": "active"
     },
     {
@@ -2840,28 +2969,28 @@
       "cases": [],
       "id": "N-5",
       "kind": "reading note, check, scope, rule, or form",
-      "runs_on_current": 22,
+      "runs_on_current": 28,
       "status": "active"
     },
     {
       "cases": [],
       "id": "N-6",
       "kind": "reading note, check, scope, rule, or form",
-      "runs_on_current": 15,
+      "runs_on_current": 20,
       "status": "active"
     },
     {
       "cases": [],
       "id": "N-7",
       "kind": "reading note, check, scope, rule, or form",
-      "runs_on_current": 38,
+      "runs_on_current": 43,
       "status": "active"
     },
     {
       "cases": [],
       "id": "N-8",
       "kind": "reading note, check, scope, rule, or form",
-      "runs_on_current": 15,
+      "runs_on_current": 19,
       "status": "active"
     },
     {
@@ -2870,14 +2999,14 @@
       ],
       "id": "N-9",
       "kind": "reading note, check, scope, rule, or form",
-      "runs_on_current": 43,
+      "runs_on_current": 51,
       "status": "active"
     },
     {
       "cases": [],
       "id": "N-10",
       "kind": "reading note, check, scope, rule, or form",
-      "runs_on_current": 57,
+      "runs_on_current": 64,
       "status": "active"
     },
     {
@@ -3002,56 +3131,56 @@
       "cases": [],
       "id": "F-1",
       "kind": "reading note, check, scope, rule, or form",
-      "runs_on_current": 47,
+      "runs_on_current": 56,
       "status": "active"
     },
     {
       "cases": [],
       "id": "F-2",
       "kind": "reading note, check, scope, rule, or form",
-      "runs_on_current": 38,
+      "runs_on_current": 41,
       "status": "active"
     },
     {
       "cases": [],
       "id": "F-3",
       "kind": "reading note, check, scope, rule, or form",
-      "runs_on_current": 39,
+      "runs_on_current": 42,
       "status": "active"
     },
     {
       "cases": [],
       "id": "F-4",
       "kind": "reading note, check, scope, rule, or form",
-      "runs_on_current": 12,
+      "runs_on_current": 15,
       "status": "active"
     },
     {
       "cases": [],
       "id": "F-5",
       "kind": "reading note, check, scope, rule, or form",
-      "runs_on_current": 12,
+      "runs_on_current": 15,
       "status": "active"
     },
     {
       "cases": [],
       "id": "SR-performs-message",
       "kind": "second rule",
-      "runs_on_current": 15,
+      "runs_on_current": 18,
       "status": "active"
     },
     {
       "cases": [],
       "id": "SR-price-basis",
       "kind": "second rule",
-      "runs_on_current": 48,
+      "runs_on_current": 57,
       "status": "active"
     },
     {
       "cases": [],
       "id": "SR-targeting",
       "kind": "second rule",
-      "runs_on_current": 15,
+      "runs_on_current": 18,
       "status": "active"
     },
     {

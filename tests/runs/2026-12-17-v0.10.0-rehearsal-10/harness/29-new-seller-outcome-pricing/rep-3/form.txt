@@ -1,0 +1,17 @@
+INPUT FORM 1
+Type: proposed line
+Prepared by: user
+
+PROPOSAL
+Label: sponsored unit
+Event: not stated
+Comparison: none
+
+UNIT 1
+Description: The seller's sponsored unit. The text does not name its format
+Price basis: Booked appointments
+Counter: buyer
+Hosts: seller
+Terms: The advertiser's own booking system counts the appointments
+Quote: We bill per booked appointment
+Quote: The advertiser's own booking system counts the appointments

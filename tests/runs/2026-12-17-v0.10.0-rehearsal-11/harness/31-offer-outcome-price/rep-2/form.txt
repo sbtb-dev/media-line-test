@@ -1,0 +1,22 @@
+INPUT FORM 1
+Type: offer
+Prepared by: user
+Buyer: not stated
+Seller: not stated
+
+UNIT 1
+Description: A sponsored listing at the top of the seller's directory results
+Format: sponsored listing
+Status: offered now
+Payer: buyer
+Payment: money
+Price basis: Qualified leads
+Counter: buyer
+Hosts: seller
+Where: The top of the seller's directory results
+Event: A visitor submits a quote request to the advertiser
+Same count: not stated
+Comparison: none
+Quote: Our sponsored listing sits at the top of our directory results
+Quote: We bill per qualified lead
+Quote: The advertiser's own sales system counts the leads
