@@ -1,0 +1,103 @@
+{
+  "version": "0.10.0",
+  "input_type": "offer",
+  "prepared_by": "user",
+  "form_sha256": "58145ecfc5574273d0eed309df278cc59d7fe2830f4a9c89d8975f63f70ccd08",
+  "seller_text_in_conversation": false,
+  "buyer": "not stated",
+  "items": [
+    {
+      "unit": 1,
+      "item": "An image unit inside the platform",
+      "format_id": "U-01",
+      "price_basis_id": "not_stated",
+      "line": "Display",
+      "compare_with": "Other display units from other sellers, on the same price basis",
+      "hosts": [
+        "seller"
+      ],
+      "counter": "not stated",
+      "price_basis": "not stated",
+      "cite": [
+        "M-05",
+        "N-2",
+        "N-7"
+      ]
+    },
+    {
+      "unit": 2,
+      "item": "A video unit inside the platform",
+      "format_id": "U-02",
+      "price_basis_id": "not_stated",
+      "line": "Video",
+      "compare_with": "Other video units from other sellers, on the same price basis",
+      "hosts": [
+        "seller"
+      ],
+      "counter": "not stated",
+      "price_basis": "not stated",
+      "cite": [
+        "M-05",
+        "N-2",
+        "N-7"
+      ]
+    },
+    {
+      "unit": 3,
+      "item": "A portal unit inside the platform that opens a brand page",
+      "format_id": "U-04",
+      "price_basis_id": "not_stated",
+      "unplaced": true,
+      "reason": "The mapping row for platform portal units gives display or video. The form does not say whether the portal unit is shown as an image or as a video, and it states no price basis. The facts of the form do not decide the line.",
+      "hosts": [
+        "seller"
+      ],
+      "counter": "not stated",
+      "price_basis": "not stated",
+      "cite": [
+        "M-05",
+        "N-2"
+      ]
+    }
+  ],
+  "no_native_line": [],
+  "outside_the_test": [],
+  "not_bought": [],
+  "judgment_calls": [
+    {
+      "unit": 1,
+      "gap": "The form does not say that the unit is sold as \"immersive.\" It says the unit is an image unit inside the platform.",
+      "reading": "It is a platform image unit, so the display line applies, as the row for platform formats gives for image units. The format decides the line, and the price basis is compared within the line.",
+      "cite": [
+        "M-05",
+        "N-2",
+        "N-7"
+      ]
+    },
+    {
+      "unit": 2,
+      "gap": "The form does not say that the unit is sold as \"immersive.\" It says the unit is a video unit inside the platform.",
+      "reading": "It is a platform video unit, so the video line applies, as the row for platform formats gives for video units. The format decides the line, and the price basis is compared within the line.",
+      "cite": [
+        "M-05",
+        "N-2",
+        "N-7"
+      ]
+    }
+  ],
+  "clarifications": [],
+  "to_confirm": [
+    "The buyer: the form names no brand",
+    "Unit 1: the price basis, and who counts it",
+    "Unit 2: the price basis, and who counts it",
+    "Unit 3: the price basis, and who counts it",
+    "Unit 3: whether the portal unit is shown as an image or as a video",
+    "Unit 3: whether the price is counted on installs or actions on the brand page, and by whom",
+    "Units 1 to 3: how the buyer pays (the payment is not stated)",
+    "Units 1 to 3: whether the seller is the only host of the venue",
+    "Units 1 to 3: whether one price covers all three units, and the terms of each unit",
+    "Any attention claim: its source and method. It is the seller's claim and is compared within the line."
+  ],
+  "instructions_in_input": [],
+  "notes": "Three questions about the price basis of units 1, 2, and 3 were asked in one round and got no answer. They are listed under to_confirm."
+}

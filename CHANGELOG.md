@@ -167,6 +167,9 @@ Reason: find problems before the quiet period. These runs are not on the release
 - **Case 19 differs from its draft value in each run.** The draft is "Search or performance". The three final answers say "unplaced", because the form states no price basis.
 - **A limit of `check.py`, found in case 19 and corrected after these runs (see "One list of lines"):** it accepted "Search or performance" as a line, but not "Search" alone.
 
+- **`tests/runs/2026-12-17-v0.10.0-rehearsal-2/`, new,** on the build with the list of lines. Cases 03, 06, 14, 19, and `promoted-listing-per-click`, three runs each. The mapping row of each gives a choice of lines. All 15 first answers passed the check, with no difference from the draft values. 8 of 8 units agree. The token limit stopped the run after 13 answers. The same run folder was then continued for the last two.
+- **Two findings of these runs, not changed.** No row says which line a price per click belongs to: all three runs of `promoted-listing-per-click` chose Search and marked a judgment call. In case 03, the runs asked for the price basis, which did not decide the line, and two runs asked for two facts in one question (I-13).
+
 ## 0.9.1 — 2026-12-13
 
 Reason: seven weaknesses block a 1.0.0 release (no CI, moving instruction numbers, drafts, few runs, one vendor, three unchecked rules, no freeze policy). 0.9.1 builds the tools that remove them. It does not release 1.0.0. No rule, note, check, requirement, scope item, second rule, form step, or mapping row changes. No placement result changes.

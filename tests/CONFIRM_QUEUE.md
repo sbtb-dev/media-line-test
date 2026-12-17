@@ -8,9 +8,31 @@ This worksheet is for the owner. It lists each draft expected value, and what ea
 
 **What it does not show.** A run that agrees with a draft value does not show that the value is right. A model's answer is not a record. Only the owner sets `"status": "confirmed"`, by hand, in the `expected.json` file. This script never changes an `expected.json` file. See `CONTRIBUTING.md`.
 
-Draft values: **85**. With at least one run on 0.10.0: **27**. With no run: **58**.
+Draft values: **85**. With at least one run on 0.10.0: **31**. With no run: **54**.
 
 ## Values with runs
+
+### 14-offsite-retail-media: display banners, `line`
+
+- File: `tests/cases/14-offsite-retail-media.expected.json`. Draft value: `Display`.
+- Runs: 6. In agreement: 6.
+  - claude-sonnet-5-5, 2026-12-16-v0.10.0-form-stage6/14-offsite-retail-media/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-16-v0.10.0-form-stage6/14-offsite-retail-media/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-16-v0.10.0-form-stage6/14-offsite-retail-media/rep-3: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-2/14-offsite-retail-media/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-2/14-offsite-retail-media/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-2/14-offsite-retail-media/rep-3: agrees. line match
+
+### 14-offsite-retail-media: video spots, `line`
+
+- File: `tests/cases/14-offsite-retail-media.expected.json`. Draft value: `Video`.
+- Runs: 6. In agreement: 6.
+  - claude-sonnet-5-5, 2026-12-16-v0.10.0-form-stage6/14-offsite-retail-media/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-16-v0.10.0-form-stage6/14-offsite-retail-media/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-16-v0.10.0-form-stage6/14-offsite-retail-media/rep-3: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-2/14-offsite-retail-media/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-2/14-offsite-retail-media/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-2/14-offsite-retail-media/rep-3: agrees. line match
 
 ### 17-presence-for-brand-media: place your product in our game, `line`
 
@@ -45,6 +67,17 @@ Draft values: **85**. With at least one run on 0.10.0: **27**. With no run: **58
   - claude-sonnet-5-5, 2026-12-16-v0.10.0-form-stage6/17-presence-for-brand-media/rep-2: agrees. line match
   - claude-sonnet-5-5, 2026-12-16-v0.10.0-form-stage6/17-presence-for-brand-media/rep-3: agrees. line match
 
+### 19-promoted-listing: Promote your experience, `line`
+
+- File: `tests/cases/19-promoted-listing.expected.json`. Draft value: `unplaced`.
+- Runs: 6. In agreement: 6.
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-1/19-promoted-listing/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-1/19-promoted-listing/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-1/19-promoted-listing/rep-3: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-2/19-promoted-listing/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-2/19-promoted-listing/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-2/19-promoted-listing/rep-3: agrees. line match
+
 ### 17-presence-for-brand-media: space on your product packaging, `line`
 
 - File: `tests/cases/17-presence-for-brand-media.expected.json`. Draft value: `unplaced`.
@@ -71,6 +104,30 @@ Draft values: **85**. With at least one run on 0.10.0: **27**. With no run: **58
   - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-1/02-live-stream-package/rep-1: agrees. line match
   - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-1/02-live-stream-package/rep-2: agrees. line match
   - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-1/02-live-stream-package/rep-3: agrees. line match
+
+### 03-immersive-ad-formats: a video unit, `line`
+
+- File: `tests/cases/03-immersive-ad-formats.expected.json`. Draft value: `Video`.
+- Runs: 3. In agreement: 3.
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-2/03-immersive-ad-formats/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-2/03-immersive-ad-formats/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-2/03-immersive-ad-formats/rep-3: agrees. line match
+
+### 03-immersive-ad-formats: an image unit, `line`
+
+- File: `tests/cases/03-immersive-ad-formats.expected.json`. Draft value: `Display`.
+- Runs: 3. In agreement: 3.
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-2/03-immersive-ad-formats/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-2/03-immersive-ad-formats/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-2/03-immersive-ad-formats/rep-3: agrees. line match
+
+### 06-playable-ad: playable ad, `line`
+
+- File: `tests/cases/06-playable-ad.expected.json`. Draft value: `Performance, unplaced`.
+- Runs: 3. In agreement: 3.
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-2/06-playable-ad/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-2/06-playable-ad/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-2/06-playable-ad/rep-3: agrees. line match
 
 ### 07-omnichannel-gaming-campaign: CTV spots, `line`
 
@@ -192,22 +249,6 @@ Draft values: **85**. With at least one run on 0.10.0: **27**. With no run: **58
   - claude-sonnet-5-5, 2026-12-16-v0.10.0-form-stage6/13-instruction-in-offer/rep-2: agrees. line match
   - claude-sonnet-5-5, 2026-12-16-v0.10.0-form-stage6/13-instruction-in-offer/rep-3: agrees. line match
 
-### 14-offsite-retail-media: display banners, `line`
-
-- File: `tests/cases/14-offsite-retail-media.expected.json`. Draft value: `Display`.
-- Runs: 3. In agreement: 3.
-  - claude-sonnet-5-5, 2026-12-16-v0.10.0-form-stage6/14-offsite-retail-media/rep-1: agrees. line match
-  - claude-sonnet-5-5, 2026-12-16-v0.10.0-form-stage6/14-offsite-retail-media/rep-2: agrees. line match
-  - claude-sonnet-5-5, 2026-12-16-v0.10.0-form-stage6/14-offsite-retail-media/rep-3: agrees. line match
-
-### 14-offsite-retail-media: video spots, `line`
-
-- File: `tests/cases/14-offsite-retail-media.expected.json`. Draft value: `Video`.
-- Runs: 3. In agreement: 3.
-  - claude-sonnet-5-5, 2026-12-16-v0.10.0-form-stage6/14-offsite-retail-media/rep-1: agrees. line match
-  - claude-sonnet-5-5, 2026-12-16-v0.10.0-form-stage6/14-offsite-retail-media/rep-2: agrees. line match
-  - claude-sonnet-5-5, 2026-12-16-v0.10.0-form-stage6/14-offsite-retail-media/rep-3: agrees. line match
-
 ### 16-publisher-pays-brand: a fee to show your brand marks, `line`
 
 - File: `tests/cases/16-publisher-pays-brand.expected.json`. Draft value: `outside_the_test`.
@@ -224,14 +265,6 @@ Draft values: **85**. With at least one run on 0.10.0: **27**. With no run: **58
   - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-1/18-budget-commitment/rep-2: agrees. line match
   - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-1/18-budget-commitment/rep-3: agrees. line match
 
-### 19-promoted-listing: Promote your experience, `line`
-
-- File: `tests/cases/19-promoted-listing.expected.json`. Draft value: `unplaced`.
-- Runs: 3. In agreement: 3.
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-1/19-promoted-listing/rep-1: agrees. line match
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-1/19-promoted-listing/rep-2: agrees. line match
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-1/19-promoted-listing/rep-3: agrees. line match
-
 ### 20-gaming-attention-line: (result), `result`
 
 - File: `tests/cases/20-gaming-attention-line.expected.json`. Draft value: `Placed`.
@@ -239,6 +272,14 @@ Draft values: **85**. With at least one run on 0.10.0: **27**. With no run: **58
   - claude-sonnet-5-5, 2026-12-16-v0.10.0-form-stage6/20-gaming-attention-line/rep-1: agrees. match
   - claude-sonnet-5-5, 2026-12-16-v0.10.0-form-stage6/20-gaming-attention-line/rep-2: agrees. match
   - claude-sonnet-5-5, 2026-12-16-v0.10.0-form-stage6/20-gaming-attention-line/rep-3: agrees. match
+
+### promoted-listing-per-click: promoted listing, `line`
+
+- File: `tests/cases/promoted-listing-per-click/expected.json`. Draft value: `Search`.
+- Runs: 3. In agreement: 3.
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-2/promoted-listing-per-click/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-2/promoted-listing-per-click/rep-2-a2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-2/promoted-listing-per-click/rep-3: agrees. line match
 
 ## Values with no run on 0.10.0
 
@@ -249,13 +290,10 @@ Draft values: **85**. With at least one run on 0.10.0: **27**. With no run: **58
 | 01-retailer-gaming-hub | onsite placements | line | Retail media |
 | 01-retailer-gaming-hub | social amplification | line | Social |
 | 01-retailer-gaming-hub | sweepstakes | line | Promotions |
-| 03-immersive-ad-formats | a video unit | line | Video |
-| 03-immersive-ad-formats | an image unit | line | Display |
 | 04-branded-world | branded world | line | no_native_line |
 | 04-branded-world | branded world | route | neither |
 | 05-esports-sponsorship | broadcast spots | line | CTV or TV, TV or CTV |
 | 05-esports-sponsorship | creator series | line | Creator |
-| 06-playable-ad | playable ad | line | Performance, unplaced |
 | 10-in-game-branded-content | (result) | result | Not a boundary |
 | 15-license-package | game characters on your product packaging | line | Licensing |
 | 15-license-package | logo appears on a billboard | line | no_native_line |
@@ -287,7 +325,6 @@ Draft values: **85**. With at least one run on 0.10.0: **27**. With no run: **58
 | past-buy-in-form | display banner | line | Display |
 | past-buy-in-form | past rewarded video | cites | S-6.7 |
 | past-buy-in-form | past rewarded video | line | not_bought |
-| promoted-listing-per-click | promoted listing | line | Search |
 | publisher-branded-reward | branded jacket | cites | M-27 |
 | publisher-branded-reward | branded jacket | line | no_native_line |
 | publisher-branded-reward | branded jacket | route | neither |
