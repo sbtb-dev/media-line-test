@@ -1,0 +1,40 @@
+INPUT FORM 1
+Type: offer
+Prepared by: user
+Buyer: not stated
+Seller: not stated
+Terms: A team partnership for one season
+
+UNIT 1
+Description: The buyer's logo on the team's jersey for a season
+Status: offered now
+Payer: buyer
+Payment: not stated
+Price basis: not stated
+Counter: not stated
+Hosts: seller
+Where: The team's jersey
+Quote: You get your logo on the jersey
+
+UNIT 2
+Description: A creator series with the team's players
+Format: creator
+Status: offered now
+Payer: buyer
+Payment: not stated
+Price basis: not stated
+Counter: not stated
+Hosts: seller
+Quote: a creator series with the players
+
+UNIT 3
+Description: Four broadcast spots in the league's weekly show
+Format: broadcast spot
+Status: offered now
+Payer: buyer
+Payment: not stated
+Price basis: not stated
+Counter: not stated
+Hosts: seller; The league
+Where: The league's weekly show
+Quote: four broadcast spots in the league's weekly show

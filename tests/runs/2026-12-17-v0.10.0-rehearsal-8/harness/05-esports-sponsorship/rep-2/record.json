@@ -1,0 +1,40 @@
+{
+  "key": "79b839c49cdc68d91dcffcaece02e4c38c9a2a2377d580bd04e2ac660d400544",
+  "key_fields": {
+    "manifest_hash": "557b4fbe1569d3feabae315b908fd773b52ff9b125466d46b68648d849a67b28",
+    "protocol_hash": "c3e432ddca16896bae72a1935b990cc253d21d86188f190969d18ec8618f25fc",
+    "messages_hash": "823259277b373d3e2f651896064df541c4a1d19aa877d315ced9751dab060c81",
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "sampling": {},
+    "case": "05-esports-sponsorship",
+    "form_sha256": "057ee69d01848bf63de08f127e26dcc1152d9d1bd63cc4929a9a8b99bbc9321d",
+    "reply_sha256": null,
+    "repetition": 2
+  },
+  "case": "05-esports-sponsorship",
+  "type": "offer",
+  "repetition": 2,
+  "attempt": 1,
+  "turns": 1,
+  "first_pass": true,
+  "final_pass": true,
+  "failure": null,
+  "status": "complete",
+  "questions": 0,
+  "compare": {
+    "answer": "answer.json",
+    "differences": 0,
+    "lines": [
+      "creator series found: A creator series with the team's players; line match",
+      "broadcast spots found: Four broadcast spots in the league's weekly show; line match"
+    ]
+  },
+  "tokens": {
+    "input": 638,
+    "output": 3998,
+    "cache_read": 38120,
+    "cache_write": 0
+  },
+  "attempts_of_calls": 1
+}

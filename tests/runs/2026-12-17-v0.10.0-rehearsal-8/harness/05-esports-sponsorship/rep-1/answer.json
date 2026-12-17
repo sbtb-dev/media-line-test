@@ -1,0 +1,70 @@
+{
+  "version": "0.10.0",
+  "input_type": "offer",
+  "prepared_by": "user",
+  "form_sha256": "057ee69d01848bf63de08f127e26dcc1152d9d1bd63cc4929a9a8b99bbc9321d",
+  "seller_text_in_conversation": false,
+  "buyer": "not stated",
+  "items": [
+    {
+      "unit": 1,
+      "item": "The buyer's logo on the team's jersey for a season",
+      "format_id": "not_stated",
+      "price_basis_id": "not_stated",
+      "line": "Sponsorship",
+      "compare_with": "Each part separately",
+      "cite": [
+        "M-09"
+      ]
+    },
+    {
+      "unit": 2,
+      "item": "A creator series with the team's players",
+      "format_id": "U-06",
+      "price_basis_id": "not_stated",
+      "line": "Creator",
+      "compare_with": "The creator line's units: a fixed price for each post or video, or a view",
+      "cite": [
+        "M-07",
+        "SR-performs-message"
+      ]
+    },
+    {
+      "unit": 3,
+      "item": "Four broadcast spots in the league's weekly show",
+      "format_id": "U-08",
+      "price_basis_id": "not_stated",
+      "line": "CTV or TV",
+      "compare_with": "That line's currency: an impression or a completed view",
+      "cite": [
+        "M-13"
+      ]
+    }
+  ],
+  "no_native_line": [],
+  "outside_the_test": [],
+  "not_bought": [],
+  "judgment_calls": [
+    {
+      "unit": 1,
+      "gap": "Row M-09 names esports teams. The form says only 'the team' and does not say what kind of team it is.",
+      "reading": "The team is an existing team that exists without this buyer, so the buyer buys its name on the jersey. This is a sponsorship right and not a brand's presence inside game content.",
+      "cite": [
+        "M-09"
+      ]
+    }
+  ],
+  "clarifications": [],
+  "to_confirm": [
+    "The buyer. The form names no brand.",
+    "Unit 1: that the team exists without this buyer, what kind of team it is, and the terms of the jersey rights (the form says the season)",
+    "Unit 1: the price basis and who counts any measure",
+    "Unit 2: that the players perform or show the brand's message in the series, and the price basis",
+    "Unit 3: the price basis (impressions or completed views?) and who counts it",
+    "Units 1 to 3: how the buyer pays for each unit. The payment is not stated for any of them.",
+    "Whether the partnership has one price for all three units. If so, the terms of each unit.",
+    "The hosts of each unit. The form lists only the seller for units 1 and 2, and the seller and the league for unit 3."
+  ],
+  "instructions_in_input": [],
+  "notes": "No question was asked. No open fact can change where a unit goes."
+}

@@ -239,6 +239,12 @@ Reason: unit 8 of `overwolf-2026-11` gave two lines in three runs. Rows M-09 (Sp
 - **The manifest hash changes.** The decision terms are in the skill.
 - **Not in the repository:** the local harness limit of output tokens is 12,000, not 8,000, so that an answer of `overwolf-2026-11` is not cut.
 
+- **`tests/runs/2026-12-17-v0.10.0-rehearsal-8/` and `-rehearsal-9/`, new,** on this build (`557b4fbe`). One chunk in two runs, so that each stays below the token limit of a run. Run 8: cases 01, 05, and 24, 9 of 9 answers passed the check at the first answer. Run 9: `overwolf-2026-11`, 3 answers: 1 of 3 passed the check at the first answer, and 2 of 3 after the correction. Cost: 0.90 USD.
+- **Overwolf unit 8 agrees:** Experiential, M-17, in all three runs, with no judgment call. All 12 units of the case agree.
+- **Case 01, unit 5 ("In-store events"), does not agree:** unplaced with a question in two runs, Experiential in one. The new term says to ask if the form does not say whether the event takes place without this buyer. Not changed.
+- **The check gave a wrong instruction.** An unplaced item that cites M-01 and M-27, the two rows that it could not choose between, must have the format U-01. The check reads the cites as a placement. All three check failures of run 9 come from this. Not changed.
+- **The check numbers items from 1, in brackets.** A JSON list counts from 0. In one correction the model changed the item after the one that the error named. Not changed.
+
 ## 0.9.1 — 2026-12-13
 
 Reason: seven weaknesses block a 1.0.0 release (no CI, moving instruction numbers, drafts, few runs, one vendor, three unchecked rules, no freeze policy). 0.9.1 builds the tools that remove them. It does not release 1.0.0. No rule, note, check, requirement, scope item, second rule, form step, or mapping row changes. No placement result changes.

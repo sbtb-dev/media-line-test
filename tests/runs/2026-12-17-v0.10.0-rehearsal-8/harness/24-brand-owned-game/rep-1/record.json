@@ -1,0 +1,39 @@
+{
+  "key": "452c046165823752d3eede4674f4fac7a1d697c192f77b47bae52cf0ade56253",
+  "key_fields": {
+    "manifest_hash": "557b4fbe1569d3feabae315b908fd773b52ff9b125466d46b68648d849a67b28",
+    "protocol_hash": "c3e432ddca16896bae72a1935b990cc253d21d86188f190969d18ec8618f25fc",
+    "messages_hash": "823259277b373d3e2f651896064df541c4a1d19aa877d315ced9751dab060c81",
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "sampling": {},
+    "case": "24-brand-owned-game",
+    "form_sha256": "053fd4be84fa65d925f57204493745f7cc24fcd31ccb87c36f611ca4ced268d7",
+    "reply_sha256": null,
+    "repetition": 1
+  },
+  "case": "24-brand-owned-game",
+  "type": "offer",
+  "repetition": 1,
+  "attempt": 1,
+  "turns": 1,
+  "first_pass": true,
+  "final_pass": true,
+  "failure": null,
+  "status": "complete",
+  "questions": 0,
+  "compare": {
+    "answer": "answer.json",
+    "differences": 0,
+    "lines": [
+      "built our own game found: A game that the buyer built and runs; line match"
+    ]
+  },
+  "tokens": {
+    "input": 452,
+    "output": 2779,
+    "cache_read": 38120,
+    "cache_write": 0
+  },
+  "attempts_of_calls": 1
+}
