@@ -185,9 +185,12 @@ A decision term is a word or a phrase that decides a result. Each one has a test
 | **A standard creative in a slot** (M-01), and not a brand's presence inside play (M-27) | `slot`, `format`, `description` | The swap test: another buyer's creative can take the same place, with no change to the game. Examples: a banner, a sign, a billboard, a video spot. | It cannot. Examples: a branded world, a product that a character uses, a skin, a quest, a branded object. | Use a stated format: display, video, audio, portal, and playable (U-01 to U-05) are standard creatives. If there is none, use the thing that the description names. If it names neither, ask. With no answer, the unit is unplaced. |
 | **The creator performs the brand's message** (SR-performs-message) | `format`, `description` | A person in the content says, shows, or uses the product for the brand. A stated format of creator work (U-06) is sufficient. | A graphic or a link, with no act by the person | Ask. With no answer, unplaced. |
 | **Branded content** (M-15), and not a presence (M-27) | `where`, `description` | An article, a video, or a page of a publisher | Content inside the game | Ask. With no answer, unplaced. |
+| **Sponsorship of an event, and not an event for the buyer** (M-09, M-17) | `description` | The event takes place without this buyer: an existing team, league, or tournament. The buyer buys rights or its name on it. The line is Sponsorship. Cite M-09. | The event is made for this buyer: a tournament built around the brand, a launch event, a play space. The line is Experiential. Cite M-17. | Ask. With no answer, unplaced. |
 | **An interstitial** (M-01) | `format` | Display, if the form states no format | Video, if the form states a video format (M-03) | Display |
 | **The buyer's own social posts** (M-12, M-23) | `payment` | `given_as_payment`: the line is Social. Cite M-23. | Another payment: the line is Social. Cite M-12. | Social. Cite M-12. |
 | **A venue label or an audience label** (F-1) | `label` | The label names where the ad is, or who sees it. Example: "gaming". | It names a format, a method, or an event. Example: "branded content". | Not possible: the field is required |
+
+- **A tournament or an event is not an objective inside play.** A challenge, a quest, or an achievement goal inside play is an objective (M-28). A tournament or an event that the buyer has made or sponsors is not.
 
 ## Prices and counts
 

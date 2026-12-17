@@ -646,7 +646,7 @@
       "units_agree": 1
     }
   ],
-  "build": "0c9d5096ebed3d24b32021cc47223a1f2aff4d128894171aacca255c0b696242",
+  "build": "557b4fbe1569d3feabae315b908fd773b52ff9b125466d46b68648d849a67b28",
   "by_model": [
     {
       "case": "02-live-stream-package",
@@ -678,11 +678,11 @@
       "model": "claude-sonnet-5-5",
       "no_difference": 6,
       "passed_final": 6,
-      "passed_final_on_build": 6,
+      "passed_final_on_build": 0,
       "passed_first": 6,
       "recorded": 6,
       "runs": 6,
-      "runs_on_build": 6
+      "runs_on_build": 0
     },
     {
       "case": "06-playable-ad",
@@ -762,11 +762,11 @@
       "model": "claude-sonnet-5-5",
       "no_difference": 9,
       "passed_final": 9,
-      "passed_final_on_build": 6,
+      "passed_final_on_build": 0,
       "passed_first": 9,
       "recorded": 9,
       "runs": 9,
-      "runs_on_build": 6
+      "runs_on_build": 0
     },
     {
       "case": "13-instruction-in-offer",
@@ -882,11 +882,11 @@
       "model": "claude-sonnet-5-5",
       "no_difference": 9,
       "passed_final": 9,
-      "passed_final_on_build": 6,
+      "passed_final_on_build": 0,
       "passed_first": 9,
       "recorded": 9,
       "runs": 9,
-      "runs_on_build": 6
+      "runs_on_build": 0
     },
     {
       "case": "25-billboard-per-player-minute",
@@ -1002,11 +1002,11 @@
       "model": "claude-sonnet-5-5",
       "no_difference": 3,
       "passed_final": 3,
-      "passed_final_on_build": 3,
+      "passed_final_on_build": 0,
       "passed_first": 2,
       "recorded": 4,
       "runs": 4,
-      "runs_on_build": 4
+      "runs_on_build": 0
     },
     {
       "case": "promoted-listing-per-click",
@@ -1026,11 +1026,11 @@
       "model": "claude-sonnet-5-5",
       "no_difference": 6,
       "passed_final": 6,
-      "passed_final_on_build": 6,
+      "passed_final_on_build": 0,
       "passed_first": 5,
       "recorded": 6,
       "runs": 6,
-      "runs_on_build": 6
+      "runs_on_build": 0
     },
     {
       "case": "seller-counted-installs",
@@ -1110,9 +1110,9 @@
       "models": [
         "claude-sonnet-5-5"
       ],
-      "no_run_on_build": false,
+      "no_run_on_build": true,
       "no_run_on_current": false,
-      "runs_on_build": 6,
+      "runs_on_build": 0,
       "runs_on_current": 6,
       "type": "offer"
     },
@@ -1204,9 +1204,9 @@
       "models": [
         "claude-sonnet-5-5"
       ],
-      "no_run_on_build": false,
+      "no_run_on_build": true,
       "no_run_on_current": false,
-      "runs_on_build": 6,
+      "runs_on_build": 0,
       "runs_on_current": 9,
       "type": "proposed_line"
     },
@@ -1324,9 +1324,9 @@
       "models": [
         "claude-sonnet-5-5"
       ],
-      "no_run_on_build": false,
+      "no_run_on_build": true,
       "no_run_on_current": false,
-      "runs_on_build": 6,
+      "runs_on_build": 0,
       "runs_on_current": 9,
       "type": "proposed_line"
     },
@@ -1534,9 +1534,9 @@
       "models": [
         "claude-sonnet-5-5"
       ],
-      "no_run_on_build": false,
+      "no_run_on_build": true,
       "no_run_on_current": false,
-      "runs_on_build": 4,
+      "runs_on_build": 0,
       "runs_on_current": 4,
       "type": "offer"
     },
@@ -1568,9 +1568,9 @@
       "models": [
         "claude-sonnet-5-5"
       ],
-      "no_run_on_build": false,
+      "no_run_on_build": true,
       "no_run_on_current": false,
-      "runs_on_build": 6,
+      "runs_on_build": 0,
       "runs_on_current": 6,
       "type": "offer"
     },
@@ -2416,9 +2416,9 @@
     {
       "case": "overwolf-2026-11",
       "confirmed": 0,
-      "draft": 6,
+      "draft": 8,
       "file": "tests/cases/overwolf-2026-11/expected.json",
-      "values": 6
+      "values": 8
     },
     {
       "case": "past-buy-in-form",
@@ -2486,8 +2486,8 @@
   ],
   "expected_totals": {
     "confirmed": 0,
-    "draft": 92,
-    "values": 92
+    "draft": 94,
+    "values": 94
   },
   "ids": [
     {
@@ -2603,7 +2603,9 @@
       "status": "active"
     },
     {
-      "cases": [],
+      "cases": [
+        "overwolf-2026-11"
+      ],
       "id": "M-17",
       "kind": "mapping row",
       "runs_on_current": 3,

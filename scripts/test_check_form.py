@@ -219,7 +219,7 @@ class SameAsTheOtherFiles(unittest.TestCase):
     def test_each_decision_term_uses_fields_that_exist(self):
         text = read(ROOT, "line-test", "DECISION_TERMS.md")
         rows = [line.split(" | ") for line in text.split("\n") if line.startswith("| **")]
-        self.assertEqual(len(rows), 16)
+        self.assertEqual(len(rows), 17)
         for row in rows:
             self.assertEqual(len(row), 5, row[0])  # term, field, yes, no, not stated
             fields = re.findall(r"`([a-z_]+)`", row[1])

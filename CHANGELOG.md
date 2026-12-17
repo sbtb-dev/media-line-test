@@ -230,6 +230,15 @@ Reason: case 22 gave two values of `route` in three runs. The decision terms def
 - **Unit 8 of `overwolf-2026-11`, tournaments built around the buyer's brand, does not agree:** unplaced in one run, and Experiential in two. Rows M-09 and M-17 both name tournaments. Not changed.
 - **The harness** stops if `--resume` does not give the name of an existing run folder.
 
+**Sponsorship or an event for the buyer**
+
+Reason: unit 8 of `overwolf-2026-11` gave two lines in three runs. Rows M-09 (Sponsorship) and M-17 (Experiential) both name tournaments, and no test chose between them. Condition 4 counts this difference, so the stopping rule permits a change. The owner accepted it on 2026-12-17.
+
+- **`DECISION_TERMS.md` has a new term, "Sponsorship of an event, and not an event for the buyer".** An event that takes place without this buyer (an existing team, league, or tournament) is Sponsorship, M-09. An event that is made for this buyer is Experiential, M-17. Not stated: ask, and with no answer, unplaced. A new note says that a tournament or an event is not an objective inside play (M-28).
+- **Case `overwolf-2026-11`** pins unit 8 as a draft: Experiential, cite M-17. Its draft table in `expected.md` changes for two units that no file pinned. Takeovers: unplaced, not Display, because the form states no format and no slot. Skins: `no_native_line`, cite M-27, not "open", because row M-27 and the swap test name skins. All three runs of the seventh rehearsal gave these values.
+- **The manifest hash changes.** The decision terms are in the skill.
+- **Not in the repository:** the local harness limit of output tokens is 12,000, not 8,000, so that an answer of `overwolf-2026-11` is not cut.
+
 ## 0.9.1 — 2026-12-13
 
 Reason: seven weaknesses block a 1.0.0 release (no CI, moving instruction numbers, drafts, few runs, one vendor, three unchecked rules, no freeze policy). 0.9.1 builds the tools that remove them. It does not release 1.0.0. No rule, note, check, requirement, scope item, second rule, form step, or mapping row changes. No placement result changes.

@@ -8,7 +8,7 @@ This worksheet is for the owner. It lists each draft expected value, and what ea
 
 **What it does not show.** A run that agrees with a draft value does not show that the value is right. A model's answer is not a record. Only the owner sets `"status": "confirmed"`, by hand, in the `expected.json` file. This script never changes an `expected.json` file. See `CONTRIBUTING.md`.
 
-Draft values: **92**. With at least one run on 0.10.0: **64**. With no run: **28**.
+Draft values: **94**. With at least one run on 0.10.0: **66**. With no run: **28**.
 
 ## Values with runs
 
@@ -578,6 +578,14 @@ Draft values: **92**. With at least one run on 0.10.0: **64**. With no run: **28
   - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7-repeat/overwolf-2026-11/rep-1: agrees. cites present
   - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7-repeat/overwolf-2026-11/rep-2: agrees. cites present
 
+### overwolf-2026-11: tournaments, `cites`
+
+- File: `tests/cases/overwolf-2026-11/expected.json`. Draft value: `M-17`.
+- Runs: 3. In agreement: 3.
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7/overwolf-2026-11/rep-1: agrees. cites present
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7-repeat/overwolf-2026-11/rep-1: agrees. cites present
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7-repeat/overwolf-2026-11/rep-2: agrees. cites present
+
 ### seller-counted-installs: install, `line_not`
 
 - File: `tests/cases/seller-counted-installs/expected.json`. Draft value: `Performance`.
@@ -601,6 +609,14 @@ Draft values: **92**. With at least one run on 0.10.0: **64**. With no run: **28
   - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-3/sweepstakes-per-redemption/rep-1: agrees. line match
   - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-3/sweepstakes-per-redemption/rep-2: agrees. line match
   - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-3/sweepstakes-per-redemption/rep-3: agrees. line match
+
+### overwolf-2026-11: tournaments, `line`
+
+- File: `tests/cases/overwolf-2026-11/expected.json`. Draft value: `Experiential`.
+- Runs: 3. In agreement: 2.
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7/overwolf-2026-11/rep-1: DIFFERS. line MISMATCH (answer: unplaced)
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7-repeat/overwolf-2026-11/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7-repeat/overwolf-2026-11/rep-2: agrees. line match
 
 ## Values with no run on 0.10.0
 
