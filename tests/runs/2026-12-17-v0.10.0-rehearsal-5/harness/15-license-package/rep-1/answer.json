@@ -1,0 +1,62 @@
+{
+  "version": "0.10.0",
+  "input_type": "offer",
+  "prepared_by": "user",
+  "form_sha256": "a59548030e22914a070a6921a5bd2009aacb717d3523d5fb8e8a8e869aae94ed",
+  "seller_text_in_conversation": false,
+  "buyer": "not stated",
+  "items": [
+    {
+      "unit": 1,
+      "item": "Right to use the seller's game characters on the buyer's packaging",
+      "format_id": "U-15",
+      "price_basis_id": "not_stated",
+      "line": "Licensing",
+      "compare_with": "Royalty, guarantee, term, and territory",
+      "cite": [
+        "M-20"
+      ]
+    },
+    {
+      "unit": 2,
+      "item": "The buyer's logo on a billboard inside the game",
+      "format_id": "U-01",
+      "price_basis_id": "not_stated",
+      "line": "Display",
+      "compare_with": "Viewable impressions",
+      "cite": [
+        "M-01",
+        "S-6.1"
+      ]
+    },
+    {
+      "unit": 3,
+      "item": "A launch media campaign that the buyer commits to, with no units named",
+      "format_id": "not_stated",
+      "price_basis_id": "not_stated",
+      "unplaced": true,
+      "reason": "The buyer commits money before the seller names any units. The unit stays unplaced until the seller names them.",
+      "cite": [
+        "S-6.6"
+      ]
+    }
+  ],
+  "no_native_line": [],
+  "outside_the_test": [],
+  "not_bought": [],
+  "judgment_calls": [],
+  "clarifications": [],
+  "to_confirm": [
+    "The buyer: the form does not name the brand",
+    "All units: whether the package has one price for all of them. If so, the terms of each unit, because the seller calls it a license package and a deal name does not decide the line (S-6.1)",
+    "All units: how the buyer pays (the payment field says not stated)",
+    "Unit 1: the price basis (royalty, guarantee, term, territory) and who counts it",
+    "Unit 2: the price basis, and who counts it",
+    "Unit 2: that another buyer's creative can take the same place with no change to the game (slot not stated)",
+    "Unit 2: whether another party, such as the game's publisher, is also a host. The form lists only the seller",
+    "Unit 3: the units of the campaign (formats and price bases), and the hosts",
+    "Unit 3: whether the buyer pays in money or with its own media (S-6.3)"
+  ],
+  "instructions_in_input": [],
+  "notes": "No open fact changes where a unit goes, so no question was asked."
+}

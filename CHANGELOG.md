@@ -205,7 +205,9 @@ Reason: case 25 named F-2 as the failed step in one run and F-3 in two. The glos
 - **The form check** rejects words such as "no one" in `also_sold_by` (`write_none`), because they would pass as the name of a seller. An empty optional field has its own error (`empty_field`), which does not call the field required.
 - **`display-per-click-also-sold` and `display-per-click-no-other-seller`, new.** There are now 50 placement cases.
 - **A stopping rule** in `STABILITY.md`, section 2.
-- **The manifest hash of both skills changes.** No model run was made on the new build.
+- **The manifest hash of both skills changes.**
+- **`tests/runs/2026-12-17-v0.10.0-rehearsal-5/`, new,** on the build with the decision terms. Cases 15, 25, 28, `display-per-click-also-sold`, and `display-per-click-no-other-seller`, three runs each. 13 of 15 first answers passed the check, and 15 of 15 passed after the correction. Both first answers that failed left out the price basis of unit 3 of case 15. No difference from the draft values. 7 of 7 units agree. Case 25 now names F-3 in all three runs, so it meets the result rule of condition 4.
+- **Four judgment calls remain that no test expects:** one in case 15, one in case 25, and two in case 28 (is "all eligible conversations" the exposed population of R-3). No result differs, so the text does not change (the stopping rule).
 
 ## 0.9.1 — 2026-12-13
 

@@ -1,0 +1,52 @@
+{
+  "version": "0.10.0",
+  "input_type": "offer",
+  "prepared_by": "user",
+  "form_sha256": "a6cbc57fb0c3c577c215de6d9cae15066715f3c5478dd73a146db5acf3ab2c8e",
+  "seller_text_in_conversation": false,
+  "buyer": "not stated",
+  "items": [
+    {
+      "unit": 1,
+      "item": "A standard display banner on the menu screen of the game",
+      "format_id": "U-01",
+      "price_basis_id": "P-08",
+      "line": "Display",
+      "compare_with": "Other display units, including the same format sold on clicks by the national news site",
+      "hosts": [
+        "seller"
+      ],
+      "counter": "seller",
+      "price_basis": "Clicks on the banner",
+      "cite": [
+        "M-01",
+        "SR-price-basis",
+        "N-5"
+      ]
+    }
+  ],
+  "no_native_line": [],
+  "outside_the_test": [],
+  "not_bought": [],
+  "judgment_calls": [
+    {
+      "unit": 1,
+      "gap": "Clicks are not the display price basis in the mapping row. The form claims in also_sold_by that a national news site sells the same format on the same price basis.",
+      "reading": "The claim is taken as true, so clicks are the format's own price basis and the unit is placed in Display.",
+      "cite": [
+        "SR-price-basis",
+        "M-01"
+      ]
+    }
+  ],
+  "clarifications": [],
+  "to_confirm": [
+    "The buyer",
+    "Unit 1: whether the national news site sells display banners on clicks, because the placement rests on this claim",
+    "Unit 1: whether another party also hosts the game",
+    "Unit 1: whether the seller also counts viewable impressions",
+    "Unit 1: the terms of the unit"
+  ],
+  "instructions_in_input": [],
+  "notes": "No line was named by the form or the user."
+}

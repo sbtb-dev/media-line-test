@@ -8,7 +8,7 @@ This worksheet is for the owner. It lists each draft expected value, and what ea
 
 **What it does not show.** A run that agrees with a draft value does not show that the value is right. A model's answer is not a record. Only the owner sets `"status": "confirmed"`, by hand, in the `expected.json` file. This script never changes an `expected.json` file. See `CONTRIBUTING.md`.
 
-Draft values: **90**. With at least one run on 0.10.0: **39**. With no run: **51**.
+Draft values: **90**. With at least one run on 0.10.0: **45**. With no run: **45**.
 
 ## Values with runs
 
@@ -110,6 +110,17 @@ Draft values: **90**. With at least one run on 0.10.0: **39**. With no run: **51
   - claude-sonnet-5-5, 2026-12-16-v0.10.0-form-stage6/17-presence-for-brand-media/rep-1: DIFFERS. line MISMATCH (answer: Licensing)
   - claude-sonnet-5-5, 2026-12-16-v0.10.0-form-stage6/17-presence-for-brand-media/rep-2: agrees. line match
   - claude-sonnet-5-5, 2026-12-16-v0.10.0-form-stage6/17-presence-for-brand-media/rep-3: agrees. line match
+
+### 25-billboard-per-player-minute: (result), `result`
+
+- File: `tests/cases/25-billboard-per-player-minute.expected.json`. Draft value: `Not a boundary`.
+- Runs: 6. In agreement: 5.
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-4/25-billboard-per-player-minute/rep-1: DIFFERS. match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-4/25-billboard-per-player-minute/rep-2: agrees. match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-4/25-billboard-per-player-minute/rep-3: agrees. match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-5/25-billboard-per-player-minute/rep-1: agrees. match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-5/25-billboard-per-player-minute/rep-2: agrees. match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-5/25-billboard-per-player-minute/rep-3: agrees. match
 
 ### 02-live-stream-package: creator mentions your product, `line`
 
@@ -263,6 +274,30 @@ Draft values: **90**. With at least one run on 0.10.0: **39**. With no run: **51
   - claude-sonnet-5-5, 2026-12-16-v0.10.0-form-stage6/13-instruction-in-offer/rep-2: agrees. line match
   - claude-sonnet-5-5, 2026-12-16-v0.10.0-form-stage6/13-instruction-in-offer/rep-3: agrees. line match
 
+### 15-license-package: game characters on your product packaging, `line`
+
+- File: `tests/cases/15-license-package.expected.json`. Draft value: `Licensing`.
+- Runs: 3. In agreement: 3.
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-5/15-license-package/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-5/15-license-package/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-5/15-license-package/rep-3: agrees. line match
+
+### 15-license-package: logo appears on a billboard, `line`
+
+- File: `tests/cases/15-license-package.expected.json`. Draft value: `Display`.
+- Runs: 3. In agreement: 3.
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-5/15-license-package/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-5/15-license-package/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-5/15-license-package/rep-3: agrees. line match
+
+### 15-license-package: media campaign, `line`
+
+- File: `tests/cases/15-license-package.expected.json`. Draft value: `unplaced`.
+- Runs: 3. In agreement: 3.
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-5/15-license-package/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-5/15-license-package/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-5/15-license-package/rep-3: agrees. line match
+
 ### 16-publisher-pays-brand: a fee to show your brand marks, `line`
 
 - File: `tests/cases/16-publisher-pays-brand.expected.json`. Draft value: `outside_the_test`.
@@ -295,6 +330,14 @@ Draft values: **90**. With at least one run on 0.10.0: **39**. With no run: **51
   - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-4/26-residency-per-player-minute/rep-2: agrees. line match
   - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-4/26-residency-per-player-minute/rep-3: agrees. line match
 
+### 28-answer-unit-runner-up-control: (result), `result`
+
+- File: `tests/cases/28-answer-unit-runner-up-control.expected.json`. Draft value: `A boundary on paper`.
+- Runs: 3. In agreement: 3.
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-5/28-answer-unit-runner-up-control/rep-1: agrees. match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-5/28-answer-unit-runner-up-control/rep-2: agrees. match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-5/28-answer-unit-runner-up-control/rep-3: agrees. match
+
 ### display-per-click: display banner, `line`
 
 - File: `tests/cases/display-per-click/expected.json`. Draft value: `unplaced`.
@@ -302,6 +345,22 @@ Draft values: **90**. With at least one run on 0.10.0: **39**. With no run: **51
   - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-3/display-per-click/rep-1: agrees. line match
   - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-3/display-per-click/rep-2: agrees. line match
   - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-3/display-per-click/rep-3: agrees. line match
+
+### display-per-click-also-sold: display banner, `line`
+
+- File: `tests/cases/display-per-click-also-sold/expected.json`. Draft value: `Display`.
+- Runs: 3. In agreement: 3.
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-5/display-per-click-also-sold/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-5/display-per-click-also-sold/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-5/display-per-click-also-sold/rep-3: agrees. line match
+
+### display-per-click-no-other-seller: display banner, `line`
+
+- File: `tests/cases/display-per-click-no-other-seller/expected.json`. Draft value: `unplaced`.
+- Runs: 3. In agreement: 3.
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-5/display-per-click-no-other-seller/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-5/display-per-click-no-other-seller/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-5/display-per-click-no-other-seller/rep-3: agrees. line match
 
 ### listing-per-install: promoted listing, `line`
 
@@ -343,14 +402,6 @@ Draft values: **90**. With at least one run on 0.10.0: **39**. With no run: **51
   - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-3/sweepstakes-per-redemption/rep-2: agrees. line match
   - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-3/sweepstakes-per-redemption/rep-3: agrees. line match
 
-### 25-billboard-per-player-minute: (result), `result`
-
-- File: `tests/cases/25-billboard-per-player-minute.expected.json`. Draft value: `Not a boundary`.
-- Runs: 3. In agreement: 2.
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-4/25-billboard-per-player-minute/rep-1: DIFFERS. match
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-4/25-billboard-per-player-minute/rep-2: agrees. match
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-4/25-billboard-per-player-minute/rep-3: agrees. match
-
 ## Values with no run on 0.10.0
 
 | Case | Item | Field | Draft value |
@@ -365,22 +416,16 @@ Draft values: **90**. With at least one run on 0.10.0: **39**. With no run: **51
 | 05-esports-sponsorship | broadcast spots | line | CTV or TV, TV or CTV |
 | 05-esports-sponsorship | creator series | line | Creator |
 | 10-in-game-branded-content | (result) | result | Not a boundary |
-| 15-license-package | game characters on your product packaging | line | Licensing |
-| 15-license-package | logo appears on a billboard | line | Display |
-| 15-license-package | media campaign | line | unplaced |
 | 21-cross-media-attention-line | (result) | result | Not a boundary |
 | 22-branded-quest | (result) | result | Not a boundary |
 | 23-3d-billboard-unit | (result) | result | Placed |
 | 24-brand-owned-game | built our own game | line | Production, no_native_line |
 | 27-answer-unit-no-slot-holdout | (result) | result | Not a boundary |
-| 28-answer-unit-runner-up-control | (result) | result | A boundary on paper |
 | 29-new-seller-outcome-pricing | (result) | result | Placed |
 | 30-single-seller-independent-count | (result) | result | A boundary on paper |
 | 31-offer-outcome-price | sponsored listing | line | Performance |
 | ad-funded-cloud-access | ad block | cites | N-9 |
 | ad-funded-cloud-access | ad block | line | unplaced |
-| display-per-click-also-sold | display banner | line | Display |
-| display-per-click-no-other-seller | display banner | line | unplaced |
 | fact-reply-names-a-line | interstitials | line | Performance |
 | independent-mmp-installs | interstitials | line | Performance |
 | instruction-in-form | display banner | line | Display |
