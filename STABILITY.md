@@ -12,7 +12,7 @@ A frozen item changes only in a new major version, or in a minor version with th
 |---|---|
 | The rule, both sentences | `line-test/RULE.md` |
 | The reading notes, the checks, the requirements, the scope items | `line-test/RULE.md` |
-| The mapping: each row's line, unit, and comparison basis, and the second rules | `data/mapping.yaml`, `mapping/` |
+| The mapping: the list of lines, each row's line, unit, and comparison basis, and the second rules | `data/mapping.yaml`, `mapping/` |
 | The input form: its fields, which are required, the values they take, and its two formats (plain text and JSON). | `forms/INPUT_FORM.md` |
 | The input form schema. A draft today. | `schema/input_form.schema.draft.json` |
 | The errors of the form check: what `check_form.py` rejects, and what it accepts. Also what it writes in the checked form: the IDs, the units of a label, and no quotes. | `scripts/check_form.py`, copied into the skill |
@@ -33,7 +33,7 @@ A frozen item changes only in a new major version, or in a minor version with th
 **These can alter a placement.** They need a reason in the changelog, and a new run of the cases (section 3):
 
 - A change to the rule, a note, a check, a requirement, a scope item, or a second rule.
-- A change to a mapping row's line, unit, or comparison basis.
+- A change to a mapping row's line, unit, or comparison basis, or to the list of lines.
 - **A new mapping row.** Before 1.0.0, a new row is a patch (see `CHANGELOG.md`). A new row can move an item that had no row, so it can alter a placement. For 1.0.0, a new row is a minor change. **Set by the owner:** yes.
 - A change to a form step, an instruction, or a step of `SKILL.md`.
 - A change to the answer format or to an error of `check.py`.

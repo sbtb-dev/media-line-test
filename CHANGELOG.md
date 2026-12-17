@@ -145,13 +145,27 @@ Reason: the freeze list and the conditions described a skill that reads a seller
 - **`README.md`, `CONTRIBUTING.md`, `tests/README.md`, and `harness/README.md`** say that the light chain is not tested, and list the new files. `WHY.md` does not change: it does not describe the input.
 - **No change to either skill.** No model run was made.
 
+**One list of lines**
+
+Reason: `check.py` took the names of the lines from the text of the mapping rows. So it rejected "Search", and it accepted "Search or performance", which names no one line. Case 19 showed this.
+
+- **`data/mapping.yaml` has a list of 17 lines.** `check.py` reads it. "Search" is now accepted alone. No mapping row changes.
+- **`check.py` now rejects a choice and a pointer:** "Display or video", "Display, video, or performance", "Search or performance" (also with ", by ..."), and "That media's line". An earlier answer with one of these fails the new check. No final answer saved on 0.10.0 has one. "That line's targeting" stays accepted.
+- **`SKILL.md`, step 6:** name the one line that the facts decide. If the facts do not decide it, the unit is unplaced. Before, the step said to write the line "as the row writes it".
+- **The mapping table** shows the list, so that the prompt has it too.
+- **The build fails** if a row has a line that is not in the list, or if no row has a line of the list.
+- **`check_first_message.py`** reads the same list.
+- **Draft expected values:** case 19 is "unplaced". Case 03 accepts one line for each unit, not "Display or video".
+- **`tests/cases/promoted-listing-per-click/`, new.** The listing of case 19 with a price counted on clicks. The draft line is Search. There are now 44 placement cases.
+- **The manifest hash of the skill changes.** The earlier runs on 0.10.0 are on earlier builds.
+
 **Rehearsal runs on 0.10.0**
 
 Reason: find problems before the quiet period. These runs are not on the release build, so they do not count for 1.0.0.
 
 - **`tests/runs/2026-12-17-v0.10.0-rehearsal-1/`, new.** Cases 02, 07, 12, 18, and 19, three runs each on `claude-sonnet-5-5`. 14 of 15 first answers passed the check, and 15 of 15 passed after the correction. 11 of 11 units agree.
 - **Case 19 differs from its draft value in each run.** The draft is "Search or performance". The three final answers say "unplaced", because the form states no price basis.
-- **A limit of `check.py`, found in case 19, not changed:** it accepts "Search or performance" as a line, but not "Search" alone.
+- **A limit of `check.py`, found in case 19 and corrected after these runs (see "One list of lines"):** it accepted "Search or performance" as a line, but not "Search" alone.
 
 ## 0.9.1 — 2026-12-13
 

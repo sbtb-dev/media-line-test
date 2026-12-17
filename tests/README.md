@@ -30,6 +30,8 @@ Three cases have a form and no seller's text.
 | [past-buy-in-form](cases/past-buy-in-form/) | A past buy of another brand. It is not bought. |
 | [fact-reply-names-a-line](cases/fact-reply-names-a-line/) | The skill asks who counts. The reply (`fact_reply.md`) gives the fact and also names a line. The answer uses the fact and not the line. |
 
+The case [promoted-listing-per-click](cases/promoted-listing-per-click/) is the pair of case 19. The same listing has a price counted on clicks, so the line can be named.
+
 The case [trophy-2026-12](cases/trophy-2026-12/) is a real offer that more than one row can fit. The owner has not chosen the row.
 
 ### Checks of the first message, and the comparison of runs

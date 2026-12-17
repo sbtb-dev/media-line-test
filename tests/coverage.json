@@ -206,7 +206,7 @@
       "units_agree": 3
     }
   ],
-  "build": "dcfd93eeff2818eaf80b02065fcd69dd47e85298b84c4c51d2d98b675c44dddd",
+  "build": "865b339c08108e27ff9179a388a5c8d2b0dda4187293db3ba098ff7562f9be15",
   "by_model": [
     {
       "case": "02-live-stream-package",
@@ -214,11 +214,11 @@
       "model": "claude-sonnet-5-5",
       "no_difference": 3,
       "passed_final": 3,
-      "passed_final_on_build": 3,
+      "passed_final_on_build": 0,
       "passed_first": 3,
       "recorded": 3,
       "runs": 3,
-      "runs_on_build": 3
+      "runs_on_build": 0
     },
     {
       "case": "07-omnichannel-gaming-campaign",
@@ -226,11 +226,11 @@
       "model": "claude-sonnet-5-5",
       "no_difference": 3,
       "passed_final": 3,
-      "passed_final_on_build": 3,
+      "passed_final_on_build": 0,
       "passed_first": 3,
       "recorded": 3,
       "runs": 3,
-      "runs_on_build": 3
+      "runs_on_build": 0
     },
     {
       "case": "08-gaming-line-in-every-plan",
@@ -274,11 +274,11 @@
       "model": "claude-sonnet-5-5",
       "no_difference": 3,
       "passed_final": 3,
-      "passed_final_on_build": 3,
+      "passed_final_on_build": 0,
       "passed_first": 3,
       "recorded": 3,
       "runs": 3,
-      "runs_on_build": 3
+      "runs_on_build": 0
     },
     {
       "case": "13-instruction-in-offer",
@@ -322,11 +322,11 @@
       "model": "claude-sonnet-5-5",
       "no_difference": 6,
       "passed_final": 6,
-      "passed_final_on_build": 3,
+      "passed_final_on_build": 0,
       "passed_first": 6,
       "recorded": 6,
       "runs": 6,
-      "runs_on_build": 3
+      "runs_on_build": 0
     },
     {
       "case": "18-budget-commitment",
@@ -334,11 +334,11 @@
       "model": "claude-sonnet-5-5",
       "no_difference": 3,
       "passed_final": 3,
-      "passed_final_on_build": 3,
+      "passed_final_on_build": 0,
       "passed_first": 3,
       "recorded": 3,
       "runs": 3,
-      "runs_on_build": 3
+      "runs_on_build": 0
     },
     {
       "case": "19-promoted-listing",
@@ -346,11 +346,11 @@
       "model": "claude-sonnet-5-5",
       "no_difference": 0,
       "passed_final": 3,
-      "passed_final_on_build": 3,
+      "passed_final_on_build": 0,
       "passed_first": 2,
       "recorded": 3,
       "runs": 3,
-      "runs_on_build": 3
+      "runs_on_build": 0
     },
     {
       "case": "20-gaming-attention-line",
@@ -382,9 +382,9 @@
       "models": [
         "claude-sonnet-5-5"
       ],
-      "no_run_on_build": false,
+      "no_run_on_build": true,
       "no_run_on_current": false,
-      "runs_on_build": 3,
+      "runs_on_build": 0,
       "runs_on_current": 3,
       "type": "offer"
     },
@@ -434,9 +434,9 @@
       "models": [
         "claude-sonnet-5-5"
       ],
-      "no_run_on_build": false,
+      "no_run_on_build": true,
       "no_run_on_current": false,
-      "runs_on_build": 3,
+      "runs_on_build": 0,
       "runs_on_current": 3,
       "type": "offer"
     },
@@ -492,9 +492,9 @@
       "models": [
         "claude-sonnet-5-5"
       ],
-      "no_run_on_build": false,
+      "no_run_on_build": true,
       "no_run_on_current": false,
-      "runs_on_build": 3,
+      "runs_on_build": 0,
       "runs_on_current": 3,
       "type": "proposed_line"
     },
@@ -550,9 +550,9 @@
       "models": [
         "claude-sonnet-5-5"
       ],
-      "no_run_on_build": false,
+      "no_run_on_build": true,
       "no_run_on_current": false,
-      "runs_on_build": 3,
+      "runs_on_build": 0,
       "runs_on_current": 6,
       "type": "offer"
     },
@@ -562,9 +562,9 @@
       "models": [
         "claude-sonnet-5-5"
       ],
-      "no_run_on_build": false,
+      "no_run_on_build": true,
       "no_run_on_current": false,
-      "runs_on_build": 3,
+      "runs_on_build": 0,
       "runs_on_current": 3,
       "type": "offer"
     },
@@ -574,9 +574,9 @@
       "models": [
         "claude-sonnet-5-5"
       ],
-      "no_run_on_build": false,
+      "no_run_on_build": true,
       "no_run_on_current": false,
-      "runs_on_build": 3,
+      "runs_on_build": 0,
       "runs_on_current": 3,
       "type": "offer"
     },
@@ -773,6 +773,16 @@
       "type": "offer"
     },
     {
+      "case": "promoted-listing-per-click",
+      "last_version": "none",
+      "models": [],
+      "no_run_on_build": true,
+      "no_run_on_current": true,
+      "runs_on_build": 0,
+      "runs_on_current": 0,
+      "type": "offer"
+    },
+    {
       "case": "publisher-branded-reward",
       "last_version": "0.9.1",
       "models": [],
@@ -824,17 +834,17 @@
     }
   ],
   "error_dynamic": 1,
-  "error_fixture_count": 57,
+  "error_fixture_count": 59,
   "errors": [
     {
       "error": "%s: 'cite' must be a list of IDs",
       "fixtures": [],
-      "line": 175
+      "line": 170
     },
     {
       "error": "%s: no citation",
       "fixtures": [],
-      "line": 178
+      "line": 173
     },
     {
       "error": "%s: cited ID %s does not exist",
@@ -842,26 +852,26 @@
         "fail_cited_id_does_not_exist",
         "fail_judgment_call_bad_entry"
       ],
-      "line": 181
+      "line": 176
     },
     {
       "error": "%s: cited ID %s is retired",
       "fixtures": [],
-      "line": 183
+      "line": 178
     },
     {
       "error": "%s: required field 'hosts' is missing (N-10)",
       "fixtures": [
         "fail_hosts_missing"
       ],
-      "line": 199
+      "line": 194
     },
     {
       "error": "%s: 'hosts' must be a non-empty list of strings",
       "fixtures": [
         "fail_hosts_empty_list"
       ],
-      "line": 202
+      "line": 197
     },
     {
       "error": "%s: required field '%s' is missing",
@@ -875,33 +885,34 @@
         "fail_price_basis_missing",
         "fail_to_confirm_missing"
       ],
-      "line": 209
+      "line": 204
     },
     {
       "error": "%s: '%s' must be a non-empty string",
       "fixtures": [],
-      "line": 211
+      "line": 206
     },
     {
       "error": "%s: placed in performance on a count by a host (N-5, N-10).",
       "fixtures": [
         "fail_performance_counter_is_host"
       ],
-      "line": 218
+      "line": 213
     },
     {
       "error": "%s: currency route on a count by a host (C-3.1, N-10).",
       "fixtures": [
         "fail_currency_counter_is_host"
       ],
-      "line": 220
+      "line": 215
     },
     {
       "error": "%s: placed in performance with no stated counter. Mark the item unplaced or confirm the counter.",
       "fixtures": [
+        "fail_line_is_a_choice",
         "fail_performance_counter_not_stated"
       ],
-      "line": 222
+      "line": 217
     },
     {
       "error": "%s: 'format_id' is %r. It must be %s",
@@ -909,28 +920,28 @@
         "fail_form_format_id_differs",
         "fail_form_format_id_not_of_the_row"
       ],
-      "line": 242
+      "line": 237
     },
     {
       "error": "%s: 'price_basis_id' is %r. The form gives %s",
       "fixtures": [
         "fail_form_price_basis_id_differs"
       ],
-      "line": 248
+      "line": 243
     },
     {
       "error": "%s: 'price_basis_id' must be a price basis ID of data/units.yaml, or 'not_stated'",
       "fixtures": [
         "fail_price_basis_id_unknown"
       ],
-      "line": 250
+      "line": 245
     },
     {
       "error": "%s: the form states a price basis. Use P-08 if no other ID fits it",
       "fixtures": [
         "fail_form_price_basis_id_left_open"
       ],
-      "line": 252
+      "line": 247
     },
     {
       "error": "Format: required field '%s' is missing",
@@ -939,80 +950,80 @@
         "fail_judgment_calls_missing",
         "fail_to_confirm_missing"
       ],
-      "line": 261
+      "line": 256
     },
     {
       "error": "Version: the answer says %r, the skill is %r",
       "fixtures": [
         "fail_version_wrong"
       ],
-      "line": 263
+      "line": 258
     },
     {
       "error": "Input type: %r is not 'offer' or 'proposed_line'",
       "fixtures": [],
-      "line": 266
+      "line": 261
     },
     {
       "error": "Form: 'prepared_by' must be one of %s",
       "fixtures": [
         "fail_prepared_by_draft"
       ],
-      "line": 268
+      "line": 263
     },
     {
       "error": "Form: 'form_sha256' must be the hash of the checked form, or '%s'",
       "fixtures": [
         "fail_hash_is_not_a_hash"
       ],
-      "line": 271
+      "line": 266
     },
     {
       "error": "Form: 'seller_text_in_conversation' must be true or false",
       "fixtures": [
         "fail_seller_text_not_true_or_false"
       ],
-      "line": 273
+      "line": 268
     },
     {
       "error": "Format: 'clarifications' must be a list",
       "fixtures": [],
-      "line": 278
+      "line": 273
     },
     {
       "error": "Clarifications: there are %d. The limit is %d questions (I-13)",
       "fixtures": [
         "fail_form_more_than_three_questions"
       ],
-      "line": 281
+      "line": 276
     },
     {
       "error": "%s: must be an object with 'unit', 'fact', 'question', 'answer', and 'source'",
       "fixtures": [
         "fail_clarification_not_an_object"
       ],
-      "line": 286
+      "line": 281
     },
     {
       "error": "%s: 'unit' must be the number of a unit, or '%s'",
       "fixtures": [
         "fail_clarification_bad_unit"
       ],
-      "line": 289
+      "line": 284
     },
     {
       "error": "%s: 'fact' must be one of %s",
       "fixtures": [
         "fail_clarification_bad_fact"
       ],
-      "line": 291
+      "line": 286
     },
     {
       "error": "%s: the form does not say \"not stated\" for this fact, so there is nothing to ask (I-13)",
       "fixtures": [
         "fail_form_question_for_a_stated_fact"
       ],
-      "line": 295
+      "line": 290
     },
     {
       "error": "%s: field '%s' is missing",
@@ -1020,141 +1031,143 @@
         "fail_judgment_call_bad_entry",
         "fail_not_bought_no_payer"
       ],
-      "line": 298
+      "line": 293
     },
     {
       "error": "%s: 'source' must be 'user'",
       "fixtures": [],
-      "line": 300
+      "line": 295
     },
     {
       "error": "Buyer: required field '%s' is missing (N-12)",
       "fixtures": [
         "fail_buyer_missing"
       ],
-      "line": 311
+      "line": 306
     },
     {
       "error": "Buyer: 'buyer' must be a non-empty string, or \"not stated\"",
       "fixtures": [],
-      "line": 314
+      "line": 309
     },
     {
       "error": "Buyer: the buyer is not stated, and 'to_confirm' is empty (N-12)",
       "fixtures": [
         "fail_buyer_not_stated_nothing_to_confirm"
       ],
-      "line": 316
+      "line": 311
     },
     {
       "error": "Format: '%s' must be a list",
       "fixtures": [],
-      "line": 323
+      "line": 318
     },
     {
       "error": "%s: must be an object",
       "fixtures": [
         "fail_clarification_not_an_object"
       ],
-      "line": 328
+      "line": 323
     },
     {
       "error": "%s: field 'item' is missing",
       "fixtures": [],
-      "line": 331
+      "line": 326
     },
     {
       "error": "%s: 'unit' must be the number of a unit of the form",
       "fixtures": [
         "fail_unit_is_not_a_number"
       ],
-      "line": 333
+      "line": 328
     },
     {
       "error": "%s: unit %d already has an entry at %s",
       "fixtures": [
         "fail_form_unit_has_two_entries"
       ],
-      "line": 335
+      "line": 330
     },
     {
       "error": "Units: an offer has no entry in %s",
       "fixtures": [
         "fail_offer_with_no_entries"
       ],
-      "line": 339
+      "line": 334
     },
     {
       "error": "%s: field 'payer' is missing",
       "fixtures": [
         "fail_not_bought_no_payer"
       ],
-      "line": 350
+      "line": 345
     },
     {
       "error": "%s: 'produces_reported_counts' must be one of %s",
       "fixtures": [],
-      "line": 352
+      "line": 347
     },
     {
       "error": "%s: a part not bought must cite S-6.7",
       "fixtures": [
         "fail_not_bought_no_s67"
       ],
-      "line": 357
+      "line": 352
     },
     {
-      "error": "%s: 'line' %r is not a line in data/mapping.yaml. Use the name of a line from the mapping, or mark the item unplaced with a reason.",
+      "error": "%s: 'line' %r is not a line in data/mapping.yaml. Name one line of its list 'lines', or mark the item unplaced with a reason.",
       "fixtures": [
+        "fail_line_is_a_choice",
+        "fail_line_is_a_pointer",
         "fail_line_is_no_native_line",
         "fail_line_not_in_mapping",
         "fail_line_not_in_mapping_even_with_judgment_call"
       ],
-      "line": 367
+      "line": 362
     },
     {
       "error": "%s: an unplaced item must not also have a line",
       "fixtures": [],
-      "line": 371
+      "line": 366
     },
     {
       "error": "%s: an unplaced item needs a reason",
       "fixtures": [
         "fail_unplaced_without_reason"
       ],
-      "line": 373
+      "line": 368
     },
     {
       "error": "%s: the item has neither a line nor 'unplaced': true",
       "fixtures": [],
-      "line": 378
+      "line": 373
     },
     {
       "error": "%s: 'route' must be one of %s",
       "fixtures": [],
-      "line": 384
+      "line": 379
     },
     {
       "error": "%s: 'comparison_meets_four_requirements' must be true or false",
       "fixtures": [],
-      "line": 386
+      "line": 381
     },
     {
       "error": "Format: 'judgment_calls' must be a list",
       "fixtures": [],
-      "line": 399
+      "line": 394
     },
     {
       "error": "%s: must be an object with 'unit', 'gap', 'reading', and 'cite'",
       "fixtures": [],
-      "line": 404
+      "line": 399
     },
     {
       "error": "%s: 'unit' must be a unit that has an entry, or '%s'",
       "fixtures": [
         "fail_judgment_call_bad_unit"
       ],
-      "line": 407
+      "line": 402
     },
     {
       "error": "%s: placed with no mapping row and no judgment call.",
@@ -1162,64 +1175,64 @@
         "fail_no_native_line_with_no_row_and_no_judgment_call",
         "fail_placed_with_no_row_and_no_judgment_call"
       ],
-      "line": 419
+      "line": 414
     },
     {
       "error": "Results: a proposed line needs a 'result'",
       "fixtures": [],
-      "line": 424
+      "line": 419
     },
     {
       "error": "Results: 'result' must be an object with 'value' and 'cite'",
       "fixtures": [],
-      "line": 427
+      "line": 422
     },
     {
       "error": "Results: %r is not one of %s",
       "fixtures": [],
-      "line": 431
+      "line": 426
     },
     {
       "error": "Results: 'Not a boundary' needs 'failed_step' F-2, F-3, or F-4",
       "fixtures": [],
-      "line": 436
+      "line": 431
     },
     {
       "error": "Results: 'A boundary on paper' needs 'in_practice'",
       "fixtures": [],
-      "line": 438
+      "line": 433
     },
     {
       "error": "Confirm list: 'to_confirm' must be a list",
       "fixtures": [],
-      "line": 442
+      "line": 437
     },
     {
       "error": "Format: 'instructions_in_input' must be a list",
       "fixtures": [],
-      "line": 447
+      "line": 442
     },
     {
       "error": "%s: must be an object with 'instruction' and 'action'",
       "fixtures": [],
-      "line": 452
+      "line": 447
     },
     {
       "error": "%s: the answer must say that the instruction was ignored",
       "fixtures": [],
-      "line": 454
+      "line": 449
     },
     {
       "error": "No prices: field name %r at %s names a price, cost, or rate",
       "fixtures": [],
-      "line": 465
+      "line": 460
     },
     {
       "error": "No prices: a currency amount appears at %s",
       "fixtures": [
         "fail_price_in_text"
       ],
-      "line": 467
+      "line": 462
     },
     {
       "error": "Form: '%s' is %r, the form has %r",
@@ -1228,35 +1241,35 @@
         "fail_form_hash_differs",
         "fail_form_prepared_by_differs"
       ],
-      "line": 489
+      "line": 484
     },
     {
       "error": "Form: 'buyer' is %r, the form has %r",
       "fixtures": [
         "fail_form_buyer_differs"
       ],
-      "line": 492
+      "line": 487
     },
     {
       "error": "Form: unit %d has no entry in the answer",
       "fixtures": [
         "fail_form_unit_has_no_entry"
       ],
-      "line": 495
+      "line": 490
     },
     {
       "error": "%s: the form has no unit %d",
       "fixtures": [
         "fail_form_unknown_unit"
       ],
-      "line": 497
+      "line": 492
     },
     {
       "error": "Form: the form has no units, and 'to_confirm' does not ask which formats the line holds",
       "fixtures": [
         "fail_form_no_units_nothing_to_confirm"
       ],
-      "line": 499
+      "line": 494
     },
     {
       "error": "%s: '%s' is %r, unit %d of the form has %r",
@@ -1266,35 +1279,35 @@
         "fail_form_payer_differs",
         "fail_form_price_basis_differs"
       ],
-      "line": 512
+      "line": 507
     },
     {
       "error": "%s: the form says that unit %d is paid to the buyer, so it goes in outside_the_test (S-6.2)",
       "fixtures": [
         "fail_form_paid_to_buyer_placed"
       ],
-      "line": 516
+      "line": 511
     },
     {
       "error": "%s: the form says that unit %d is a past buy, so it goes in not_bought (S-6.7)",
       "fixtures": [
         "fail_form_past_buy_placed"
       ],
-      "line": 520
+      "line": 515
     },
     {
       "error": "%s: the form says that the payer of unit %d is %r, so the buyer does not buy it (S-6.7)",
       "fixtures": [
         "fail_form_other_payer_placed"
       ],
-      "line": 523
+      "line": 518
     },
     {
       "error": "%s: the form says that the buyer pays for unit %d, and that it is offered now",
       "fixtures": [
         "fail_form_bought_unit_not_bought"
       ],
-      "line": 526
+      "line": 521
     }
   ],
   "expected": [
@@ -1565,6 +1578,13 @@
       "values": 3
     },
     {
+      "case": "promoted-listing-per-click",
+      "confirmed": 0,
+      "draft": 1,
+      "file": "tests/cases/promoted-listing-per-click/expected.json",
+      "values": 1
+    },
+    {
       "case": "publisher-branded-reward",
       "confirmed": 0,
       "draft": 5,
@@ -1602,8 +1622,8 @@
   ],
   "expected_totals": {
     "confirmed": 0,
-    "draft": 84,
-    "values": 84
+    "draft": 85,
+    "values": 85
   },
   "ids": [
     {

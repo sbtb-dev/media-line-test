@@ -7,10 +7,7 @@
       "unit": 1,
       "name": "an image unit",
       "line": {
-        "value": [
-          "Display",
-          "Display or video"
-        ],
+        "value": "Display",
         "status": "draft"
       }
     },
@@ -18,10 +15,7 @@
       "unit": 2,
       "name": "a video unit",
       "line": {
-        "value": [
-          "Video",
-          "Display or video"
-        ],
+        "value": "Video",
         "status": "draft"
       }
     }

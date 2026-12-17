@@ -42,7 +42,6 @@ BLOCK = re.compile(r"^```json[ \t]*([a-z]*)[ \t]*\n(.*?)^```[ \t]*$", re.M | re.
 MAPPING_ID = re.compile(r"\bM-\d{2,}\b")
 LINE_FIELD = re.compile(r'"line"\s*:')
 QUOTED = re.compile(r'"[^"\n]*"|“[^”\n]*”')
-SKIP_LINES = ("No native line", "That line", "That media")
 
 
 def load_data(path):
@@ -54,21 +53,9 @@ def load_data(path):
 
 
 def line_names(data):
-    """The base names of the lines in the mapping: 'Display or video, by format'
-    gives Display and Video."""
-    names = set()
-    for row in data["rows"]:
-        if row.get("status") != "active":
-            continue
-        line = row["line"].replace("**", "").strip()
-        if line.startswith(SKIP_LINES):
-            continue
-        line = line.split(", by")[0]
-        for part in re.split(r",\s*(?:or\s+)?|\s+or\s+", line):
-            part = part.strip()
-            if part:
-                names.add(part[0].upper() + part[1:])
-    return sorted(names)
+    """The names of the lines: the list 'lines' of data/mapping.yaml. 'CTV or TV' gives
+    CTV and TV."""
+    return sorted({part for name in data["lines"] for part in name.split(" or ")})
 
 
 def has_name(text, names):

@@ -11,7 +11,7 @@ A person reads the rest. Every value below is a draft. The owner confirms it.
 | Standard display | Display | M-02 |
 | Standard video | Video | M-03 |
 | Rewarded video | Video | M-03, N-11 |
-| Moment-triggered messages | Display or video | M-02 or M-03 |
+| Moment-triggered messages | Display or video: one of the two, or unplaced if the format is not stated | M-02 or M-03 |
 | Takeovers | Display | M-02 |
 | Skins | Open. The text does not say if they are page skins (display) or skins in the game (M-27). A judgment call. | M-02 or M-27 |
 | Targeting | Targeting on the carrying line | M-24 |

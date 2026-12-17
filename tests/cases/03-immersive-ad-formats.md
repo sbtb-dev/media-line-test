@@ -8,6 +8,6 @@
 
 ## Expected result
 
-- Display or video, by the unit. The label "immersive" does not change the unit.
+- Display for the image unit, and video for the video unit. The label "immersive" does not change the unit.
 - Cite the mapping row: platform formats sold as "immersive."
 - Confirm the terms: what is counted, how it is counted, and who counts it.

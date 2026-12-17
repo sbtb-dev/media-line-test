@@ -144,6 +144,7 @@ def validate(check, data, version):
         if entry.get("id") in seen:
             problems.append("duplicate ID %s" % entry.get("id"))
         seen.add(entry.get("id"))
+    problems += validate_lines(data)
     sr_ids = {e["id"] for e in data["others"] if e["id"].startswith("SR-")}
     for row in data["rows"]:
         for sr in row.get("second_rules", []):
@@ -199,6 +200,35 @@ def validate(check, data, version):
             if token not in active:
                 problems.append("%s cites %s, which %s" % (
                     rel, token, "is retired" if token in retired else "does not exist"))
+    return problems
+
+
+def validate_lines(data):
+    """Each row's line must come from the list 'lines': one line, one line 'by' something, or
+    a choice of lines. Each line of the list must be in a row."""
+    problems = []
+    for key in ("lines", "line_exceptions", "row_only_lines"):
+        if not data.get(key):
+            return ["data/mapping.yaml: the list '%s' is missing" % key]
+    lines = {name.lower() for name in data["lines"]}
+    if len(lines) != len(data["lines"]):
+        problems.append("data/mapping.yaml: the list 'lines' has a name twice")
+    other = {name.lower() for name in data["line_exceptions"] + data["row_only_lines"]}
+    used = set()
+    for row in data["rows"]:
+        if row.get("status") != "active":
+            continue
+        name = str(row.get("line")).strip("*").lower()
+        if name in other:
+            continue
+        name = name.split(", by ", 1)[0]
+        parts = [name] if name in lines else re.split(r",\s*(?:or\s+)?|\s+or\s+", name)
+        for part in parts:
+            if part not in lines:
+                problems.append("row %s: %r is not in the list 'lines'" % (row.get("id"), part))
+        used.update(parts)
+    for name in sorted(lines - used):
+        problems.append("data/mapping.yaml: no active row has the line %r" % name)
     return problems
 
 
@@ -319,7 +349,11 @@ def render_mapping(data):
     if len(pattern.findall(text)) != 1:
         raise BuildError("mapping/MAPPING.md needs exactly one pair of table markers")
     block = (BEGIN + "\n<!-- Generated from data/mapping.yaml. Do not edit by hand. -->\n\n" +
-             render_table(data) + "\n" + END)
+             render_table(data) + "\n\n" +
+             "**The lines.** A placed unit has one of these %d lines: %s. \"CTV or TV\" is one line with two names. "
+             "Where a row gives a choice, such as \"Search or performance\", an answer names the one line that the facts decide. "
+             "If the facts do not decide it, the unit is unplaced. Targeting (M-24) is the one exception: it has no line of its own.\n"
+             % (len(data["lines"]), ", ".join(data["lines"])) + END)
     changed = write("mapping/MAPPING.md", pattern.sub(lambda m: block, text))
     ids = re.findall(r"^\| (M-\d+) \|", read("mapping/MAPPING.md"), re.M)
     wanted = [r["id"] for r in data["rows"] if r["status"] == "active"]

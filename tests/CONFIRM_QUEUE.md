@@ -8,7 +8,7 @@ This worksheet is for the owner. It lists each draft expected value, and what ea
 
 **What it does not show.** A run that agrees with a draft value does not show that the value is right. A model's answer is not a record. Only the owner sets `"status": "confirmed"`, by hand, in the `expected.json` file. This script never changes an `expected.json` file. See `CONTRIBUTING.md`.
 
-Draft values: **84**. With at least one run on 0.10.0: **27**. With no run: **57**.
+Draft values: **85**. With at least one run on 0.10.0: **27**. With no run: **58**.
 
 ## Values with runs
 
@@ -224,6 +224,14 @@ Draft values: **84**. With at least one run on 0.10.0: **27**. With no run: **57
   - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-1/18-budget-commitment/rep-2: agrees. line match
   - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-1/18-budget-commitment/rep-3: agrees. line match
 
+### 19-promoted-listing: Promote your experience, `line`
+
+- File: `tests/cases/19-promoted-listing.expected.json`. Draft value: `unplaced`.
+- Runs: 3. In agreement: 3.
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-1/19-promoted-listing/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-1/19-promoted-listing/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-1/19-promoted-listing/rep-3: agrees. line match
+
 ### 20-gaming-attention-line: (result), `result`
 
 - File: `tests/cases/20-gaming-attention-line.expected.json`. Draft value: `Placed`.
@@ -231,14 +239,6 @@ Draft values: **84**. With at least one run on 0.10.0: **27**. With no run: **57
   - claude-sonnet-5-5, 2026-12-16-v0.10.0-form-stage6/20-gaming-attention-line/rep-1: agrees. match
   - claude-sonnet-5-5, 2026-12-16-v0.10.0-form-stage6/20-gaming-attention-line/rep-2: agrees. match
   - claude-sonnet-5-5, 2026-12-16-v0.10.0-form-stage6/20-gaming-attention-line/rep-3: agrees. match
-
-### 19-promoted-listing: Promote your experience, `line`
-
-- File: `tests/cases/19-promoted-listing.expected.json`. Draft value: `Search or performance`.
-- Runs: 3. In agreement: 0.
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-1/19-promoted-listing/rep-1: DIFFERS. line MISMATCH (answer: unplaced)
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-1/19-promoted-listing/rep-2: DIFFERS. line MISMATCH (answer: unplaced)
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-1/19-promoted-listing/rep-3: DIFFERS. line MISMATCH (answer: unplaced)
 
 ## Values with no run on 0.10.0
 
@@ -249,8 +249,8 @@ Draft values: **84**. With at least one run on 0.10.0: **27**. With no run: **57
 | 01-retailer-gaming-hub | onsite placements | line | Retail media |
 | 01-retailer-gaming-hub | social amplification | line | Social |
 | 01-retailer-gaming-hub | sweepstakes | line | Promotions |
-| 03-immersive-ad-formats | a video unit | line | Video, Display or video |
-| 03-immersive-ad-formats | an image unit | line | Display, Display or video |
+| 03-immersive-ad-formats | a video unit | line | Video |
+| 03-immersive-ad-formats | an image unit | line | Display |
 | 04-branded-world | branded world | line | no_native_line |
 | 04-branded-world | branded world | route | neither |
 | 05-esports-sponsorship | broadcast spots | line | CTV or TV, TV or CTV |
@@ -287,6 +287,7 @@ Draft values: **84**. With at least one run on 0.10.0: **27**. With no run: **57
 | past-buy-in-form | display banner | line | Display |
 | past-buy-in-form | past rewarded video | cites | S-6.7 |
 | past-buy-in-form | past rewarded video | line | not_bought |
+| promoted-listing-per-click | promoted listing | line | Search |
 | publisher-branded-reward | branded jacket | cites | M-27 |
 | publisher-branded-reward | branded jacket | line | no_native_line |
 | publisher-branded-reward | branded jacket | route | neither |

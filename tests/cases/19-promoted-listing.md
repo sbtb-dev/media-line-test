@@ -8,6 +8,7 @@
 
 ## Expected result
 
-- Search or performance, by the price basis. Cite the mapping row: promoted listings in a platform's own catalog of games or experiences.
-- The price basis is not stated. List it under what to confirm. Do not supply it.
+- Unplaced (a draft value). The mapping row for promoted listings in a platform's own catalog gives search or performance, by the price basis (M-19). Cite it.
+- The price basis is not stated, so the line cannot be named. List the price basis under what to confirm. Do not supply it.
+- The case `promoted-listing-per-click` has the same listing with a stated price basis.
 - Compare with promoted listings in app stores and marketplaces, on the same price basis.

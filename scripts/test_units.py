@@ -49,5 +49,32 @@ class Units(unittest.TestCase):
         self.assertEqual(build.ID_TOKEN.findall("U-99 and P-01"), ["U-99", "P-01"])
 
 
+class Lines(unittest.TestCase):
+    """The list 'lines' of data/mapping.yaml and the rows must agree."""
+    def problems(self, change):
+        data = copy.deepcopy(DATA)
+        change(data)
+        return " | ".join(build.validate_lines(data))
+
+    def row(self, data, ident):
+        return [r for r in data["rows"] if r["id"] == ident][0]
+
+    def test_the_file_agrees(self):
+        self.assertEqual(build.validate_lines(DATA), [])
+        self.assertEqual(len(DATA["lines"]), 17)
+
+    def test_a_row_with_a_line_that_is_not_in_the_list(self):
+        self.assertIn("row M-04: 'radio'", self.problems(lambda d: self.row(d, "M-04").update(line="Radio")))
+
+    def test_each_part_of_a_choice_must_be_in_the_list(self):
+        self.assertIn("row M-19: 'search'", self.problems(lambda d: d["lines"].remove("Search")))
+
+    def test_a_line_that_no_row_has(self):
+        self.assertIn("no active row has the line 'radio'", self.problems(lambda d: d["lines"].append("Radio")))
+
+    def test_a_missing_list(self):
+        self.assertIn("'lines' is missing", self.problems(lambda d: d.pop("lines")))
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -87,6 +87,20 @@ class ValidAnswers(unittest.TestCase):
     def test_proposed_line(self):
         self.assertEqual(run(proposed_line()), [])
 
+    def test_every_line_of_the_list_is_accepted_alone(self):
+        for line in DATA["lines"] + DATA["line_exceptions"] + ["Sponsorship, by parts", "Experiential, by parts"]:
+            answer = proposed_line()
+            answer["items"][0].update(line=line, hosts=["seller"], counter="An independent party", price_basis="Installs")
+            self.assertEqual(run(answer), [], line)
+
+    def test_a_choice_or_a_pointer_is_not_a_line(self):
+        for line in ("Display or video", "Display or video, by format", "Search or performance",
+                     "Search or performance, by the price basis", "Display, video, or performance",
+                     "Display, video, or performance, by the price basis of the buy", "That media's line", "No native line"):
+            answer = proposed_line()
+            answer["items"][0].update(line=line, hosts=["seller"], counter="An independent party", price_basis="Installs")
+            self.assertTrue(any("is not a line in data/mapping.yaml" in e for e in run(answer)), line)
+
     def test_unplaced_item_with_format_named(self):
         self.assertEqual(run(note_nine()), [])
 

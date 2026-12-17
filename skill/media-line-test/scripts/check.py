@@ -123,21 +123,16 @@ def id_status(data):
 
 
 def line_names(data):
-    """The names that an item's 'line' can hold: the line of each mapping row, and the
-    part of a name before ', by' (for example 'Sponsorship' for 'Sponsorship, by
-    parts'). 'No native line' is not a line for an item: it has its own section."""
-    names = set()
+    """The names that an item's 'line' can hold: the list 'lines' of data/mapping.yaml, the
+    exceptions, and a row's own text for one line, such as 'Sponsorship, by parts'. A row
+    that names a choice ('Search or performance, by the price basis') adds no name: the
+    answer names one line, or leaves the unit unplaced."""
+    names = {norm(name) for name in data["lines"]}
     for row in data["rows"]:
-        name = row.get("line")
-        if not isinstance(name, str):
-            continue
-        name = norm(name)
-        if name.strip("*") == "no native line":
-            continue
-        names.add(name)
-        if ", by " in name:
-            names.add(name.split(", by ", 1)[0])
-    return names
+        name = norm(row.get("line"))
+        if isinstance(name, str) and name.split(", by ", 1)[0] in names:
+            names.add(name)
+    return names | {norm(name) for name in data["line_exceptions"]}
 
 
 def formats_of_rows(units_data):
@@ -364,8 +359,8 @@ def check_answer(answer, data, version, form=None, units_data=None):
         if item.get("line") and item.get("unplaced") is not True:
             placed.append((where, item))
             if isinstance(item.get("line"), str) and norm(item["line"]) not in lines:
-                err("%s: 'line' %r is not a line in data/mapping.yaml. Use the name of a line "
-                    "from the mapping, or mark the item unplaced with a reason." % (where, item["line"]))
+                err("%s: 'line' %r is not a line in data/mapping.yaml. Name one line of its list 'lines', "
+                    "or mark the item unplaced with a reason." % (where, item["line"]))
         if item.get("unplaced") is True:
             if item.get("line"):
                 err("%s: an unplaced item must not also have a line" % where)

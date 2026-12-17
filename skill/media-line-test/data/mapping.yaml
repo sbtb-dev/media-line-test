@@ -4,6 +4,14 @@
 # every value is a JSON string or a JSON list. No anchors, no other YAML features.
 # IDs are never reused. A removed row stays here with status "retired".
 schema: 1
+# The lines that a placed unit can have. Each entry is one line. "CTV or TV" is one line with two
+# names. check.py reads this list. The build fails if a row uses a line that is not here.
+lines: ["Audio", "Branded content", "Creator", "CTV or TV", "Display", "Experiential", "Licensing", "Measurement", "Out-of-home", "Performance", "Production", "Promotions", "Retail media", "Search", "Social", "Sponsorship", "Video"]
+# Accepted for a unit, although it is not a line: targeting goes with the line that carries it (M-24).
+line_exceptions: ["That line's targeting"]
+# Words that a row can have as its line, but that a placed unit cannot. No native line has its own
+# section in the answer. "That media's line" points to a line of the list (M-23).
+row_only_lines: ["No native line", "That media's line"]
 rows:
   - id: "M-01"
     sold_as: "In-game display: intrinsic, adjacent, interstitial"
