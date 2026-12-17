@@ -86,7 +86,7 @@ Nothing in this offer is a brand's presence inside play. Route stated: not appli
 
 **5. Judgment calls**
 
-None. Every placement rests on a stated row, note, or rule.
+None. Every placement rests on a stated row, note, rule, or decision term.
 
 **6. What this buyer does not buy**
 
