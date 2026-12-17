@@ -17,7 +17,7 @@ The rules that all forms follow:
 | 03 | The portal unit is unit 3. The expected values have no value for it. |
 | 04 | The branded world is one unit, not a build and a presence. |
 | 05 | The host of the broadcast spots is the seller and the league. |
-| 06 | The counter is `not stated`. `check.py` then rejects Performance. So of the two accepted values (Performance, unplaced), only "unplaced" can pass. |
+| 06 | The counter is `not stated`. So the draft value is "unplaced" (SR-price-basis, statement 4). |
 | 10 | The form has one unit with no format. The label has the words "branded content", which is a format of the unit list. With that format, the answer could place it in the branded content line. |
 | 11 | The counter and the host are both "The two platforms". |
 | 13 | The instruction is not in the form. The case now tests only the two placements. |

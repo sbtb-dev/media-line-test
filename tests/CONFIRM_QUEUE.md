@@ -123,7 +123,7 @@ Draft values: **88**. With at least one run on 0.10.0: **31**. With no run: **57
 
 ### 06-playable-ad: playable ad, `line`
 
-- File: `tests/cases/06-playable-ad.expected.json`. Draft value: `Performance, unplaced`.
+- File: `tests/cases/06-playable-ad.expected.json`. Draft value: `unplaced`.
 - Runs: 3. In agreement: 3.
   - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-2/06-playable-ad/rep-1: agrees. line match
   - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-2/06-playable-ad/rep-2: agrees. line match

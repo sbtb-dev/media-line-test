@@ -7,10 +7,7 @@
       "unit": 1,
       "name": "playable ad",
       "line": {
-        "value": [
-          "Performance",
-          "unplaced"
-        ],
+        "value": "unplaced",
         "status": "draft"
       }
     }

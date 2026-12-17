@@ -178,7 +178,8 @@ Reason: SR-price-basis spoke of playables only. The runs of `promoted-listing-pe
 - **M-19** names its price bases, a click or an impression. Its support is now "Test, after a second rule".
 - **`line-test/RULE.md` does not change.** The statements apply N-5, N-9, and N-10.
 - **Placements that can change:** a promoted listing per click is search. A display banner per click, and a shoppable link per click, go to N-9.
-- **Three new draft cases:** `display-per-click`, `listing-per-install`, and `sweepstakes-per-redemption`. There are now 47 placement cases. No earlier draft value changes.
+- **Three new draft cases:** `display-per-click`, `listing-per-install`, and `sweepstakes-per-redemption`. There are now 47 placement cases.
+- **Case 06** accepts "unplaced" only. Before, it also accepted Performance, but its form does not state the counter.
 - **Not covered:** one unit with two price bases, such as a price per impression and a price per install.
 - **The manifest hash of the skill changes.** No model run was made on the new build.
 
