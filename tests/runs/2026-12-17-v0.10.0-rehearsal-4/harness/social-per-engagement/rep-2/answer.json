@@ -1,0 +1,54 @@
+{
+  "version": "0.10.0",
+  "input_type": "offer",
+  "prepared_by": "user",
+  "form_sha256": "eb3936b0a0995837044be8b45b5b4fc922afdd366535832c7e16553ed76eb4f8",
+  "seller_text_in_conversation": false,
+  "buyer": "not stated",
+  "items": [
+    {
+      "unit": 1,
+      "item": "Paid posts for the buyer's brand on a social network, in a gaming package",
+      "format_id": "U-07",
+      "price_basis_id": "P-08",
+      "line": "Social",
+      "compare_with": "The social line's units",
+      "hosts": [
+        "seller",
+        "The social network"
+      ],
+      "counter": "The social network",
+      "price_basis": "Engagements with the posts: likes, comments, and shares",
+      "cite": [
+        "M-12",
+        "SR-price-basis",
+        "C-3.2"
+      ]
+    }
+  ],
+  "no_native_line": [],
+  "outside_the_test": [],
+  "not_bought": [],
+  "judgment_calls": [
+    {
+      "unit": 1,
+      "gap": "Row M-12 names no price basis for the social line. The form prices the posts on engagements counted by the social network, which is a host.",
+      "reading": "Engagements on the posts are the price basis that other sellers in the social line use. The unit is placed in Social, not unplaced under N-9. If other social sellers do not price on engagements, N-9 applies and the unit is unplaced.",
+      "cite": [
+        "M-12",
+        "SR-price-basis",
+        "N-9"
+      ]
+    }
+  ],
+  "clarifications": [],
+  "to_confirm": [
+    "The buyer: the form does not name the brand (N-12)",
+    "Unit 1: whether other sellers in the social line price on engagements (likes, comments, shares), and whether the seller also counts the format's own price basis",
+    "Unit 1: how the social network defines and counts each engagement, because engagements are counted by a host and are media engagement (C-3.2)",
+    "Unit 1: whether the package sets one price for all parts, and the terms of the paid posts",
+    "The hosts: whether any host besides the seller and the social network runs the venue"
+  ],
+  "instructions_in_input": [],
+  "notes": "No question was asked. No open fact (the buyer, the seller) changes where the unit goes."
+}

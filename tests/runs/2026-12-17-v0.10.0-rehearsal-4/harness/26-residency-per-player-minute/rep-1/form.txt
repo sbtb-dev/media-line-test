@@ -1,0 +1,22 @@
+INPUT FORM 1
+Type: offer
+Prepared by: user
+Buyer: not stated
+Seller: not stated
+
+UNIT 1
+Description: One sign in a dockside district, with one flat design that the buyer supplies
+Status: offered now
+Payer: buyer
+Payment: money
+Price basis: Player-minutes
+Counter: seller
+Hosts: seller
+Where: A dockside district in the world of the game
+Terms: Eight weeks. A floor and a cap on billable minutes. Below the floor, the term is extended at no charge. The seller quotes no rate for views. The buyer's team can check the method
+Event: One minute a player spends in the district while the sign is in render range
+Same count: not stated
+Quote: one sign in a dockside district for eight weeks
+Quote: You supply one flat design
+Quote: We bill per player-minute, one minute a player spends in the district while the sign is in render range
+Quote: Our servers log the minutes

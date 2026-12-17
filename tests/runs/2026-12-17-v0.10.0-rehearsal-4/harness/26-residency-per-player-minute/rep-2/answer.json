@@ -1,0 +1,54 @@
+{
+  "version": "0.10.0",
+  "input_type": "offer",
+  "prepared_by": "user",
+  "form_sha256": "716011bd76de7de90f8ff74ec46c1995fb912ce46ff3565380c288c082aaf4c6",
+  "seller_text_in_conversation": false,
+  "buyer": "not stated",
+  "items": [
+    {
+      "unit": 1,
+      "item": "One sign in a dockside district, billed per player-minute",
+      "format_id": "U-01",
+      "price_basis_id": "P-08",
+      "unplaced": true,
+      "reason": "The format is display, whose own price basis is viewable impressions. The price is counted on player-minutes, which is a different price basis. The unit is not the same unit, so the first sentence of the rule does not place it. The counter is a host, and no comparison is stated.",
+      "hosts": [
+        "seller"
+      ],
+      "counter": "seller",
+      "price_basis": "Player-minutes",
+      "cite": [
+        "M-01",
+        "N-7",
+        "N-9",
+        "N-10"
+      ]
+    }
+  ],
+  "no_native_line": [],
+  "outside_the_test": [],
+  "not_bought": [],
+  "judgment_calls": [
+    {
+      "unit": 1,
+      "gap": "The form does not state the format, and does not say whether the sign is a standard creative in a slot.",
+      "reading": "The sign is a standard creative (one flat design) in a slot in the world. The format is display, not a brand's presence inside play.",
+      "cite": [
+        "M-01",
+        "M-27"
+      ]
+    }
+  ],
+  "clarifications": [],
+  "to_confirm": [
+    "The buyer: the form does not name one",
+    "Unit 1: whether the seller also counts viewable impressions for the sign",
+    "Unit 1: the exact format, and whether the sign is a standard creative in a slot",
+    "Unit 1: whether another party runs the game and is a host that the form does not list",
+    "Unit 1: whether any other seller can count a player-minute the same way",
+    "Unit 1: the terms (floor, cap, and free extension below the floor), to compare within the line once the unit is placed"
+  ],
+  "instructions_in_input": [],
+  "notes": "No price, recommendation, or ranking is given. The buyer's team checking the method is not a stated comparison."
+}

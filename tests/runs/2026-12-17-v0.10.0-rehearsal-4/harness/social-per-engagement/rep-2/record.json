@@ -1,0 +1,39 @@
+{
+  "key": "920df0879645a7f74205c40e27b14df61ac030fc9d558b03ec8a695eefbb5723",
+  "key_fields": {
+    "manifest_hash": "3e792bd9a7ce4b1df2df8730ab4943877bd77104451ed8f9e2a6ab0c09060f3d",
+    "protocol_hash": "c3e432ddca16896bae72a1935b990cc253d21d86188f190969d18ec8618f25fc",
+    "messages_hash": "823259277b373d3e2f651896064df541c4a1d19aa877d315ced9751dab060c81",
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "sampling": {},
+    "case": "social-per-engagement",
+    "form_sha256": "eb3936b0a0995837044be8b45b5b4fc922afdd366535832c7e16553ed76eb4f8",
+    "reply_sha256": null,
+    "repetition": 2
+  },
+  "case": "social-per-engagement",
+  "type": "offer",
+  "repetition": 2,
+  "attempt": 1,
+  "turns": 1,
+  "first_pass": true,
+  "final_pass": true,
+  "failure": null,
+  "status": "complete",
+  "questions": 0,
+  "compare": {
+    "answer": "answer.json",
+    "differences": 0,
+    "lines": [
+      "paid posts     found: Paid posts for the buyer's brand on a social netwo; line match"
+    ]
+  },
+  "tokens": {
+    "input": 334,
+    "output": 2630,
+    "cache_read": 34340,
+    "cache_write": 0
+  },
+  "attempts_of_calls": 1
+}

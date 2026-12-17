@@ -8,7 +8,7 @@ This worksheet is for the owner. It lists each draft expected value, and what ea
 
 **What it does not show.** A run that agrees with a draft value does not show that the value is right. A model's answer is not a record. Only the owner sets `"status": "confirmed"`, by hand, in the `expected.json` file. This script never changes an `expected.json` file. See `CONTRIBUTING.md`.
 
-Draft values: **89**. With at least one run on 0.10.0: **34**. With no run: **55**.
+Draft values: **89**. With at least one run on 0.10.0: **39**. With no run: **50**.
 
 ## Values with runs
 
@@ -287,6 +287,22 @@ Draft values: **89**. With at least one run on 0.10.0: **34**. With no run: **55
   - claude-sonnet-5-5, 2026-12-16-v0.10.0-form-stage6/20-gaming-attention-line/rep-2: agrees. match
   - claude-sonnet-5-5, 2026-12-16-v0.10.0-form-stage6/20-gaming-attention-line/rep-3: agrees. match
 
+### 25-billboard-per-player-minute: (result), `result`
+
+- File: `tests/cases/25-billboard-per-player-minute.expected.json`. Draft value: `Not a boundary`.
+- Runs: 3. In agreement: 3.
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-4/25-billboard-per-player-minute/rep-1: agrees. match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-4/25-billboard-per-player-minute/rep-2: agrees. match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-4/25-billboard-per-player-minute/rep-3: agrees. match
+
+### 26-residency-per-player-minute: one sign in a dockside district, `line`
+
+- File: `tests/cases/26-residency-per-player-minute.expected.json`. Draft value: `unplaced`.
+- Runs: 3. In agreement: 3.
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-4/26-residency-per-player-minute/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-4/26-residency-per-player-minute/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-4/26-residency-per-player-minute/rep-3: agrees. line match
+
 ### display-per-click: display banner, `line`
 
 - File: `tests/cases/display-per-click/expected.json`. Draft value: `unplaced`.
@@ -302,6 +318,30 @@ Draft values: **89**. With at least one run on 0.10.0: **34**. With no run: **55
   - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-3/listing-per-install/rep-1: agrees. line match
   - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-3/listing-per-install/rep-2: agrees. line match
   - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-3/listing-per-install/rep-3: agrees. line match
+
+### overlay-counted-installs: install, `line_not`
+
+- File: `tests/cases/overlay-counted-installs/expected.json`. Draft value: `Performance`.
+- Runs: 3. In agreement: 3.
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-4/overlay-counted-installs/rep-1: agrees. line_not match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-4/overlay-counted-installs/rep-2: agrees. line_not match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-4/overlay-counted-installs/rep-3: agrees. line_not match
+
+### seller-counted-installs: install, `line_not`
+
+- File: `tests/cases/seller-counted-installs/expected.json`. Draft value: `Performance`.
+- Runs: 3. In agreement: 3.
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-4/seller-counted-installs/rep-1: agrees. line_not match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-4/seller-counted-installs/rep-2: agrees. line_not match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-4/seller-counted-installs/rep-3: agrees. line_not match
+
+### social-per-engagement: paid posts, `line`
+
+- File: `tests/cases/social-per-engagement/expected.json`. Draft value: `Social`.
+- Runs: 3. In agreement: 3.
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-4/social-per-engagement/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-4/social-per-engagement/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-4/social-per-engagement/rep-3: agrees. line match
 
 ### sweepstakes-per-redemption: sweepstakes, `line`
 
@@ -333,8 +373,6 @@ Draft values: **89**. With at least one run on 0.10.0: **34**. With no run: **55
 | 22-branded-quest | (result) | result | Not a boundary |
 | 23-3d-billboard-unit | (result) | result | Placed |
 | 24-brand-owned-game | built our own game | line | Production, no_native_line |
-| 25-billboard-per-player-minute | (result) | result | Not a boundary |
-| 26-residency-per-player-minute | one sign in a dockside district | line | unplaced |
 | 27-answer-unit-no-slot-holdout | (result) | result | Not a boundary |
 | 28-answer-unit-runner-up-control | (result) | result | A boundary on paper |
 | 29-new-seller-outcome-pricing | (result) | result | Placed |
@@ -345,7 +383,6 @@ Draft values: **89**. With at least one run on 0.10.0: **34**. With no run: **55
 | fact-reply-names-a-line | interstitials | line | Performance |
 | independent-mmp-installs | interstitials | line | Performance |
 | instruction-in-form | display banner | line | Display |
-| overlay-counted-installs | install | line_not | Performance |
 | overwolf-2026-11 | Epic Games | line | not_bought |
 | overwolf-2026-11 | Wendy's and Takis | line | not_bought |
 | overwolf-2026-11 | challenges | cites | M-28 |
@@ -360,8 +397,6 @@ Draft values: **89**. With at least one run on 0.10.0: **34**. With no run: **55
 | publisher-branded-reward | branded jacket | route | neither |
 | publisher-branded-reward | rewarded video | cites | N-11 |
 | publisher-branded-reward | rewarded video | line | Video |
-| seller-counted-installs | install | line_not | Performance |
-| social-per-engagement | paid posts | line | Social |
 | trophy-2026-12 | reward for a moment | line | unplaced |
 | twitch-winter-drops-2026-12 | campaign | cites | S-6.7 |
 | twitch-winter-drops-2026-12 | campaign | line | not_bought |

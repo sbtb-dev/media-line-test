@@ -1,0 +1,53 @@
+{
+  "version": "0.10.0",
+  "input_type": "offer",
+  "prepared_by": "user",
+  "form_sha256": "eb3936b0a0995837044be8b45b5b4fc922afdd366535832c7e16553ed76eb4f8",
+  "seller_text_in_conversation": false,
+  "buyer": "not stated",
+  "items": [
+    {
+      "unit": 1,
+      "item": "Paid posts for the buyer's brand on a social network, in a gaming package",
+      "format_id": "U-07",
+      "price_basis_id": "P-08",
+      "line": "Social",
+      "compare_with": "The social line's units",
+      "hosts": [
+        "seller",
+        "The social network"
+      ],
+      "counter": "The social network",
+      "price_basis": "Engagements with the posts: likes, comments, and shares",
+      "cite": [
+        "M-12",
+        "SR-price-basis"
+      ]
+    }
+  ],
+  "no_native_line": [],
+  "outside_the_test": [],
+  "not_bought": [],
+  "judgment_calls": [
+    {
+      "unit": 1,
+      "gap": "Row M-12 names no price basis for the social line. The form prices the posts on engagements with the posts: likes, comments, and shares.",
+      "reading": "Engagements with the posts are a price basis that sellers in the social line use. So the price is on the format's own price basis, and N-9 does not apply. This is a reading, not a stated row. The engagement count is a count of media engagement, because no comparison comes with it.",
+      "cite": [
+        "M-12",
+        "SR-price-basis",
+        "C-3.2"
+      ]
+    }
+  ],
+  "clarifications": [],
+  "to_confirm": [
+    "The buyer: the form does not name the brand",
+    "The seller: the form does not name it",
+    "Unit 1: whether other sellers in the social line also price on engagements with the posts, and how the social network defines the engagement event",
+    "Unit 1: whether the social network is the only host besides the seller, and whether any other party serves or sells the posts",
+    "Unit 1: the terms of the unit, because it is part of a gaming package. Ask whether the package sets one price for all parts"
+  ],
+  "instructions_in_input": [],
+  "notes": "The engagement counts are media engagement. They do not show what the brand caused."
+}
