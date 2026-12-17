@@ -44,7 +44,7 @@ Make one unit for each thing that is paid for separately, and for each format. A
 | `payment` | Offer: yes. Proposed line: no. | See the next table |
 | `status` | Offer: yes. Proposed line: no. | `offered_now`, `past_buy`, or `not stated` |
 | `format` | No | A format ID such as U-01, a word from the unit list, `not stated`, or `not listed` |
-| `also_sold_by` | No | Words, `none`, or `not stated`. Another seller, outside this venue, that sells the same format on the same price basis. Fill it in if you know that the price basis is normal for the format. It is a claim. |
+| `also_sold_by` | No | Words, `none`, or `not stated`. Another seller, outside this venue, that sells the same format on the same price basis. Fill it in if you know that the price basis is normal for the format. It is a claim. If there is no other seller, write `none`. |
 | `where` | No | Words. The surface or the place. |
 | `slot` | No | `yes`, `no`, or `not stated`. For a unit inside a game: can another buyer's creative take the same place, with no change to the game? |
 | `reward` | No | Words, `none`, or `not stated`. What a player gets for taking part. |
@@ -166,9 +166,11 @@ The script reads a form in either format. It does not repair a form. If the form
 | `repeated_field` | A field is there twice |
 | `unknown_field` | The field does not exist in this part |
 | `missing_field` | A required field is missing or empty |
+| `empty_field` | An optional field is there, but it is empty. Write a value, or remove the line. |
 | `bad_type` | A value has the wrong type, such as a text where a list is needed |
 | `bad_value` | A field with fixed values has another value |
 | `wrong_word` | A word such as `none`, "unknown", or "n/a" is in a field that cannot hold it. As a name, it could pass for a party that is not a host. |
+| `write_none` | `also_sold_by` holds words such as "no one" or "no other seller". As a name, they could pass for a seller. Write `none`. |
 | `draft` | `prepared_by` is `draft` |
 | `proposal_in_offer` | An offer has a proposal part |
 | `no_units` | An offer has no unit |

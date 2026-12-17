@@ -1,31 +1,155 @@
 {
-  "free_text.txt": {
-    "code": "not_a_form",
-    "message_has": "It looks like free text"
+  "also_sold_by_empty.txt": {
+    "code": "empty_field",
+    "message_has": "Write \"none\" or \"not stated\", or remove the line"
   },
-  "json_that_is_not_a_form.json": {
-    "code": "not_a_form",
-    "message_has": "media-line-form"
+  "also_sold_by_no_one.txt": {
+    "code": "write_none",
+    "message_has": "write \"none\""
   },
-  "empty_file.txt": {
-    "code": "not_a_form",
-    "message_has": "not an input form"
+  "amount_in_terms.txt": {
+    "code": "amount",
+    "message_has": "Terms"
   },
   "bad_json.json": {
     "code": "bad_json",
     "message_has": "cannot be read"
   },
+  "bad_payment.txt": {
+    "code": "bad_value",
+    "message_has": "paid to buyer"
+  },
+  "bad_type_of_form.txt": {
+    "code": "bad_value",
+    "message_has": "offer, proposed line"
+  },
+  "branded_reward_without_unit.txt": {
+    "code": "reward_needs_unit",
+    "message_has": "Reward of: 1"
+  },
+  "buyer_missing.txt": {
+    "code": "missing_field",
+    "message_has": "Buyer"
+  },
+  "comparison_without_membership.txt": {
+    "code": "missing_field",
+    "message_has": "Membership decided by"
+  },
+  "counter_empty.txt": {
+    "code": "missing_field",
+    "message_has": "Counter"
+  },
+  "counter_missing.txt": {
+    "code": "missing_field",
+    "message_has": "Counter"
+  },
+  "counter_none.txt": {
+    "code": "wrong_word",
+    "message_has": "Counter"
+  },
+  "counter_not_stated_with_a_full_stop.txt": {
+    "code": "wrong_word",
+    "message_has": "Counter"
+  },
+  "counter_unknown.txt": {
+    "code": "wrong_word",
+    "message_has": "Counter"
+  },
+  "description_holds_a_whole_offer.txt": {
+    "code": "text_length",
+    "message_has": "4 to 300"
+  },
+  "description_not_stated.txt": {
+    "code": "wrong_word",
+    "message_has": "Description"
+  },
+  "draft.txt": {
+    "code": "draft",
+    "message_has": "must confirm"
+  },
+  "empty_file.txt": {
+    "code": "not_a_form",
+    "message_has": "not an input form"
+  },
+  "event_without_same_count.txt": {
+    "code": "missing_field",
+    "message_has": "Same count"
+  },
+  "evidence_in_a_unit_of_a_proposed_line.txt": {
+    "code": "evidence_place",
+    "message_has": "Event"
+  },
   "form_version.txt": {
     "code": "form_version",
     "message_has": "must be 1"
+  },
+  "format_id_does_not_exist.txt": {
+    "code": "unknown_format",
+    "message_has": "U-99"
+  },
+  "format_is_a_line_name.txt": {
+    "code": "unknown_format",
+    "message_has": "'performance'"
+  },
+  "format_retail_media.txt": {
+    "code": "unknown_format",
+    "message_has": "'retail media'"
+  },
+  "free_text.txt": {
+    "code": "not_a_form",
+    "message_has": "It looks like free text"
   },
   "free_text_after_the_form.txt": {
     "code": "bad_line",
     "message_has": "Our players love it"
   },
+  "hosts_mixed.txt": {
+    "code": "hosts_mixed",
+    "message_has": "beside a name"
+  },
+  "hosts_not_a_list.json": {
+    "code": "bad_type",
+    "message_has": "a list of texts"
+  },
+  "hosts_with_a_comma.txt": {
+    "code": "hosts_separator",
+    "message_has": "semicolon"
+  },
   "indented_field.txt": {
     "code": "indented_field",
     "message_has": "Where"
+  },
+  "json_that_is_not_a_form.json": {
+    "code": "not_a_form",
+    "message_has": "media-line-form"
+  },
+  "offer_without_units.txt": {
+    "code": "no_units",
+    "message_has": "one unit or more"
+  },
+  "past_buy_without_results.txt": {
+    "code": "missing_field",
+    "message_has": "Reported results"
+  },
+  "payment_missing.txt": {
+    "code": "missing_field",
+    "message_has": "Payment"
+  },
+  "price_basis_id_does_not_exist.txt": {
+    "code": "unknown_price_basis",
+    "message_has": "P-99"
+  },
+  "proposal_in_offer.txt": {
+    "code": "proposal_in_offer",
+    "message_has": "no PROPOSAL"
+  },
+  "proposal_missing.txt": {
+    "code": "missing_field",
+    "message_has": "PROPOSAL"
+  },
+  "quote_too_short.txt": {
+    "code": "text_length",
+    "message_has": "Quote"
   },
   "repeated_field.txt": {
     "code": "repeated_field",
@@ -39,89 +163,17 @@
     "code": "repeated_field",
     "message_has": "PROPOSAL"
   },
-  "unit_names_a_line.txt": {
-    "code": "unknown_field",
-    "message_has": "'line'"
-  },
-  "buyer_missing.txt": {
-    "code": "missing_field",
-    "message_has": "Buyer"
-  },
-  "counter_missing.txt": {
-    "code": "missing_field",
-    "message_has": "Counter"
-  },
-  "counter_empty.txt": {
-    "code": "missing_field",
-    "message_has": "Counter"
-  },
-  "payment_missing.txt": {
-    "code": "missing_field",
-    "message_has": "Payment"
-  },
-  "proposal_missing.txt": {
-    "code": "missing_field",
-    "message_has": "PROPOSAL"
-  },
-  "units_missing_json.json": {
-    "code": "missing_field",
-    "message_has": "units"
-  },
-  "past_buy_without_results.txt": {
-    "code": "missing_field",
-    "message_has": "Reported results"
+  "reward_of_unknown_unit.txt": {
+    "code": "reward_of",
+    "message_has": "unit 7"
   },
   "reward_without_grantor.txt": {
     "code": "missing_field",
     "message_has": "Reward grantor"
   },
-  "event_without_same_count.txt": {
-    "code": "missing_field",
-    "message_has": "Same count"
-  },
-  "comparison_without_membership.txt": {
-    "code": "missing_field",
-    "message_has": "Membership decided by"
-  },
-  "hosts_not_a_list.json": {
-    "code": "bad_type",
-    "message_has": "a list of texts"
-  },
-  "bad_payment.txt": {
-    "code": "bad_value",
-    "message_has": "paid to buyer"
-  },
-  "bad_type_of_form.txt": {
-    "code": "bad_value",
-    "message_has": "offer, proposed line"
-  },
-  "description_not_stated.txt": {
-    "code": "wrong_word",
-    "message_has": "Description"
-  },
-  "counter_none.txt": {
-    "code": "wrong_word",
-    "message_has": "Counter"
-  },
-  "counter_unknown.txt": {
-    "code": "wrong_word",
-    "message_has": "Counter"
-  },
-  "counter_not_stated_with_a_full_stop.txt": {
-    "code": "wrong_word",
-    "message_has": "Counter"
-  },
-  "draft.txt": {
-    "code": "draft",
-    "message_has": "must confirm"
-  },
-  "proposal_in_offer.txt": {
-    "code": "proposal_in_offer",
-    "message_has": "no PROPOSAL"
-  },
-  "offer_without_units.txt": {
-    "code": "no_units",
-    "message_has": "one unit or more"
+  "unit_names_a_line.txt": {
+    "code": "unknown_field",
+    "message_has": "'line'"
   },
   "unit_number_gap.txt": {
     "code": "unit_numbers",
@@ -131,52 +183,8 @@
     "code": "unit_numbers",
     "message_has": "1, 1"
   },
-  "description_holds_a_whole_offer.txt": {
-    "code": "text_length",
-    "message_has": "4 to 300"
-  },
-  "quote_too_short.txt": {
-    "code": "text_length",
-    "message_has": "Quote"
-  },
-  "format_is_a_line_name.txt": {
-    "code": "unknown_format",
-    "message_has": "'performance'"
-  },
-  "format_retail_media.txt": {
-    "code": "unknown_format",
-    "message_has": "'retail media'"
-  },
-  "format_id_does_not_exist.txt": {
-    "code": "unknown_format",
-    "message_has": "U-99"
-  },
-  "price_basis_id_does_not_exist.txt": {
-    "code": "unknown_price_basis",
-    "message_has": "P-99"
-  },
-  "hosts_mixed.txt": {
-    "code": "hosts_mixed",
-    "message_has": "beside a name"
-  },
-  "hosts_with_a_comma.txt": {
-    "code": "hosts_separator",
-    "message_has": "semicolon"
-  },
-  "reward_of_unknown_unit.txt": {
-    "code": "reward_of",
-    "message_has": "unit 7"
-  },
-  "branded_reward_without_unit.txt": {
-    "code": "reward_needs_unit",
-    "message_has": "Reward of: 1"
-  },
-  "evidence_in_a_unit_of_a_proposed_line.txt": {
-    "code": "evidence_place",
-    "message_has": "Event"
-  },
-  "amount_in_terms.txt": {
-    "code": "amount",
-    "message_has": "Terms"
+  "units_missing_json.json": {
+    "code": "missing_field",
+    "message_has": "units"
   }
 }

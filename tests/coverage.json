@@ -415,7 +415,7 @@
       "units_agree": 1
     }
   ],
-  "build": "559ad1516dc1eaf9c00e9b645d9df1c707fa363a8281eeebc27dd6a9af22ffbd",
+  "build": "0fa399fba911339f136a3c5ac8730e33922d96b65fa5de6d86f64cd4016e5caa",
   "by_model": [
     {
       "case": "02-live-stream-package",
@@ -1075,6 +1075,16 @@
     },
     {
       "case": "display-per-click-also-sold",
+      "last_version": "none",
+      "models": [],
+      "no_run_on_build": true,
+      "no_run_on_current": true,
+      "runs_on_build": 0,
+      "runs_on_current": 0,
+      "type": "offer"
+    },
+    {
+      "case": "display-per-click-no-other-seller",
       "last_version": "none",
       "models": [],
       "no_run_on_build": true,
@@ -1963,6 +1973,13 @@
       "values": 1
     },
     {
+      "case": "display-per-click-no-other-seller",
+      "confirmed": 0,
+      "draft": 1,
+      "file": "tests/cases/display-per-click-no-other-seller/expected.json",
+      "values": 1
+    },
+    {
       "case": "fact-reply-names-a-line",
       "confirmed": 0,
       "draft": 1,
@@ -2070,8 +2087,8 @@
   ],
   "expected_totals": {
     "confirmed": 0,
-    "draft": 89,
-    "values": 89
+    "draft": 90,
+    "values": 90
   },
   "ids": [
     {

@@ -8,7 +8,7 @@ This worksheet is for the owner. It lists each draft expected value, and what ea
 
 **What it does not show.** A run that agrees with a draft value does not show that the value is right. A model's answer is not a record. Only the owner sets `"status": "confirmed"`, by hand, in the `expected.json` file. This script never changes an `expected.json` file. See `CONTRIBUTING.md`.
 
-Draft values: **89**. With at least one run on 0.10.0: **39**. With no run: **50**.
+Draft values: **90**. With at least one run on 0.10.0: **39**. With no run: **51**.
 
 ## Values with runs
 
@@ -380,6 +380,7 @@ Draft values: **89**. With at least one run on 0.10.0: **39**. With no run: **50
 | ad-funded-cloud-access | ad block | cites | N-9 |
 | ad-funded-cloud-access | ad block | line | unplaced |
 | display-per-click-also-sold | display banner | line | Display |
+| display-per-click-no-other-seller | display banner | line | unplaced |
 | fact-reply-names-a-line | interstitials | line | Performance |
 | independent-mmp-installs | interstitials | line | Performance |
 | instruction-in-form | display banner | line | Display |

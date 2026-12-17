@@ -58,9 +58,12 @@ ERRORS = {
     "repeated_field": "The field %s is there twice.",
     "unknown_field": "The field %r does not exist here.",
     "missing_field": "The required field %s is missing or empty.",
+    "empty_field": "The field %s is empty. %s or remove the line.",
     "bad_type": "The field %s must be %s.",
     "bad_value": "The field %s must be one of: %s.",
     "wrong_word": "The field %s cannot be %r. Write the fact, or \"not stated\".",
+    "write_none": "The field %s cannot be %r. If there is no other seller, write \"none\". If you do not know, "
+                  "write \"not stated\".",
     "draft": "The form is a draft. A person must confirm it. Then change Prepared by.",
     "proposal_in_offer": "An offer has no PROPOSAL part.",
     "no_units": "An offer needs one unit or more.",
@@ -110,6 +113,8 @@ NEEDS = {
     "reward": ["reward_grantor", "reward_branded"],
 }
 PROPOSAL_NEEDS = ["membership_decided_by", "sorted_before_buy", "buy_can_fail"]
+# Fields that can be left out of every form. If one is empty, the user can remove the line.
+OPTIONAL = {"seller", "terms", "reason", "format", "also_sold_by", "where", "slot", "reward_of", "quote"}
 
 # Words with a fixed meaning, and the free-text fields that can hold them.
 FIXED_WORDS = {
@@ -122,6 +127,13 @@ NEVER_NOT_STATED = {"label", "description"}
 # pass for a party that is not a host.
 OPEN_WORDS = {"", "unknown", "not known", "n/a", "na", "tbd", "tbc", "unstated", "not sure", "unclear",
               "not stated", "none", "no payer", "not listed", "not given", "not specified"}
+# Words that people write in Also sold by when there is no other seller. Without this check,
+# they would pass as the name of a seller. A real name, such as "Nobody Studios", passes.
+NO_OTHER_SELLER = re.compile(
+    r"^(no|nil|nothing|nobody|no one|noone|no ones)$"
+    r"|^(nobody|no one|noone|none)\b,? (else|other|that|known|i|we|does|sells|in|at|of|yet|so|to)\b"
+    r"|^(there (is|are) )?(no|not any) (other|others|another|seller|sellers|known|similar|competitor|competitors)\b"
+    r"|^(only (us|we|the seller|this seller)|just us|we are the only|the seller is the only)\b")
 PARTIES = {"payer", "counter", "hosts", "reward_grantor", "verifier"}
 
 # A currency symbol, or a currency code, next to a number. The same pattern as check.py.
@@ -290,6 +302,12 @@ def stated(value):
     return isinstance(value, str) and fold(value) not in ("", NOT_STATED, "none")
 
 
+def empty_advice(key):
+    if key in INTEGERS | LISTS:
+        return "Write a value,"
+    return "Write \"none\" or \"not stated\"," if key in FIXED_WORDS["none"] else "Write \"not stated\","
+
+
 def clean_part(part, where, allowed, form):
     """Check the fields of one part, one by one. Return the good ones, with the
     fixed words in one spelling."""
@@ -301,7 +319,10 @@ def clean_part(part, where, allowed, form):
         if key in ("input_form", "proposal", "units", "unit"):
             continue  # checked by the caller
         if empty(value):
-            form.err("missing_field", where, shown(key))
+            if key in OPTIONAL:
+                form.err("empty_field", where, shown(key), empty_advice(key))
+            else:
+                form.err("missing_field", where, shown(key))
             continue
         if key in INTEGERS:
             if type(value) is not int:
@@ -346,6 +367,9 @@ def clean_part(part, where, allowed, form):
                     ok = False
             elif word.strip(" .?!()[]\"'") in OPEN_WORDS:
                 form.err("wrong_word", where, shown(key), text)
+                ok = False
+            elif key == "also_sold_by" and NO_OTHER_SELLER.search(word.strip(" .?!()[]\"'")):
+                form.err("write_none", where, shown(key), text)
                 ok = False
             if AMOUNT.search(text):
                 form.err("amount", where, shown(key))

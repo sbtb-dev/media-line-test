@@ -32,6 +32,7 @@ The rules that all forms follow:
 | 15 | Unit 2, the logo on a billboard, has no `Slot`. The description names a billboard, so the draft line is Display. |
 | 25, 26 | `Slot` is `yes`: the texts name a standard flat creative, and one flat design that the buyer supplies. |
 | display-per-click-also-sold | Claude wrote the text and the form. `Also sold by` names a news site. |
+| display-per-click-no-other-seller | Claude wrote the text and the form. `Also sold by` is `none`. |
 | 29 | The event is `not stated`. The price basis, booked appointments, is an outcome on the buyer's side, and the buyer counts it. |
 | ad-funded-cloud-access | The price basis is "Minutes of access", so the draft value is "unplaced". Payer: buyer, although the text names no buyer. |
 | seller-counted-installs, independent-mmp-installs | Both forms name the game's publisher as a host. The text says only "in-game". The two forms differ in the counter only, with the terms about it. |

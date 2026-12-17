@@ -202,7 +202,8 @@ Reason: case 25 named F-2 as the failed step in one run and F-3 in two. The glos
 - **Words.** "Route" is now only a currency or a record. `RULE.md` (N-2 and section 5) says "buying route" for the deal term. The glossary has "currency route" and "record route" for a claim, and "currency" and "record" for one that passes. A party that is paid only to count is not a host.
 - **Draft expected values.** Case 25 fails at F-3, not F-2. Unit 2 of case 15 is Display, not a presence. `compare_case.py` now also compares the failed step, and six cases name one.
 - **Case 28** has one more sentence in its text, so that it still passes F-4. The worked case in `APPLIED.md` has the same.
-- **`display-per-click-also-sold`, new.** There are now 49 placement cases.
+- **The form check** rejects words such as "no one" in `also_sold_by` (`write_none`), because they would pass as the name of a seller. An empty optional field has its own error (`empty_field`), which does not call the field required.
+- **`display-per-click-also-sold` and `display-per-click-no-other-seller`, new.** There are now 50 placement cases.
 - **A stopping rule** in `STABILITY.md`, section 2.
 - **The manifest hash of both skills changes.** No model run was made on the new build.
 

@@ -131,6 +131,29 @@ class SlotAndAlsoSoldBy(unittest.TestCase):
         for extra, code in (("Slot: maybe", "bad_value"), ("Also sold by: unknown", "wrong_word")):
             self.assertEqual([e[0] for e in self.change(extra)[0]], [code], extra)
 
+    def test_words_for_no_other_seller_are_not_a_name(self):
+        for text in ("no one", "No one.", "nobody", "no", "No other seller", "no others", "none that I know of",
+                     "nobody else sells it", "No known sellers", "There is no other seller", "only us",
+                     "We are the only seller"):
+            self.assertEqual([e[0] for e in self.change("Also sold by: " + text)[0]], ["write_none"], text)
+
+    def test_a_real_name_that_starts_the_same_way_passes(self):
+        for text in ("Nobody Studios", "No Frills Media", "Nordic News", "Only News Network", "None Such Media",
+                     "Other retailers"):
+            self.assertEqual(self.change("Also sold by: " + text)[0], [], text)
+
+    def test_the_message_for_an_empty_optional_field(self):
+        for extra, has in (("Also sold by:", '"none" or "not stated"'), ("Slot:", 'Write "not stated"'),
+                           ("Where:", 'Write "not stated"'), ("Reward of:", "Write a value")):
+            errors = self.change(extra)[0]
+            self.assertEqual([e[0] for e in errors], ["empty_field"], extra)
+            self.assertIn(has, errors[0][2])
+
+    def test_the_optional_fields_are_never_required(self):
+        needed = cf.REQUIRED_TOP + cf.REQUIRED_UNIT + cf.REQUIRED_OFFER_UNIT + cf.REQUIRED_PROPOSAL + cf.PROPOSAL_NEEDS
+        needed += [name for names in cf.NEEDS.values() for name in names] + ["buyer", "reported_results"]
+        self.assertFalse(cf.OPTIONAL & set(needed))
+
 
 class LabelLookup(unittest.TestCase):
     def test_the_units_come_from_the_entry(self):

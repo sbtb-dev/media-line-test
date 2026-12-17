@@ -1,0 +1,15 @@
+{
+  "case": "display-per-click-no-other-seller",
+  "status": "draft",
+  "notes": "SR-price-basis, statement 3, with also_sold_by: none. Every value is a draft. The owner confirms it before it counts.",
+  "items": [
+    {
+      "unit": 1,
+      "name": "display banner",
+      "line": {
+        "value": "unplaced",
+        "status": "draft"
+      }
+    }
+  ]
+}
