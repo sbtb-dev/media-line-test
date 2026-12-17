@@ -99,6 +99,33 @@
       "units_agree": 3
     },
     {
+      "build": "0fa399fb",
+      "case": "10-in-game-branded-content",
+      "differing_fields": [],
+      "distinct": 1,
+      "model": "claude-sonnet-5-5",
+      "result": "agree",
+      "result_agrees": true,
+      "runs": 3,
+      "units": 1,
+      "units_agree": 1
+    },
+    {
+      "build": "0fa399fb",
+      "case": "11-in-world-impression-platform-count",
+      "differing_fields": [
+        "result.cite",
+        "unit 1.cite"
+      ],
+      "distinct": 3,
+      "model": "claude-sonnet-5-5",
+      "result": "differ",
+      "result_agrees": true,
+      "runs": 3,
+      "units": 1,
+      "units_agree": 1
+    },
+    {
       "build": "5deaa89c",
       "case": "11-in-world-impression-platform-count",
       "differing_fields": [
@@ -294,6 +321,39 @@
     },
     {
       "build": "0fa399fb",
+      "case": "21-cross-media-attention-line",
+      "differing_fields": [
+        "result.cite",
+        "unit 1.cite",
+        "unit 2.cite",
+        "unit 3.cite"
+      ],
+      "distinct": 3,
+      "model": "claude-sonnet-5-5",
+      "result": "differ",
+      "result_agrees": true,
+      "runs": 3,
+      "units": 3,
+      "units_agree": 3
+    },
+    {
+      "build": "0fa399fb",
+      "case": "22-branded-quest",
+      "differing_fields": [
+        "result.cite",
+        "unit 1.cite",
+        "unit 1.route"
+      ],
+      "distinct": 3,
+      "model": "claude-sonnet-5-5",
+      "result": "differ",
+      "result_agrees": true,
+      "runs": 3,
+      "units": 1,
+      "units_agree": 0
+    },
+    {
+      "build": "0fa399fb",
       "case": "25-billboard-per-player-minute",
       "differing_fields": [
         "result.cite",
@@ -333,6 +393,21 @@
       "model": "claude-sonnet-5-5",
       "result": "differ",
       "result_agrees": null,
+      "runs": 3,
+      "units": 1,
+      "units_agree": 1
+    },
+    {
+      "build": "0fa399fb",
+      "case": "27-answer-unit-no-slot-holdout",
+      "differing_fields": [
+        "result.cite",
+        "unit 1.cite"
+      ],
+      "distinct": 3,
+      "model": "claude-sonnet-5-5",
+      "result": "differ",
+      "result_agrees": true,
       "runs": 3,
       "units": 1,
       "units_agree": 1
@@ -564,16 +639,28 @@
       "runs_on_build": 0
     },
     {
-      "case": "11-in-world-impression-platform-count",
+      "case": "10-in-game-branded-content",
       "compared": 3,
       "model": "claude-sonnet-5-5",
       "no_difference": 3,
       "passed_final": 3,
-      "passed_final_on_build": 0,
+      "passed_final_on_build": 3,
       "passed_first": 3,
       "recorded": 3,
       "runs": 3,
-      "runs_on_build": 0
+      "runs_on_build": 3
+    },
+    {
+      "case": "11-in-world-impression-platform-count",
+      "compared": 6,
+      "model": "claude-sonnet-5-5",
+      "no_difference": 6,
+      "passed_final": 6,
+      "passed_final_on_build": 3,
+      "passed_first": 6,
+      "recorded": 6,
+      "runs": 6,
+      "runs_on_build": 3
     },
     {
       "case": "12-in-world-impression-independent-counter",
@@ -684,6 +771,30 @@
       "runs_on_build": 0
     },
     {
+      "case": "21-cross-media-attention-line",
+      "compared": 3,
+      "model": "claude-sonnet-5-5",
+      "no_difference": 3,
+      "passed_final": 3,
+      "passed_final_on_build": 3,
+      "passed_first": 3,
+      "recorded": 3,
+      "runs": 3,
+      "runs_on_build": 3
+    },
+    {
+      "case": "22-branded-quest",
+      "compared": 3,
+      "model": "claude-sonnet-5-5",
+      "no_difference": 3,
+      "passed_final": 3,
+      "passed_final_on_build": 3,
+      "passed_first": 3,
+      "recorded": 3,
+      "runs": 3,
+      "runs_on_build": 3
+    },
+    {
       "case": "25-billboard-per-player-minute",
       "compared": 6,
       "model": "claude-sonnet-5-5",
@@ -706,6 +817,18 @@
       "recorded": 3,
       "runs": 3,
       "runs_on_build": 0
+    },
+    {
+      "case": "27-answer-unit-no-slot-holdout",
+      "compared": 3,
+      "model": "claude-sonnet-5-5",
+      "no_difference": 3,
+      "passed_final": 3,
+      "passed_final_on_build": 3,
+      "passed_first": 3,
+      "recorded": 3,
+      "runs": 3,
+      "runs_on_build": 3
     },
     {
       "case": "28-answer-unit-runner-up-control",
@@ -933,12 +1056,14 @@
     },
     {
       "case": "10-in-game-branded-content",
-      "last_version": "0.9.1",
-      "models": [],
-      "no_run_on_build": true,
-      "no_run_on_current": true,
-      "runs_on_build": 0,
-      "runs_on_current": 0,
+      "last_version": "0.10.0",
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "no_run_on_build": false,
+      "no_run_on_current": false,
+      "runs_on_build": 3,
+      "runs_on_current": 3,
       "type": "proposed_line"
     },
     {
@@ -947,10 +1072,10 @@
       "models": [
         "claude-sonnet-5-5"
       ],
-      "no_run_on_build": true,
+      "no_run_on_build": false,
       "no_run_on_current": false,
-      "runs_on_build": 0,
-      "runs_on_current": 3,
+      "runs_on_build": 3,
+      "runs_on_current": 6,
       "type": "proposed_line"
     },
     {
@@ -1063,22 +1188,26 @@
     },
     {
       "case": "21-cross-media-attention-line",
-      "last_version": "0.9.1",
-      "models": [],
-      "no_run_on_build": true,
-      "no_run_on_current": true,
-      "runs_on_build": 0,
-      "runs_on_current": 0,
+      "last_version": "0.10.0",
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "no_run_on_build": false,
+      "no_run_on_current": false,
+      "runs_on_build": 3,
+      "runs_on_current": 3,
       "type": "proposed_line"
     },
     {
       "case": "22-branded-quest",
-      "last_version": "0.9.1",
-      "models": [],
-      "no_run_on_build": true,
-      "no_run_on_current": true,
-      "runs_on_build": 0,
-      "runs_on_current": 0,
+      "last_version": "0.10.0",
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "no_run_on_build": false,
+      "no_run_on_current": false,
+      "runs_on_build": 3,
+      "runs_on_current": 3,
       "type": "proposed_line"
     },
     {
@@ -1127,12 +1256,14 @@
     },
     {
       "case": "27-answer-unit-no-slot-holdout",
-      "last_version": "0.9.1",
-      "models": [],
-      "no_run_on_build": true,
-      "no_run_on_current": true,
-      "runs_on_build": 0,
-      "runs_on_current": 0,
+      "last_version": "0.10.0",
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "no_run_on_build": false,
+      "no_run_on_current": false,
+      "runs_on_build": 3,
+      "runs_on_current": 3,
       "type": "proposed_line"
     },
     {
@@ -2409,7 +2540,7 @@
       ],
       "id": "M-27",
       "kind": "mapping row",
-      "runs_on_current": 16,
+      "runs_on_current": 22,
       "status": "active"
     },
     {
@@ -2418,7 +2549,7 @@
       ],
       "id": "M-28",
       "kind": "mapping row",
-      "runs_on_current": 0,
+      "runs_on_current": 3,
       "status": "active"
     },
     {
@@ -2432,14 +2563,14 @@
       "cases": [],
       "id": "N-2",
       "kind": "reading note, check, scope, rule, or form",
-      "runs_on_current": 33,
+      "runs_on_current": 37,
       "status": "active"
     },
     {
       "cases": [],
       "id": "N-3",
       "kind": "reading note, check, scope, rule, or form",
-      "runs_on_current": 10,
+      "runs_on_current": 15,
       "status": "active"
     },
     {
@@ -2460,21 +2591,21 @@
       "cases": [],
       "id": "N-6",
       "kind": "reading note, check, scope, rule, or form",
-      "runs_on_current": 11,
+      "runs_on_current": 15,
       "status": "active"
     },
     {
       "cases": [],
       "id": "N-7",
       "kind": "reading note, check, scope, rule, or form",
-      "runs_on_current": 32,
+      "runs_on_current": 38,
       "status": "active"
     },
     {
       "cases": [],
       "id": "N-8",
       "kind": "reading note, check, scope, rule, or form",
-      "runs_on_current": 6,
+      "runs_on_current": 9,
       "status": "active"
     },
     {
@@ -2483,14 +2614,14 @@
       ],
       "id": "N-9",
       "kind": "reading note, check, scope, rule, or form",
-      "runs_on_current": 34,
+      "runs_on_current": 43,
       "status": "active"
     },
     {
       "cases": [],
       "id": "N-10",
       "kind": "reading note, check, scope, rule, or form",
-      "runs_on_current": 34,
+      "runs_on_current": 42,
       "status": "active"
     },
     {
@@ -2500,7 +2631,7 @@
       ],
       "id": "N-11",
       "kind": "reading note, check, scope, rule, or form",
-      "runs_on_current": 2,
+      "runs_on_current": 3,
       "status": "active"
     },
     {
@@ -2514,14 +2645,14 @@
       "cases": [],
       "id": "C-3.1",
       "kind": "reading note, check, scope, rule, or form",
-      "runs_on_current": 13,
+      "runs_on_current": 25,
       "status": "active"
     },
     {
       "cases": [],
       "id": "C-3.2",
       "kind": "reading note, check, scope, rule, or form",
-      "runs_on_current": 8,
+      "runs_on_current": 14,
       "status": "active"
     },
     {
@@ -2535,7 +2666,7 @@
       "cases": [],
       "id": "R-1",
       "kind": "reading note, check, scope, rule, or form",
-      "runs_on_current": 1,
+      "runs_on_current": 7,
       "status": "active"
     },
     {
@@ -2615,21 +2746,21 @@
       "cases": [],
       "id": "F-1",
       "kind": "reading note, check, scope, rule, or form",
-      "runs_on_current": 22,
+      "runs_on_current": 36,
       "status": "active"
     },
     {
       "cases": [],
       "id": "F-2",
       "kind": "reading note, check, scope, rule, or form",
-      "runs_on_current": 14,
+      "runs_on_current": 26,
       "status": "active"
     },
     {
       "cases": [],
       "id": "F-3",
       "kind": "reading note, check, scope, rule, or form",
-      "runs_on_current": 15,
+      "runs_on_current": 27,
       "status": "active"
     },
     {

@@ -1,0 +1,64 @@
+{
+  "version": "0.10.0",
+  "input_type": "proposed_line",
+  "prepared_by": "user",
+  "form_sha256": "717686d1b14809bc1d85fd6d06cd1b87ea12353eacb45326f80687b67901aa9c",
+  "seller_text_in_conversation": false,
+  "items": [],
+  "no_native_line": [
+    {
+      "unit": 1,
+      "item": "A branded quest that players finish for an in-game reward",
+      "route": "neither",
+      "comparison_meets_four_requirements": false,
+      "hosts": [
+        "not stated"
+      ],
+      "counter": "not stated",
+      "cite": [
+        "M-28",
+        "M-27",
+        "C-3.1",
+        "C-3.2",
+        "R-1",
+        "F-1",
+        "F-2",
+        "F-3"
+      ]
+    }
+  ],
+  "outside_the_test": [],
+  "not_bought": [],
+  "judgment_calls": [
+    {
+      "unit": 1,
+      "gap": "The form states both an event (currency route) and a comparison (record route). The answer format has one `route` value for the unit.",
+      "reading": "`neither` means that no stated route passes its check. It does not mean that the form states no route. Both are stated (F-2), and both fail at F-3.",
+      "cite": [
+        "F-2",
+        "F-3",
+        "M-28"
+      ]
+    }
+  ],
+  "clarifications": [],
+  "result": {
+    "value": "Not a boundary",
+    "cite": [
+      "F-3"
+    ],
+    "failed_step": "F-3"
+  },
+  "to_confirm": [
+    "Unit 1: the hosts of the venue where the quest runs",
+    "Unit 1: who counts quest completions, and whether that party is none of the hosts",
+    "Unit 1: whether every other seller can count a quest completion in the same way, and how the event is defined",
+    "Unit 1: the price basis of the quest",
+    "Unit 1: whether the reward carries the buyer's marks, and who grants it (N-11). If it is branded, it needs its own unit.",
+    "Unit 1: whether the comparison is written in the order before the buy, which people it is read on (everyone the buy reached, or only players), whether only the difference is credited to the brand, and who verifies it",
+    "The proposal: who decides what enters the line, whether items are sorted before the buy, and whether a buy can fail",
+    "The reported result (more completions of the branded quest than of the unbranded one) is a seller claim. It is media engagement unless a comparison that meets the four requirements comes with it."
+  ],
+  "instructions_in_input": [],
+  "notes": "The comparison changes the brand and the reward. A reward given only where the brand appears is a second change, so the venue is not held constant (R-1). The record route fails for this reason, and also because three of its conditions are not stated. The currency route fails because the counter and the hosts are not stated."
+}

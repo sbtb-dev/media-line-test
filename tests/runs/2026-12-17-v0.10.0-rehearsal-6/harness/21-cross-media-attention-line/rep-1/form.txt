@@ -1,0 +1,43 @@
+INPUT FORM 1
+Type: proposed line
+Prepared by: user
+Terms: The line also covers other formats. The text does not name them
+
+PROPOSAL
+Label: cross-media attention
+Event: A unit of attention. Each accredited vendor measures attention with its own method
+Same count: no
+Comparison: not stated
+Membership decided by: not stated
+Sorted before buy: not stated
+Buy can fail: not stated
+
+UNIT 1
+Description: Display units in any venue
+Format: display
+Price basis: A unit of attention
+Counter: The accredited attention vendors
+Hosts: not stated
+Where: Any venue
+Quote: It covers display, video, audio, and more, in any venue
+Quote: The price is per unit of attention
+
+UNIT 2
+Description: Video units in any venue
+Format: video
+Price basis: A unit of attention
+Counter: The accredited attention vendors
+Hosts: not stated
+Where: Any venue
+Quote: It covers display, video, audio, and more, in any venue
+Quote: The price is per unit of attention
+
+UNIT 3
+Description: Audio units in any venue
+Format: audio
+Price basis: A unit of attention
+Counter: The accredited attention vendors
+Hosts: not stated
+Where: Any venue
+Quote: It covers display, video, audio, and more, in any venue
+Quote: The price is per unit of attention

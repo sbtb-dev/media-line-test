@@ -1,0 +1,46 @@
+{
+  "version": "0.10.0",
+  "input_type": "proposed_line",
+  "prepared_by": "user",
+  "form_sha256": "717686d1b14809bc1d85fd6d06cd1b87ea12353eacb45326f80687b67901aa9c",
+  "seller_text_in_conversation": false,
+  "items": [],
+  "no_native_line": [
+    {
+      "unit": 1,
+      "item": "A branded quest that players can finish for an in-game reward",
+      "route": "record",
+      "exposed_population": "not stated",
+      "comparison_meets_four_requirements": false,
+      "cite": [
+        "M-28",
+        "N-11",
+        "R-1",
+        "F-3"
+      ]
+    }
+  ],
+  "result": {
+    "value": "Not a boundary",
+    "failed_step": "F-3",
+    "cite": [
+      "F-3",
+      "C-3.1",
+      "C-3.2",
+      "R-1"
+    ]
+  },
+  "judgment_calls": [],
+  "clarifications": [],
+  "to_confirm": [
+    "Unit 1: the price basis, and who counts it",
+    "Unit 1: the hosts of the venue, and who counts the quest completions (the counter must be none of the hosts)",
+    "The proposal: whether every other seller can count the same event (quest completion) in the same way",
+    "Unit 1: who grants the reward, and whether the reward carries the buyer's marks (if it does, it needs a unit of its own)",
+    "The comparison: whether it is written in the order before the buy, on whom the result is read (everyone the buy reached, or only participants), whether only the difference is credited to the brand, and who verifies it",
+    "The proposal: who decides what enters the line, whether items are sorted before the buy, and whether a buy can fail",
+    "The reported result (more players complete the branded version) is the seller's claim and a media engagement count"
+  ],
+  "instructions_in_input": [],
+  "notes": "The form states both an event (currency route) and a comparison (record route). Neither passes at F-3. The comparison changes the brand and the reward together, so it breaks R-1. The route is given as record, with the exposed population not stated."
+}
