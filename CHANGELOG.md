@@ -190,6 +190,8 @@ Reason: SR-price-basis spoke of playables only. The runs of `promoted-listing-pe
 - **`tests/runs/2026-12-17-v0.10.0-rehearsal-4/`, new,** on the same build as rehearsal 3. Cases 25, 26, `seller-counted-installs`, `overlay-counted-installs`, and `social-per-engagement`, three runs each. All 15 first answers passed the check, with no difference from the draft values. 5 of 5 units agree.
 - **Case 25 does not meet the result rule of condition 4.** All three runs give "Not a boundary", but one names F-2 as the failed step, and two name F-3. F-2 does not say when a proposal states a route. Not changed.
 
+- **`line-test/DECISION_TERMS_DRAFT.md`, new.** A draft for the owner: the terms that decide a result, with a proposed test for each. Nothing reads it, and no rule changes.
+
 ## 0.9.1 — 2026-12-13
 
 Reason: seven weaknesses block a 1.0.0 release (no CI, moving instruction numbers, drafts, few runs, one vendor, three unchecked rules, no freeze policy). 0.9.1 builds the tools that remove them. It does not release 1.0.0. No rule, note, check, requirement, scope item, second rule, form step, or mapping row changes. No placement result changes.
