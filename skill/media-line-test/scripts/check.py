@@ -152,6 +152,15 @@ def is_unit(value):
     return type(value) is int and value > 0
 
 
+def locate(section, index, entry):
+    """The place of an entry in an error. The index counts from 1. The unit number of the
+    form follows it, so that a reader does not depend on how the list is counted."""
+    where = "%s[%d]" % (section, index)
+    if isinstance(entry, dict) and is_unit(entry.get("unit")):
+        where += " (unit %d)" % entry["unit"]
+    return where
+
+
 def check_answer(answer, data, version, form=None, units_data=None):
     errors = []
     statuses = id_status(data)
@@ -233,7 +242,9 @@ def check_answer(answer, data, version, form=None, units_data=None):
             allowed = set()
             for cite in cites if isinstance(cites, list) else []:
                 allowed |= row_formats.get(cite, set()) if isinstance(cite, str) else set()
-            if len(allowed) != 1 or form is None:
+            if len(allowed) != 1 or form is None or entry.get("unplaced") is True:
+                # An unplaced unit cites the rows that it could not choose between.
+                # They do not decide its format.
                 allowed |= {"not_stated", None}
             if form is None or answered(entry.get("unit"), "format"):
                 allowed |= {i for i in active_units if i.startswith("U-")} | {"not_listed"}
@@ -322,7 +333,7 @@ def check_answer(answer, data, version, form=None, units_data=None):
             err("Format: '%s' must be a list" % section)
             continue
         for index, entry in enumerate(entries, 1):
-            where = "%s[%d]" % (section, index)
+            where = locate(section, index, entry)
             if not isinstance(entry, dict):
                 err("%s: must be an object" % where)
                 continue
@@ -341,7 +352,7 @@ def check_answer(answer, data, version, form=None, units_data=None):
         entries = answer.get(section, [])
         for index, entry in enumerate(entries if isinstance(entries, list) else [], 1):
             if isinstance(entry, dict):
-                yield "%s[%d]" % (section, index), entry
+                yield locate(section, index, entry), entry
 
     # The parts that the buyer does not buy (S-6.7)
     for where, entry in entries_of("not_bought"):

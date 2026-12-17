@@ -97,5 +97,5 @@
     "Hosts: seller; The game's publisher",
     ""
   ],
-  "_expect_error": "not_bought[1]: the form says that the buyer pays for unit 1, and that it is offered now"
+  "_expect_error": "not_bought[1] (unit 1): the form says that the buyer pays for unit 1, and that it is offered now"
 }

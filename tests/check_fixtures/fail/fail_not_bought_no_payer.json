@@ -35,5 +35,5 @@
   "clarifications": [],
   "to_confirm": [],
   "instructions_in_input": [],
-  "_expect_error": "not_bought[1]: field 'payer' is missing"
+  "_expect_error": "not_bought[1] (unit 2): field 'payer' is missing"
 }

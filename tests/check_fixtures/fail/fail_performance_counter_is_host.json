@@ -33,5 +33,5 @@
   "clarifications": [],
   "to_confirm": [],
   "instructions_in_input": [],
-  "_expect_error": "items[1]: placed in performance on a count by a host (N-5, N-10)."
+  "_expect_error": "items[1] (unit 1): placed in performance on a count by a host (N-5, N-10)."
 }

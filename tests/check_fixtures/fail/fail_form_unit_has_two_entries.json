@@ -106,5 +106,5 @@
     "Hosts: seller; The game's publisher",
     ""
   ],
-  "_expect_error": "outside_the_test[1]: unit 1 already has an entry at items[1]"
+  "_expect_error": "outside_the_test[1] (unit 1): unit 1 already has an entry at items[1] (unit 1)"
 }

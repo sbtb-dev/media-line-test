@@ -98,5 +98,5 @@
     "Hosts: seller; The game's publisher",
     ""
   ],
-  "_expect_error": "items[2]: 'price_basis' is 'Impressions', unit 2 of the form has 'Player-minutes'"
+  "_expect_error": "items[2] (unit 2): 'price_basis' is 'Impressions', unit 2 of the form has 'Player-minutes'"
 }

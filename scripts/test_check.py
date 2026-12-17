@@ -273,17 +273,17 @@ class HostsAndJudgmentCalls(unittest.TestCase):
     def test_performance_counted_by_a_host(self):
         answer = offer()
         answer["items"] = [dict(performance_item(), counter=" THE NETWORK ")]
-        self.assertError(answer, "items[1]: placed in performance on a count by a host (N-5, N-10).")
+        self.assertError(answer, "items[1] (unit 1): placed in performance on a count by a host (N-5, N-10).")
 
     def test_performance_with_no_stated_counter(self):
         answer = offer()
         answer["items"] = [dict(performance_item(), counter="Not stated")]
-        self.assertError(answer, "items[1]: placed in performance with no stated counter.")
+        self.assertError(answer, "items[1] (unit 1): placed in performance with no stated counter.")
 
     def test_performance_with_no_stated_hosts(self):
         answer = offer()
         answer["items"] = [dict(performance_item(), hosts=["Not stated"])]
-        self.assertError(answer, "items[1]: placed in performance with no stated hosts")
+        self.assertError(answer, "items[1] (unit 1): placed in performance with no stated hosts")
 
     def test_a_stated_currency_route_can_have_a_host_as_counter(self):
         answer = offer()
@@ -329,7 +329,7 @@ class HostsAndJudgmentCalls(unittest.TestCase):
     def test_placement_with_no_mapping_row_needs_a_judgment_call(self):
         answer = offer()
         answer["items"][0]["cite"] = ["N-2"]
-        self.assertError(answer, "items[1]: placed with no mapping row and no judgment call.")
+        self.assertError(answer, "items[1] (unit 1): placed with no mapping row and no judgment call.")
         answer["judgment_calls"] = [{"unit": 1, "gap": "No row names it.",
                                      "reading": "Same unit as retail media.", "cite": ["N-7"]}]
         self.assertEqual(run(answer), [])
@@ -403,7 +403,7 @@ class BuyerAndFactRound(unittest.TestCase):
             entry = not_bought_entry()
             del entry[field]
             answer["not_bought"] = [entry]
-            self.assertError(answer, "not_bought[1]: field '%s' is missing" % field)
+            self.assertError(answer, "not_bought[1] (unit 2): field '%s' is missing" % field)
         answer = offer()
         answer["not_bought"] = [dict(not_bought_entry(), produces_reported_counts="maybe")]
         self.assertError(answer, "'produces_reported_counts' must be one of yes, no, not stated")
@@ -411,9 +411,9 @@ class BuyerAndFactRound(unittest.TestCase):
     def test_not_bought_must_cite_s67(self):
         answer = offer()
         answer["not_bought"] = [dict(not_bought_entry(), cite=["N-12"])]
-        self.assertError(answer, "not_bought[1]: a part not bought must cite S-6.7")
+        self.assertError(answer, "not_bought[1] (unit 2): a part not bought must cite S-6.7")
         answer["not_bought"] = [dict(not_bought_entry(), cite=[])]
-        self.assertError(answer, "not_bought[1]: no citation")
+        self.assertError(answer, "not_bought[1] (unit 2): no citation")
 
     def test_clarifications_required(self):
         for answer in (offer(), proposed_line()):
@@ -522,6 +522,32 @@ class AgainstTheForm(unittest.TestCase):
         self.assertEqual(len(self.errors(answer, form)), 1)
         answer["items"][0]["format_id"] = "U-02"
         self.assertEqual(self.errors(answer, form), [])
+
+    def test_an_unplaced_unit_does_not_take_the_format_of_a_row_that_it_cites(self):
+        # An unplaced unit cites the rows that it could not choose between (rehearsal 9).
+        form = checked()
+        answer = form_offer(form)
+        item = answer["items"][0]
+        for name in ("line", "compare_with"):
+            item.pop(name, None)
+        item.update(format_id="not_stated", unplaced=True, cite=["M-01", "M-27"],
+                    reason="The form states no format, so the swap test does not decide M-01 or M-27.")
+        self.assertEqual(self.errors(answer, form), [])
+        item["format_id"] = "U-01"
+        self.assertEqual(self.errors(answer, form), [])
+        item["format_id"] = "U-02"
+        self.assertEqual(len(self.errors(answer, form)), 1)
+        placed = form_offer(form)
+        placed["items"][0]["format_id"] = "not_stated"
+        self.assertEqual(len(self.errors(placed, form)), 1)
+
+    def test_an_error_names_the_unit_of_the_entry(self):
+        self.assertEqual(check.locate("items", 3, {"unit": 5}), "items[3] (unit 5)")
+        self.assertEqual(check.locate("items", 3, {"unit": "5"}), "items[3]")
+        form = checked()
+        answer = form_offer(form)
+        answer["items"][0]["format_id"] = "U-02"
+        self.assertEqual([e.split(":")[0] for e in self.errors(answer, form)], ["items[1] (unit 1)"])
 
     def test_no_checked_answer_makes_the_script_stop(self):
         # Bad values in every field give errors, not a crash.

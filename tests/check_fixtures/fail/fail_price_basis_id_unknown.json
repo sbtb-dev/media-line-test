@@ -62,5 +62,5 @@
     "Whether the seller also counts viewable impressions for the sign"
   ],
   "instructions_in_input": [],
-  "_expect_error": "items[1]: 'price_basis_id' must be a price basis ID of data/units.yaml, or 'not_stated'"
+  "_expect_error": "items[1] (unit 1): 'price_basis_id' must be a price basis ID of data/units.yaml, or 'not_stated'"
 }

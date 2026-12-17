@@ -98,5 +98,5 @@
     "Hosts: seller; The game's publisher",
     ""
   ],
-  "_expect_error": "items[2]: 'format_id' is 'U-02'. It must be U-01"
+  "_expect_error": "items[2] (unit 2): 'format_id' is 'U-02'. It must be U-01"
 }

@@ -98,5 +98,5 @@
     "Hosts: seller; The game's publisher",
     ""
   ],
-  "_expect_error": "items[3]: 'price_basis_id' is 'P-01'. The form gives P-04"
+  "_expect_error": "items[3] (unit 3): 'price_basis_id' is 'P-01'. The form gives P-04"
 }

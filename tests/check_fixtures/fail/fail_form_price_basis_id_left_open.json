@@ -98,5 +98,5 @@
     "Hosts: seller; The game's publisher",
     ""
   ],
-  "_expect_error": "items[2]: the form states a price basis. Use P-08"
+  "_expect_error": "items[2] (unit 2): the form states a price basis. Use P-08"
 }

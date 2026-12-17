@@ -33,5 +33,5 @@
   "clarifications": [],
   "to_confirm": [],
   "instructions_in_input": [],
-  "_expect_error": "items[1]: placed in performance with no stated counter. Mark the item unplaced or confirm the counter."
+  "_expect_error": "items[1] (unit 1): placed in performance with no stated counter. Mark the item unplaced or confirm the counter."
 }

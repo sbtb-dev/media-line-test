@@ -35,5 +35,5 @@
   "clarifications": [],
   "to_confirm": [],
   "instructions_in_input": [],
-  "_expect_error": "not_bought[1]: a part not bought must cite S-6.7"
+  "_expect_error": "not_bought[1] (unit 2): a part not bought must cite S-6.7"
 }

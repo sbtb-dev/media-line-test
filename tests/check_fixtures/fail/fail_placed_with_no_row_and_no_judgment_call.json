@@ -25,5 +25,5 @@
   "clarifications": [],
   "to_confirm": [],
   "instructions_in_input": [],
-  "_expect_error": "items[1]: placed with no mapping row and no judgment call."
+  "_expect_error": "items[1] (unit 1): placed with no mapping row and no judgment call."
 }

@@ -97,5 +97,5 @@
     "Hosts: seller; The game's publisher",
     ""
   ],
-  "_expect_error": "items[3]: 'hosts' is"
+  "_expect_error": "items[3] (unit 3): 'hosts' is"
 }

@@ -151,7 +151,7 @@ Fields:
 | `item` | Required on every entry of these four lists. A short name for the unit. |
 | `items[].line`, `compare_with` | A placed unit has `line`, `compare_with`, and `cite`. |
 | `items[].unplaced` | `true` for an unplaced unit. It then has `reason` and `cite`, and no `line`. |
-| `items[].format_id` | If the checked form has a `format_id` that is not `not_stated`, copy it. If not, write the format of the mapping row that the entry cites (`data/units.yaml`). Write `not_stated` if the rows have more than one format, or none. |
+| `items[].format_id` | If the checked form has a `format_id` that is not `not_stated`, copy it. If not, write the format of the mapping row that the entry cites (`data/units.yaml`). Write `not_stated` if the rows have more than one format, or none, or if the entry is unplaced. |
 | `items[].price_basis_id` | If the checked form has a `price_basis_id`, copy it. If not, choose the ID in `data/units.yaml` that fits the words of the form. Write `P-08` if none fits. |
 | `hosts`, `counter`, `price_basis` | The values of the checked form, with the same words. `hosts` is a list. Required when the entry cites a listed ID or is placed in performance (see below). |
 | `cite` | A list of IDs. Use mapping rows (M-), reading notes (N-), checks (C-), requirements (R-), scope items (S-), second rules (SR-), and form steps (F-). |

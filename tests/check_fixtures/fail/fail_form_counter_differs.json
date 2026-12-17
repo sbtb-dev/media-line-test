@@ -98,5 +98,5 @@
     "Hosts: seller; The game's publisher",
     ""
   ],
-  "_expect_error": "items[3]: 'counter' is 'An auditor', unit 3 of the form has 'A measurement partner'"
+  "_expect_error": "items[3] (unit 3): 'counter' is 'An auditor', unit 3 of the form has 'A measurement partner'"
 }

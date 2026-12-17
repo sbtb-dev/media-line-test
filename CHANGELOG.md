@@ -245,6 +245,15 @@ Reason: unit 8 of `overwolf-2026-11` gave two lines in three runs. Rows M-09 (Sp
 - **The check gave a wrong instruction.** An unplaced item that cites M-01 and M-27, the two rows that it could not choose between, must have the format U-01. The check reads the cites as a placement. All three check failures of run 9 come from this. Not changed.
 - **The check numbers items from 1, in brackets.** A JSON list counts from 0. In one correction the model changed the item after the one that the error named. Not changed.
 
+**Three corrections after rehearsals 8 and 9**
+
+Reason: the owner accepted them on 2026-12-17. Case 01 gave two lines for one unit in three runs. That difference counts for condition 4. The check gave a wrong instruction for an unplaced unit.
+
+- **The event term is now "Sponsorship of a property, and not an event for the buyer".** A property is a thing that another party owns and that exists without this buyer. The owner chose the word, because it is the standard word in sponsorship. Its examples are not a complete list. Sponsorship rights put the buyer's name on the property. If the description names no property, the line is Experiential (M-17). The skill does not ask. A note names the rows that apply before this term: Licensing (M-20), Production (M-21), marks inside play (M-22, M-27), broadcast spots (M-13), and screens at events (M-14). Draft values that change: none.
+- **`check.py` accepts `not_stated` as the format of an unplaced unit.** An unplaced unit cites the rows that it could not choose between. Those cites do not decide its format. The three check failures of rehearsal 9, and one of rehearsal 7, pass with this change. `SKILL.md` says the same. Two new tests.
+- **Each error of `check.py` names the unit**, for example `items[3] (unit 5)`. The index still counts from 1. 18 fail fixtures and 6 tests changed their expected text. One new test.
+- **The manifest hash changes.**
+
 ## 0.9.1 — 2026-12-13
 
 Reason: seven weaknesses block a 1.0.0 release (no CI, moving instruction numbers, drafts, few runs, one vendor, three unchecked rules, no freeze policy). 0.9.1 builds the tools that remove them. It does not release 1.0.0. No rule, note, check, requirement, scope item, second rule, form step, or mapping row changes. No placement result changes.

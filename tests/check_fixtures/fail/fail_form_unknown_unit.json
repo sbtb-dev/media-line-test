@@ -106,5 +106,5 @@
     "Hosts: seller; The game's publisher",
     ""
   ],
-  "_expect_error": "outside_the_test[1]: the form has no unit 4"
+  "_expect_error": "outside_the_test[1] (unit 4): the form has no unit 4"
 }
