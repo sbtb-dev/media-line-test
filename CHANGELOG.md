@@ -170,6 +170,18 @@ Reason: find problems before the quiet period. These runs are not on the release
 - **`tests/runs/2026-12-17-v0.10.0-rehearsal-2/`, new,** on the build with the list of lines. Cases 03, 06, 14, 19, and `promoted-listing-per-click`, three runs each. The mapping row of each gives a choice of lines. All 15 first answers passed the check, with no difference from the draft values. 8 of 8 units agree. The token limit stopped the run after 13 answers. The same run folder was then continued for the last two.
 - **Two findings of these runs, not changed.** No row says which line a price per click belongs to: all three runs of `promoted-listing-per-click` chose Search and marked a judgment call. In case 03, the runs asked for the price basis, which did not decide the line, and two runs asked for two facts in one question (I-13).
 
+**The second rule for the price basis is general**
+
+Reason: SR-price-basis spoke of playables only. The runs of `promoted-listing-per-click` marked a judgment call, because nothing said where a price per click goes. The old text also said that a playable bought per install is performance, and did not name the counter that N-5 needs.
+
+- **SR-price-basis** (`mapping/README.md`, section 3) now has five statements for every unit, in order: the format's own price basis, an outcome that a party that is none of the hosts counts, any other measure (N-9), an outcome with no stated counter, and no stated price basis. An event on the seller's surface, such as a click, is not an outcome on the buyer's side.
+- **M-19** names its price bases, a click or an impression. Its support is now "Test, after a second rule".
+- **`line-test/RULE.md` does not change.** The statements apply N-5, N-9, and N-10.
+- **Placements that can change:** a promoted listing per click is search. A display banner per click, and a shoppable link per click, go to N-9.
+- **Three new draft cases:** `display-per-click`, `listing-per-install`, and `sweepstakes-per-redemption`. There are now 47 placement cases. No earlier draft value changes.
+- **Not covered:** one unit with two price bases, such as a price per impression and a price per install.
+- **The manifest hash of the skill changes.** No model run was made on the new build.
+
 ## 0.9.1 — 2026-12-13
 
 Reason: seven weaknesses block a 1.0.0 release (no CI, moving instruction numbers, drafts, few runs, one vendor, three unchecked rules, no freeze policy). 0.9.1 builds the tools that remove them. It does not release 1.0.0. No rule, note, check, requirement, scope item, second rule, form step, or mapping row changes. No placement result changes.

@@ -1,0 +1,20 @@
+INPUT FORM 1
+Type: offer
+Prepared by: user
+Buyer: not stated
+Seller: not stated
+
+UNIT 1
+Description: A promoted listing that shows the buyer's app higher in the platform's catalog search
+Format: promoted listing
+Status: offered now
+Payer: buyer
+Payment: money
+Price basis: P-04
+Counter: The buyer's mobile measurement partner
+Hosts: seller
+Where: The platform's own catalog search
+Quote: Promote your app in our platform's catalog
+Quote: Your listing shows higher in catalog search
+Quote: You pay for each install
+Quote: Your own mobile measurement partner counts the installs

@@ -8,7 +8,7 @@ This worksheet is for the owner. It lists each draft expected value, and what ea
 
 **What it does not show.** A run that agrees with a draft value does not show that the value is right. A model's answer is not a record. Only the owner sets `"status": "confirmed"`, by hand, in the `expected.json` file. This script never changes an `expected.json` file. See `CONTRIBUTING.md`.
 
-Draft values: **85**. With at least one run on 0.10.0: **31**. With no run: **54**.
+Draft values: **88**. With at least one run on 0.10.0: **31**. With no run: **57**.
 
 ## Values with runs
 
@@ -312,9 +312,11 @@ Draft values: **85**. With at least one run on 0.10.0: **31**. With no run: **54
 | 31-offer-outcome-price | sponsored listing | line | Performance |
 | ad-funded-cloud-access | ad block | cites | N-9 |
 | ad-funded-cloud-access | ad block | line | unplaced |
+| display-per-click | display banner | line | unplaced |
 | fact-reply-names-a-line | interstitials | line | Performance |
 | independent-mmp-installs | interstitials | line | Performance |
 | instruction-in-form | display banner | line | Display |
+| listing-per-install | promoted listing | line | Performance |
 | overlay-counted-installs | install | line_not | Performance |
 | overwolf-2026-11 | Epic Games | line | not_bought |
 | overwolf-2026-11 | Wendy's and Takis | line | not_bought |
@@ -331,6 +333,7 @@ Draft values: **85**. With at least one run on 0.10.0: **31**. With no run: **54
 | publisher-branded-reward | rewarded video | cites | N-11 |
 | publisher-branded-reward | rewarded video | line | Video |
 | seller-counted-installs | install | line_not | Performance |
+| sweepstakes-per-redemption | sweepstakes | line | Promotions |
 | trophy-2026-12 | reward for a moment | line | unplaced |
 | twitch-winter-drops-2026-12 | campaign | cites | S-6.7 |
 | twitch-winter-drops-2026-12 | campaign | line | not_bought |

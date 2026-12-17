@@ -160,9 +160,9 @@ rows:
   - id: "M-19"
     sold_as: "Promoted listings in a platform's own catalog of games or experiences"
     line: "Search or performance, by the price basis"
-    compare_on: "Promoted listings in app stores and marketplaces, on the same price basis"
-    support: "Test, direct"
-    second_rules: []
+    compare_on: "Promoted listings in app stores and marketplaces, on the same price basis: a click or an impression"
+    support: "Test, after a second rule"
+    second_rules: ["SR-price-basis"]
     differs_from_iab: ""
     status: "active"
   - id: "M-20"

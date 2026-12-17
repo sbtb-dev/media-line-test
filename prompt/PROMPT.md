@@ -184,7 +184,16 @@ Every row states its support.
 ## 3. Second rules
 
 - **Performs-the-message.** [SR-performs-message] In a live stream, if the creator performs the brand's message, the item is creator. If the brand's graphic is inserted without the creator's performance, it is display.
-- **Price basis of the buy.** [SR-price-basis] A playable bought per install is performance. A playable bought on impressions or completed plays is display or video.
+- **Price basis of the buy.** [SR-price-basis] The price basis decides the line of every unit. Use the first statement that fits.
+  1. **The price is counted on the format's own price basis,** as its mapping row names it: the format's line. For performance, use statement 2. If the row names no price basis, use the one that the other sellers in that line use, and mark a judgment call.
+  2. **The price is counted on an outcome on the buyer's side,** such as an install, a lead, or a purchase, by a party that is none of the hosts: performance, whatever the format (N-5, N-9, N-10).
+  3. **The price is counted on any other measure, or on an outcome that a host counts:** apply N-9.
+  4. **The price is counted on an outcome, and the counter is not stated:** unplaced. Ask who counts it.
+  5. **No price basis is stated, or the price is only a fixed price:** the row's line. If the row gives a choice that the format does not decide, unplaced.
+
+  An event on the seller's surface, such as a view, a click, or a minute, is not an outcome on the buyer's side, whoever counts it (C-3.2).
+
+  Examples: a playable bought on impressions or completed plays is display or video (1). A playable bought per install is performance if a party that is none of the hosts counts the installs (2). A promoted listing bought per click is search (1). A display banner bought per click is not on the display price basis, so N-9 applies (3).
 - **Targeting is not a unit.** [SR-targeting] An audience segment changes neither the format nor the unit (reading note 2, N-2). It applies to a gaming audience segment sold on another line, and to a retailer's offsite media sold with its gaming audience data.
 - **Payments, not deal names.** [SR-payments] Each payment is placed by what it buys (rule, section 6.1, S-6.1).
 - **Payment in kind.** [SR-in-kind] Media the brand gives as payment is listed as part of the price (rule, section 6.3, S-6.3).
@@ -261,7 +270,7 @@ Read the notes on scope, support labels, and second rules first.
 | M-16 | Sweepstakes, codes, sampling | Promotions | Cost per entry or redemption | Test, direct |
 | M-17 | Launch events, tournaments, play spaces | Experiential, by parts | Each part separately | Test for the line, practice for the method |
 | M-18 | Install offers, offerwalls, shoppable links | Performance | Cost per install or action | Test, direct |
-| M-19 | Promoted listings in a platform's own catalog of games or experiences | Search or performance, by the price basis | Promoted listings in app stores and marketplaces, on the same price basis | Test, direct |
+| M-19 | Promoted listings in a platform's own catalog of games or experiences | Search or performance, by the price basis | Promoted listings in app stores and marketplaces, on the same price basis: a click or an impression | Test, after a second rule |
 | M-20 | Game IP licensed for the brand's products or packaging | Licensing | Royalty, guarantee, term, and territory | Test for the line, practice for the method |
 | M-21 | Game IP licensed for use in the brand's ads | Production | Other rights and production quotes | Extension |
 | M-22 | The brand's marks placed inside play, under any deal name, including a license | No native line | See the row for a brand's presence inside play | Test, after a second rule |

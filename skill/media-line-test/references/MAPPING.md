@@ -25,7 +25,7 @@ Read the notes on scope, support labels, and second rules first.
 | M-16 | Sweepstakes, codes, sampling | Promotions | Cost per entry or redemption | Test, direct |
 | M-17 | Launch events, tournaments, play spaces | Experiential, by parts | Each part separately | Test for the line, practice for the method |
 | M-18 | Install offers, offerwalls, shoppable links | Performance | Cost per install or action | Test, direct |
-| M-19 | Promoted listings in a platform's own catalog of games or experiences | Search or performance, by the price basis | Promoted listings in app stores and marketplaces, on the same price basis | Test, direct |
+| M-19 | Promoted listings in a platform's own catalog of games or experiences | Search or performance, by the price basis | Promoted listings in app stores and marketplaces, on the same price basis: a click or an impression | Test, after a second rule |
 | M-20 | Game IP licensed for the brand's products or packaging | Licensing | Royalty, guarantee, term, and territory | Test for the line, practice for the method |
 | M-21 | Game IP licensed for use in the brand's ads | Production | Other rights and production quotes | Extension |
 | M-22 | The brand's marks placed inside play, under any deal name, including a license | No native line | See the row for a brand's presence inside play | Test, after a second rule |
