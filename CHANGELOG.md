@@ -145,6 +145,14 @@ Reason: the freeze list and the conditions described a skill that reads a seller
 - **`README.md`, `CONTRIBUTING.md`, `tests/README.md`, and `harness/README.md`** say that the light chain is not tested, and list the new files. `WHY.md` does not change: it does not describe the input.
 - **No change to either skill.** No model run was made.
 
+**Rehearsal runs on 0.10.0**
+
+Reason: find problems before the quiet period. These runs are not on the release build, so they do not count for 1.0.0.
+
+- **`tests/runs/2026-12-17-v0.10.0-rehearsal-1/`, new.** Cases 02, 07, 12, 18, and 19, three runs each on `claude-sonnet-5-5`. 14 of 15 first answers passed the check, and 15 of 15 passed after the correction. 11 of 11 units agree.
+- **Case 19 differs from its draft value in each run.** The draft is "Search or performance". The three final answers say "unplaced", because the form states no price basis.
+- **A limit of `check.py`, found in case 19, not changed:** it accepts "Search or performance" as a line, but not "Search" alone.
+
 ## 0.9.1 — 2026-12-13
 
 Reason: seven weaknesses block a 1.0.0 release (no CI, moving instruction numbers, drafts, few runs, one vendor, three unchecked rules, no freeze policy). 0.9.1 builds the tools that remove them. It does not release 1.0.0. No rule, note, check, requirement, scope item, second rule, form step, or mapping row changes. No placement result changes.

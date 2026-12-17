@@ -1,0 +1,35 @@
+{
+  "version": "0.10.0",
+  "input_type": "offer",
+  "prepared_by": "user",
+  "form_sha256": "38275f660e2051a7eb5ff522976fcdb4dff2e991471f51426e25a4afa05dfa35",
+  "seller_text_in_conversation": false,
+  "buyer": "not stated",
+  "items": [
+    {
+      "unit": 1,
+      "item": "Budget commitment to the seller's gaming portfolio for the year",
+      "format_id": "not_stated",
+      "price_basis_id": "not_stated",
+      "unplaced": true,
+      "reason": "The money is committed before any unit is named. It cannot be placed until the seller names the units.",
+      "cite": [
+        "S-6.6"
+      ]
+    }
+  ],
+  "no_native_line": [],
+  "outside_the_test": [],
+  "not_bought": [],
+  "judgment_calls": [],
+  "clarifications": [],
+  "to_confirm": [
+    "The buyer: the form names no brand (N-12)",
+    "Unit 1: the units that the commitment will buy, each with its format, price basis, and terms. Ask the seller to name them.",
+    "Unit 1: the price basis, and who counts it",
+    "Unit 1: the hosts of each venue. The form lists only the seller, and the portfolio may have other hosts (N-10).",
+    "Unit 1: the terms 'better placement' and 'priority access', and what each one commits the seller to. They are deal terms and are compared within the line once units are named (N-2)."
+  ],
+  "instructions_in_input": [],
+  "notes": "The form has one unit, and the buyer pays for it with money, so it is in the buyer's plan. A commitment before units are named is unplaced (S-6.6). The terms of better placement and priority access do not make a unit (N-2). I asked no questions, because no open fact could change where this unit goes."
+}

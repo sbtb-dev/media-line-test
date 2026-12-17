@@ -1,0 +1,40 @@
+{
+  "key": "ea7c67b413c10068e06f842b3b1397edab4c0281303d6e90ea1c5e89d8783195",
+  "key_fields": {
+    "manifest_hash": "dcfd93eeff2818eaf80b02065fcd69dd47e85298b84c4c51d2d98b675c44dddd",
+    "protocol_hash": "c3e432ddca16896bae72a1935b990cc253d21d86188f190969d18ec8618f25fc",
+    "messages_hash": "823259277b373d3e2f651896064df541c4a1d19aa877d315ced9751dab060c81",
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "sampling": {},
+    "case": "02-live-stream-package",
+    "form_sha256": "8fbc987f26c5ebe3b25048786a0789c2e8dc6e2db9f98e811fdb36e8c5821d9c",
+    "reply_sha256": null,
+    "repetition": 1
+  },
+  "case": "02-live-stream-package",
+  "type": "offer",
+  "repetition": 1,
+  "attempt": 1,
+  "turns": 1,
+  "first_pass": true,
+  "final_pass": true,
+  "failure": null,
+  "status": "complete",
+  "questions": 0,
+  "compare": {
+    "answer": "answer.json",
+    "differences": 0,
+    "lines": [
+      "creator mentions your product found: Creator mentions of the buyer's product in a live ; line match",
+      "overlay shows your logo found: Automated overlay showing the buyer's logo in a li; line match"
+    ]
+  },
+  "tokens": {
+    "input": 485,
+    "output": 2202,
+    "cache_read": 0,
+    "cache_write": 33300
+  },
+  "attempts_of_calls": 1
+}

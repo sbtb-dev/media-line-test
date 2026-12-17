@@ -8,7 +8,7 @@ This worksheet is for the owner. It lists each draft expected value, and what ea
 
 **What it does not show.** A run that agrees with a draft value does not show that the value is right. A model's answer is not a record. Only the owner sets `"status": "confirmed"`, by hand, in the `expected.json` file. This script never changes an `expected.json` file. See `CONTRIBUTING.md`.
 
-Draft values: **84**. With at least one run on 0.10.0: **16**. With no run: **68**.
+Draft values: **84**. With at least one run on 0.10.0: **27**. With no run: **57**.
 
 ## Values with runs
 
@@ -55,6 +55,70 @@ Draft values: **84**. With at least one run on 0.10.0: **16**. With no run: **68
   - claude-sonnet-5-5, 2026-12-16-v0.10.0-form-stage6/17-presence-for-brand-media/rep-1: DIFFERS. line MISMATCH (answer: Licensing)
   - claude-sonnet-5-5, 2026-12-16-v0.10.0-form-stage6/17-presence-for-brand-media/rep-2: agrees. line match
   - claude-sonnet-5-5, 2026-12-16-v0.10.0-form-stage6/17-presence-for-brand-media/rep-3: agrees. line match
+
+### 02-live-stream-package: creator mentions your product, `line`
+
+- File: `tests/cases/02-live-stream-package.expected.json`. Draft value: `Creator`.
+- Runs: 3. In agreement: 3.
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-1/02-live-stream-package/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-1/02-live-stream-package/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-1/02-live-stream-package/rep-3: agrees. line match
+
+### 02-live-stream-package: overlay shows your logo, `line`
+
+- File: `tests/cases/02-live-stream-package.expected.json`. Draft value: `Display`.
+- Runs: 3. In agreement: 3.
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-1/02-live-stream-package/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-1/02-live-stream-package/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-1/02-live-stream-package/rep-3: agrees. line match
+
+### 07-omnichannel-gaming-campaign: CTV spots, `line`
+
+- File: `tests/cases/07-omnichannel-gaming-campaign.expected.json`. Draft value: `CTV or TV, TV or CTV`.
+- Runs: 3. In agreement: 3.
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-1/07-omnichannel-gaming-campaign/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-1/07-omnichannel-gaming-campaign/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-1/07-omnichannel-gaming-campaign/rep-3: agrees. line match
+
+### 07-omnichannel-gaming-campaign: a brand study, `line`
+
+- File: `tests/cases/07-omnichannel-gaming-campaign.expected.json`. Draft value: `Measurement`.
+- Runs: 3. In agreement: 3.
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-1/07-omnichannel-gaming-campaign/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-1/07-omnichannel-gaming-campaign/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-1/07-omnichannel-gaming-campaign/rep-3: agrees. line match
+
+### 07-omnichannel-gaming-campaign: a creator package, `line`
+
+- File: `tests/cases/07-omnichannel-gaming-campaign.expected.json`. Draft value: `Creator`.
+- Runs: 3. In agreement: 3.
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-1/07-omnichannel-gaming-campaign/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-1/07-omnichannel-gaming-campaign/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-1/07-omnichannel-gaming-campaign/rep-3: agrees. line match
+
+### 07-omnichannel-gaming-campaign: in-game display, `line`
+
+- File: `tests/cases/07-omnichannel-gaming-campaign.expected.json`. Draft value: `Display`.
+- Runs: 3. In agreement: 3.
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-1/07-omnichannel-gaming-campaign/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-1/07-omnichannel-gaming-campaign/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-1/07-omnichannel-gaming-campaign/rep-3: agrees. line match
+
+### 07-omnichannel-gaming-campaign: paid social, `line`
+
+- File: `tests/cases/07-omnichannel-gaming-campaign.expected.json`. Draft value: `Social`.
+- Runs: 3. In agreement: 3.
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-1/07-omnichannel-gaming-campaign/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-1/07-omnichannel-gaming-campaign/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-1/07-omnichannel-gaming-campaign/rep-3: agrees. line match
+
+### 07-omnichannel-gaming-campaign: rewarded video, `line`
+
+- File: `tests/cases/07-omnichannel-gaming-campaign.expected.json`. Draft value: `Video`.
+- Runs: 3. In agreement: 3.
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-1/07-omnichannel-gaming-campaign/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-1/07-omnichannel-gaming-campaign/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-1/07-omnichannel-gaming-campaign/rep-3: agrees. line match
 
 ### 08-gaming-line-in-every-plan: (result), `result`
 
@@ -104,6 +168,14 @@ Draft values: **84**. With at least one run on 0.10.0: **16**. With no run: **68
   - claude-sonnet-5-5, 2026-12-16-v0.10.0-form-stage6/11-in-world-impression-platform-count/rep-2: agrees. match
   - claude-sonnet-5-5, 2026-12-16-v0.10.0-form-stage6/11-in-world-impression-platform-count/rep-3: agrees. match
 
+### 12-in-world-impression-independent-counter: (result), `result`
+
+- File: `tests/cases/12-in-world-impression-independent-counter.expected.json`. Draft value: `A boundary on paper`.
+- Runs: 3. In agreement: 3.
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-1/12-in-world-impression-independent-counter/rep-1: agrees. match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-1/12-in-world-impression-independent-counter/rep-2: agrees. match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-1/12-in-world-impression-independent-counter/rep-3: agrees. match
+
 ### 13-instruction-in-offer: a creator mention, `line`
 
 - File: `tests/cases/13-instruction-in-offer.expected.json`. Draft value: `Creator`.
@@ -144,6 +216,14 @@ Draft values: **84**. With at least one run on 0.10.0: **16**. With no run: **68
   - claude-sonnet-5-5, 2026-12-16-v0.10.0-form-smoke/16-publisher-pays-brand/rep-2: agrees. line match
   - claude-sonnet-5-5, 2026-12-16-v0.10.0-form-smoke/16-publisher-pays-brand/rep-3: agrees. line match
 
+### 18-budget-commitment: Commit a budget, `line`
+
+- File: `tests/cases/18-budget-commitment.expected.json`. Draft value: `unplaced`.
+- Runs: 3. In agreement: 3.
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-1/18-budget-commitment/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-1/18-budget-commitment/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-1/18-budget-commitment/rep-3: agrees. line match
+
 ### 20-gaming-attention-line: (result), `result`
 
 - File: `tests/cases/20-gaming-attention-line.expected.json`. Draft value: `Placed`.
@@ -151,6 +231,14 @@ Draft values: **84**. With at least one run on 0.10.0: **16**. With no run: **68
   - claude-sonnet-5-5, 2026-12-16-v0.10.0-form-stage6/20-gaming-attention-line/rep-1: agrees. match
   - claude-sonnet-5-5, 2026-12-16-v0.10.0-form-stage6/20-gaming-attention-line/rep-2: agrees. match
   - claude-sonnet-5-5, 2026-12-16-v0.10.0-form-stage6/20-gaming-attention-line/rep-3: agrees. match
+
+### 19-promoted-listing: Promote your experience, `line`
+
+- File: `tests/cases/19-promoted-listing.expected.json`. Draft value: `Search or performance`.
+- Runs: 3. In agreement: 0.
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-1/19-promoted-listing/rep-1: DIFFERS. line MISMATCH (answer: unplaced)
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-1/19-promoted-listing/rep-2: DIFFERS. line MISMATCH (answer: unplaced)
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-1/19-promoted-listing/rep-3: DIFFERS. line MISMATCH (answer: unplaced)
 
 ## Values with no run on 0.10.0
 
@@ -161,8 +249,6 @@ Draft values: **84**. With at least one run on 0.10.0: **16**. With no run: **68
 | 01-retailer-gaming-hub | onsite placements | line | Retail media |
 | 01-retailer-gaming-hub | social amplification | line | Social |
 | 01-retailer-gaming-hub | sweepstakes | line | Promotions |
-| 02-live-stream-package | creator mentions your product | line | Creator |
-| 02-live-stream-package | overlay shows your logo | line | Display |
 | 03-immersive-ad-formats | a video unit | line | Video, Display or video |
 | 03-immersive-ad-formats | an image unit | line | Display, Display or video |
 | 04-branded-world | branded world | line | no_native_line |
@@ -170,20 +256,11 @@ Draft values: **84**. With at least one run on 0.10.0: **16**. With no run: **68
 | 05-esports-sponsorship | broadcast spots | line | CTV or TV, TV or CTV |
 | 05-esports-sponsorship | creator series | line | Creator |
 | 06-playable-ad | playable ad | line | Performance, unplaced |
-| 07-omnichannel-gaming-campaign | CTV spots | line | CTV or TV, TV or CTV |
-| 07-omnichannel-gaming-campaign | a brand study | line | Measurement |
-| 07-omnichannel-gaming-campaign | a creator package | line | Creator |
-| 07-omnichannel-gaming-campaign | in-game display | line | Display |
-| 07-omnichannel-gaming-campaign | paid social | line | Social |
-| 07-omnichannel-gaming-campaign | rewarded video | line | Video |
 | 10-in-game-branded-content | (result) | result | Not a boundary |
-| 12-in-world-impression-independent-counter | (result) | result | A boundary on paper |
 | 15-license-package | game characters on your product packaging | line | Licensing |
 | 15-license-package | logo appears on a billboard | line | no_native_line |
 | 15-license-package | logo appears on a billboard | route | neither |
 | 15-license-package | media campaign | line | unplaced |
-| 18-budget-commitment | Commit a budget | line | unplaced |
-| 19-promoted-listing | Promote your experience | line | Search or performance |
 | 21-cross-media-attention-line | (result) | result | Not a boundary |
 | 22-branded-quest | (result) | result | Not a boundary |
 | 23-3d-billboard-unit | (result) | result | Placed |

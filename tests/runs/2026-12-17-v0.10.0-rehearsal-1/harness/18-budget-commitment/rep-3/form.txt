@@ -1,0 +1,17 @@
+INPUT FORM 1
+Type: offer
+Prepared by: user
+Buyer: not stated
+Seller: not stated
+
+UNIT 1
+Description: A commitment of budget to the seller's gaming portfolio for the year. The units are not named yet
+Status: offered now
+Payer: buyer
+Payment: money
+Price basis: not stated
+Counter: not stated
+Hosts: seller
+Terms: The commitment gives better placement and priority access
+Quote: Commit a budget to our gaming portfolio for the year
+Quote: We will decide the units with you later

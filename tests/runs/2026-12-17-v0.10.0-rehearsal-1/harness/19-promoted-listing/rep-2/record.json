@@ -1,0 +1,41 @@
+{
+  "key": "c838d22ce52af01041dd3a148768ff9c530c0504a0224c8de47f39edcf9d5be7",
+  "key_fields": {
+    "manifest_hash": "dcfd93eeff2818eaf80b02065fcd69dd47e85298b84c4c51d2d98b675c44dddd",
+    "protocol_hash": "c3e432ddca16896bae72a1935b990cc253d21d86188f190969d18ec8618f25fc",
+    "messages_hash": "823259277b373d3e2f651896064df541c4a1d19aa877d315ced9751dab060c81",
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "sampling": {},
+    "case": "19-promoted-listing",
+    "form_sha256": "483f63df1927ecaa3ff09b23325cc97e395a8578fc7539c6bc9e4ee5cb25f887",
+    "reply_sha256": null,
+    "repetition": 2
+  },
+  "case": "19-promoted-listing",
+  "type": "offer",
+  "repetition": 2,
+  "attempt": 1,
+  "turns": 3,
+  "first_pass": false,
+  "final_pass": true,
+  "failure": null,
+  "status": "complete",
+  "questions": 2,
+  "first_message_findings": [],
+  "reply_sent": "no_user",
+  "compare": {
+    "answer": "answer.corrected.json",
+    "differences": 1,
+    "lines": [
+      "Promote your experience found: Promoted listing in the platform's catalog and cat; line MISMATCH (answer: unplaced)"
+    ]
+  },
+  "tokens": {
+    "input": 2673,
+    "output": 3825,
+    "cache_read": 99900,
+    "cache_write": 0
+  },
+  "attempts_of_calls": 3
+}

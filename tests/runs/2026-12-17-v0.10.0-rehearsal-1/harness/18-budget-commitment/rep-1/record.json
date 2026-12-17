@@ -1,0 +1,39 @@
+{
+  "key": "5f723d383288601c1400f57dd27b3c448c38be3164abe2bef3fc7dfc7be9e8b2",
+  "key_fields": {
+    "manifest_hash": "dcfd93eeff2818eaf80b02065fcd69dd47e85298b84c4c51d2d98b675c44dddd",
+    "protocol_hash": "c3e432ddca16896bae72a1935b990cc253d21d86188f190969d18ec8618f25fc",
+    "messages_hash": "823259277b373d3e2f651896064df541c4a1d19aa877d315ced9751dab060c81",
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "sampling": {},
+    "case": "18-budget-commitment",
+    "form_sha256": "38275f660e2051a7eb5ff522976fcdb4dff2e991471f51426e25a4afa05dfa35",
+    "reply_sha256": null,
+    "repetition": 1
+  },
+  "case": "18-budget-commitment",
+  "type": "offer",
+  "repetition": 1,
+  "attempt": 1,
+  "turns": 1,
+  "first_pass": true,
+  "final_pass": true,
+  "failure": null,
+  "status": "complete",
+  "questions": 0,
+  "compare": {
+    "answer": "answer.json",
+    "differences": 0,
+    "lines": [
+      "Commit a budget found: Budget commitment to the seller's gaming portfolio; line match"
+    ]
+  },
+  "tokens": {
+    "input": 321,
+    "output": 1817,
+    "cache_read": 33300,
+    "cache_write": 0
+  },
+  "attempts_of_calls": 1
+}
