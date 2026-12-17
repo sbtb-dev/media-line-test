@@ -1,0 +1,39 @@
+{
+  "key": "840c183d176127468b4c0fb0697f4f96a46a64ead292116d632cb450191f7f2e",
+  "key_fields": {
+    "manifest_hash": "3e792bd9a7ce4b1df2df8730ab4943877bd77104451ed8f9e2a6ab0c09060f3d",
+    "protocol_hash": "c3e432ddca16896bae72a1935b990cc253d21d86188f190969d18ec8618f25fc",
+    "messages_hash": "823259277b373d3e2f651896064df541c4a1d19aa877d315ced9751dab060c81",
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "sampling": {},
+    "case": "display-per-click",
+    "form_sha256": "58dde35f8b7acedd505a9b3336cdceb48523268a11c1d69578e43525f212daa5",
+    "reply_sha256": null,
+    "repetition": 3
+  },
+  "case": "display-per-click",
+  "type": "offer",
+  "repetition": 3,
+  "attempt": 1,
+  "turns": 1,
+  "first_pass": true,
+  "final_pass": true,
+  "failure": null,
+  "status": "complete",
+  "questions": 0,
+  "compare": {
+    "answer": "answer.json",
+    "differences": 0,
+    "lines": [
+      "display banner found: A standard display banner on the menu screen of th; line match"
+    ]
+  },
+  "tokens": {
+    "input": 306,
+    "output": 2020,
+    "cache_read": 34340,
+    "cache_write": 0
+  },
+  "attempts_of_calls": 1
+}

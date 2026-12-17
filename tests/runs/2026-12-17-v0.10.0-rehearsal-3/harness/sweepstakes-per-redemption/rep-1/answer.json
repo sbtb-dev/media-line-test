@@ -1,0 +1,41 @@
+{
+  "version": "0.10.0",
+  "input_type": "offer",
+  "prepared_by": "user",
+  "form_sha256": "491ba15e2ba3e0da7c9d1d214abb5c41d2dd31209678764184e3e085cc9b90a0",
+  "seller_text_in_conversation": false,
+  "buyer": "not stated",
+  "items": [
+    {
+      "unit": 1,
+      "item": "A sweepstakes on the seller's gaming site, with a code for the buyer's shop for each entrant",
+      "format_id": "U-11",
+      "price_basis_id": "P-05",
+      "line": "Promotions",
+      "compare_with": "Cost per entry or redemption",
+      "hosts": [
+        "seller"
+      ],
+      "counter": "buyer",
+      "price_basis": "Entry or redemption",
+      "cite": [
+        "M-16",
+        "SR-price-basis"
+      ]
+    }
+  ],
+  "no_native_line": [],
+  "outside_the_test": [],
+  "not_bought": [],
+  "judgment_calls": [],
+  "clarifications": [],
+  "to_confirm": [
+    "The buyer: the form does not name the brand (N-12)",
+    "Unit 1: the terms of an entry and of a redemption, and what is counted as each",
+    "Unit 1: whether the seller also reports other counts, such as impressions or visits. Those would be media engagement (C-3.2)",
+    "Unit 1: whether the seller's gaming site has a host besides the seller, because the form lists only the seller",
+    "Unit 1: who grants the code, and whether the code carries a reward (N-11)"
+  ],
+  "instructions_in_input": [],
+  "notes": "Buyer: not stated. The buyer pays for unit 1 with money. Unit 1 is placed in promotions because the form names a sweepstakes with codes (M-16). Its price basis is the one that row names, so SR-price-basis statement 1 applies. The form gives no price. This answer gives none, makes no recommendation, and ranks no seller."
+}

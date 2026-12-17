@@ -1,0 +1,20 @@
+INPUT FORM 1
+Type: offer
+Prepared by: user
+Buyer: not stated
+Seller: not stated
+
+UNIT 1
+Description: A sweepstakes for the buyer's brand on a gaming site, in which each entrant gets a code for the buyer's shop
+Format: promotion
+Status: offered now
+Payer: buyer
+Payment: money
+Price basis: P-05
+Counter: buyer
+Hosts: seller
+Where: The seller's gaming site
+Quote: We run a sweepstakes for your brand on our gaming site
+Quote: Each entrant gets a code for your shop
+Quote: You pay for each code that is redeemed
+Quote: Your shop counts the redemptions

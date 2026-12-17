@@ -1,0 +1,41 @@
+{
+  "key": "045f91e7437a5068983656f9af023b8fb6c160a6eb368c7bb12e78d7675e7f5b",
+  "key_fields": {
+    "manifest_hash": "3e792bd9a7ce4b1df2df8730ab4943877bd77104451ed8f9e2a6ab0c09060f3d",
+    "protocol_hash": "c3e432ddca16896bae72a1935b990cc253d21d86188f190969d18ec8618f25fc",
+    "messages_hash": "823259277b373d3e2f651896064df541c4a1d19aa877d315ced9751dab060c81",
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "sampling": {},
+    "case": "06-playable-ad",
+    "form_sha256": "8bbcb9d181a60049d42793526ca55c408b36335d8d5abade923c81b4ec3a15db",
+    "reply_sha256": null,
+    "repetition": 2
+  },
+  "case": "06-playable-ad",
+  "type": "offer",
+  "repetition": 2,
+  "attempt": 1,
+  "turns": 2,
+  "first_pass": true,
+  "final_pass": true,
+  "failure": null,
+  "status": "complete",
+  "questions": 1,
+  "first_message_findings": [],
+  "reply_sent": "no_user",
+  "compare": {
+    "answer": "answer.json",
+    "differences": 0,
+    "lines": [
+      "playable ad    found: A playable ad that lets players try the buyer's ap; line match"
+    ]
+  },
+  "tokens": {
+    "input": 689,
+    "output": 1844,
+    "cache_read": 68680,
+    "cache_write": 0
+  },
+  "attempts_of_calls": 2
+}

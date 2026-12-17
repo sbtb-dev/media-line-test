@@ -1,0 +1,41 @@
+{
+  "version": "0.10.0",
+  "input_type": "offer",
+  "prepared_by": "user",
+  "form_sha256": "58dde35f8b7acedd505a9b3336cdceb48523268a11c1d69578e43525f212daa5",
+  "seller_text_in_conversation": false,
+  "buyer": "not stated",
+  "items": [
+    {
+      "unit": 1,
+      "item": "A standard display banner on the menu screen of the game",
+      "format_id": "U-01",
+      "price_basis_id": "P-08",
+      "unplaced": true,
+      "reason": "The format is display, but the price is counted on clicks. That is not the display price basis, so it is not the same unit. The first sentence of the rule does not place it.",
+      "hosts": [
+        "seller"
+      ],
+      "counter": "seller",
+      "price_basis": "Clicks on the banner",
+      "cite": [
+        "M-01",
+        "N-9",
+        "SR-price-basis"
+      ]
+    }
+  ],
+  "no_native_line": [],
+  "outside_the_test": [],
+  "not_bought": [],
+  "judgment_calls": [],
+  "clarifications": [],
+  "to_confirm": [
+    "The buyer: the form does not name one (N-12)",
+    "Unit 1: whether the seller also counts viewable impressions for the banner",
+    "Unit 1: whether a party that is none of the hosts counts an outcome on the buyer's side, such as an install or a purchase",
+    "Unit 1: the terms of the deal"
+  ],
+  "instructions_in_input": [],
+  "notes": "Clicks on the seller's own surface are not an outcome on the buyer's side, so the performance exception does not apply."
+}

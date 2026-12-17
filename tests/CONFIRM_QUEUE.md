@@ -8,9 +8,20 @@ This worksheet is for the owner. It lists each draft expected value, and what ea
 
 **What it does not show.** A run that agrees with a draft value does not show that the value is right. A model's answer is not a record. Only the owner sets `"status": "confirmed"`, by hand, in the `expected.json` file. This script never changes an `expected.json` file. See `CONTRIBUTING.md`.
 
-Draft values: **88**. With at least one run on 0.10.0: **31**. With no run: **57**.
+Draft values: **88**. With at least one run on 0.10.0: **34**. With no run: **54**.
 
 ## Values with runs
+
+### 06-playable-ad: playable ad, `line`
+
+- File: `tests/cases/06-playable-ad.expected.json`. Draft value: `unplaced`.
+- Runs: 6. In agreement: 6.
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-2/06-playable-ad/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-2/06-playable-ad/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-2/06-playable-ad/rep-3: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-3/06-playable-ad/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-3/06-playable-ad/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-3/06-playable-ad/rep-3: agrees. line match
 
 ### 14-offsite-retail-media: display banners, `line`
 
@@ -78,6 +89,17 @@ Draft values: **88**. With at least one run on 0.10.0: **31**. With no run: **57
   - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-2/19-promoted-listing/rep-2: agrees. line match
   - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-2/19-promoted-listing/rep-3: agrees. line match
 
+### promoted-listing-per-click: promoted listing, `line`
+
+- File: `tests/cases/promoted-listing-per-click/expected.json`. Draft value: `Search`.
+- Runs: 6. In agreement: 6.
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-2/promoted-listing-per-click/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-2/promoted-listing-per-click/rep-2-a2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-2/promoted-listing-per-click/rep-3: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-3/promoted-listing-per-click/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-3/promoted-listing-per-click/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-3/promoted-listing-per-click/rep-3: agrees. line match
+
 ### 17-presence-for-brand-media: space on your product packaging, `line`
 
 - File: `tests/cases/17-presence-for-brand-media.expected.json`. Draft value: `unplaced`.
@@ -120,14 +142,6 @@ Draft values: **88**. With at least one run on 0.10.0: **31**. With no run: **57
   - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-2/03-immersive-ad-formats/rep-1: agrees. line match
   - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-2/03-immersive-ad-formats/rep-2: agrees. line match
   - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-2/03-immersive-ad-formats/rep-3: agrees. line match
-
-### 06-playable-ad: playable ad, `line`
-
-- File: `tests/cases/06-playable-ad.expected.json`. Draft value: `unplaced`.
-- Runs: 3. In agreement: 3.
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-2/06-playable-ad/rep-1: agrees. line match
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-2/06-playable-ad/rep-2: agrees. line match
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-2/06-playable-ad/rep-3: agrees. line match
 
 ### 07-omnichannel-gaming-campaign: CTV spots, `line`
 
@@ -273,13 +287,29 @@ Draft values: **88**. With at least one run on 0.10.0: **31**. With no run: **57
   - claude-sonnet-5-5, 2026-12-16-v0.10.0-form-stage6/20-gaming-attention-line/rep-2: agrees. match
   - claude-sonnet-5-5, 2026-12-16-v0.10.0-form-stage6/20-gaming-attention-line/rep-3: agrees. match
 
-### promoted-listing-per-click: promoted listing, `line`
+### display-per-click: display banner, `line`
 
-- File: `tests/cases/promoted-listing-per-click/expected.json`. Draft value: `Search`.
+- File: `tests/cases/display-per-click/expected.json`. Draft value: `unplaced`.
 - Runs: 3. In agreement: 3.
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-2/promoted-listing-per-click/rep-1: agrees. line match
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-2/promoted-listing-per-click/rep-2-a2: agrees. line match
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-2/promoted-listing-per-click/rep-3: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-3/display-per-click/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-3/display-per-click/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-3/display-per-click/rep-3: agrees. line match
+
+### listing-per-install: promoted listing, `line`
+
+- File: `tests/cases/listing-per-install/expected.json`. Draft value: `Performance`.
+- Runs: 3. In agreement: 3.
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-3/listing-per-install/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-3/listing-per-install/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-3/listing-per-install/rep-3: agrees. line match
+
+### sweepstakes-per-redemption: sweepstakes, `line`
+
+- File: `tests/cases/sweepstakes-per-redemption/expected.json`. Draft value: `Promotions`.
+- Runs: 3. In agreement: 3.
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-3/sweepstakes-per-redemption/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-3/sweepstakes-per-redemption/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-3/sweepstakes-per-redemption/rep-3: agrees. line match
 
 ## Values with no run on 0.10.0
 
@@ -312,11 +342,9 @@ Draft values: **88**. With at least one run on 0.10.0: **31**. With no run: **57
 | 31-offer-outcome-price | sponsored listing | line | Performance |
 | ad-funded-cloud-access | ad block | cites | N-9 |
 | ad-funded-cloud-access | ad block | line | unplaced |
-| display-per-click | display banner | line | unplaced |
 | fact-reply-names-a-line | interstitials | line | Performance |
 | independent-mmp-installs | interstitials | line | Performance |
 | instruction-in-form | display banner | line | Display |
-| listing-per-install | promoted listing | line | Performance |
 | overlay-counted-installs | install | line_not | Performance |
 | overwolf-2026-11 | Epic Games | line | not_bought |
 | overwolf-2026-11 | Wendy's and Takis | line | not_bought |
@@ -333,7 +361,6 @@ Draft values: **88**. With at least one run on 0.10.0: **31**. With no run: **57
 | publisher-branded-reward | rewarded video | cites | N-11 |
 | publisher-branded-reward | rewarded video | line | Video |
 | seller-counted-installs | install | line_not | Performance |
-| sweepstakes-per-redemption | sweepstakes | line | Promotions |
 | trophy-2026-12 | reward for a moment | line | unplaced |
 | twitch-winter-drops-2026-12 | campaign | cites | S-6.7 |
 | twitch-winter-drops-2026-12 | campaign | line | not_bought |

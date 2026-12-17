@@ -181,7 +181,9 @@ Reason: SR-price-basis spoke of playables only. The runs of `promoted-listing-pe
 - **Three new draft cases:** `display-per-click`, `listing-per-install`, and `sweepstakes-per-redemption`. There are now 47 placement cases.
 - **Case 06** accepts "unplaced" only. Before, it also accepted Performance, but its form does not state the counter.
 - **Not covered:** one unit with two price bases, such as a price per impression and a price per install.
-- **The manifest hash of the skill changes.** No model run was made on the new build.
+- **The manifest hash of the skill changes.** The runs on the new build are below.
+
+- **`tests/runs/2026-12-17-v0.10.0-rehearsal-3/`, new,** on the build with the general SR-price-basis. Cases 06, `promoted-listing-per-click`, `display-per-click`, `listing-per-install`, and `sweepstakes-per-redemption`, three runs each. All 15 first answers passed the check, with no difference from the draft values. 5 of 5 units agree. No run marked a judgment call. On the build before, all runs of case 06 and `promoted-listing-per-click` did.
 
 ## 0.9.1 — 2026-12-13
 
