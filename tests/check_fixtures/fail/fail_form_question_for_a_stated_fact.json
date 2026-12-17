@@ -106,5 +106,5 @@
     "Hosts: seller; The game's publisher",
     ""
   ],
-  "_expect_error": "clarifications[1]: the form does not say \"not stated\" for this fact"
+  "_expect_error": "clarifications[1]: the form does not leave this fact open"
 }

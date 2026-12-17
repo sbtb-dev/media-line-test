@@ -43,3 +43,14 @@ A decision term is a word or a phrase that decides a result. Each one has a test
 | **A different event, and not an adapted one** (N-8) | `event` | The event changes or drops a threshold of the line's price basis, such as the pixel share or the time. | It keeps each threshold and adds a condition for the venue, such as an angle or a screen size. | Different, if the event states no threshold |
 
 **A price basis that the user supplies.** `also_sold_by` is a claim of the form. If the line depends on it, place the unit in the format's line, add a judgment call, and list the claim under what to confirm. It does not apply to performance.
+
+## The fields of the answer
+
+| Field | What it reports |
+|---|---|
+| `items`, `no_native_line`, `outside_the_test`, `not_bought` | Where the unit goes. A unit is in one list only. A brand's presence or objective inside play goes in `no_native_line`, also if a route is stated. |
+| `line` | The one line of the unit. If the facts do not decide one line, the unit is unplaced. |
+| `route` | The route that the form **states**: `currency` (an event), `record` (a comparison), `both`, or `neither`. It does not report if the route passes. In a proposed line, the event and the comparison of the proposal decide it. |
+| `comparison_meets_four_requirements` | `true` only if R-1 to R-4 are all met. If there is no comparison, or if a condition is not stated, `false`. |
+| `result` | The result of the proposal as a whole. |
+| `failed_step` | The first step that fails. If both stated routes fail, F-3. |

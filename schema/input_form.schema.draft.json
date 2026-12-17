@@ -142,7 +142,7 @@
         },
         "event": {
           "$ref": "#/$defs/words",
-          "description": "The event that the seller defines and counts, in words. Or none. Or not stated."
+          "description": "The event that the price or the claim is counted on, in words. A name is sufficient. Or none. Or not stated."
         },
         "same_count": {
           "$ref": "#/$defs/yesNo",
@@ -399,7 +399,7 @@
         },
         "event": {
           "$ref": "#/$defs/words",
-          "description": "The event that the seller defines and counts, in words. Or none. Or not stated."
+          "description": "The event that the price or the claim is counted on, in words. A name is sufficient. Or none. Or not stated."
         },
         "same_count": {
           "$ref": "#/$defs/yesNo",

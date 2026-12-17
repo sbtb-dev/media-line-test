@@ -87,7 +87,7 @@ These fields are in the proposal of a proposed line. In an offer, they are in th
 
 | Field | Required | Values |
 |---|---|---|
-| `event` | In the proposal | Words. The event that the seller defines and counts. Or `none`, or `not stated`. |
+| `event` | In the proposal | Words. The event that the price or the claim is counted on. A name is sufficient. Or `none`, or `not stated`. |
 | `same_count` | If `event` is stated | `yes`, `no`, or `not stated`. Can every other seller count the same event in the same way (C-3.1)? |
 | `comparison` | In the proposal | Words. What the brand's result is set beside. Or `none`, or `not stated`. |
 | `what_changes` | If `comparison` is stated | Words, or `not stated`. What is different between the two sides (R-1). |

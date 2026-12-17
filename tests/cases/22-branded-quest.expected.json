@@ -6,5 +6,19 @@
     "value": "Not a boundary",
     "status": "draft",
     "failed_step": "F-3"
-  }
+  },
+  "items": [
+    {
+      "unit": 1,
+      "name": "branded quest",
+      "line": {
+        "value": "no_native_line",
+        "status": "draft"
+      },
+      "route": {
+        "value": "both",
+        "status": "draft"
+      }
+    }
+  ]
 }

@@ -8,7 +8,7 @@ This worksheet is for the owner. It lists each draft expected value, and what ea
 
 **What it does not show.** A run that agrees with a draft value does not show that the value is right. A model's answer is not a record. Only the owner sets `"status": "confirmed"`, by hand, in the `expected.json` file. This script never changes an `expected.json` file. See `CONTRIBUTING.md`.
 
-Draft values: **90**. With at least one run on 0.10.0: **49**. With no run: **41**.
+Draft values: **92**. With at least one run on 0.10.0: **51**. With no run: **41**.
 
 ## Values with runs
 
@@ -349,6 +349,14 @@ Draft values: **90**. With at least one run on 0.10.0: **49**. With no run: **41
   - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-6/22-branded-quest/rep-2: agrees. match
   - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-6/22-branded-quest/rep-3: agrees. match
 
+### 22-branded-quest: branded quest, `line`
+
+- File: `tests/cases/22-branded-quest.expected.json`. Draft value: `no_native_line`.
+- Runs: 3. In agreement: 3.
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-6/22-branded-quest/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-6/22-branded-quest/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-6/22-branded-quest/rep-3: agrees. line match
+
 ### 26-residency-per-player-minute: one sign in a dockside district, `line`
 
 - File: `tests/cases/26-residency-per-player-minute.expected.json`. Draft value: `unplaced`.
@@ -436,6 +444,14 @@ Draft values: **90**. With at least one run on 0.10.0: **49**. With no run: **41
   - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-3/sweepstakes-per-redemption/rep-1: agrees. line match
   - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-3/sweepstakes-per-redemption/rep-2: agrees. line match
   - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-3/sweepstakes-per-redemption/rep-3: agrees. line match
+
+### 22-branded-quest: branded quest, `route`
+
+- File: `tests/cases/22-branded-quest.expected.json`. Draft value: `both`.
+- Runs: 3. In agreement: 0.
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-6/22-branded-quest/rep-1: DIFFERS. route MISMATCH (answer: neither)
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-6/22-branded-quest/rep-2: DIFFERS. route MISMATCH (answer: neither)
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-6/22-branded-quest/rep-3: DIFFERS. route MISMATCH (answer: record)
 
 ## Values with no run on 0.10.0
 

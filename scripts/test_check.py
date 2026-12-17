@@ -8,6 +8,7 @@ import io
 import importlib.util
 import json
 import os
+import re
 import sys
 import tempfile
 import unittest
@@ -279,13 +280,20 @@ class HostsAndJudgmentCalls(unittest.TestCase):
         answer["items"] = [dict(performance_item(), counter="Not stated")]
         self.assertError(answer, "items[1]: placed in performance with no stated counter.")
 
-    def test_currency_route_counted_by_a_host(self):
+    def test_performance_with_no_stated_hosts(self):
+        answer = offer()
+        answer["items"] = [dict(performance_item(), hosts=["Not stated"])]
+        self.assertError(answer, "items[1]: placed in performance with no stated hosts")
+
+    def test_a_stated_currency_route_can_have_a_host_as_counter(self):
         answer = offer()
         answer["no_native_line"] = [{"unit": 2, "item": "An impression", "route": "currency",
                                      "comparison_meets_four_requirements": False,
                                      "hosts": ["The platform"], "counter": "The platform",
                                      "cite": ["M-27", "C-3.1"]}]
-        self.assertError(answer, "C-3.1, N-10")
+        self.assertEqual(run(answer), [])
+        answer["no_native_line"][0]["route"] = "both"
+        self.assertError(answer, "required field 'exposed_population'")
 
     def test_required_fields_missing(self):
         for field in ("hosts", "counter", "price_basis"):
@@ -540,6 +548,52 @@ class AgainstTheForm(unittest.TestCase):
                             answer["items"] = []
                         answer[section][0][field] = bad
                         check.check_answer(answer, DATA, VERSION, with_form)
+
+
+class RouteAgainstTheForm(unittest.TestCase):
+    def test_the_event_and_the_comparison_decide_the_route(self):
+        unit = {"unit": 1}
+        for event, comparison, route in (("A view", "A twin", "both"), ("A view", "none", "currency"),
+                                         ("not stated", "A twin", "record"), ("none", None, "neither")):
+            facts = {"event": event, "comparison": comparison}
+            for form, one in (({"type": "proposed_line", "proposal": facts}, unit),
+                              ({"type": "offer"}, dict(unit, **facts))):
+                self.assertEqual(check.stated_route(form, one, set()), {route})
+        form = {"type": "proposed_line", "proposal": {"event": "A view", "comparison": "not stated"}}
+        for key in (1, "all"):
+            self.assertEqual(check.stated_route(form, unit, {(key, "comparison")}), {"currency", "both"})
+
+
+class DecisionTerms(unittest.TestCase):
+    """The tests of the terms, the answer check, and the schema must say the same."""
+
+    def setUp(self):
+        with open(os.path.join(ROOT, "line-test", "DECISION_TERMS.md"), encoding="utf-8") as handle:
+            self.terms, self.fields = handle.read().split("## The fields of the answer")
+
+    def test_a_field_that_a_term_says_to_ask_for_can_be_asked(self):
+        asked = set()
+        for row in [line.split(" | ") for line in self.terms.split("\n") if line.startswith("| **")]:
+            if re.search(r"\b[Aa]sk\b", row[4]):
+                asked |= set(re.findall(r"`([a-z_]+)`", row[1])) - {"description"}
+        self.assertEqual(asked, set(check.OPEN_IF_LEFT_OUT))
+        self.assertEqual(asked - set(check.FACTS), set())
+        for field in asked:
+            for unit in ({"unit": 1}, {"unit": 1, field: "not stated"}):
+                self.assertTrue(check.form_leaves_open({"units": [unit]}, 1, field))
+            self.assertFalse(check.form_leaves_open({"units": [{"unit": 1, field: "x"}]}, 1, field))
+
+    def test_each_answer_field_that_condition_4_counts_has_a_definition(self):
+        rows = {name: line for line in self.fields.split("\n") if line.startswith("| `")
+                for name in re.findall(r"`([a-z_]+)`", line.split(" | ")[0])}
+        self.assertEqual(set(check.SECTIONS) | {"line", "route", "result", "failed_step"},
+                         set(rows) - {"comparison_meets_four_requirements"})
+        self.assertEqual(set(re.findall(r"`([a-z_]+)`", rows["route"])) - {"route"}, set(check.ROUTES))
+
+    def test_the_schema_has_the_same_routes(self):
+        with open(os.path.join(ROOT, "schema", "answer.schema.draft.json"), encoding="utf-8") as handle:
+            schema = json.load(handle)
+        self.assertEqual(schema["$defs"]["noNativeLine"]["properties"]["route"]["enum"], list(check.ROUTES))
 
 
 class CommandLine(unittest.TestCase):

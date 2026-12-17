@@ -206,10 +206,24 @@ Reason: case 25 named F-2 as the failed step in one run and F-3 in two. The glos
 - **`display-per-click-also-sold` and `display-per-click-no-other-seller`, new.** There are now 50 placement cases.
 - **A stopping rule** in `STABILITY.md`, section 2.
 - **The manifest hash of both skills changes.**
-- **`tests/runs/2026-12-17-v0.10.0-rehearsal-5/`, new,** on the build with the decision terms. Cases 15, 25, 28, `display-per-click-also-sold`, and `display-per-click-no-other-seller`, three runs each. 13 of 15 first answers passed the check, and 15 of 15 passed after the correction. Both first answers that failed left out the price basis of unit 3 of case 15. No difference from the draft values. 7 of 7 units agree. Case 25 now names F-3 in all three runs, so it meets the result rule of condition 4.
+- **`tests/runs/2026-12-17-v0.10.0-rehearsal-5/`, new,** on the build with the decision terms. Cases 15, 25, 28, `display-per-click-also-sold`, and `display-per-click-no-other-seller`, three runs each. 13 of 15 first answers passed the check, and 15 of 15 passed after the correction. Both first answers that failed left out the price basis of unit 2 of case 15. No difference from the draft values. 7 of 7 units agree. Case 25 now names F-3 in all three runs, so it meets the result rule of condition 4.
 - **Four judgment calls remain that no test expects:** one in case 15, one in case 25, and two in case 28 (is "all eligible conversations" the exposed population of R-3). No result differs, so the text does not change (the stopping rule).
 - **`tests/runs/2026-12-17-v0.10.0-rehearsal-6/`, new,** on the same build. Cases 10, 11, 21, 22, and 27, three runs each. All 15 first answers passed the check, with no difference from the draft values. Every result and every failed step agrees. 6 of 7 units agree.
 - **Case 22 does not agree on `route`:** "neither" in two runs, and "record" in one. Its form states an event and a comparison, and both fail at F-3. The instructions ask for the route that the form states. `check.py` rejects "currency" if a host counts, which is a test of a route that passes. The field has no value for both routes. Not changed.
+
+**The definitions and the other files say the same**
+
+Reason: case 22 gave two values of `route` in three runs. The decision terms define a route that is stated and a route that passes. No text said which one the field `route` reports. An audit for the same kind of miss found five more. The owner accepted the six corrections.
+
+- **`route` is the route that the form states,** also if it does not pass. New value: `both`. `check.py` compares it with the event and the comparison of the form. It no longer rejects a currency route that a host counts.
+- **Questions.** A question can ask for `slot`, `format`, or `where` if the form leaves it out, because a decision term says to ask (I-13). `check.py` rejected such a question.
+- **Performance needs stated hosts.** `check.py` rejects a unit in performance if its hosts are "not stated". The decision terms already said that the condition is then not met.
+- **`event` in the input form:** a name is sufficient. The text said "the event that the seller defines and counts".
+- **The example in `SKILL.md`** marked a judgment call for a sign, which the swap test decides. It now marks one for a line that depends on `also_sold_by`. The example form changed with it.
+- **`comparison_meets_four_requirements`** has a definition. `check.py` rejects `true` if `route` states no comparison.
+- **`DECISION_TERMS.md` has a new part, "The fields of the answer".** Tests fail if a term says to ask for a field that `check.py` does not permit, or if an answer field that condition 4 counts has no definition.
+- **Case 22** has the draft route `both`.
+- **The manifest hash changes.** The answer check and the answer schema change.
 
 ## 0.9.1 — 2026-12-13
 

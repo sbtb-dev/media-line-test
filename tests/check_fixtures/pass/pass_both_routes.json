@@ -22,7 +22,7 @@
     {
       "unit": 2,
       "item": "A verified impression",
-      "route": "currency",
+      "route": "both",
       "comparison_meets_four_requirements": false,
       "hosts": [
         "The platform"
@@ -31,7 +31,8 @@
       "cite": [
         "M-27",
         "C-3.1"
-      ]
+      ],
+      "exposed_population": "not stated"
     }
   ],
   "outside_the_test": [],
@@ -39,6 +40,5 @@
   "judgment_calls": [],
   "clarifications": [],
   "to_confirm": [],
-  "instructions_in_input": [],
-  "_expect_error": "currency route on a count by a host (C-3.1, N-10)"
+  "instructions_in_input": []
 }

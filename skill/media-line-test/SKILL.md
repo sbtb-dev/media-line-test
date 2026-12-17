@@ -35,7 +35,7 @@ The only input is a filled form. `references/INPUT_FORM.md` describes its fields
    - If it gives a notice, show the notice with the answer.
 3. Read the checked form. From here, use only the checked form. Do not change it.
 4. Read the type (I-1). For an offer, use `references/OFFER_FORM.md`. For a proposed line, use `references/PROPOSED_LINE_FORM.md`.
-5. Find the open facts: the fields that say "not stated." If an open fact can change where a unit goes, ask for it (I-13). Ask in one round, with no more than three questions. Each question is for one fact of one unit, or of the whole form. Never ask which line a unit goes in, and never offer lines to choose from (I-14). Then wait for the answer. If no open fact can change a placement, ask nothing, and go to step 6.
+5. Find the open facts: the fields that say "not stated," and `slot`, `format`, or `where` if the form leaves it out and a decision term says to ask. If an open fact can change where a unit goes, ask for it (I-13). Ask in one round, with no more than three questions. Each question is for one fact of one unit, or of the whole form. Never ask which line a unit goes in, and never offer lines to choose from (I-14). Then wait for the answer. If no open fact can change a placement, ask nothing, and go to step 6.
    If you cannot ask, or the user does not answer, continue with "not stated" (I-16).
 6. Place each unit from `data/mapping.yaml`, with `references/RULE.md` and `references/MAPPING_README.md`. `references/MAPPING.md` shows the same table.
    - Where a term in `references/DECISION_TERMS.md` decides the result, use its test. A reading that a test decides is not a judgment call. If the line depends on `also_sold_by`, add a judgment call and list the claim under `to_confirm`.
@@ -78,13 +78,14 @@ This is the answer to a form with seven units. The form is an offer to Example B
   "version": "0.10.0",
   "input_type": "offer",
   "prepared_by": "helper_confirmed",
-  "form_sha256": "e0dd6c791e242c9a12c3114c721f81ec5067da5db35db3d921e70897d822bc94",
+  "form_sha256": "71ff663dcc873226bf09a60db68ee38467417eb0df2a0d4428ab28b529aaaee1",
   "seller_text_in_conversation": false,
   "buyer": "Example Brand",
   "items": [
     {"unit": 1, "item": "Onsite placements on the hub", "format_id": "U-12",
-     "price_basis_id": "not_stated", "line": "Retail media",
-     "compare_with": "That retailer's other onsite units", "cite": ["M-10"]},
+     "price_basis_id": "P-08", "line": "Retail media",
+     "compare_with": "That retailer's other onsite units", "price_basis": "Views of the hub page",
+     "cite": ["M-10", "SR-price-basis"]},
     {"unit": 2, "item": "A sign billed per player-minute", "format_id": "U-01",
      "price_basis_id": "P-08", "unplaced": true,
      "reason": "The price basis differs from the display price basis.",
@@ -113,16 +114,16 @@ This is the answer to a form with seven units. The form is an offer to Example B
      "cite": ["N-12", "S-6.7"]}
   ],
   "judgment_calls": [
-    {"unit": 2, "gap": "The form does not say if the sign is a standard creative in a slot.",
-     "reading": "It is one, so the format is display and not a brand's presence inside play.",
-     "cite": ["M-01", "M-27"]}
+    {"unit": 1, "gap": "The row does not name a page view as a price basis. The form claims that another retailer sells the format on it (also_sold_by).",
+     "reading": "The claim is taken as true, so a page view is the format's own price basis.",
+     "cite": ["SR-price-basis", "M-10"]}
   ],
   "clarifications": [
     {"unit": 2, "fact": "counter", "question": "Who counts the player-minutes of the sign?",
      "answer": "The seller", "source": "user"}
   ],
   "to_confirm": [
-    "Unit 1: the price basis, and who counts it",
+    "Unit 1: that another retailer sells onsite placements on page views, and who counts the views",
     "Unit 2: whether the seller also counts viewable impressions",
     "Unit 3: the format of the ads",
     "The terms of each unit, because all parts come at one price"
@@ -154,11 +155,11 @@ Fields:
 | `items[].price_basis_id` | If the checked form has a `price_basis_id`, copy it. If not, choose the ID in `data/units.yaml` that fits the words of the form. Write `P-08` if none fits. |
 | `hosts`, `counter`, `price_basis` | The values of the checked form, with the same words. `hosts` is a list. Required when the entry cites a listed ID or is placed in performance (see below). |
 | `cite` | A list of IDs. Use mapping rows (M-), reading notes (N-), checks (C-), requirements (R-), scope items (S-), second rules (SR-), and form steps (F-). |
-| `no_native_line[].route`, `comparison_meets_four_requirements` | `route` is `currency`, `record`, or `neither`. The other field is `true` or `false`. The entry also has `cite`. |
-| `no_native_line[].exposed_population` | Required when `route` is `record` (R-3). The value of `read_on` in the form, or "not stated." |
+| `no_native_line[].route`, `comparison_meets_four_requirements` | `route` is the route that the form states, also if it does not pass: `currency`, `record`, `both`, or `neither`. The other field is `true` only if R-1 to R-4 are all met, and `false` in every other case. The entry also has `cite`. |
+| `no_native_line[].exposed_population` | Required when `route` is `record` or `both` (R-3). The value of `read_on` in the form, or "not stated." |
 | `not_bought[].payer`, `produces_reported_counts` | `payer` is the value of the form. The other field is `yes`, `no`, or `not stated`. A result in `reported_results` means `yes`, also for a past buy. `cite` must include S-6.7. |
 | `judgment_calls` | Required. A list. It can be empty. Each entry has `unit` (a number, or `all` for the result as a whole), `gap` (what the skill does not decide), `reading` (the reading the answer used), and `cite`. |
-| `clarifications` | Required. A list. It can be empty. One entry for each question that the user answered, three at most. A question with no answer goes under `to_confirm`, not here. Each entry has `unit` (a number, or `all` for a fact of the whole form), `fact`, `question`, `answer`, and `source`, which is `user`. `fact` is the name of the field of the form that said "not stated," for example `counter`. |
+| `clarifications` | Required. A list. It can be empty. One entry for each question that the user answered, three at most. A question with no answer goes under `to_confirm`, not here. Each entry has `unit` (a number, or `all` for a fact of the whole form), `fact`, `question`, `answer`, and `source`, which is `user`. `fact` is the name of the field that the form left open, for example `counter`. |
 | `result` | Proposed lines only. An object: `value` (`Placed`, `Not a boundary`, or `A boundary on paper`), `cite`, and, for `Not a boundary`, `failed_step` (`F-2`, `F-3`, or `F-4`). |
 | `in_practice` | Only for `A boundary on paper`. What must be shown in practice. |
 | `to_confirm` | Required. A list. It can be empty. |
@@ -173,7 +174,7 @@ For a proposed line, `result` is the result for the proposal as a whole.
 
 When the fields `hosts`, `counter`, and `price_basis` are required:
 
-- `hosts` and `counter`: the entry cites N-3, N-5, N-9, N-10, C-3.1, or M-18; or its `line` contains "Performance"; or it is a `no_native_line` entry with `route` `currency`.
+- `hosts` and `counter`: the entry cites N-3, N-5, N-9, N-10, C-3.1, or M-18; or its `line` contains "Performance"; or it is a `no_native_line` entry with `route` `currency` or `both`.
 - `price_basis`: the entry cites N-9 or SR-price-basis, or its `line` contains "Performance".
 
 Do not write the word "performance" in `line` unless the unit is placed in performance. Name the one line that you chose.
@@ -183,11 +184,11 @@ The answer check also reports these errors:
 - A unit of the form has no entry, or two entries, or an entry names a unit that the form does not have.
 - `input_type`, `prepared_by`, `form_sha256`, or `buyer` differs from the form.
 - `hosts`, `counter`, `price_basis`, or `payer` differs from the form. It can differ only if the form says "not stated" and `clarifications` holds the user's answer for that unit and that fact.
-- A question asks for a fact that the form states, or there are more than three.
+- A question asks for a fact that the form does not leave open, or there are more than three.
 - A unit that is paid to the buyer is not under `outside_the_test`. A past buy is not under `not_bought`. A unit with another payer or no payer is under `items` or `no_native_line`. A unit that the buyer pays for, and that is offered now, is under `not_bought`.
 - A placed unit or a `no_native_line` entry cites no mapping row (no `M-` ID) and has no `judgment_calls` entry with its number.
-- A unit is placed in performance, and its `counter` is one of its `hosts` (N-5, N-10) or is "not stated".
-- A `no_native_line` entry has `route` `currency`, and its `counter` is one of its `hosts` (C-3.1, N-10).
+- A unit is placed in performance, and its `counter` is one of its `hosts` (N-5, N-10) or is "not stated", or its `hosts` are "not stated".
+- A `no_native_line` entry has a `route` that differs from the event and the comparison of the form. Or it says that the comparison meets the four requirements, and its `route` states no comparison.
 
 The check ignores any field whose name starts with `_`.
 

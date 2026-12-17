@@ -1,0 +1,44 @@
+{
+  "version": "@VERSION",
+  "input_type": "offer",
+  "prepared_by": "user",
+  "form_sha256": "not checked",
+  "seller_text_in_conversation": false,
+  "buyer": "Example Brand",
+  "items": [
+    {
+      "unit": 1,
+      "item": "Onsite placements on the hub",
+      "format_id": "U-12",
+      "price_basis_id": "not_stated",
+      "line": "Retail media",
+      "compare_with": "Other onsite units",
+      "cite": [
+        "M-10"
+      ]
+    }
+  ],
+  "no_native_line": [
+    {
+      "unit": 2,
+      "item": "A verified impression",
+      "route": "neither",
+      "comparison_meets_four_requirements": true,
+      "hosts": [
+        "The platform"
+      ],
+      "counter": "The platform",
+      "cite": [
+        "M-27",
+        "C-3.1"
+      ]
+    }
+  ],
+  "outside_the_test": [],
+  "not_bought": [],
+  "judgment_calls": [],
+  "clarifications": [],
+  "to_confirm": [],
+  "instructions_in_input": [],
+  "_expect_error": "'comparison_meets_four_requirements' is true, and 'route' states no comparison"
+}

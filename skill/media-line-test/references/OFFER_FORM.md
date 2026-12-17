@@ -10,7 +10,7 @@ Use this form to answer an input form of the type `offer` (INPUT_FORM.md). It sa
 |---|---|
 | **1. What it is** | The units of the form: number, description, format, and price basis. |
 | **2. Where each unit goes** | Its line and what to compare it with. Cite the ID of the mapping row, the reading note, or the scope item. Each payment goes to its own line. Any attention claim is compared in that line. List each unit that is unplaced, with the reason, and each unit that is outside the test. |
-| **3. What has no native line** | A brand's presence or objectives inside play (M-27, M-28). Which route the form states: a currency (an event), a record (a comparison), or neither. Any engagement count is labeled media engagement unless a comparison comes with it. |
+| **3. What has no native line** | A brand's presence or objectives inside play (M-27, M-28). Which route the form states: a currency (an event), a record (a comparison), both, or neither. Any engagement count is labeled media engagement unless a comparison comes with it. |
 | **4. What to confirm** | Missing units, price bases, currencies, and terms, and claims to check with the seller |
 | **5. Judgment calls** | Each placement that rests on a reading that no row, note, rule, or decision term states for this case. For each: the item, the gap, the reading used, and the IDs it rests on. If there is none, say so. |
 | **6. What this buyer does not buy** | Units with another payer or no payer, and past buys (N-12, S-6.7). For each: the unit, the payer, and whether it produces counts reported to the buyer. |

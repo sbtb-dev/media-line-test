@@ -12,14 +12,15 @@
       "status": "offered_now",
       "payer": "buyer",
       "payment": "money",
-      "price_basis": "not stated",
+      "price_basis": "Views of the hub page",
       "counter": "not stated",
       "hosts": [
         "seller"
       ],
+      "also_sold_by": "Another retailer",
       "where": "The seller's hub",
       "quote": [
-        "onsite placements on our hub"
+        "onsite placements on our hub, billed per view of the hub page. Another retailer sells them in the same way"
       ]
     },
     {

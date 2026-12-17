@@ -199,7 +199,8 @@
               "verifier",
               "membership_decided_by",
               "sorted_before_buy",
-              "buy_can_fail"
+              "buy_can_fail",
+              "where"
             ]
           },
           "question": {
@@ -535,6 +536,7 @@
           "enum": [
             "currency",
             "record",
+            "both",
             "neither"
           ]
         },

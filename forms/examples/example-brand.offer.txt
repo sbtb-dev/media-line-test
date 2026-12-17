@@ -10,11 +10,12 @@ Description: Onsite placements on the seller's hub
 Status: offered now
 Payer: buyer
 Payment: money
-Price basis: not stated
+Price basis: Views of the hub page
 Counter: not stated
 Hosts: seller
+Also sold by: Another retailer
 Where: The seller's hub
-Quote: onsite placements on our hub
+Quote: onsite placements on our hub, billed per view of the hub page. Another retailer sells them in the same way
 
 UNIT 2
 Description: A sign in the game

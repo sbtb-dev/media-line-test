@@ -33,7 +33,8 @@ SKILL_FILE = os.path.join(SKILL_DIR, "SKILL.md")
 
 INPUT_TYPES = ("offer", "proposed_line")
 RESULTS = ("Placed", "Not a boundary", "A boundary on paper")
-ROUTES = ("currency", "record", "neither")
+# The route that the form states (DECISION_TERMS.md, "The fields of the answer"). Not if it passes.
+ROUTES = ("currency", "record", "both", "neither")
 
 # An entry that cites one of these IDs, or that is placed in performance, rests on who
 # counts. It must name its hosts and its counter (N-10).
@@ -50,7 +51,9 @@ MAX_QUESTIONS = 3
 FACTS = ("buyer", "payer", "payment", "status", "format", "slot", "price_basis", "also_sold_by", "counter", "hosts", "reward",
          "reward_grantor", "reward_branded", "event", "same_count", "comparison", "what_changes",
          "written_in_order", "read_on", "difference_only", "verifier", "membership_decided_by",
-         "sorted_before_buy", "buy_can_fail")
+         "sorted_before_buy", "buy_can_fail", "where")
+# A question can also ask for these if the form leaves them out: a decision term says to ask.
+OPEN_IF_LEFT_OUT = ("slot", "format", "where")
 SECTIONS = ("items", "no_native_line", "outside_the_test", "not_bought")
 NOT_COMPARED = "The answer was not compared with a form."
 
@@ -184,9 +187,9 @@ def check_answer(answer, data, version, form=None, units_data=None):
         line = entry.get("line") if isinstance(entry.get("line"), str) else ""
         performance = "performance" in line.lower()
         route = entry.get("route")
-        need_who = bool(cites & HOST_CITES) or performance or (nnl and route == "currency")
+        need_who = bool(cites & HOST_CITES) or performance or (nnl and route in ("currency", "both"))
         need_basis = bool(cites & PRICE_BASIS_CITES) or performance
-        need_population = nnl and route == "record"
+        need_population = nnl and route in ("record", "both")
 
         hosts = entry.get("hosts")
         if hosts is None:
@@ -211,8 +214,9 @@ def check_answer(answer, data, version, form=None, units_data=None):
             by_host = norm(counter) in host_names and norm(counter) != NOT_STATED
             if performance and by_host:
                 err("%s: placed in performance on a count by a host (N-5, N-10)." % where)
-            if nnl and route == "currency" and by_host:
-                err("%s: currency route on a count by a host (C-3.1, N-10)." % where)
+        if performance and isinstance(hosts, list) and NOT_STATED in [norm(h) for h in hosts]:
+            err("%s: placed in performance with no stated hosts, so nothing shows that the counter is none of "
+                "them (N-5, N-10). Mark the item unplaced or confirm the hosts." % where)
         if performance and isinstance(counter, str) and norm(counter) == NOT_STATED:
             err("%s: placed in performance with no stated counter. "
                 "Mark the item unplaced or confirm the counter." % where)
@@ -287,7 +291,7 @@ def check_answer(answer, data, version, form=None, units_data=None):
         else:
             facts.add((entry["unit"], entry["fact"]))
             if form and not form_leaves_open(form, entry["unit"], entry["fact"]):
-                err("%s: the form does not say \"not stated\" for this fact, so there is nothing to ask (I-13)" % where)
+                err("%s: the form does not leave this fact open, so there is nothing to ask (I-13)" % where)
         for field in ("question", "answer"):
             if not isinstance(entry.get(field), str) or not entry.get(field).strip():
                 err("%s: field '%s' is missing" % (where, field))
@@ -379,6 +383,8 @@ def check_answer(answer, data, version, form=None, units_data=None):
             err("%s: 'route' must be one of %s" % (where, ", ".join(ROUTES)))
         if not isinstance(entry.get("comparison_meets_four_requirements"), bool):
             err("%s: 'comparison_meets_four_requirements' must be true or false" % where)
+        elif entry["comparison_meets_four_requirements"] and entry.get("route") in ("currency", "neither"):
+            err("%s: 'comparison_meets_four_requirements' is true, and 'route' states no comparison" % where)
         check_cites(where, entry.get("cite"), True)
         check_terms(where, entry, True)
         placed.append((where, entry))
@@ -465,13 +471,27 @@ def check_answer(answer, data, version, form=None, units_data=None):
 
 
 def form_leaves_open(form, unit, fact):
-    """True if the form says "not stated" for this fact. The buyer and the facts of the
-    proposal belong to the whole form."""
+    """True if the form says "not stated" for this fact, or leaves out a fact that a decision
+    term says to ask for. The buyer and the facts of the proposal belong to the whole form."""
     if unit == WHOLE_FORM:
         value = form.get(fact, form.get("proposal", {}).get(fact))
     else:
-        value = next((u.get(fact) for u in form["units"] if u["unit"] == unit), None)
+        value = next((u.get(fact, NOT_STATED if fact in OPEN_IF_LEFT_OUT else None)
+                      for u in form["units"] if u["unit"] == unit), None)
     return NOT_STATED in value if isinstance(value, list) else norm(value) == NOT_STATED
+
+
+def stated_route(form, unit, facts):
+    """The routes that the form states for a unit: a set of values that 'route' can have. In a
+    proposed line, the facts are in the proposal. The user's answer can state one more."""
+    source = form.get("proposal", {}) if form.get("type") == "proposed_line" else unit
+    choices = [set(), set()]
+    for found, field in zip(choices, ("event", "comparison")):
+        found.add(norm(source.get(field)) not in (None, "", "none", NOT_STATED))
+        if (unit["unit"], field) in facts or (WHOLE_FORM, field) in facts:
+            found.update((True, False))
+    names = {(True, True): "both", (True, False): "currency", (False, True): "record", (False, False): "neither"}
+    return {names[(event, comparison)] for event in choices[0] for comparison in choices[1]}
 
 
 def compare_with_form(answer, form, places, facts, has_to_confirm):
@@ -505,6 +525,11 @@ def compare_with_form(answer, form, places, facts, has_to_confirm):
                 same = norm(given) == norm(wanted)
             if not same:
                 err("%s: '%s' is %r, unit %d of the form has %r" % (where, field, given, number, wanted))
+        if section == "no_native_line" and entry.get("route") in ROUTES:
+            routes = stated_route(form, unit, facts)
+            if entry["route"] not in routes:
+                err("%s: 'route' is %r. The form states %s (event, comparison)" % (
+                    where, entry["route"], " or ".join(sorted(routes))))
         payer = unit.get("payer")
         if unit.get("payment") == "paid_to_buyer":
             if section != "outside_the_test":

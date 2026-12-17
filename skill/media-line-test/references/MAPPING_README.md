@@ -49,7 +49,7 @@ Every row states its support.
 Row M-28 covers a brand's objectives inside play: challenges, quests, or achievement goals. Any party can set or score them, including an overlay or companion app on top of another party's game. The brand's mark need not appear in game content. M-28 is treated like M-27:
 
 - It goes under `no_native_line`.
-- It reports its route: a currency, a record, or neither.
+- It reports the route that the form states: a currency, a record, both, or neither.
 - It labels engagement counts, such as hours of challenge play, as media engagement, unless a comparison comes with them.
 
 A reward given only to players who take part in the brand's objective is a second change, and it breaks R-1.
