@@ -273,6 +273,7 @@ Reason: the gap above. The owner accepted the change on 2026-12-18.
 - **`check.py` rejects a `not_bought` entry** if the form names no other payer, no `no payer`, and no past buy, unless the user answered a question about the payer or the status. New fail fixture: `fail_form_not_stated_payer_not_bought`. One test changed: it permitted such an entry.
 - **Drafts.** `twitch-winter-drops-2026-12`: unit 2 (the publishers' campaigns) is unplaced, not `not_bought`. The draft table says the same for the rewards. `twitch-winter-drops-publisher-view`: unit 3 (the other publishers' campaigns) is pinned for the first time, as unplaced. Its draft table did not list it. No other case has a unit with a payer "not stated".
 - **The manifest hash changes.**
+- **`tests/runs/2026-12-18-v0.10.0-rehearsal-15/`, new,** on this build (`ead05125`). The two Twitch cases. 6 of 6 answers passed the check at the first answer, with no difference from the draft values. All 9 units agree in all three runs: the units with a payer "not stated" are unplaced. Cost: 0.46 USD.
 
 ## 0.9.1 — 2026-12-13
 

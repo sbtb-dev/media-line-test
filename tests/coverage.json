@@ -894,6 +894,22 @@
       "units_agree": 4
     },
     {
+      "build": "ead05125",
+      "case": "twitch-winter-drops-2026-12",
+      "differing_fields": [
+        "unit 1.cite",
+        "unit 2.cite",
+        "unit 4.cite"
+      ],
+      "distinct": 3,
+      "model": "claude-sonnet-5-5",
+      "result": "differ",
+      "result_agrees": null,
+      "runs": 3,
+      "units": 4,
+      "units_agree": 4
+    },
+    {
       "build": "7d4e0201",
       "case": "twitch-winter-drops-publisher-view",
       "differing_fields": [
@@ -912,6 +928,20 @@
       "runs": 3,
       "units": 5,
       "units_agree": 4
+    },
+    {
+      "build": "ead05125",
+      "case": "twitch-winter-drops-publisher-view",
+      "differing_fields": [
+        "unit 3.cite"
+      ],
+      "distinct": 2,
+      "model": "claude-sonnet-5-5",
+      "result": "differ",
+      "result_agrees": null,
+      "runs": 3,
+      "units": 5,
+      "units_agree": 5
     }
   ],
   "build": "ead05125cb520c18c36cb705bcabc36be54cb82c107be2931459d4299351fdda",
@@ -1494,27 +1524,27 @@
     },
     {
       "case": "twitch-winter-drops-2026-12",
-      "compared": 3,
+      "compared": 6,
       "model": "claude-sonnet-5-5",
-      "no_difference": 0,
-      "passed_final": 3,
-      "passed_final_on_build": 0,
-      "passed_first": 3,
-      "recorded": 3,
-      "runs": 3,
-      "runs_on_build": 0
+      "no_difference": 3,
+      "passed_final": 6,
+      "passed_final_on_build": 3,
+      "passed_first": 6,
+      "recorded": 6,
+      "runs": 6,
+      "runs_on_build": 3
     },
     {
       "case": "twitch-winter-drops-publisher-view",
-      "compared": 3,
+      "compared": 6,
       "model": "claude-sonnet-5-5",
-      "no_difference": 3,
-      "passed_final": 3,
-      "passed_final_on_build": 0,
-      "passed_first": 3,
-      "recorded": 3,
-      "runs": 3,
-      "runs_on_build": 0
+      "no_difference": 6,
+      "passed_final": 6,
+      "passed_final_on_build": 3,
+      "passed_first": 6,
+      "recorded": 6,
+      "runs": 6,
+      "runs_on_build": 3
     }
   ],
   "by_version": [
@@ -2100,10 +2130,10 @@
       "models": [
         "claude-sonnet-5-5"
       ],
-      "no_run_on_build": true,
+      "no_run_on_build": false,
       "no_run_on_current": false,
-      "runs_on_build": 0,
-      "runs_on_current": 3,
+      "runs_on_build": 3,
+      "runs_on_current": 6,
       "type": "offer"
     },
     {
@@ -2112,10 +2142,10 @@
       "models": [
         "claude-sonnet-5-5"
       ],
-      "no_run_on_build": true,
+      "no_run_on_build": false,
       "no_run_on_current": false,
-      "runs_on_build": 0,
-      "runs_on_current": 3,
+      "runs_on_build": 3,
+      "runs_on_current": 6,
       "type": "offer"
     }
   ],
@@ -3035,7 +3065,7 @@
       "cases": [],
       "id": "M-09",
       "kind": "mapping row",
-      "runs_on_current": 10,
+      "runs_on_current": 13,
       "status": "active"
     },
     {
@@ -3093,7 +3123,7 @@
       ],
       "id": "M-17",
       "kind": "mapping row",
-      "runs_on_current": 12,
+      "runs_on_current": 13,
       "status": "active"
     },
     {
@@ -3188,7 +3218,7 @@
       "cases": [],
       "id": "N-2",
       "kind": "reading note, check, scope, rule, or form",
-      "runs_on_current": 50,
+      "runs_on_current": 52,
       "status": "active"
     },
     {
@@ -3256,14 +3286,14 @@
       ],
       "id": "N-11",
       "kind": "reading note, check, scope, rule, or form",
-      "runs_on_current": 29,
+      "runs_on_current": 35,
       "status": "active"
     },
     {
       "cases": [],
       "id": "N-12",
       "kind": "reading note, check, scope, rule, or form",
-      "runs_on_current": 16,
+      "runs_on_current": 22,
       "status": "active"
     },
     {
@@ -3319,7 +3349,7 @@
       "cases": [],
       "id": "S-6.1",
       "kind": "reading note, check, scope, rule, or form",
-      "runs_on_current": 16,
+      "runs_on_current": 22,
       "status": "active"
     },
     {
@@ -3363,7 +3393,7 @@
       ],
       "id": "S-6.7",
       "kind": "reading note, check, scope, rule, or form",
-      "runs_on_current": 15,
+      "runs_on_current": 21,
       "status": "active"
     },
     {

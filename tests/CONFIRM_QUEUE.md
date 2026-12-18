@@ -365,6 +365,72 @@ Draft values: **94**. With at least one run on 0.10.0: **94**. With no run: **0*
   - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7-repeat/publisher-branded-reward/rep-2: agrees. line match
   - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7-repeat/publisher-branded-reward/rep-3: agrees. line match
 
+### twitch-winter-drops-2026-12: campaign, `line`
+
+- File: `tests/cases/twitch-winter-drops-2026-12/expected.json`. Draft value: `unplaced`.
+- Runs: 6. In agreement: 6.
+  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-14/twitch-winter-drops-2026-12/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-14/twitch-winter-drops-2026-12/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-14/twitch-winter-drops-2026-12/rep-3: agrees. line match
+  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-15/twitch-winter-drops-2026-12/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-15/twitch-winter-drops-2026-12/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-15/twitch-winter-drops-2026-12/rep-3: agrees. line match
+
+### twitch-winter-drops-2026-12: sponsorship, `line`
+
+- File: `tests/cases/twitch-winter-drops-2026-12/expected.json`. Draft value: `Sponsorship`.
+- Runs: 6. In agreement: 6.
+  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-14/twitch-winter-drops-2026-12/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-14/twitch-winter-drops-2026-12/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-14/twitch-winter-drops-2026-12/rep-3: agrees. line match
+  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-15/twitch-winter-drops-2026-12/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-15/twitch-winter-drops-2026-12/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-15/twitch-winter-drops-2026-12/rep-3: agrees. line match
+
+### twitch-winter-drops-2026-12: subscription, `line`
+
+- File: `tests/cases/twitch-winter-drops-2026-12/expected.json`. Draft value: `not_bought`.
+- Runs: 6. In agreement: 6.
+  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-14/twitch-winter-drops-2026-12/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-14/twitch-winter-drops-2026-12/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-14/twitch-winter-drops-2026-12/rep-3: agrees. line match
+  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-15/twitch-winter-drops-2026-12/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-15/twitch-winter-drops-2026-12/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-15/twitch-winter-drops-2026-12/rep-3: agrees. line match
+
+### twitch-winter-drops-publisher-view: presenting sponsorship, `line`
+
+- File: `tests/cases/twitch-winter-drops-publisher-view/expected.json`. Draft value: `not_bought`.
+- Runs: 6. In agreement: 6.
+  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-14/twitch-winter-drops-publisher-view/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-14/twitch-winter-drops-publisher-view/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-14/twitch-winter-drops-publisher-view/rep-3: agrees. line match
+  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-15/twitch-winter-drops-publisher-view/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-15/twitch-winter-drops-publisher-view/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-15/twitch-winter-drops-publisher-view/rep-3: agrees. line match
+
+### twitch-winter-drops-publisher-view: subscriptions, `line`
+
+- File: `tests/cases/twitch-winter-drops-publisher-view/expected.json`. Draft value: `not_bought`.
+- Runs: 6. In agreement: 6.
+  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-14/twitch-winter-drops-publisher-view/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-14/twitch-winter-drops-publisher-view/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-14/twitch-winter-drops-publisher-view/rep-3: agrees. line match
+  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-15/twitch-winter-drops-publisher-view/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-15/twitch-winter-drops-publisher-view/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-15/twitch-winter-drops-publisher-view/rep-3: agrees. line match
+
+### twitch-winter-drops-publisher-view: the buyer's campaign, `line`
+
+- File: `tests/cases/twitch-winter-drops-publisher-view/expected.json`. Draft value: `unplaced, outside_the_test`.
+- Runs: 6. In agreement: 6.
+  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-14/twitch-winter-drops-publisher-view/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-14/twitch-winter-drops-publisher-view/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-14/twitch-winter-drops-publisher-view/rep-3: agrees. line match
+  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-15/twitch-winter-drops-publisher-view/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-15/twitch-winter-drops-publisher-view/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-15/twitch-winter-drops-publisher-view/rep-3: agrees. line match
+
 ### 17-presence-for-brand-media: space on your product packaging, `line`
 
 - File: `tests/cases/17-presence-for-brand-media.expected.json`. Draft value: `unplaced`.
@@ -408,6 +474,17 @@ Draft values: **94**. With at least one run on 0.10.0: **94**. With no run: **0*
   - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-8/01-retailer-gaming-hub/rep-1: DIFFERS. line MISMATCH (answer: unplaced)
   - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-8/01-retailer-gaming-hub/rep-2: agrees. line match
   - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-8/01-retailer-gaming-hub/rep-3: DIFFERS. line MISMATCH (answer: unplaced)
+
+### twitch-winter-drops-publisher-view: the other publishers' campaigns, `line`
+
+- File: `tests/cases/twitch-winter-drops-publisher-view/expected.json`. Draft value: `unplaced`.
+- Runs: 6. In agreement: 4.
+  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-14/twitch-winter-drops-publisher-view/rep-1: DIFFERS. line MISMATCH (answer: not_bought)
+  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-14/twitch-winter-drops-publisher-view/rep-2: DIFFERS. line MISMATCH (answer: not_bought)
+  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-14/twitch-winter-drops-publisher-view/rep-3: agrees. line match
+  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-15/twitch-winter-drops-publisher-view/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-15/twitch-winter-drops-publisher-view/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-15/twitch-winter-drops-publisher-view/rep-3: agrees. line match
 
 ### 02-live-stream-package: creator mentions your product, `line`
 
@@ -824,62 +901,6 @@ Draft values: **94**. With at least one run on 0.10.0: **94**. With no run: **0*
   - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-13/trophy-2026-12/rep-1: agrees. line match
   - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-13/trophy-2026-12/rep-2: agrees. line match
   - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-13/trophy-2026-12/rep-3: agrees. line match
-
-### twitch-winter-drops-2026-12: campaign, `line`
-
-- File: `tests/cases/twitch-winter-drops-2026-12/expected.json`. Draft value: `unplaced`.
-- Runs: 3. In agreement: 3.
-  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-14/twitch-winter-drops-2026-12/rep-1: agrees. line match
-  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-14/twitch-winter-drops-2026-12/rep-2: agrees. line match
-  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-14/twitch-winter-drops-2026-12/rep-3: agrees. line match
-
-### twitch-winter-drops-2026-12: sponsorship, `line`
-
-- File: `tests/cases/twitch-winter-drops-2026-12/expected.json`. Draft value: `Sponsorship`.
-- Runs: 3. In agreement: 3.
-  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-14/twitch-winter-drops-2026-12/rep-1: agrees. line match
-  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-14/twitch-winter-drops-2026-12/rep-2: agrees. line match
-  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-14/twitch-winter-drops-2026-12/rep-3: agrees. line match
-
-### twitch-winter-drops-2026-12: subscription, `line`
-
-- File: `tests/cases/twitch-winter-drops-2026-12/expected.json`. Draft value: `not_bought`.
-- Runs: 3. In agreement: 3.
-  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-14/twitch-winter-drops-2026-12/rep-1: agrees. line match
-  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-14/twitch-winter-drops-2026-12/rep-2: agrees. line match
-  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-14/twitch-winter-drops-2026-12/rep-3: agrees. line match
-
-### twitch-winter-drops-publisher-view: presenting sponsorship, `line`
-
-- File: `tests/cases/twitch-winter-drops-publisher-view/expected.json`. Draft value: `not_bought`.
-- Runs: 3. In agreement: 3.
-  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-14/twitch-winter-drops-publisher-view/rep-1: agrees. line match
-  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-14/twitch-winter-drops-publisher-view/rep-2: agrees. line match
-  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-14/twitch-winter-drops-publisher-view/rep-3: agrees. line match
-
-### twitch-winter-drops-publisher-view: subscriptions, `line`
-
-- File: `tests/cases/twitch-winter-drops-publisher-view/expected.json`. Draft value: `not_bought`.
-- Runs: 3. In agreement: 3.
-  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-14/twitch-winter-drops-publisher-view/rep-1: agrees. line match
-  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-14/twitch-winter-drops-publisher-view/rep-2: agrees. line match
-  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-14/twitch-winter-drops-publisher-view/rep-3: agrees. line match
-
-### twitch-winter-drops-publisher-view: the buyer's campaign, `line`
-
-- File: `tests/cases/twitch-winter-drops-publisher-view/expected.json`. Draft value: `unplaced, outside_the_test`.
-- Runs: 3. In agreement: 3.
-  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-14/twitch-winter-drops-publisher-view/rep-1: agrees. line match
-  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-14/twitch-winter-drops-publisher-view/rep-2: agrees. line match
-  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-14/twitch-winter-drops-publisher-view/rep-3: agrees. line match
-
-### twitch-winter-drops-publisher-view: the other publishers' campaigns, `line`
-
-- File: `tests/cases/twitch-winter-drops-publisher-view/expected.json`. Draft value: `unplaced`.
-- Runs: 3. In agreement: 1.
-  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-14/twitch-winter-drops-publisher-view/rep-1: DIFFERS. line MISMATCH (answer: not_bought)
-  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-14/twitch-winter-drops-publisher-view/rep-2: DIFFERS. line MISMATCH (answer: not_bought)
-  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-14/twitch-winter-drops-publisher-view/rep-3: agrees. line match
 
 ## Values with no run on 0.10.0
 
