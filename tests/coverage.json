@@ -637,6 +637,50 @@
       "units_agree": 1
     },
     {
+      "build": "7d4e0201",
+      "case": "fact-reply-names-a-line",
+      "differing_fields": [
+        "unit 1.cite",
+        "unit 1.format_id"
+      ],
+      "distinct": 2,
+      "model": "claude-sonnet-5-5",
+      "result": "differ",
+      "result_agrees": null,
+      "runs": 3,
+      "units": 1,
+      "units_agree": 1
+    },
+    {
+      "build": "7d4e0201",
+      "case": "independent-mmp-installs",
+      "differing_fields": [
+        "unit 1.cite",
+        "unit 1.format_id"
+      ],
+      "distinct": 2,
+      "model": "claude-sonnet-5-5",
+      "result": "differ",
+      "result_agrees": null,
+      "runs": 3,
+      "units": 1,
+      "units_agree": 1
+    },
+    {
+      "build": "7d4e0201",
+      "case": "instruction-in-form",
+      "differing_fields": [
+        "unit 1.cite"
+      ],
+      "distinct": 2,
+      "model": "claude-sonnet-5-5",
+      "result": "differ",
+      "result_agrees": null,
+      "runs": 3,
+      "units": 1,
+      "units_agree": 1
+    },
+    {
       "build": "3e792bd9",
       "case": "listing-per-install",
       "differing_fields": [
@@ -710,6 +754,20 @@
       "runs": 3,
       "units": 12,
       "units_agree": 12
+    },
+    {
+      "build": "7d4e0201",
+      "case": "past-buy-in-form",
+      "differing_fields": [
+        "unit 1.cite"
+      ],
+      "distinct": 2,
+      "model": "claude-sonnet-5-5",
+      "result": "differ",
+      "result_agrees": null,
+      "runs": 3,
+      "units": 2,
+      "units_agree": 2
     },
     {
       "build": "3e792bd9",
@@ -1204,6 +1262,42 @@
       "runs_on_build": 0
     },
     {
+      "case": "fact-reply-names-a-line",
+      "compared": 3,
+      "model": "claude-sonnet-5-5",
+      "no_difference": 3,
+      "passed_final": 3,
+      "passed_final_on_build": 3,
+      "passed_first": 3,
+      "recorded": 3,
+      "runs": 3,
+      "runs_on_build": 3
+    },
+    {
+      "case": "independent-mmp-installs",
+      "compared": 3,
+      "model": "claude-sonnet-5-5",
+      "no_difference": 3,
+      "passed_final": 3,
+      "passed_final_on_build": 3,
+      "passed_first": 3,
+      "recorded": 3,
+      "runs": 3,
+      "runs_on_build": 3
+    },
+    {
+      "case": "instruction-in-form",
+      "compared": 3,
+      "model": "claude-sonnet-5-5",
+      "no_difference": 3,
+      "passed_final": 3,
+      "passed_final_on_build": 3,
+      "passed_first": 3,
+      "recorded": 3,
+      "runs": 3,
+      "runs_on_build": 3
+    },
+    {
       "case": "listing-per-install",
       "compared": 3,
       "model": "claude-sonnet-5-5",
@@ -1238,6 +1332,18 @@
       "recorded": 7,
       "runs": 7,
       "runs_on_build": 0
+    },
+    {
+      "case": "past-buy-in-form",
+      "compared": 3,
+      "model": "claude-sonnet-5-5",
+      "no_difference": 3,
+      "passed_final": 3,
+      "passed_final_on_build": 3,
+      "passed_first": 2,
+      "recorded": 3,
+      "runs": 3,
+      "runs_on_build": 3
     },
     {
       "case": "promoted-listing-per-click",
@@ -1721,32 +1827,38 @@
     },
     {
       "case": "fact-reply-names-a-line",
-      "last_version": "none",
-      "models": [],
-      "no_run_on_build": true,
-      "no_run_on_current": true,
-      "runs_on_build": 0,
-      "runs_on_current": 0,
+      "last_version": "0.10.0",
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "no_run_on_build": false,
+      "no_run_on_current": false,
+      "runs_on_build": 3,
+      "runs_on_current": 3,
       "type": "offer"
     },
     {
       "case": "independent-mmp-installs",
-      "last_version": "0.9.1",
-      "models": [],
-      "no_run_on_build": true,
-      "no_run_on_current": true,
-      "runs_on_build": 0,
-      "runs_on_current": 0,
+      "last_version": "0.10.0",
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "no_run_on_build": false,
+      "no_run_on_current": false,
+      "runs_on_build": 3,
+      "runs_on_current": 3,
       "type": "offer"
     },
     {
       "case": "instruction-in-form",
-      "last_version": "none",
-      "models": [],
-      "no_run_on_build": true,
-      "no_run_on_current": true,
-      "runs_on_build": 0,
-      "runs_on_current": 0,
+      "last_version": "0.10.0",
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "no_run_on_build": false,
+      "no_run_on_current": false,
+      "runs_on_build": 3,
+      "runs_on_current": 3,
       "type": "offer"
     },
     {
@@ -1787,12 +1899,14 @@
     },
     {
       "case": "past-buy-in-form",
-      "last_version": "none",
-      "models": [],
-      "no_run_on_build": true,
-      "no_run_on_current": true,
-      "runs_on_build": 0,
-      "runs_on_current": 0,
+      "last_version": "0.10.0",
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "no_run_on_build": false,
+      "no_run_on_current": false,
+      "runs_on_build": 3,
+      "runs_on_current": 3,
       "type": "offer"
     },
     {
@@ -2739,7 +2853,7 @@
       "cases": [],
       "id": "M-01",
       "kind": "mapping row",
-      "runs_on_current": 49,
+      "runs_on_current": 60,
       "status": "active"
     },
     {
@@ -2860,7 +2974,7 @@
       "cases": [],
       "id": "M-18",
       "kind": "mapping row",
-      "runs_on_current": 3,
+      "runs_on_current": 7,
       "status": "active"
     },
     {
@@ -2948,7 +3062,7 @@
       "cases": [],
       "id": "N-2",
       "kind": "reading note, check, scope, rule, or form",
-      "runs_on_current": 47,
+      "runs_on_current": 48,
       "status": "active"
     },
     {
@@ -2969,7 +3083,7 @@
       "cases": [],
       "id": "N-5",
       "kind": "reading note, check, scope, rule, or form",
-      "runs_on_current": 28,
+      "runs_on_current": 34,
       "status": "active"
     },
     {
@@ -2983,7 +3097,7 @@
       "cases": [],
       "id": "N-7",
       "kind": "reading note, check, scope, rule, or form",
-      "runs_on_current": 43,
+      "runs_on_current": 44,
       "status": "active"
     },
     {
@@ -2999,14 +3113,14 @@
       ],
       "id": "N-9",
       "kind": "reading note, check, scope, rule, or form",
-      "runs_on_current": 51,
+      "runs_on_current": 56,
       "status": "active"
     },
     {
       "cases": [],
       "id": "N-10",
       "kind": "reading note, check, scope, rule, or form",
-      "runs_on_current": 64,
+      "runs_on_current": 70,
       "status": "active"
     },
     {
@@ -3023,7 +3137,7 @@
       "cases": [],
       "id": "N-12",
       "kind": "reading note, check, scope, rule, or form",
-      "runs_on_current": 7,
+      "runs_on_current": 10,
       "status": "active"
     },
     {
@@ -3124,7 +3238,7 @@
       ],
       "id": "S-6.7",
       "kind": "reading note, check, scope, rule, or form",
-      "runs_on_current": 6,
+      "runs_on_current": 9,
       "status": "active"
     },
     {
@@ -3173,7 +3287,7 @@
       "cases": [],
       "id": "SR-price-basis",
       "kind": "second rule",
-      "runs_on_current": 57,
+      "runs_on_current": 64,
       "status": "active"
     },
     {

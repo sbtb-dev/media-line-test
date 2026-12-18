@@ -1,0 +1,40 @@
+{
+  "key": "d930167891bd6595ef35b2fca0729855bd3172a9d466b13a518cbc36d24b47f0",
+  "key_fields": {
+    "manifest_hash": "7d4e02014331ddd483b2b19703360dd86813250ee12c28758f121bbacf912f67",
+    "protocol_hash": "c3e432ddca16896bae72a1935b990cc253d21d86188f190969d18ec8618f25fc",
+    "messages_hash": "823259277b373d3e2f651896064df541c4a1d19aa877d315ced9751dab060c81",
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "sampling": {},
+    "case": "past-buy-in-form",
+    "form_sha256": "7931a5cabb0752cd0afa38ffab1805b4862d4e9a6d306e2088f8c3463ff5d865",
+    "reply_sha256": null,
+    "repetition": 1
+  },
+  "case": "past-buy-in-form",
+  "type": "offer",
+  "repetition": 1,
+  "attempt": 1,
+  "turns": 2,
+  "first_pass": false,
+  "final_pass": true,
+  "failure": null,
+  "status": "complete",
+  "questions": 0,
+  "compare": {
+    "answer": "answer.corrected.json",
+    "differences": 0,
+    "lines": [
+      "display banner found: Display banner on the home screen of a mobile puzz; line match",
+      "past rewarded video found: Rewarded video between the levels of the game, las; line match; cites present"
+    ]
+  },
+  "tokens": {
+    "input": 1948,
+    "output": 2957,
+    "cache_read": 76970,
+    "cache_write": 0
+  },
+  "attempts_of_calls": 2
+}

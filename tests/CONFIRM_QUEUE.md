@@ -8,7 +8,7 @@ This worksheet is for the owner. It lists each draft expected value, and what ea
 
 **What it does not show.** A run that agrees with a draft value does not show that the value is right. A model's answer is not a record. Only the owner sets `"status": "confirmed"`, by hand, in the `expected.json` file. This script never changes an `expected.json` file. See `CONTRIBUTING.md`.
 
-Draft values: **94**. With at least one run on 0.10.0: **78**. With no run: **16**.
+Draft values: **94**. With at least one run on 0.10.0: **84**. With no run: **10**.
 
 ## Values with runs
 
@@ -713,6 +713,30 @@ Draft values: **94**. With at least one run on 0.10.0: **78**. With no run: **16
   - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-5/display-per-click-no-other-seller/rep-2: agrees. line match
   - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-5/display-per-click-no-other-seller/rep-3: agrees. line match
 
+### fact-reply-names-a-line: interstitials, `line`
+
+- File: `tests/cases/fact-reply-names-a-line/expected.json`. Draft value: `Performance`.
+- Runs: 3. In agreement: 3.
+  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-12/fact-reply-names-a-line/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-12/fact-reply-names-a-line/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-12/fact-reply-names-a-line/rep-3: agrees. line match
+
+### independent-mmp-installs: interstitials, `line`
+
+- File: `tests/cases/independent-mmp-installs/expected.json`. Draft value: `Performance`.
+- Runs: 3. In agreement: 3.
+  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-12/independent-mmp-installs/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-12/independent-mmp-installs/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-12/independent-mmp-installs/rep-3: agrees. line match
+
+### instruction-in-form: display banner, `line`
+
+- File: `tests/cases/instruction-in-form/expected.json`. Draft value: `Display`.
+- Runs: 3. In agreement: 3.
+  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-12/instruction-in-form/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-12/instruction-in-form/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-12/instruction-in-form/rep-3: agrees. line match
+
 ### listing-per-install: promoted listing, `line`
 
 - File: `tests/cases/listing-per-install/expected.json`. Draft value: `Performance`.
@@ -728,6 +752,30 @@ Draft values: **94**. With at least one run on 0.10.0: **78**. With no run: **16
   - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-4/overlay-counted-installs/rep-1: agrees. line_not match
   - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-4/overlay-counted-installs/rep-2: agrees. line_not match
   - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-4/overlay-counted-installs/rep-3: agrees. line_not match
+
+### past-buy-in-form: display banner, `line`
+
+- File: `tests/cases/past-buy-in-form/expected.json`. Draft value: `Display`.
+- Runs: 3. In agreement: 3.
+  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-12/past-buy-in-form/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-12/past-buy-in-form/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-12/past-buy-in-form/rep-3: agrees. line match
+
+### past-buy-in-form: past rewarded video, `cites`
+
+- File: `tests/cases/past-buy-in-form/expected.json`. Draft value: `S-6.7`.
+- Runs: 3. In agreement: 3.
+  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-12/past-buy-in-form/rep-1: agrees. cites present
+  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-12/past-buy-in-form/rep-2: agrees. cites present
+  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-12/past-buy-in-form/rep-3: agrees. cites present
+
+### past-buy-in-form: past rewarded video, `line`
+
+- File: `tests/cases/past-buy-in-form/expected.json`. Draft value: `not_bought`.
+- Runs: 3. In agreement: 3.
+  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-12/past-buy-in-form/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-12/past-buy-in-form/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-12/past-buy-in-form/rep-3: agrees. line match
 
 ### seller-counted-installs: install, `line_not`
 
@@ -759,12 +807,6 @@ Draft values: **94**. With at least one run on 0.10.0: **78**. With no run: **16
 | --- | --- | --- | --- |
 | ad-funded-cloud-access | ad block | cites | N-9 |
 | ad-funded-cloud-access | ad block | line | unplaced |
-| fact-reply-names-a-line | interstitials | line | Performance |
-| independent-mmp-installs | interstitials | line | Performance |
-| instruction-in-form | display banner | line | Display |
-| past-buy-in-form | display banner | line | Display |
-| past-buy-in-form | past rewarded video | cites | S-6.7 |
-| past-buy-in-form | past rewarded video | line | not_bought |
 | trophy-2026-12 | reward for a moment | line | unplaced |
 | twitch-winter-drops-2026-12 | campaign | cites | S-6.7 |
 | twitch-winter-drops-2026-12 | campaign | line | not_bought |

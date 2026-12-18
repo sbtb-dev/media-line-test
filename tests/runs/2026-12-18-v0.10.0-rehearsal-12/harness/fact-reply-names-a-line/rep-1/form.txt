@@ -1,0 +1,14 @@
+INPUT FORM 1
+Type: offer
+Prepared by: user
+Buyer: not stated
+Seller: An in-game ad network
+
+UNIT 1
+Description: Interstitial ads in games
+Status: offered now
+Payer: buyer
+Payment: money
+Price basis: P-04
+Counter: not stated
+Hosts: seller; The game's publisher

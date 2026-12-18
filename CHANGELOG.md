@@ -257,6 +257,9 @@ Reason: the owner accepted them on 2026-12-17. Case 01 gave two lines for one un
 - **`tests/runs/2026-12-17-v0.10.0-rehearsal-10/` and `-rehearsal-11/`, new,** on this build (`7d4e0201`). One chunk in two runs. Cases 01, 23, 29, 30, and 31. 13 of 15 answers passed the check at the first answer, and 15 of 15 after the correction, with no difference from the draft values. Cost: 0.61 USD.
 - **All units, results, and failed steps agree.** Case 01, unit 5 ("In-store events"): Experiential in all three runs, with no question.
 - **The two failures** are in case 01: an entry cites SR-price-basis and has no field `price_basis`. The correction repaired both. Not changed: it is the gap of the optional fields that the owner left open.
+- **`tests/runs/2026-12-18-v0.10.0-rehearsal-12/`, new,** on the same build (`7d4e0201`). The run started after midnight, so its folder has the next date. Cases `fact-reply-names-a-line`, `instruction-in-form`, `past-buy-in-form`, and `independent-mmp-installs`. 11 of 12 answers passed the check at the first answer, and 12 of 12 after the correction, with no difference from the draft values. All units agree. Cost: 0.44 USD.
+- **The one failure** is the same as in case 01: an entry cites SR-price-basis and has no field `price_basis`. Not changed.
+- **`format_id` differs** in the two cases of an interstitial priced per install: U-01 in two runs, `not_stated` in three, and U-14 in one. The value follows the cited rows, and the cites differ (M-01, M-18, or both). The term "An interstitial" gives Display, so U-01 is right, and U-14 (an action offer) is wrong. Condition 4 does not count `format_id`. Not changed.
 
 ## 0.9.1 — 2026-12-13
 
