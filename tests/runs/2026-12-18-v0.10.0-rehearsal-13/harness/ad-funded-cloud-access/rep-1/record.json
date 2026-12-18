@@ -1,0 +1,39 @@
+{
+  "key": "b9d105056de394edb9161c8308c6112e1833c52cfa9966df37173f88a68ef3f0",
+  "key_fields": {
+    "manifest_hash": "7d4e02014331ddd483b2b19703360dd86813250ee12c28758f121bbacf912f67",
+    "protocol_hash": "c3e432ddca16896bae72a1935b990cc253d21d86188f190969d18ec8618f25fc",
+    "messages_hash": "823259277b373d3e2f651896064df541c4a1d19aa877d315ced9751dab060c81",
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "sampling": {},
+    "case": "ad-funded-cloud-access",
+    "form_sha256": "32e2902fd99a5a667938dc218805408a4914dd2f95726cc0d867da6534d17851",
+    "reply_sha256": null,
+    "repetition": 1
+  },
+  "case": "ad-funded-cloud-access",
+  "type": "offer",
+  "repetition": 1,
+  "attempt": 1,
+  "turns": 1,
+  "first_pass": true,
+  "final_pass": true,
+  "failure": null,
+  "status": "complete",
+  "questions": 0,
+  "compare": {
+    "answer": "answer.json",
+    "differences": 0,
+    "lines": [
+      "ad block       found: Two-minute ad block before one hour of cloud strea; line match; cites present"
+    ]
+  },
+  "tokens": {
+    "input": 339,
+    "output": 2457,
+    "cache_read": 0,
+    "cache_write": 38485
+  },
+  "attempts_of_calls": 1
+}

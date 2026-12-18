@@ -1,0 +1,20 @@
+INPUT FORM 1
+Type: offer
+Prepared by: user
+Buyer: not stated
+Seller: A console maker
+
+UNIT 1
+Description: A two-minute block of ads that a player watches before one hour of cloud streaming
+Status: offered now
+Payer: buyer
+Payment: not stated
+Price basis: Minutes of access
+Counter: not stated
+Hosts: seller
+Where: Before the streaming session
+Reward: One hour of cloud streaming
+Reward grantor: seller
+Reward branded: no
+Quote: A player watches a two-minute block of ads, then streams for one hour
+Quote: The seller describes the unit in minutes of access
