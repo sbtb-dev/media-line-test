@@ -8,6 +8,44 @@ This repository uses semantic versions.
 
 ## 0.10.0 — not released
 
+**Release notes (draft: the owner reviews this part before the release)**
+
+0.10.0 changes the input of the skill. The skill now places only a filled input form. A new helper skill drafts the form from a seller's text. Each answer of 0.9.1 and earlier fails the check of this version.
+
+*What changes for a user*
+
+- **A filled form is the only input** of `media-line-test` and of the prompt. `forms/INPUT_FORM.md` describes the form, in plain text or in JSON. A script checks the form first. If a field is bad, the skill names the field and stops. It does not repair the form.
+- **The skill does not place free text.** It names the helper.
+- **New: the helper skill `media-line-form`, version 0.1.0.** It drafts a form from a seller's text, shows it, and asks you to confirm or correct it. It does not place, and it names no line. It has its own version and its own zip files.
+- **Use two separate conversations.** Run the helper. Then start a new conversation that holds only the form. If you continue in the same conversation (the light chain), the answer says "The seller's text was in this conversation." The light chain is not tested.
+- **No confirm step.** The skill no longer shows a reading of a text, and it has no confirm step and no corrections. The helper does this work. The skill still asks three questions at most, only for a field that the form gives as "not stated", and only if the answer can change where a unit goes.
+- **The answer format changes.** Each entry names its unit by its number in the form. Each item has a format ID and a price basis ID from `data/units.yaml`. The answer repeats who prepared the form, and it has the hash of the form. `schema/` has a draft JSON Schema of the answer.
+- **Decision terms.** `line-test/DECISION_TERMS.md` gives a test for 18 terms that decide a result. Examples: a stated route, the swap test, a property, and a unit that this buyer buys. The skill uses the test, not its own reading of the word.
+- **One line, or unplaced.** The answer names one line from a list of 17. If the facts do not decide one line, the unit is unplaced. An answer such as "Display or video" fails the check.
+
+*Placements that can change from 0.9.1*
+
+- **A price basis that is not the format's own.** The second rule SR-price-basis now applies to every unit, in five statements. Examples: a promoted listing priced per click is Search. A display banner priced per click goes to N-9.
+- **Six mapping rows name their price bases:** M-07, M-10, and M-12 to M-15. The owner chose them from general knowledge. A user can name another seller of the same format on the same price basis in the field `also_sold_by`. The answer then marks a judgment call.
+- **Sponsorship of a property** (M-09) is apart from an event made for the buyer (M-17).
+- **A payer or a status "not stated"** does not put a unit under "not bought".
+- **The rule** (`line-test/RULE.md`) does not change in meaning. It says "buying route" for the deal term, because "route" now names only a currency or a record.
+
+*Earlier answers*
+
+- Each answer of 0.9.1 and earlier fails the check of 0.10.0. They were right under the rules of their time. Use the check at tag `v0.9.1` for them.
+
+*What is tested, and what is not*
+
+- **Model runs.** 202 answers on 0.10.0, from the harness and one model (`claude-sonnet-5-5`). Each of the 50 placement cases has three answers or more. The build changed after each correction, so the runs are on 10 builds. Only the two Twitch cases ran on the release build. On the last runs of each case, 97 of 97 units are in the same place in every run, and each of the 14 proposed lines has the same result and failed step. These runs are rehearsals. They do not count for 1.0.0.
+- **All 94 expected values are drafts.** The owner has confirmed none for the form input.
+- **The forms of the cases are drafts.** Claude wrote them. `tests/FORM_REVIEW.md` lists the choices for the owner's review.
+- **No tool has tested the helper against a model.** Its tests check its script and its files only.
+- **The light chain is not tested.**
+- **Open questions:** which mapping row fits the Trophy offer (M-16, M-18, or M-28). The format ID of a unit that a price basis places in Performance can differ between runs. Condition 4 does not count it. One unit with two price bases is not covered.
+
+The full record of the changes follows.
+
 Reason: the answer format will name each unit by an ID, so that runs can be compared by unit, and so that a schema check can read an answer. This section grows with each stage. `VERSION` changed in stage 3 of the input form, with the answer format.
 
 **Stage 1: the unit data**
