@@ -555,6 +555,14 @@ def compare_with_form(answer, form, places, facts, has_to_confirm):
                     % (where, number, payer))
         elif payer == "buyer" and unit.get("status") == "offered_now" and section == "not_bought":
             err("%s: the form says that the buyer pays for unit %d, and that it is offered now" % (where, number))
+        elif (section == "not_bought" and payer in ("buyer", NOT_STATED)
+              and unit.get("status") in ("offered_now", NOT_STATED)
+              and (number, "payer") not in facts and (number, "status") not in facts):
+            # The decision term "A unit that this buyer buys": a status "not stated" counts as
+            # offered now, and a payer "not stated" does not put a unit in not_bought.
+            err("%s: the form names no other payer of unit %d, no 'no payer', and no past buy, so it does not "
+                "go in not_bought (S-6.1, S-6.7). Place it, or mark it unplaced, and list the payer under "
+                "to_confirm." % (where, number))
     return errors
 
 

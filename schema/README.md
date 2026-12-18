@@ -2,7 +2,7 @@
 
 **Status: a draft for the owner.** `answer.schema.draft.json` is a JSON Schema (2020-12) for one answer of 0.10.0. The skill and `check.py` do not read it. `check.py` stays the authority. The build checks that its ID lists are those of [the unit list](../mapping/UNIT_LIST.md), and a test checks that its fields for questions are those of `check.py`.
 
-**Tested.** With a full JSON Schema library, all 19 pass fixtures of `check.py` and the example in `SKILL.md` are valid under the schema. The schema rejects 19 of the 61 fail fixtures. Only `check.py` finds the other errors.
+**Tested.** With a full JSON Schema library, all 19 pass fixtures of `check.py` and the example in `SKILL.md` are valid under the schema. The schema rejects 19 of the 62 fail fixtures. Only `check.py` finds the other errors.
 
 **What the schema cannot express.** Only `check.py` finds these:
 

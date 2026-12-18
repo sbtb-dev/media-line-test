@@ -15,13 +15,7 @@
       "unit": 2,
       "name": "campaign",
       "line": {
-        "value": "not_bought",
-        "status": "draft"
-      },
-      "cites": {
-        "value": [
-          "S-6.7"
-        ],
+        "value": "unplaced",
         "status": "draft"
       }
     },

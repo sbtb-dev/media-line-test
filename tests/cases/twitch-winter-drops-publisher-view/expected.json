@@ -23,6 +23,14 @@
       }
     },
     {
+      "unit": 3,
+      "name": "the other publishers' campaigns",
+      "line": {
+        "value": "unplaced",
+        "status": "draft"
+      }
+    },
+    {
       "unit": 4,
       "name": "subscriptions",
       "line": {

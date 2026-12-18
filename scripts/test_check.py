@@ -509,8 +509,18 @@ class AgainstTheForm(unittest.TestCase):
         answer["clarifications"] = [dict(clarification(), unit=1, fact="reward_grantor")]
         self.assertEqual(len(self.errors(answer, form)), 1)
 
-    def test_a_unit_with_no_stated_payer_can_go_in_each_section(self):
-        form = checked()
+    def test_a_unit_with_no_stated_payer_goes_in_not_bought_only_after_an_answer(self):
+        # Decision term "A unit that this buyer buys" (rehearsal 14).
+        for status in ("offered now", "not stated"):
+            form = checked(FORM_LINES.replace("Status: offered now", "Status: " + status))
+            answer = form_offer(form)
+            answer["items"] = []
+            answer["not_bought"] = [dict(not_bought_entry(), unit=1, payer="not stated")]
+            self.assertEqual(len(self.errors(answer, form)), 1, status)
+            for fact in ("payer", "status") if status == "not stated" else ("payer",):
+                answer["clarifications"] = [dict(clarification(), unit=1, fact=fact, answer="Another brand pays")]
+                self.assertEqual(self.errors(answer, form), [], (status, fact))
+        form = checked(FORM_LINES.replace("Status: offered now", "Status: past buy\nReported results: not stated"))
         answer = form_offer(form)
         answer["items"] = []
         answer["not_bought"] = [dict(not_bought_entry(), unit=1, payer="not stated")]

@@ -264,6 +264,16 @@ Reason: the owner accepted them on 2026-12-17. Case 01 gave two lines for one un
 - **A gap in the rule: a unit with the payer and the status both "not stated".** `SKILL.md` covers a payer "not stated" only for a unit that is offered now. In `twitch-winter-drops-2026-12`, unit 2 is unplaced in all three runs, after a question with no answer. The draft says `not_bought`. In `twitch-winter-drops-publisher-view`, unit 3 is `not_bought` in two runs (with a judgment call) and unplaced in one. Condition 4 counts this difference. Not changed.
 - **Trophy:** unplaced in all three runs, as the draft says. **`ad-funded-cloud-access`:** the same in all three runs.
 
+**A unit that this buyer buys**
+
+Reason: the gap above. The owner accepted the change on 2026-12-18.
+
+- **`DECISION_TERMS.md` has a new term, "A unit that this buyer buys"** (S-6.1, S-6.7, N-12), on the fields `payer` and `status`. A status "not stated" counts as `offered_now`. A payer "not stated" counts as `buyer`, and the payer goes under what to confirm. So a payer "not stated" never puts a unit in `not_bought`. A new note: a fact question can ask for the payer or the status, and a description that names another party does not state a payer.
+- **`SKILL.md`** says the same. Before, it covered a payer "not stated" only for a unit that is offered now.
+- **`check.py` rejects a `not_bought` entry** if the form names no other payer, no `no payer`, and no past buy, unless the user answered a question about the payer or the status. New fail fixture: `fail_form_not_stated_payer_not_bought`. One test changed: it permitted such an entry.
+- **Drafts.** `twitch-winter-drops-2026-12`: unit 2 (the publishers' campaigns) is unplaced, not `not_bought`. The draft table says the same for the rewards. `twitch-winter-drops-publisher-view`: unit 3 (the other publishers' campaigns) is pinned for the first time, as unplaced. Its draft table did not list it. No other case has a unit with a payer "not stated".
+- **The manifest hash changes.**
+
 ## 0.9.1 — 2026-12-13
 
 Reason: seven weaknesses block a 1.0.0 release (no CI, moving instruction numbers, drafts, few runs, one vendor, three unchecked rules, no freeze policy). 0.9.1 builds the tools that remove them. It does not release 1.0.0. No rule, note, check, requirement, scope item, second rule, form step, or mapping row changes. No placement result changes.
