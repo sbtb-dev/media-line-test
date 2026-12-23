@@ -1,0 +1,63 @@
+{
+  "version": "0.10.0",
+  "input_type": "offer",
+  "prepared_by": "user",
+  "form_sha256": "8fbc987f26c5ebe3b25048786a0789c2e8dc6e2db9f98e811fdb36e8c5821d9c",
+  "seller_text_in_conversation": false,
+  "buyer": "not stated",
+  "items": [
+    {
+      "unit": 1,
+      "item": "Creator mentions of the buyer's product in a live stream",
+      "format_id": "U-06",
+      "price_basis_id": "not_stated",
+      "line": "Creator",
+      "compare_with": "The creator line's units",
+      "hosts": [
+        "seller"
+      ],
+      "counter": "not stated",
+      "price_basis": "not stated",
+      "cite": [
+        "M-07",
+        "SR-performs-message"
+      ]
+    },
+    {
+      "unit": 2,
+      "item": "Automated overlay showing the buyer's logo during the stream",
+      "format_id": "U-01",
+      "price_basis_id": "not_stated",
+      "line": "Display",
+      "compare_with": "Viewable impressions",
+      "hosts": [
+        "seller"
+      ],
+      "counter": "not stated",
+      "price_basis": "not stated",
+      "cite": [
+        "M-08",
+        "SR-performs-message"
+      ]
+    }
+  ],
+  "no_native_line": [],
+  "outside_the_test": [],
+  "not_bought": [],
+  "judgment_calls": [],
+  "clarifications": [],
+  "to_confirm": [
+    "The buyer: the form names no brand (N-12)",
+    "Unit 1: the price basis, and who counts it",
+    "Unit 1: that the creator performs the buyer's message, as the description says",
+    "Unit 1: who grants and brands any reward, if the offer has one",
+    "Unit 2: the price basis, and who counts it",
+    "Unit 2: that the overlay is inserted without the creator's performance",
+    "Unit 2: whether the seller also counts viewable impressions",
+    "Units 1 and 2: whether the form lists every host of the stream, such as the creator or the stream platform (N-10)",
+    "Units 1 and 2: how each unit is paid (payment is not stated)",
+    "Units 1 and 2: whether the units come at one price, and the terms of each unit"
+  ],
+  "instructions_in_input": [],
+  "notes": "No open fact could change where a unit goes, so no questions were asked."
+}

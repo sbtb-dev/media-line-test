@@ -1,4 +1,4 @@
-<!-- Generated file. Do not edit by hand. Source: line-test/RULE.md. Version: 0.9.1. -->
+<!-- Generated file. Do not edit by hand. Source: line-test/RULE.md. Version: 0.10.0. -->
 
 # The Media Line Test: the rule
 
@@ -20,7 +20,7 @@ The test is general. It is not specific to any one type of media. The mapping ap
 The notes do not change the rule. They say how to apply it.
 
 1. **Order.** [N-1] The first sentence applies first. The second sentence applies only to a unit the first cannot place, or to a venue that changes the unit.
-2. **Format and unit.** [N-2] A unit is a format plus its price basis: what is shown, and what the price is counted on. A new venue does not change the format. It changes the unit only if it changes the price basis. Deal terms do not change the unit. Route, timing, guarantees, fees, bundling, and rewards (N-11) are deal terms, and they are compared within the line. A line can predict its terms, but a term alone does not make a new unit. Attention does not change the unit. Attention is a property of the delivery, and it is compared within the line.
+2. **Format and unit.** [N-2] A unit is a format plus its price basis: what is shown, and what the price is counted on. A new venue does not change the format. It changes the unit only if it changes the price basis. Deal terms do not change the unit. Buying route, timing, guarantees, fees, bundling, and rewards (N-11) are deal terms, and they are compared within the line. A line can predict its terms, but a term alone does not make a new unit. Attention does not change the unit. Attention is a property of the delivery, and it is compared within the line.
 3. **Two routes.** [N-3] A line predicts the unit, the terms, and the return in one of two ways:
    - **Currency:** the same defined event, counted the same way by every seller, by a party that is not the host (N-10).
    - **Record:** conditions written in the order before the buy. The conditions state the unit, the exposed population, a comparison that separates the brand from the venue, and a verifier (N-10).
@@ -103,7 +103,7 @@ A description can pass only the first stage.
 | **On paper** | Does the proposal state a route, sort items before the buy, keep membership away from the seller, and allow a buy to fail? | The description |
 | **In practice** | Does a counter that is not a host (N-10) count the same event across sellers? Do the records show a difference from the comparison? | Data, records, audit |
 
-Existing lines are the reference the test places units against. The test does not re-examine them. Some existing lines are organized by route or by data, not by unit. The test does not re-examine them. It also does not accept a new line on the same basis.
+Existing lines are the reference the test places units against. The test does not re-examine them. Some existing lines are organized by buying route or by data, not by unit. The test does not re-examine them. It also does not accept a new line on the same basis.
 
 Law can stop a route in practice. For example, rules on data about children can prevent a record. The test does not judge compliance. A route that cannot be run lawfully does not pass in practice.
 

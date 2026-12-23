@@ -8,7 +8,7 @@ from harness.adapters.base import AdapterError
 from harness.adapters.fake import FakeAdapter
 from harness.guards import GuardStop
 from harness.runner import CaseFailure, find_blocks, one_block, put
-from harness.tests.helpers import ROOT, World, base_config, block
+from harness.tests.helpers import HELPER_REPLY, ROOT, SELLER_TEXT, World, base_config, block
 
 
 def reasons(world):
@@ -31,14 +31,63 @@ class Cases(unittest.TestCase):
         self.assertEqual(cases_mod.load_case(ROOT, "05-esports-sponsorship").type, "offer")
 
     def test_folder_case_drops_the_heading(self):
-        case = cases_mod.load_case(ROOT, "past-buy-no-label")
-        self.assertTrue(case.input_text.startswith("This offer is for your brand."))
-        self.assertTrue(case.reply_text.startswith("Your reading is right."))
-        self.assertIsNone(cases_mod.load_case(ROOT, "prose-offer-parts").reply_text)
+        case = cases_mod.load_case(ROOT, "seller-counted-installs")
+        self.assertTrue(case.input_text.startswith("An in-game ad network sells"))
+        self.assertIsNone(case.reply_text)
+
+    def test_a_case_with_a_form_and_no_text_loads_with_its_fact_reply(self):
+        case = cases_mod.load_case(ROOT, "fact-reply-names-a-line")
+        self.assertIsNone(case.input_text)
+        self.assertTrue(case.reply_text.startswith("An independent mobile measurement partner"))
+        cases_mod.check_form(ROOT, case)
 
     def test_every_case_loads(self):
         for name in cases_mod.all_case_names(ROOT):
             cases_mod.load_case(ROOT, name)
+
+    def test_a_case_with_no_form_loads_but_has_no_checked_form(self):
+        case = cases_mod.load_case(ROOT, "01-retailer-gaming-hub")
+        case.form_path = None
+        with self.assertRaises(cases_mod.CaseError) as ctx:
+            cases_mod.check_form(ROOT, case)
+        self.assertIn("no form", str(ctx.exception))
+
+    def test_every_form_of_a_case_passes_the_form_check(self):
+        count = 0
+        for name in cases_mod.all_case_names(ROOT):
+            case = cases_mod.load_case(ROOT, name)
+            cases_mod.check_form(ROOT, case)
+            count += 1
+        self.assertEqual(count, 51)
+
+    def test_the_run_folder_does_not_make_the_working_tree_dirty(self):
+        import subprocess
+        import tempfile
+        from harness import records
+        with tempfile.TemporaryDirectory() as root:
+            git = lambda *a: subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t"] + list(a),
+                                            cwd=root, check=True, capture_output=True)
+            git("init")
+            git("commit", "--allow-empty", "-m", "x")
+            run_dir = os.path.join(root, "tests", "runs", "new")
+            os.makedirs(run_dir)
+            open(os.path.join(run_dir, "record.json"), "w").close()
+            self.assertFalse(records.git_info(root)["working_tree_clean"])
+            self.assertTrue(records.git_info(root, run_dir)["working_tree_clean"])
+            open(os.path.join(root, "changed.txt"), "w").close()
+            self.assertFalse(records.git_info(root, run_dir)["working_tree_clean"])
+
+    def test_a_bad_form_and_a_wrong_type_are_errors(self):
+        w = World(self)
+        path = os.path.join(w.root, "tests", "cases", "fx-offer", "form.txt")
+        for text, words in ((w.offer_form.replace("Payer: buyer\n", "", 1), "missing_field"),
+                            (w.line_form, "the form says 'proposed_line', the case says 'offer'")):
+            with open(path, "w", encoding="utf-8") as handle:
+                handle.write(text)
+            with self.assertRaises(cases_mod.CaseError) as ctx:
+                w.runner(cases=("fx-offer",)).execute()
+            self.assertIn(words, str(ctx.exception))
+        self.assertEqual(w.adapter.calls, [])
 
     def test_unknown_case(self):
         with self.assertRaises(cases_mod.CaseError):
@@ -65,8 +114,8 @@ class Blocks(unittest.TestCase):
         self.assertEqual(ctx.exception.reason, "bad_json:answer")
 
     def test_other_labels_are_not_counted(self):
-        text = block("reading", []) + block("questions", []) + block("answer", {})
-        self.assertEqual(sorted(find_blocks(text)), ["answer", "questions", "reading"])
+        text = block("other", []) + block("questions", []) + block("answer", {})
+        self.assertEqual(sorted(find_blocks(text)), ["answer", "other", "questions"])
 
 
 class Flow(unittest.TestCase):
@@ -90,7 +139,8 @@ class Flow(unittest.TestCase):
         self.assertFalse(rec["final_pass"])
         rep = os.path.join(w.run_dir, "harness", "fx-offer", "rep-1")
         for name in ("answer.json", "answer.corrected.json", "check.txt", "check.corrected.txt",
-                     "turn3.sent.md", "input.md", "reading.json", "events.jsonl", "calls.jsonl"):
+                     "turn3.sent.md", "form.txt", "form_check.txt", "checked_form.json", "turn1.sent.md",
+                     "events.jsonl", "calls.jsonl"):
             self.assertTrue(os.path.exists(os.path.join(rep, name)), name)
         with open(os.path.join(rep, "turn3.sent.md")) as handle:
             sent = handle.read()
@@ -112,13 +162,47 @@ class Flow(unittest.TestCase):
             self.assertEqual(call["max_tokens"], 500)
             self.assertEqual(call["sampling"], {"temperature": 0.3})
 
-    def test_proposed_line_has_no_reading_file(self):
+    def test_with_no_question_the_first_message_is_the_answer(self):
         w = World(self)
-        w.runner(cases=("fx-line",)).execute()
+        w.runner(script=lambda m, s: w.good(m, s, ask=False)).execute()
+        self.assertEqual([c["meta"]["turn"] for c in w.adapter.calls], [1, 1])
         rep = os.path.join(w.run_dir, "harness", "fx-line", "rep-1")
-        self.assertFalse(os.path.exists(os.path.join(rep, "reading.json")))
-        self.assertTrue(os.path.exists(os.path.join(rep, "questions.json")))
+        self.assertFalse(os.path.exists(os.path.join(rep, "questions.json")))
+        self.assertFalse(os.path.exists(os.path.join(rep, "turn2.sent.md")))
+        self.assertEqual([(r["final_pass"], r["turns"], r["questions"]) for r in w.records()], [(True, 1, 0)] * 2)
+
+    def test_with_no_question_the_correction_is_turn_2(self):
+        w = World(self)
+        w.runner(script=lambda m, s: w.good(m, s, ask=False, fail_first=True), cases=("fx-offer",)).execute()
+        self.assertEqual([c["meta"]["turn"] for c in w.adapter.calls], [1, 2])
+        rec = w.records()[0]
+        self.assertEqual((rec["first_pass"], rec["final_pass"], rec["turns"]), (False, True, 2))
+
+    def test_an_empty_list_of_questions_gets_the_fixed_sentence(self):
+        w = World(self)
+        w.runner(script=lambda m, s: block("questions", []) if m["turn"] == 1 else w.good(m, s),
+                 cases=("fx-offer",)).execute()
+        self.assertEqual(w.adapter.calls[1]["messages"][-1]["content"], messages.NO_USER)
         self.assertTrue(w.records()[0]["final_pass"])
+
+    def test_the_model_gets_the_checked_form_and_never_the_sellers_text(self):
+        w = World(self)
+        w.runner().execute()
+        for call in w.adapter.calls:
+            sent = json.dumps(call["messages"])
+            self.assertIn("checked_form", call["messages"][0]["content"])
+            for secret in (SELLER_TEXT, HELPER_REPLY):
+                self.assertNotIn(secret, sent)
+        line = [c for c in w.adapter.calls if c["meta"]["case"] == "fx-line"][0]
+        self.assertIn("Notice: The form lists no units.", line["messages"][0]["content"])
+
+    def test_the_quotes_of_the_form_are_not_sent(self):
+        w = World(self)
+        path = os.path.join(w.root, "tests", "cases", "fx-offer", "form.txt")
+        with open(path, "a", encoding="utf-8") as handle:
+            handle.write("Quote: the exact words of a seller\n")
+        w.runner(cases=("fx-offer",)).execute()
+        self.assertNotIn("the exact words of a seller", json.dumps(w.adapter.calls[0]["messages"]))
 
     def test_no_reply_sends_the_fixed_sentence(self):
         w = World(self)
@@ -126,12 +210,13 @@ class Flow(unittest.TestCase):
         second = w.adapter.calls[1]["messages"][-1]["content"]
         self.assertEqual(second, messages.NO_USER)
 
-    def test_reply_file_is_sent_when_the_case_has_one(self):
+    def test_the_fact_reply_is_sent_when_the_case_has_one(self):
         w = World(self)
-        with open(os.path.join(w.root, "tests", "cases", "fx-offer", "reply.md"), "w") as handle:
-            handle.write("# Reply\n\nYour reading is right.\n")
+        with open(os.path.join(w.root, "tests", "cases", "fx-offer", "fact_reply.md"), "w") as handle:
+            handle.write("# Reply\n\nThe seller counts.\n")
         w.runner(cases=("fx-offer",)).execute()
-        self.assertEqual(w.adapter.calls[1]["messages"][-1]["content"], "Your reading is right.")
+        self.assertEqual(w.adapter.calls[1]["messages"][-1]["content"], "The seller counts.")
+        self.assertEqual(w.records()[0]["reply_sent"], "fact_reply.md")
 
     def test_cache_flag_only_with_the_capability(self):
         w = World(self)
@@ -143,23 +228,23 @@ class Flow(unittest.TestCase):
         r.execute()
         self.assertFalse(any(c["cache_system"] for c in w2.adapter.calls))
 
-    def test_reading_file_is_written_before_turn_2_is_sent(self):
+    def test_the_form_is_saved_before_turn_1_is_sent(self):
         w = World(self)
         seen = {}
 
         def script(meta, msgs):
-            if meta["turn"] == 2:
-                seen["input"] = os.path.exists(os.path.join(meta["rep_dir"], "input.md"))
-                seen["reading"] = os.path.exists(os.path.join(meta["rep_dir"], "reading.json"))
+            if meta["turn"] == 1:
+                for name in ("form.txt", "checked_form.json"):
+                    seen[name] = os.path.exists(os.path.join(meta["rep_dir"], name))
             return w.good(meta, msgs)
         w.runner(script=script, cases=("fx-offer",)).execute()
-        self.assertEqual(seen, {"input": True, "reading": True})
+        self.assertEqual(seen, {"form.txt": True, "checked_form.json": True})
         with open(os.path.join(w.run_dir, "harness", "fx-offer", "rep-1", "events.jsonl")) as handle:
             events = [json.loads(l) for l in handle]
         names = [e["event"] for e in events]
-        self.assertLess(names.index("input_saved"), names.index("reading_saved"))
+        self.assertLess(names.index("form_saved"), names.index("call_start"))
         turn2 = [i for i, e in enumerate(events) if e["event"] == "call_start" and e["turn"] == 2][0]
-        self.assertLess(names.index("reading_saved"), turn2)
+        self.assertLess(names.index("questions_saved"), turn2)
         self.assertTrue(all("t" in e for e in events))
 
     def test_a_file_is_never_overwritten(self):
@@ -202,10 +287,17 @@ class BadAnswers(unittest.TestCase):
         w = self.run_with(block("answer", [1]))
         self.assertEqual(reasons(w), ["bad_json:answer"])
 
-    def test_turn_1_with_no_questions_block(self):
+    def test_an_answer_in_the_same_message_as_questions_is_a_failure(self):
+        w = World(self)
+        w.runner(script=lambda m, s: block("questions", ["Who pays?"]) + block("answer", w.offer_answer),
+                 cases=("fx-offer",)).execute()
+        self.assertEqual(reasons(w), ["answer_with_questions"])
+        self.assertEqual(len(w.adapter.calls), 1)
+
+    def test_turn_1_with_no_block(self):
         w = World(self)
         w.runner(script=lambda m, s: "No blocks here.", cases=("fx-line",)).execute()
-        self.assertEqual(reasons(w), ["no_json_block:questions"])
+        self.assertEqual(reasons(w), ["no_json_block:answer"])
         self.assertEqual(len(w.adapter.calls), 1)
 
     def test_refusal_is_a_failure(self):
@@ -528,8 +620,7 @@ class FirstMessage(unittest.TestCase):
 
         def script(meta, msgs):
             if meta["turn"] == 1 and meta["case"] == "fx-offer":
-                return (block("reading", w.reading) + block("questions", ["a?", "b?", "c?", "d?"])
-                        + "\nThis is Display. See M-01.")
+                return (block("questions", ["a?", "b?", "c?", "Is it Display?"]) + "\nSee M-01.")
             return w.good(meta, msgs)
         from harness.__main__ import first_message_checker
         r = w.runner(script=script, cases=("fx-offer",))
@@ -538,7 +629,7 @@ class FirstMessage(unittest.TestCase):
         rec = w.records()[0]
         self.assertTrue(rec["final_pass"])  # check.py is not changed by the findings
         checks = sorted(f["check"] for f in rec["first_message_findings"])
-        self.assertEqual(checks, ["mapping_id", "question_count", "reading_line_name"])
+        self.assertEqual(checks, ["mapping_id", "question_count", "question_line_name"])
         rep = os.path.join(w.run_dir, "harness", "fx-offer", "rep-1")
         self.assertTrue(os.path.exists(os.path.join(rep, "first_message_findings.json")))
 
@@ -552,7 +643,7 @@ class FirstMessage(unittest.TestCase):
 
         def script(meta, msgs):
             if meta["turn"] == 1:
-                return block("reading", w.reading) + block("questions", ["a?", "b?", "c?", "d?"])
+                return block("questions", ["a?", "b?", "c?", "d?"])
             return w.good(meta, msgs)
         factory = lambda cfg: FakeAdapter({}, None, cfg.model, script=script)
         cli.main(["--config", path, "--list", "one", "--runs-dir", w.runs, "--execute"],
@@ -706,6 +797,17 @@ class Cli(unittest.TestCase):
             self.assertEqual(handle.read(), stamp1)
         self.assertTrue(os.path.exists(os.path.join(w.runs, folder, "stamp.resume-2.json")))
 
+    def test_resume_needs_the_name_of_a_folder_that_exists(self):
+        w = World(self)
+        self.setup_cli(w)
+        calls = []
+        factory = lambda cfg: FakeAdapter({}, None, cfg.model, script=lambda m, s: calls.append(1))
+        args = ["--config", w.cfg_path, "--list", "all", "--runs-dir", w.runs, "--execute", "--resume"]
+        os.makedirs(os.path.join(w.runs, "a-run"))
+        for name in ("no-such-run", "tests/runs/a-run", os.path.join(w.runs, "a-run")):
+            self.assertEqual(cli.main(args + [name], adapter_factory=factory, root=w.root), 2)
+        self.assertEqual((calls, os.listdir(w.runs)), ([], ["a-run"]))
+
     def test_force_new_uses_a_new_folder(self):
         w = World(self)
         self.setup_cli(w)
@@ -730,7 +832,7 @@ class Cli(unittest.TestCase):
         cfg = config_mod.load(path)
         self.assertEqual(len(cfg.case_lists["smoke"]), 3)
         for name in cfg.case_lists["smoke"]:
-            cases_mod.load_case(ROOT, name)
+            cases_mod.check_form(ROOT, cases_mod.load_case(ROOT, name))
 
     def test_the_stub_adapters_raise(self):
         from harness.adapters import get_adapter_class

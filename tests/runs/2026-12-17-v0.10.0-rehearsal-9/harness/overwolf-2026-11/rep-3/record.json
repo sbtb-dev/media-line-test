@@ -1,0 +1,45 @@
+{
+  "key": "c1d46ea1281bee81af7f7117724f6a85958f1c180fb54a4bf8997e83eb42755c",
+  "key_fields": {
+    "manifest_hash": "557b4fbe1569d3feabae315b908fd773b52ff9b125466d46b68648d849a67b28",
+    "protocol_hash": "c3e432ddca16896bae72a1935b990cc253d21d86188f190969d18ec8618f25fc",
+    "messages_hash": "823259277b373d3e2f651896064df541c4a1d19aa877d315ced9751dab060c81",
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "sampling": {},
+    "case": "overwolf-2026-11",
+    "form_sha256": "6579fab1856a4659995e9e91325521e6a3f1d3eee8e2a7e94610dda4a149f1a7",
+    "reply_sha256": null,
+    "repetition": 3
+  },
+  "case": "overwolf-2026-11",
+  "type": "offer",
+  "repetition": 3,
+  "attempt": 1,
+  "turns": 3,
+  "first_pass": false,
+  "final_pass": false,
+  "failure": null,
+  "status": "complete",
+  "questions": 3,
+  "first_message_findings": [],
+  "reply_sent": "no_user",
+  "compare": {
+    "answer": "answer.corrected.json",
+    "differences": 0,
+    "lines": [
+      "rewarded       found: Ads triggered by rewarded moments; cites present",
+      "challenges     found: Challenges built around the buyer's brand; line match; route match; cites present",
+      "tournaments    found: Tournaments built around the buyer's brand; line match; cites present",
+      "Wendy's and Takis found: A past opt-in in-game challenge for Wendy's and Ta; line match",
+      "Epic Games     found: Past video and display units that Epic Games bough; line match"
+    ]
+  },
+  "tokens": {
+    "input": 9878,
+    "output": 12580,
+    "cache_read": 114360,
+    "cache_write": 0
+  },
+  "attempts_of_calls": 3
+}

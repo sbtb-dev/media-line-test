@@ -1,0 +1,41 @@
+{
+  "key": "7eeb769ccd3941128f2aaf07c93efa24539caa9d98947238280ded1d0ab4724f",
+  "key_fields": {
+    "manifest_hash": "0fa399fba911339f136a3c5ac8730e33922d96b65fa5de6d86f64cd4016e5caa",
+    "protocol_hash": "c3e432ddca16896bae72a1935b990cc253d21d86188f190969d18ec8618f25fc",
+    "messages_hash": "823259277b373d3e2f651896064df541c4a1d19aa877d315ced9751dab060c81",
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "sampling": {},
+    "case": "15-license-package",
+    "form_sha256": "a59548030e22914a070a6921a5bd2009aacb717d3523d5fb8e8a8e869aae94ed",
+    "reply_sha256": null,
+    "repetition": 3
+  },
+  "case": "15-license-package",
+  "type": "offer",
+  "repetition": 3,
+  "attempt": 1,
+  "turns": 2,
+  "first_pass": false,
+  "final_pass": true,
+  "failure": null,
+  "status": "complete",
+  "questions": 0,
+  "compare": {
+    "answer": "answer.corrected.json",
+    "differences": 0,
+    "lines": [
+      "game characters on your product packaging found: Right to use the seller's game characters on the b; line match",
+      "logo appears on a billboard found: The buyer's logo on a billboard inside the game; line match",
+      "media campaign found: A media campaign that the buyer commits to, with n; line match"
+    ]
+  },
+  "tokens": {
+    "input": 3191,
+    "output": 6080,
+    "cache_read": 74692,
+    "cache_write": 0
+  },
+  "attempts_of_calls": 2
+}

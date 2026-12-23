@@ -1,0 +1,52 @@
+{
+  "version": "0.10.0",
+  "input_type": "offer",
+  "prepared_by": "user",
+  "form_sha256": "1f9648fc07559198711e85a82e0f2a1d7e8c801ad5d880d1c3b1d250ee16788e",
+  "seller_text_in_conversation": false,
+  "buyer": "not stated",
+  "items": [
+    {
+      "unit": 1,
+      "item": "Promoted listing in the platform's catalog and catalog search",
+      "format_id": "U-13",
+      "price_basis_id": "P-08",
+      "line": "Search",
+      "compare_with": "Promoted listings in app stores and marketplaces, on the same price basis",
+      "hosts": [
+        "seller"
+      ],
+      "counter": "seller",
+      "price_basis": "Clicks on the listing",
+      "cite": [
+        "M-19",
+        "N-5",
+        "N-10"
+      ]
+    }
+  ],
+  "no_native_line": [],
+  "outside_the_test": [],
+  "not_bought": [],
+  "judgment_calls": [
+    {
+      "unit": 1,
+      "gap": "Row M-19 says Search or performance, by the price basis. No row or note says where a price on clicks on the listing goes when the seller counts the clicks.",
+      "reading": "A click on the listing is an event on the seller's own surface, not an outcome on the buyer's side counted by a party that is not a host. So it is not the performance price basis, and the unit is placed in Search.",
+      "cite": [
+        "M-19",
+        "N-5",
+        "N-10"
+      ]
+    }
+  ],
+  "clarifications": [],
+  "to_confirm": [
+    "The buyer: the form does not name the brand",
+    "Unit 1: whether a party that is not a host also counts the clicks, and whether the seller also counts an outcome on the buyer's side, such as installs or actions, as the price basis",
+    "Unit 1: whether the platform's catalog is run by another party that is also a host; the form lists only the seller",
+    "Unit 1: the terms of the unit, such as length, floor, and guarantee"
+  ],
+  "instructions_in_input": [],
+  "notes": "No question was asked: no open fact could change where the unit goes."
+}

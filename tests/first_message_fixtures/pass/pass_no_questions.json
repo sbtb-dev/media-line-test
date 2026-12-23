@@ -1,0 +1,5 @@
+{
+  "message": "I have read the form.\n\n\n```json questions\n[]\n```\n",
+  "questions": [],
+  "_note": "An empty list of questions."
+}

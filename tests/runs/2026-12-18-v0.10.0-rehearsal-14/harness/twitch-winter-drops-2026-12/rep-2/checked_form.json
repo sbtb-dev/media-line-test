@@ -1,0 +1,66 @@
+{
+  "checked_form": 1,
+  "form_sha256": "7bdf7b57371ab71bf5cce582a031d139605db83395ba7c9eea5a3a95c807f188",
+  "type": "offer",
+  "prepared_by": "user",
+  "buyer": "T-Mobile",
+  "seller": "Twitch",
+  "terms": "The text is a public announcement, not an offer to a brand. The event runs 4 to 18 December 2026",
+  "units": [
+    {
+      "unit": 1,
+      "description": "The presenting sponsorship of Winter Drops Fest 2026",
+      "status": "offered_now",
+      "payer": "buyer",
+      "payment": "not stated",
+      "price_basis": "not stated",
+      "counter": "not stated",
+      "hosts": [
+        "seller"
+      ],
+      "terms": "The text does not say what the sponsor gets beyond the title",
+      "price_basis_id": "not_stated"
+    },
+    {
+      "unit": 2,
+      "description": "About 40 Drops campaigns of game publishers, each for one game",
+      "status": "not stated",
+      "payer": "not stated",
+      "payment": "not stated",
+      "price_basis": "not stated",
+      "counter": "not stated",
+      "hosts": [
+        "seller",
+        "The game publishers"
+      ],
+      "price_basis_id": "not_stated"
+    },
+    {
+      "unit": 3,
+      "description": "New subscriptions and gift subscriptions that viewers buy",
+      "status": "offered_now",
+      "payer": "Viewers",
+      "payment": "money",
+      "price_basis": "not stated",
+      "counter": "not stated",
+      "hosts": [
+        "seller"
+      ],
+      "price_basis_id": "not_stated"
+    },
+    {
+      "unit": 4,
+      "description": "Rewards for viewers: chat badges, emotes, and in-game items. The text does not say that a reward carries a sponsor's marks",
+      "status": "not stated",
+      "payer": "not stated",
+      "payment": "not stated",
+      "price_basis": "not stated",
+      "counter": "not stated",
+      "hosts": [
+        "seller",
+        "The game publishers"
+      ],
+      "price_basis_id": "not_stated"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+INPUT FORM 1
+Type: offer
+Prepared by: user
+Buyer: not stated
+Seller: not stated
+Terms: The seller calls the package a license package
+
+UNIT 1
+Description: The right to use the seller's game characters on the buyer's product packaging
+Format: license
+Status: offered now
+Payer: buyer
+Payment: not stated
+Price basis: not stated
+Counter: not stated
+Hosts: seller
+Where: The buyer's product packaging
+Quote: you get the right to use our game characters on your product packaging
+
+UNIT 2
+Description: The buyer's logo on a billboard inside the game
+Status: offered now
+Payer: buyer
+Payment: not stated
+Price basis: not stated
+Counter: not stated
+Hosts: seller
+Where: Inside the game
+Quote: Your logo appears on a billboard inside the game
+
+UNIT 3
+Description: A media campaign that the buyer commits to, to promote the launch. The text names no units
+Status: offered now
+Payer: buyer
+Payment: not stated
+Price basis: not stated
+Counter: not stated
+Hosts: not stated
+Quote: You commit to a media campaign to promote the launch

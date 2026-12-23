@@ -1,0 +1,136 @@
+INPUT FORM 1
+Type: offer
+Prepared by: user
+Buyer: not stated
+Seller: Overwolf
+Terms: One contract covers more than 5,000 games
+
+UNIT 1
+Description: Standard display ads in the seller's overlay and apps on top of games
+Format: display
+Status: offered now
+Payer: buyer
+Payment: money
+Price basis: not stated
+Counter: not stated
+Hosts: seller; The game publishers
+Where: The seller's overlay and its companion and tracker apps, on top of games
+Quote: IAB display and video in high-attention placements, served in Overwolf's own overlay and companion and tracker apps on top of games
+
+UNIT 2
+Description: Standard video ads in the seller's overlay and apps on top of games
+Format: video
+Status: offered now
+Payer: buyer
+Payment: money
+Price basis: not stated
+Counter: not stated
+Hosts: seller; The game publishers
+Where: The seller's overlay and its companion and tracker apps, on top of games
+Quote: IAB display and video in high-attention placements, served in Overwolf's own overlay and companion and tracker apps on top of games
+
+UNIT 3
+Description: Takeovers
+Status: offered now
+Payer: buyer
+Payment: money
+Price basis: not stated
+Counter: not stated
+Hosts: seller; The game publishers
+Quote: takeovers and skins
+
+UNIT 4
+Description: Skins. The text does not say what they cover
+Status: offered now
+Payer: buyer
+Payment: money
+Price basis: not stated
+Counter: not stated
+Hosts: seller; The game publishers
+Quote: takeovers and skins
+
+UNIT 5
+Description: Ads that an in-game moment triggers, such as a message on screen when a player scores a kill
+Status: offered now
+Payer: buyer
+Payment: money
+Price basis: not stated
+Counter: not stated
+Hosts: seller; The game publishers
+Quote: Ads can be triggered by in-game moments, for example a message on screen when a player scores a kill
+
+UNIT 6
+Description: Ads triggered by rewarded moments, which give players in-game rewards for achievements
+Status: offered now
+Payer: buyer
+Payment: money
+Price basis: not stated
+Counter: not stated
+Hosts: seller; The game publishers
+Reward: In-game rewards for achievements. The text does not say what they are
+Reward grantor: not stated
+Reward branded: not stated
+Quote: "Rewarded-moments triggered ads" give players in-game rewards for achievements; the seller does not say what the rewards are or who grants them
+
+UNIT 7
+Description: Challenges built around the buyer's brand
+Status: offered now
+Payer: buyer
+Payment: money
+Price basis: not stated
+Counter: not stated
+Hosts: seller; The game publishers
+Quote: challenges, tournaments, and achievement rewards built around the brand
+
+UNIT 8
+Description: Tournaments built around the buyer's brand
+Status: offered now
+Payer: buyer
+Payment: money
+Price basis: not stated
+Counter: not stated
+Hosts: seller; The game publishers
+Quote: challenges, tournaments, and achievement rewards built around the brand
+
+UNIT 9
+Description: Achievement rewards built around the buyer's brand
+Status: offered now
+Payer: buyer
+Payment: money
+Price basis: not stated
+Counter: not stated
+Hosts: seller; The game publishers
+Quote: challenges, tournaments, and achievement rewards built around the brand
+
+UNIT 10
+Description: Targeting on session length, time of day, hardware, and games played
+Status: offered now
+Payer: buyer
+Payment: money
+Price basis: not stated
+Counter: not stated
+Hosts: seller
+Quote: Targeting uses session length, time of day, hardware, and games played
+
+UNIT 11
+Description: A past opt-in in-game challenge for Wendy's and Takis in three games
+Status: past buy
+Payer: Wendy's and Takis
+Payment: not stated
+Price basis: not stated
+Counter: not stated
+Hosts: seller; The game publishers
+Reported results: 48K hours of challenge gameplay, purchase intent, and consideration. No baseline and no named provider
+Quote: Wendy's and Takis ran an opt-in in-game challenge in Fortnite, Marvel Rivals, and R.E.P.O.
+
+UNIT 12
+Description: Past video and display units that Epic Games bought in the seller's apps to get new Fortnite players
+Status: past buy
+Payer: Epic Games
+Payment: money
+Price basis: not stated
+Counter: seller
+Hosts: seller; The game publishers
+Reported results: 160,864 installs that the seller attributed to impressions. No holdout is described
+Quote: Epic Games bought video and display units in Overwolf apps to acquire new Fortnite players
+Quote: detected Fortnite installs, and attributed 160,864 installs to impressions

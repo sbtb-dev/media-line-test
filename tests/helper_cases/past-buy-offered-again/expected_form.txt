@@ -1,0 +1,19 @@
+INPUT FORM 1
+Type: offer
+Prepared by: helper confirmed
+Buyer: not stated
+Seller: not stated
+
+UNIT 1
+Description: A display banner on the home screen of the seller's mobile puzzle game
+Format: display
+Status: offered now
+Payer: buyer
+Payment: not stated
+Price basis: not stated
+Counter: not stated
+Hosts: seller
+Where: The home screen of the game
+Terms: The spot is held for this spring
+Quote: Last spring you ran a display banner on the home screen of our mobile puzzle game, and your repeat visits rose
+Quote: We have held that same spot for you again this spring

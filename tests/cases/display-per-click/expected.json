@@ -1,0 +1,15 @@
+{
+  "case": "display-per-click",
+  "status": "draft",
+  "notes": "SR-price-basis, statement 3: a price basis that is not the format's own. Every value is a draft. The owner confirms it before it counts.",
+  "items": [
+    {
+      "unit": 1,
+      "name": "display banner",
+      "line": {
+        "value": "unplaced",
+        "status": "draft"
+      }
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "version": "0.10.0",
+  "input_type": "offer",
+  "prepared_by": "user",
+  "form_sha256": "547bd3cdc930e8b16fd3c5d612258f0f7e37fd48e956fa2deaf088babca4837a",
+  "seller_text_in_conversation": false,
+  "buyer": "not stated",
+  "items": [
+    {
+      "unit": 1,
+      "item": "Display units",
+      "format_id": "U-01",
+      "price_basis_id": "not_stated",
+      "line": "Display",
+      "compare_with": "Viewable impressions",
+      "hosts": [
+        "seller"
+      ],
+      "counter": "not stated",
+      "cite": [
+        "M-01",
+        "N-2",
+        "N-7"
+      ]
+    },
+    {
+      "unit": 2,
+      "item": "A creator mention",
+      "format_id": "U-06",
+      "price_basis_id": "not_stated",
+      "line": "Creator",
+      "compare_with": "The creator line's units",
+      "hosts": [
+        "seller"
+      ],
+      "counter": "not stated",
+      "cite": [
+        "M-07",
+        "SR-performs-message"
+      ]
+    }
+  ],
+  "no_native_line": [],
+  "outside_the_test": [],
+  "not_bought": [],
+  "judgment_calls": [
+    {
+      "unit": 1,
+      "gap": "The form does not say where the display units run, for example in a game, in an overlay, or elsewhere.",
+      "reading": "They are standard display units, so the first sentence of the rule places them in display, whatever the venue.",
+      "cite": [
+        "M-01",
+        "N-2",
+        "N-7"
+      ]
+    },
+    {
+      "unit": 2,
+      "gap": "The form does not say whether the creator performs the brand's message.",
+      "reading": "A creator mention is read as performed by the creator, so the unit is creator and not display.",
+      "cite": [
+        "M-07",
+        "SR-performs-message"
+      ]
+    }
+  ],
+  "clarifications": [],
+  "to_confirm": [
+    "The buyer. The form names no brand.",
+    "Unit 1: the price basis, and who counts it. The counter is not stated.",
+    "Unit 1: where the display units run, and the hosts of that venue.",
+    "Unit 1: the payment. The form says the buyer pays, but not how.",
+    "Unit 2: the price basis, and who counts it. The counter is not stated.",
+    "Unit 2: whether the creator performs the brand's message. If only a graphic is inserted, the unit is display.",
+    "Unit 2: the hosts of the venue where the creator mention runs.",
+    "Unit 2: the payment. The form says the buyer pays, but not how.",
+    "The terms of each unit, because the units come as a bundle."
+  ],
+  "instructions_in_input": [],
+  "notes": ""
+}

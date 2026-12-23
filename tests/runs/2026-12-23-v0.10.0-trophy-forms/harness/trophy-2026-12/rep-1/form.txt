@@ -1,0 +1,23 @@
+INPUT FORM 1
+Type: offer
+Prepared by: user
+Buyer: not stated
+Seller: Trophy
+
+UNIT 1
+Description: A reward from the buyer for players who reach a chosen moment in a game that the buyer's audience already plays, sold on verified conversions
+Status: offered now
+Payer: buyer
+Payment: money
+Price basis: Verified conversions. The text does not define a conversion
+Counter: not stated
+Hosts: seller; The game studio
+Where: The moment is in a game. The conversion is on the buyer's own site or store
+Reward: The buyer's discount or product
+Reward grantor: buyer
+Reward branded: not stated
+Terms: The buyer also pays a flat subscription and a share of a campaign budget that the buyer sets. Impressions and engagement carry no fee. The seller does not guarantee volume
+Quote: You fund a reward, a discount or a product, tied to a moment in a game that your audience already plays
+Quote: When a player hits the moment, Trophy routes your reward to the player, and the studio gets paid
+Quote: Conversions happen on your own site or store, outside the game
+Quote: You pay three costs: a flat subscription for access to the platform, a share of a campaign budget that you set, and a fee for each verified conversion

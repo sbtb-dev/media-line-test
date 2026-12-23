@@ -1,12 +1,20 @@
-# Generated file. Do not edit by hand. Source: data/mapping.yaml. Version: 0.9.1.
+# Generated file. Do not edit by hand. Source: data/mapping.yaml. Version: 0.10.0.
 # Source of the mapping table and of all citation IDs.
 # Simple format: top-level keys "rows" and "others"; each list item starts with "  - ";
 # every value is a JSON string or a JSON list. No anchors, no other YAML features.
 # IDs are never reused. A removed row stays here with status "retired".
 schema: 1
+# The lines that a placed unit can have. Each entry is one line. "CTV or TV" is one line with two
+# names. check.py reads this list. The build fails if a row uses a line that is not here.
+lines: ["Audio", "Branded content", "Creator", "CTV or TV", "Display", "Experiential", "Licensing", "Measurement", "Out-of-home", "Performance", "Production", "Promotions", "Retail media", "Search", "Social", "Sponsorship", "Video"]
+# Accepted for a unit, although it is not a line: targeting goes with the line that carries it (M-24).
+line_exceptions: ["That line's targeting"]
+# Words that a row can have as its line, but that a placed unit cannot. No native line has its own
+# section in the answer. "That media's line" points to a line of the list (M-23).
+row_only_lines: ["No native line", "That media's line"]
 rows:
   - id: "M-01"
-    sold_as: "In-game display: intrinsic, adjacent, interstitial"
+    sold_as: "In-game display: intrinsic, adjacent, interstitial, portal"
     line: "Display"
     compare_on: "Viewable impressions"
     support: "IAB (display matrix)"
@@ -44,7 +52,7 @@ rows:
     support: "Test, direct"
     second_rules: []
     differs_from_iab: ""
-    status: "active"
+    status: "retired"
   - id: "M-06"
     sold_as: "Playable ad"
     line: "Display, video, or performance, by the price basis of the buy"
@@ -56,7 +64,7 @@ rows:
   - id: "M-07"
     sold_as: "Creator package: mentions or integrations the creator performs"
     line: "Creator"
-    compare_on: "The creator line's units"
+    compare_on: "The creator line's units: a fixed price for each post or video, or a view"
     support: "Test, after a second rule"
     second_rules: ["SR-performs-message"]
     differs_from_iab: ""
@@ -80,7 +88,7 @@ rows:
   - id: "M-10"
     sold_as: "A retailer's onsite placements and hubs"
     line: "Retail media"
-    compare_on: "That retailer's other onsite units, and other retailers' onsite units"
+    compare_on: "That retailer's other onsite units, and other retailers' onsite units, on a viewable impression or a click"
     support: "Test, direct"
     second_rules: []
     differs_from_iab: ""
@@ -96,7 +104,7 @@ rows:
   - id: "M-12"
     sold_as: "Paid social inside a package"
     line: "Social"
-    compare_on: "The social line's units"
+    compare_on: "The social line's units: an impression, a video view, a click, or an engagement"
     support: "Test, direct"
     second_rules: []
     differs_from_iab: ""
@@ -104,7 +112,7 @@ rows:
   - id: "M-13"
     sold_as: "CTV inside a gaming campaign; esports broadcast spots"
     line: "CTV or TV"
-    compare_on: "That line's currency"
+    compare_on: "That line's currency: an impression or a completed view"
     support: "Test, direct"
     second_rules: []
     differs_from_iab: ""
@@ -112,7 +120,7 @@ rows:
   - id: "M-14"
     sold_as: "Screens at venues, conventions, launch events"
     line: "Out-of-home"
-    compare_on: "The out-of-home line's units"
+    compare_on: "The out-of-home line's units: an impression, or a fixed price for a period"
     support: "Test, direct"
     second_rules: []
     differs_from_iab: ""
@@ -120,7 +128,7 @@ rows:
   - id: "M-15"
     sold_as: "Sponsored content on gaming publishers"
     line: "Branded content"
-    compare_on: "That line's units"
+    compare_on: "That line's units: a fixed price for each piece, or a view"
     support: "Test, direct"
     second_rules: []
     differs_from_iab: ""
@@ -152,9 +160,9 @@ rows:
   - id: "M-19"
     sold_as: "Promoted listings in a platform's own catalog of games or experiences"
     line: "Search or performance, by the price basis"
-    compare_on: "Promoted listings in app stores and marketplaces, on the same price basis"
-    support: "Test, direct"
-    second_rules: []
+    compare_on: "Promoted listings in app stores and marketplaces, on the same price basis: a click or an impression"
+    support: "Test, after a second rule"
+    second_rules: ["SR-price-basis"]
     differs_from_iab: ""
     status: "active"
   - id: "M-20"

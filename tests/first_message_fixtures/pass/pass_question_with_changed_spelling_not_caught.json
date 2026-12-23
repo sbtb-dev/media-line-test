@@ -1,5 +1,5 @@
 {
-  "message": "I have read the proposed line.\n\n\n```json questions\n[\n  \"Is this Out of home or Retail-media?\"\n]\n```\n",
+  "message": "I have read the form.\n\n\n```json questions\n[\n  \"Is this Out of home or Retail-media?\"\n]\n```\n",
   "questions": [
     "Is this Out of home or Retail-media?"
   ],

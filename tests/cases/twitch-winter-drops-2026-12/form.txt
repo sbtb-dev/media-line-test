@@ -1,0 +1,47 @@
+INPUT FORM 1
+Type: offer
+Prepared by: user
+Buyer: T-Mobile
+Seller: Twitch
+Terms: The text is a public announcement, not an offer to a brand. The event runs 4 to 18 December 2026
+
+UNIT 1
+Description: The presenting sponsorship of Winter Drops Fest 2026
+Status: offered now
+Payer: buyer
+Payment: not stated
+Price basis: not stated
+Counter: not stated
+Hosts: seller
+Terms: The text does not say what the sponsor gets beyond the title
+Quote: Twitch announces Winter Drops Fest 2026, "presented by T-Mobile," with several game publishers
+
+UNIT 2
+Description: About 40 Drops campaigns of game publishers, each for one game
+Status: not stated
+Payer: not stated
+Payment: not stated
+Price basis: not stated
+Counter: not stated
+Hosts: seller; The game publishers
+Quote: Under the event sit about 40 separate campaigns, each for one game, with its own dates and rewards
+
+UNIT 3
+Description: New subscriptions and gift subscriptions that viewers buy
+Status: offered now
+Payer: Viewers
+Payment: money
+Price basis: not stated
+Counter: not stated
+Hosts: seller
+Quote: they buy a new subscription or a gift subscription
+
+UNIT 4
+Description: Rewards for viewers: chat badges, emotes, and in-game items. The text does not say that a reward carries a sponsor's marks
+Status: not stated
+Payer: not stated
+Payment: not stated
+Price basis: not stated
+Counter: not stated
+Hosts: seller; The game publishers
+Quote: Rewards are chat badges, emotes, and in-game items such as skins, cosmetics, and boosts

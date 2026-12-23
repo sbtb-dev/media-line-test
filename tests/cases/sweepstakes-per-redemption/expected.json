@@ -1,0 +1,15 @@
+{
+  "case": "sweepstakes-per-redemption",
+  "status": "draft",
+  "notes": "SR-price-basis, statement 1 comes before statement 2. Every value is a draft. The owner confirms it before it counts.",
+  "items": [
+    {
+      "unit": 1,
+      "name": "sweepstakes",
+      "line": {
+        "value": "Promotions",
+        "status": "draft"
+      }
+    }
+  ]
+}

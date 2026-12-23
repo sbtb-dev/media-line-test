@@ -1,15 +1,16 @@
 {
   "case": "seller-counted-installs",
-  "status": "confirmed",
-  "notes": "Only the values that the check script cannot catch are pinned. A person reads the rest against expected.md. The counter is a host (N-5, N-10).",
+  "status": "draft",
+  "notes": "Only the values that the check script cannot catch are pinned. A person reads the rest against expected.md. The counter is a host (N-5, N-10). Since 0.10.0 the script finds an entry by the number of its unit in the form. The owner had confirmed this value for the text input. With a form as the input, it is a draft again.",
   "items": [
     {
-      "item_key": "install",
+      "unit": 1,
+      "name": "install",
       "line_not": {
         "value": [
           "Performance"
         ],
-        "status": "confirmed"
+        "status": "draft"
       }
     }
   ]

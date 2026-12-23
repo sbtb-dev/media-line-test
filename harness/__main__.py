@@ -45,7 +45,8 @@ def pick_cases(cfg, args, root):
             raise config_mod.ConfigError("no case list named %r in the config" % wanted)
         names = cfg.case_lists[wanted]
     for name in names:
-        cases_mod.load_case(root, name)  # fails with CaseError if it does not exist
+        # CaseError if the case does not exist, or has no form, or has a bad form.
+        cases_mod.check_form(root, cases_mod.load_case(root, name))
     return names
 
 
@@ -56,8 +57,8 @@ def first_message_checker(root):
     module = load_module(os.path.join(root, "scripts", "check_first_message.py"), "check_first_message")
     names = module.line_names(module.load_data(os.path.join(root, "data", "mapping.yaml")))
 
-    def check(text, reading, questions):
-        return module.check(text, questions, reading, names)
+    def check(text, questions):
+        return module.check(text, questions, names)
     return check
 
 
@@ -103,6 +104,9 @@ def main(argv=None, adapter_factory=None, now=None, root=None, credential_runner
                 folder = "%s-%d" % (base, n)
                 n += 1
         run_dir = os.path.join(runs, folder)
+        if args.resume and (os.path.basename(folder) != folder or not os.path.isdir(run_dir)):
+            raise config_mod.ConfigError("--resume needs the name of a folder in %s, without a path. "
+                                         "There is no such folder: %s" % (args.runs_dir, folder))
         rates = config_mod.read_rates(cfg.rates_file, root) if (cfg.rates_file and os.path.exists(
             os.path.join(root, cfg.rates_file) if not os.path.isabs(cfg.rates_file) else cfg.rates_file)) else None
         if (cfg.money_budget is not None or cfg.daily_money_limit is not None) and rates is None:

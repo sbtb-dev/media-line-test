@@ -1,0 +1,82 @@
+INPUT FORM 1
+Type: offer
+Prepared by: helper confirmed
+Buyer: Example Brand
+Seller: not stated
+Terms: All parts come at one price
+
+UNIT 1
+Description: Onsite placements on the seller's hub
+Status: offered now
+Payer: buyer
+Payment: money
+Price basis: Views of the hub page
+Counter: not stated
+Hosts: seller
+Also sold by: Another retailer
+Where: The seller's hub
+Quote: onsite placements on our hub, billed per view of the hub page. Another retailer sells them in the same way
+
+UNIT 2
+Description: A sign in the game
+Format: display
+Status: offered now
+Payer: buyer
+Payment: money
+Price basis: Player-minutes
+Counter: not stated
+Hosts: seller; The game's publisher
+Quote: a sign billed per player-minute
+
+UNIT 3
+Description: Ads priced on installs
+Status: offered now
+Payer: buyer
+Payment: money
+Price basis: P-04
+Counter: A named measurement partner
+Hosts: seller; The game's publisher
+Quote: We count installs through a named measurement partner
+
+UNIT 4
+Description: The buyer's logo inside the game
+Status: offered now
+Payer: buyer
+Payment: money
+Price basis: not stated
+Counter: not stated
+Hosts: seller; The game's publisher
+Where: Inside the game
+Quote: Your logo appears inside the game
+
+UNIT 5
+Description: A daily challenge that the seller's overlay scores
+Status: offered now
+Payer: buyer
+Payment: money
+Price basis: not stated
+Counter: seller
+Hosts: seller; The game's publisher
+Where: An overlay on top of another company's game
+Quote: Our overlay scores a daily challenge
+
+UNIT 6
+Description: A fee that the seller pays for the buyer's marks
+Status: offered now
+Payer: seller
+Payment: paid to buyer
+Price basis: not stated
+Counter: not stated
+Hosts: not stated
+Quote: We pay you a fee for your marks
+
+UNIT 7
+Description: The rewards that the game's publisher gives to players
+Status: offered now
+Payer: The game's publisher
+Payment: not stated
+Price basis: not stated
+Counter: not stated
+Hosts: The game's publisher
+Reported results: not stated
+Quote: The game's publisher grants its own rewards

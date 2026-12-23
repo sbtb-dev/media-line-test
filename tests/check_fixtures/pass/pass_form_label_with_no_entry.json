@@ -1,0 +1,23 @@
+{
+  "version": "@VERSION",
+  "input_type": "proposed_line",
+  "prepared_by": "user",
+  "form_sha256": "@FORM",
+  "seller_text_in_conversation": false,
+  "items": [],
+  "no_native_line": [],
+  "outside_the_test": [],
+  "judgment_calls": [],
+  "clarifications": [],
+  "to_confirm": [
+    "Which formats the line holds"
+  ],
+  "instructions_in_input": [],
+  "_form": "tests/form_fixtures/pass/label_with_no_entry.txt",
+  "result": {
+    "value": "Placed",
+    "cite": [
+      "F-1"
+    ]
+  }
+}

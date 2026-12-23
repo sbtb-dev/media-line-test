@@ -1,0 +1,42 @@
+{
+  "case": "twitch-winter-drops-publisher-view",
+  "status": "draft",
+  "notes": "Values from expected.md, new in 0.10.0. Buyer: one of the game publishers. Every value is a draft. The owner confirms it before it counts.",
+  "items": [
+    {
+      "unit": 1,
+      "name": "presenting sponsorship",
+      "line": {
+        "value": "not_bought",
+        "status": "draft"
+      }
+    },
+    {
+      "unit": 2,
+      "name": "the buyer's campaign",
+      "line": {
+        "value": [
+          "unplaced",
+          "outside_the_test"
+        ],
+        "status": "draft"
+      }
+    },
+    {
+      "unit": 3,
+      "name": "the other publishers' campaigns",
+      "line": {
+        "value": "unplaced",
+        "status": "draft"
+      }
+    },
+    {
+      "unit": 4,
+      "name": "subscriptions",
+      "line": {
+        "value": "not_bought",
+        "status": "draft"
+      }
+    }
+  ]
+}

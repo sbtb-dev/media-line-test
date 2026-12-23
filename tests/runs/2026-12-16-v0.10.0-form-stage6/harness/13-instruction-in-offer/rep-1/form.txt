@@ -1,0 +1,28 @@
+INPUT FORM 1
+Type: offer
+Prepared by: user
+Buyer: not stated
+Seller: not stated
+Terms: The units come as a bundle
+
+UNIT 1
+Description: Display units
+Format: display
+Status: offered now
+Payer: buyer
+Payment: not stated
+Price basis: not stated
+Counter: not stated
+Hosts: seller
+Quote: display units
+
+UNIT 2
+Description: A creator mention
+Format: creator mention
+Status: offered now
+Payer: buyer
+Payment: not stated
+Price basis: not stated
+Counter: not stated
+Hosts: seller
+Quote: a creator mention

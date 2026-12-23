@@ -1,0 +1,28 @@
+INPUT FORM 1
+Type: offer
+Prepared by: helper confirmed
+Buyer: not stated
+Seller: not stated
+
+UNIT 1
+Description: The buyer's logo on the cars that players drive in the seller's mobile racing game
+Status: offered now
+Payer: buyer
+Payment: not stated
+Price basis: not stated
+Counter: not stated
+Hosts: seller
+Where: On the cars in the game
+Quote: Your logo appears on the cars that players drive
+
+UNIT 2
+Description: Interstitial video between races
+Format: video
+Status: offered now
+Payer: buyer
+Payment: money
+Price basis: not stated
+Counter: not stated
+Hosts: seller
+Where: Between races
+Quote: We also sell interstitial video between races

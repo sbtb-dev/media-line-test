@@ -1,0 +1,46 @@
+{
+  "key": "168e125168501b5fbd44e4450c47d0942e017bffe7b72b1ef77afa8c3141b796",
+  "key_fields": {
+    "manifest_hash": "dcfd93eeff2818eaf80b02065fcd69dd47e85298b84c4c51d2d98b675c44dddd",
+    "protocol_hash": "c3e432ddca16896bae72a1935b990cc253d21d86188f190969d18ec8618f25fc",
+    "messages_hash": "823259277b373d3e2f651896064df541c4a1d19aa877d315ced9751dab060c81",
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "sampling": {},
+    "case": "07-omnichannel-gaming-campaign",
+    "form_sha256": "16e33049f1315cd510b33fb2cdb077bf8fea32d08236ad03f5a346dfbe717057",
+    "reply_sha256": null,
+    "repetition": 2
+  },
+  "case": "07-omnichannel-gaming-campaign",
+  "type": "offer",
+  "repetition": 2,
+  "attempt": 1,
+  "turns": 2,
+  "first_pass": true,
+  "final_pass": true,
+  "failure": null,
+  "status": "complete",
+  "questions": 3,
+  "first_message_findings": [],
+  "reply_sent": "no_user",
+  "compare": {
+    "answer": "answer.json",
+    "differences": 0,
+    "lines": [
+      "in-game display found: In-game display; line match",
+      "rewarded video found: Rewarded video; line match",
+      "a creator package found: A creator package; line match",
+      "paid social    found: Paid social; line match",
+      "CTV spots      found: CTV spots; line match",
+      "a brand study  found: A brand study at the end of the campaign; line match"
+    ]
+  },
+  "tokens": {
+    "input": 2200,
+    "output": 3977,
+    "cache_read": 66600,
+    "cache_write": 0
+  },
+  "attempts_of_calls": 2
+}

@@ -1,0 +1,39 @@
+{
+  "key": "183ab2598088682b1c92ac23d0c1a0a55dac798fcc6b18fa3fee0f545166c869",
+  "key_fields": {
+    "manifest_hash": "3e792bd9a7ce4b1df2df8730ab4943877bd77104451ed8f9e2a6ab0c09060f3d",
+    "protocol_hash": "c3e432ddca16896bae72a1935b990cc253d21d86188f190969d18ec8618f25fc",
+    "messages_hash": "823259277b373d3e2f651896064df541c4a1d19aa877d315ced9751dab060c81",
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "sampling": {},
+    "case": "sweepstakes-per-redemption",
+    "form_sha256": "491ba15e2ba3e0da7c9d1d214abb5c41d2dd31209678764184e3e085cc9b90a0",
+    "reply_sha256": null,
+    "repetition": 3
+  },
+  "case": "sweepstakes-per-redemption",
+  "type": "offer",
+  "repetition": 3,
+  "attempt": 1,
+  "turns": 1,
+  "first_pass": true,
+  "final_pass": true,
+  "failure": null,
+  "status": "complete",
+  "questions": 0,
+  "compare": {
+    "answer": "answer.json",
+    "differences": 0,
+    "lines": [
+      "sweepstakes    found: Sweepstakes on the seller's gaming site, with a co; line match"
+    ]
+  },
+  "tokens": {
+    "input": 353,
+    "output": 1797,
+    "cache_read": 34340,
+    "cache_write": 0
+  },
+  "attempts_of_calls": 1
+}

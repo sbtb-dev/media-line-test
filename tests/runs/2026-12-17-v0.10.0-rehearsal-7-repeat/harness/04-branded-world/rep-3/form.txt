@@ -1,0 +1,18 @@
+INPUT FORM 1
+Type: offer
+Prepared by: user
+Buyer: not stated
+Seller: not stated
+
+UNIT 1
+Description: A branded world that the seller builds for the buyer
+Status: offered now
+Payer: buyer
+Payment: not stated
+Price basis: not stated
+Counter: not stated
+Hosts: seller
+Reported results: Players spend an average of eight minutes in it. The seller reports visits, session duration, and interactions
+Quote: We build a branded world for you
+Quote: Players spend an average of eight minutes in it
+Quote: We report visits, session duration, and interactions

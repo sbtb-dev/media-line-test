@@ -8,6 +8,7 @@
 
 ## Expected result
 
-**Not a boundary.** The comparison fails requirement 1 of the comparison check (step 3).
+**Not a boundary** (F-3). The comparison fails requirement 1 of the comparison check.
 - The reward appears only where the brand appears. A reward given only where the brand appears is a second change. The venue is not held constant.
 - The difference cannot be assigned to the brand alone.
+- The form states an event and a comparison, so `route` is `both`. Neither route passes.

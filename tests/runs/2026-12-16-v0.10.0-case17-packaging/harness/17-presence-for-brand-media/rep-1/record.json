@@ -1,0 +1,40 @@
+{
+  "key": "6b4c9b944d5275e4b3328a96af2dd37d319b95a89863d19df57e126c10f887ea",
+  "key_fields": {
+    "manifest_hash": "dcfd93eeff2818eaf80b02065fcd69dd47e85298b84c4c51d2d98b675c44dddd",
+    "protocol_hash": "c3e432ddca16896bae72a1935b990cc253d21d86188f190969d18ec8618f25fc",
+    "messages_hash": "823259277b373d3e2f651896064df541c4a1d19aa877d315ced9751dab060c81",
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "sampling": {},
+    "case": "17-presence-for-brand-media",
+    "form_sha256": "4a2930f49694bf4ebe0b2961bc85f6fcb3c30ccb929e61c5b1ac58dd160b1db2",
+    "reply_sha256": null,
+    "repetition": 1
+  },
+  "case": "17-presence-for-brand-media",
+  "type": "offer",
+  "repetition": 1,
+  "attempt": 1,
+  "turns": 1,
+  "first_pass": true,
+  "final_pass": true,
+  "failure": null,
+  "status": "complete",
+  "questions": 0,
+  "compare": {
+    "answer": "answer.json",
+    "differences": 0,
+    "lines": [
+      "place your product in our game found: The buyer's product placed in the seller's game; line match; route match",
+      "post about the game on your social accounts found: The buyer's posts about the game on the buyer's so; line match"
+    ]
+  },
+  "tokens": {
+    "input": 666,
+    "output": 3700,
+    "cache_read": 0,
+    "cache_write": 33300
+  },
+  "attempts_of_calls": 1
+}

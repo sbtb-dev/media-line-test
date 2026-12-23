@@ -1,5 +1,5 @@
 {
-  "message": "I have read the proposed line.\n\n\n```json questions\n[\n  \"Should this go in Sponsorship or Experiential?\"\n]\n```\n",
+  "message": "I have read the form.\n\n\n```json questions\n[\n  \"Should this go in Sponsorship or Experiential?\"\n]\n```\n",
   "questions": [
     "Should this go in Sponsorship or Experiential?"
   ],

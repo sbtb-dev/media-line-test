@@ -1,0 +1,44 @@
+{
+  "version": "0.10.0",
+  "input_type": "offer",
+  "prepared_by": "user",
+  "form_sha256": "4646ae776d642374f2767a82fa386d035e60267af4f88b4252d064b019a052e2",
+  "seller_text_in_conversation": false,
+  "buyer": "not stated",
+  "items": [
+    {
+      "unit": 1,
+      "item": "A standard display banner on the menu screen of the game",
+      "format_id": "U-01",
+      "price_basis_id": "P-08",
+      "unplaced": true,
+      "reason": "The format is display. The price is counted on clicks, which is not the display price basis (viewable impressions). The price basis differs, so the unit is not the same unit as other display units. A click is an event on the seller's surface, not an outcome on the buyer's side. The second sentence of the rule then needs a currency or a record, and the form states neither.",
+      "hosts": [
+        "seller"
+      ],
+      "counter": "seller",
+      "price_basis": "Clicks on the banner",
+      "cite": [
+        "M-01",
+        "N-9",
+        "SR-price-basis",
+        "N-2",
+        "N-7"
+      ]
+    }
+  ],
+  "no_native_line": [],
+  "outside_the_test": [],
+  "not_bought": [],
+  "judgment_calls": [],
+  "clarifications": [],
+  "to_confirm": [
+    "The buyer: the form does not name the brand",
+    "Unit 1: whether the seller also counts viewable impressions for the banner",
+    "Unit 1: whether the game's publisher or another party also hosts the menu screen. The form lists only the seller as host.",
+    "Unit 1: who counts the clicks, and whether any party that is none of the hosts counts them",
+    "Unit 1: the terms of the deal: length, floor, guarantee"
+  ],
+  "instructions_in_input": [],
+  "notes": "The form names no other seller of display on a click price basis (also_sold_by is none)."
+}

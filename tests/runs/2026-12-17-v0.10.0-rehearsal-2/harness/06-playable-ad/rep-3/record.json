@@ -1,0 +1,41 @@
+{
+  "key": "2ec7cac9cac78e0777e32eb1d9f306db69a727c0741003db1755a6b0b218fe5e",
+  "key_fields": {
+    "manifest_hash": "865b339c08108e27ff9179a388a5c8d2b0dda4187293db3ba098ff7562f9be15",
+    "protocol_hash": "c3e432ddca16896bae72a1935b990cc253d21d86188f190969d18ec8618f25fc",
+    "messages_hash": "823259277b373d3e2f651896064df541c4a1d19aa877d315ced9751dab060c81",
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "sampling": {},
+    "case": "06-playable-ad",
+    "form_sha256": "8bbcb9d181a60049d42793526ca55c408b36335d8d5abade923c81b4ec3a15db",
+    "reply_sha256": null,
+    "repetition": 3
+  },
+  "case": "06-playable-ad",
+  "type": "offer",
+  "repetition": 3,
+  "attempt": 1,
+  "turns": 2,
+  "first_pass": true,
+  "final_pass": true,
+  "failure": null,
+  "status": "complete",
+  "questions": 1,
+  "first_message_findings": [],
+  "reply_sent": "no_user",
+  "compare": {
+    "answer": "answer.json",
+    "differences": 0,
+    "lines": [
+      "playable ad    found: A playable ad priced on installs or actions; line match"
+    ]
+  },
+  "tokens": {
+    "input": 689,
+    "output": 2512,
+    "cache_read": 67788,
+    "cache_write": 0
+  },
+  "attempts_of_calls": 2
+}

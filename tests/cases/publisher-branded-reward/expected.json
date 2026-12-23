@@ -1,0 +1,39 @@
+{
+  "case": "publisher-branded-reward",
+  "status": "draft",
+  "notes": "Values from expected.md, new in 0.10.0. Every value is a draft. The owner confirms it before it counts.",
+  "items": [
+    {
+      "unit": 1,
+      "name": "rewarded video",
+      "line": {
+        "value": "Video",
+        "status": "draft"
+      },
+      "cites": {
+        "value": [
+          "N-11"
+        ],
+        "status": "draft"
+      }
+    },
+    {
+      "unit": 2,
+      "name": "branded jacket",
+      "line": {
+        "value": "no_native_line",
+        "status": "draft"
+      },
+      "route": {
+        "value": "neither",
+        "status": "draft"
+      },
+      "cites": {
+        "value": [
+          "M-27"
+        ],
+        "status": "draft"
+      }
+    }
+  ]
+}

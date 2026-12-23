@@ -1,0 +1,18 @@
+{
+  "input_form": 1,
+  "type": "offer",
+  "prepared_by": "user",
+  "buyer": "Example Brand",
+  "units": [
+    {
+      "unit": 1,
+      "description": "A display banner",
+      "status": "offered_now",
+      "payer": "buyer",
+      "payment": "money",
+      "price_basis": "not stated",
+      "counter": "not stated",
+      "hosts": "seller"
+    }
+  ]
+}

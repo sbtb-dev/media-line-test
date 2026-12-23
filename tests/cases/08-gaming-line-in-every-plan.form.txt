@@ -1,0 +1,9 @@
+INPUT FORM 1
+Type: proposed line
+Prepared by: user
+
+PROPOSAL
+Label: gaming
+Reason: Every plan should have this line, and all gaming offers go in it
+Event: not stated
+Comparison: not stated

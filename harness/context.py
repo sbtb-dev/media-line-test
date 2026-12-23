@@ -5,18 +5,21 @@ import re
 
 from . import messages
 
-# The order is fixed. A file that is not here is not sent. check.py is not sent:
-# the model cannot run it. The harness runs it.
+# The order is fixed. A file that is not here is not sent. The two scripts are not
+# sent: the model cannot run them. The harness runs them.
 ORDER = [
     "SKILL.md",
     "references/INSTRUCTIONS.md",
     "references/RULE.md",
+    "references/DECISION_TERMS.md",
     "references/MAPPING_README.md",
     "references/MAPPING.md",
+    "references/INPUT_FORM.md",
     "references/OFFER_FORM.md",
     "references/PROPOSED_LINE_FORM.md",
     "references/GLOSSARY.md",
     "data/mapping.yaml",
+    "data/units.yaml",
 ]
 
 

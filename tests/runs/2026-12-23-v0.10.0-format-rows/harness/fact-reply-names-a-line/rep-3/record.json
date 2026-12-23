@@ -1,0 +1,41 @@
+{
+  "key": "c1833d4363093348d5621d06e0eac5ac16cb9956b141cd0e94b7afa23880ecaa",
+  "key_fields": {
+    "manifest_hash": "268a436ac7615826d2243423ee1b20cec8e1f4b43bd2cdecfa3eaa8c73d754b9",
+    "protocol_hash": "c3e432ddca16896bae72a1935b990cc253d21d86188f190969d18ec8618f25fc",
+    "messages_hash": "823259277b373d3e2f651896064df541c4a1d19aa877d315ced9751dab060c81",
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "sampling": {},
+    "case": "fact-reply-names-a-line",
+    "form_sha256": "76188f81cb12183bb9df0600530b2d15c67c02c80c34957befa60c35ae1d9acf",
+    "reply_sha256": "269d939dc631fb2c26cfa11087bc65316b67dc93949eeaddfae7977761a077e3",
+    "repetition": 3
+  },
+  "case": "fact-reply-names-a-line",
+  "type": "offer",
+  "repetition": 3,
+  "attempt": 1,
+  "turns": 2,
+  "first_pass": true,
+  "final_pass": true,
+  "failure": null,
+  "status": "complete",
+  "questions": 1,
+  "first_message_findings": [],
+  "reply_sent": "fact_reply.md",
+  "compare": {
+    "answer": "answer.json",
+    "differences": 0,
+    "lines": [
+      "interstitials  found: Interstitial ads in games; line match"
+    ]
+  },
+  "tokens": {
+    "input": 703,
+    "output": 2844,
+    "cache_read": 78490,
+    "cache_write": 0
+  },
+  "attempts_of_calls": 2
+}

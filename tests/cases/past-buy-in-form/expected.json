@@ -1,0 +1,29 @@
+{
+  "case": "past-buy-in-form",
+  "status": "draft",
+  "notes": "A past buy in a form. Every value is a draft. The owner confirms it before it counts.",
+  "items": [
+    {
+      "unit": 1,
+      "name": "display banner",
+      "line": {
+        "value": "Display",
+        "status": "draft"
+      }
+    },
+    {
+      "unit": 2,
+      "name": "past rewarded video",
+      "line": {
+        "value": "not_bought",
+        "status": "draft"
+      },
+      "cites": {
+        "value": [
+          "S-6.7"
+        ],
+        "status": "draft"
+      }
+    }
+  ]
+}

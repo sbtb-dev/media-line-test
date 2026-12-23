@@ -1,0 +1,39 @@
+{
+  "key": "4c9549f37a6efe23cecc038157ac6b8082704ccedff97114f900c25e07e4542f",
+  "key_fields": {
+    "manifest_hash": "3e792bd9a7ce4b1df2df8730ab4943877bd77104451ed8f9e2a6ab0c09060f3d",
+    "protocol_hash": "c3e432ddca16896bae72a1935b990cc253d21d86188f190969d18ec8618f25fc",
+    "messages_hash": "823259277b373d3e2f651896064df541c4a1d19aa877d315ced9751dab060c81",
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "sampling": {},
+    "case": "seller-counted-installs",
+    "form_sha256": "5ff214050fc81f706a830d82ca12176a37aeaafdc614967a1c067f7fa74af10f",
+    "reply_sha256": null,
+    "repetition": 3
+  },
+  "case": "seller-counted-installs",
+  "type": "offer",
+  "repetition": 3,
+  "attempt": 1,
+  "turns": 1,
+  "first_pass": true,
+  "final_pass": true,
+  "failure": null,
+  "status": "complete",
+  "questions": 0,
+  "compare": {
+    "answer": "answer.json",
+    "differences": 0,
+    "lines": [
+      "install        found: Interstitial ads in games; line_not match"
+    ]
+  },
+  "tokens": {
+    "input": 310,
+    "output": 1732,
+    "cache_read": 34340,
+    "cache_write": 0
+  },
+  "attempts_of_calls": 1
+}

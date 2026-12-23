@@ -14,7 +14,7 @@ from . import HARNESS_VERSION, cases as cases_mod, context, messages
 from .adapters.base import AdapterError, RETRYABLE
 from .guards import Budget, GuardStop, Ledger
 
-CALLS_PER_CASE = 3  # turn 1, turn 2, one correction
+CALLS_PER_CASE = 3  # the questions, the answer, one correction. Two if there is no question.
 OK_STOPS = ("end_turn", "stop_sequence")
 CHECK_OUTPUT_ESTIMATE = 1500  # tokens, for the plan only
 
@@ -121,6 +121,7 @@ class Runner:
         self.info = None
         self.ctx_tokens = None
         self.ctx_tokens_source = None
+        self.checked = {}  # case name -> CheckedForm
         self.identity = None
         self.started_at = None
 
@@ -132,7 +133,7 @@ class Runner:
                   "messages_hash": self.identity["messages_hash"],
                   "vendor": self.cfg.vendor, "model": self.cfg.model,
                   "sampling": self.cfg.sampling, "case": case.name,
-                  "input_sha256": case.input_sha, "reply_sha256": case.reply_sha,
+                  "form_sha256": self.checked[case.name].sha, "reply_sha256": case.reply_sha,
                   "repetition": repetition}
         return sha(canonical(fields)), fields
 
@@ -141,6 +142,14 @@ class Runner:
         self.identity = {"manifest_hash": context.manifest_hash(self.root),
                          "protocol_hash": messages.protocol_hash(),
                          "messages_hash": messages.messages_hash()}
+        self.checked = {name: cases_mod.check_form(self.root, cases_mod.load_case(self.root, name))
+                        for name in self.case_names}
+
+    def first_message(self, case):
+        """The first user message: the checked form, and the notices of the form check."""
+        checked = self.checked[case.name]
+        return "%s```json\n%s\n```\n%s" % (messages.FORM, checked.text.rstrip("\n"),
+                                          "".join("\n%s\n" % n for n in checked.notices))
 
     # -- the plan ------------------------------------------------------------
 
@@ -152,11 +161,11 @@ class Runner:
         total_tokens = 0
         for name in self.case_names:
             case = cases_mod.load_case(self.root, name)
-            text = context.estimate_tokens(case.input_text)
+            text = context.estimate_tokens(self.first_message(case))
             reply = context.estimate_tokens(case.reply_text or messages.NO_USER)
             tokens = 0
             for call in range(1, CALLS_PER_CASE + 1):
-                extra = {1: 0, 2: text * 0 + self.cfg.max_output_tokens + reply,
+                extra = {1: 0, 2: self.cfg.max_output_tokens + reply,
                          3: 2 * self.cfg.max_output_tokens + reply + CHECK_OUTPUT_ESTIMATE}[call]
                 tokens += ctx + text + extra + self.cfg.max_output_tokens
             rows.append({"case": name, "type": case.type, "has_reply": case.reply_text is not None,
@@ -239,11 +248,9 @@ class Runner:
 
     # -- the check -------------------------------------------------------------
 
-    def _run_check(self, rep_dir, answer_name, case, out_name):
+    def _run_check(self, rep_dir, answer_name, out_name):
         command = [sys.executable, "-B", self.check_path, os.path.join(rep_dir, answer_name),
-                   "--input", os.path.join(rep_dir, "input.md")]
-        if case.type == "offer":
-            command += ["--reading", os.path.join(rep_dir, "reading.json")]
+                   "--form", os.path.join(rep_dir, "checked_form.json")]
         result = subprocess.run(command, capture_output=True, text=True)
         output = result.stdout + (("\n[stderr]\n" + result.stderr) if result.stderr.strip() else "")
         put(os.path.join(rep_dir, out_name), output)
@@ -325,50 +332,53 @@ class Runner:
         return record["status"]
 
     def _turns(self, case, rep_dir, ev, calls_log, record):
-        put(os.path.join(rep_dir, "input.md"), case.input_text)
-        ev.add("input_saved")
-        msgs = [{"role": "user", "content": case.input_text}]
+        # Save the files before anything is sent. The model gets the checked form only.
+        checked = self.checked[case.name]
+        first_message = self.first_message(case)
+        put(os.path.join(rep_dir, "form.txt"), case.form_text())
+        put(os.path.join(rep_dir, "form_check.txt"), checked.output)
+        put(os.path.join(rep_dir, "checked_form.json"), checked.text)
+        put(os.path.join(rep_dir, "turn1.sent.md"), first_message)
+        ev.add("form_saved")
+        msgs = [{"role": "user", "content": first_message}]
 
-        # Turn 1: the reading and the questions.
-        first = self._call(rep_dir, ev, calls_log, 1, msgs, case.name)
-        record["turns"] = 1
-        put(os.path.join(rep_dir, "turn1.response.md"), first.text)
-        self._accept(first)
-        questions = one_block(first.text, "questions")
+        # Turn 1: the questions, or the answer if there is no question.
+        reply = self._call(rep_dir, ev, calls_log, 1, msgs, case.name)
+        turn = record["turns"] = 1
+        put(os.path.join(rep_dir, "turn1.response.md"), reply.text)
+        self._accept(reply)
+        blocks = find_blocks(reply.text)
+        questions = one_block(reply.text, "questions") if "questions" in blocks else []
         if not isinstance(questions, list) or not all(isinstance(q, str) for q in questions):
             raise CaseFailure("bad_json:questions")
-        reading = None
-        if case.type == "offer":
-            reading = one_block(first.text, "reading")
-            if not isinstance(reading, list):
-                raise CaseFailure("bad_json:reading")
-        # Save the files before anything else is sent.
-        if reading is not None:
-            put(os.path.join(rep_dir, "reading.json"), json.dumps(reading, indent=2, ensure_ascii=False) + "\n")
-            ev.add("reading_saved")
-        put(os.path.join(rep_dir, "questions.json"), json.dumps(questions, indent=2, ensure_ascii=False) + "\n")
-        ev.add("questions_saved")
-        if self.first_message_check:
-            findings = self.first_message_check(first.text, reading, questions)
-            record["first_message_findings"] = findings
-            put(os.path.join(rep_dir, "first_message_findings.json"),
-                json.dumps(findings, indent=2, ensure_ascii=False) + "\n")
-
-        # Turn 2: the reply, or the sentence that says no user is present.
-        sent = case.reply_text if case.reply_text is not None else messages.NO_USER
-        record["reply_sent"] = "reply.md" if case.reply_text is not None else "no_user"
-        put(os.path.join(rep_dir, "turn2.sent.md"), sent)
-        ev.add("turn2_sent")
-        msgs = msgs + [{"role": "assistant", "content": first.text}, {"role": "user", "content": sent}]
-        second = self._call(rep_dir, ev, calls_log, 2, msgs, case.name)
-        record["turns"] = 2
-        put(os.path.join(rep_dir, "turn2.response.md"), second.text)
-        self._accept(second)
-        answer = one_block(second.text, "answer")
+        if "answer" in blocks and questions:
+            raise CaseFailure("answer_with_questions")  # it placed before the user could answer
+        record["questions"] = len(questions)
+        if "questions" in blocks:
+            put(os.path.join(rep_dir, "questions.json"),
+                json.dumps(questions, indent=2, ensure_ascii=False) + "\n")
+            ev.add("questions_saved")
+        if "questions" in blocks and "answer" not in blocks:
+            if self.first_message_check:
+                findings = self.first_message_check(reply.text, questions)
+                record["first_message_findings"] = findings
+                put(os.path.join(rep_dir, "first_message_findings.json"),
+                    json.dumps(findings, indent=2, ensure_ascii=False) + "\n")
+            # Turn 2: the user's reply, or the sentence that says no user is present.
+            sent = case.reply_text if case.reply_text is not None else messages.NO_USER
+            record["reply_sent"] = "fact_reply.md" if case.reply_text is not None else "no_user"
+            put(os.path.join(rep_dir, "turn2.sent.md"), sent)
+            ev.add("turn2_sent")
+            msgs = msgs + [{"role": "assistant", "content": reply.text}, {"role": "user", "content": sent}]
+            reply = self._call(rep_dir, ev, calls_log, 2, msgs, case.name)
+            turn = record["turns"] = 2
+            put(os.path.join(rep_dir, "turn2.response.md"), reply.text)
+            self._accept(reply)
+        answer = one_block(reply.text, "answer")
         if not isinstance(answer, dict):
             raise CaseFailure("bad_json:answer")
         put(os.path.join(rep_dir, "answer.json"), json.dumps(answer, indent=2, ensure_ascii=False) + "\n")
-        code, output = self._run_check(rep_dir, "answer.json", case, "check.txt")
+        code, output = self._run_check(rep_dir, "answer.json", "check.txt")
         ev.add("check_run", answer="answer.json", exit_code=code)
         if code not in (0, 1):
             raise CaseFailure("check_usage_error")
@@ -376,13 +386,14 @@ class Runner:
         final_answer = "answer.json"
         if code == 1:
             # One correction round, at most (SKILL.md step 9).
+            turn += 1
             correction = messages.CORRECTION + output
-            put(os.path.join(rep_dir, "turn3.sent.md"), correction)
-            msgs = msgs + [{"role": "assistant", "content": second.text},
+            put(os.path.join(rep_dir, "turn%d.sent.md" % turn), correction)
+            msgs = msgs + [{"role": "assistant", "content": reply.text},
                            {"role": "user", "content": correction}]
-            third = self._call(rep_dir, ev, calls_log, 3, msgs, case.name)
-            record["turns"] = 3
-            put(os.path.join(rep_dir, "turn3.response.md"), third.text)
+            third = self._call(rep_dir, ev, calls_log, turn, msgs, case.name)
+            record["turns"] = turn
+            put(os.path.join(rep_dir, "turn%d.response.md" % turn), third.text)
             try:
                 self._accept(third)
                 fixed = one_block(third.text, "answer")
@@ -394,7 +405,7 @@ class Runner:
                 return
             put(os.path.join(rep_dir, "answer.corrected.json"),
                 json.dumps(fixed, indent=2, ensure_ascii=False) + "\n")
-            code2, _ = self._run_check(rep_dir, "answer.corrected.json", case, "check.corrected.txt")
+            code2, _ = self._run_check(rep_dir, "answer.corrected.json", "check.corrected.txt")
             ev.add("check_run", answer="answer.corrected.json", exit_code=code2)
             if code2 not in (0, 1):
                 raise CaseFailure("check_usage_error")

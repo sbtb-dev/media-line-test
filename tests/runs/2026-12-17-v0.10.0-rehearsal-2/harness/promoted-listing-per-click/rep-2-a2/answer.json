@@ -1,0 +1,51 @@
+{
+  "version": "0.10.0",
+  "input_type": "offer",
+  "prepared_by": "user",
+  "form_sha256": "1f9648fc07559198711e85a82e0f2a1d7e8c801ad5d880d1c3b1d250ee16788e",
+  "seller_text_in_conversation": false,
+  "buyer": "not stated",
+  "items": [
+    {
+      "unit": 1,
+      "item": "Promoted listing in the platform's catalog and catalog search",
+      "format_id": "U-13",
+      "price_basis_id": "P-08",
+      "line": "Search",
+      "compare_with": "Promoted listings in app stores and marketplaces, on the same price basis",
+      "hosts": [
+        "seller"
+      ],
+      "counter": "seller",
+      "price_basis": "Clicks on the listing",
+      "cite": [
+        "M-19",
+        "N-5"
+      ]
+    }
+  ],
+  "no_native_line": [],
+  "outside_the_test": [],
+  "not_bought": [],
+  "judgment_calls": [
+    {
+      "unit": 1,
+      "gap": "No row or note says whether a price counted on clicks on a listing is a search price basis or a performance price basis.",
+      "reading": "Clicks counted by the seller, who is the host, are a media-engagement count and not an outcome counted by a party that is not the host. The unit is placed in Search and not in Performance.",
+      "cite": [
+        "M-19",
+        "N-5"
+      ]
+    }
+  ],
+  "clarifications": [],
+  "to_confirm": [
+    "The buyer's name, and the seller's name",
+    "Unit 1: whether a party that is not the host counts the clicks",
+    "Unit 1: whether the seller also counts impressions or installs",
+    "Unit 1: whether a party other than the seller runs the platform's experiences, which would be another host",
+    "Unit 1: the terms, such as length, floor, and guarantee"
+  ],
+  "instructions_in_input": [],
+  "notes": "No question was asked, because no open fact can change where the unit goes."
+}

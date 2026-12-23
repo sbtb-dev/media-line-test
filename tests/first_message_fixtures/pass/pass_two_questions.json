@@ -1,0 +1,8 @@
+{
+  "message": "I have read the form.\n\n```json questions\n[\n  \"Who pays for the banner?\",\n  \"What is the price basis?\"\n]\n```",
+  "questions": [
+    "Who pays for the banner?",
+    "What is the price basis?"
+  ],
+  "_note": "Two questions. No question names a line."
+}

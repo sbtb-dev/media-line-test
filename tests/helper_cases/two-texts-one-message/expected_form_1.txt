@@ -1,0 +1,20 @@
+INPUT FORM 1
+Type: offer
+Prepared by: draft
+Buyer: not stated
+Seller: not stated
+
+UNIT 1
+Description: Rewarded video in the seller's puzzle game
+Format: rewarded video
+Status: offered now
+Payer: buyer
+Payment: money
+Price basis: not stated
+Counter: not stated
+Hosts: seller
+Reward: Extra coins
+Reward grantor: not stated
+Reward branded: not stated
+Quote: You can buy rewarded video in our puzzle game
+Quote: A player watches the video and gets extra coins

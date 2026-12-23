@@ -1,0 +1,62 @@
+{
+  "version": "0.10.0",
+  "input_type": "offer",
+  "prepared_by": "user",
+  "form_sha256": "bf726d41da39660b22fc4c1b79e94e660f29e5ea5969978d48a0374155d12a75",
+  "seller_text_in_conversation": false,
+  "buyer": "not stated",
+  "items": [
+    {
+      "unit": 1,
+      "item": "Display banners on other sites and apps",
+      "format_id": "U-01",
+      "price_basis_id": "P-01",
+      "line": "Display",
+      "compare_with": "That line's units. The data is targeting.",
+      "hosts": [
+        "seller",
+        "The other sites and apps"
+      ],
+      "counter": "not stated",
+      "price_basis": "Viewable impression",
+      "cite": [
+        "M-11",
+        "SR-targeting",
+        "N-2"
+      ]
+    },
+    {
+      "unit": 2,
+      "item": "Video spots on other sites and apps",
+      "format_id": "U-02",
+      "price_basis_id": "P-02",
+      "line": "Video",
+      "compare_with": "That line's units. The data is targeting.",
+      "hosts": [
+        "seller",
+        "The other sites and apps"
+      ],
+      "counter": "not stated",
+      "price_basis": "Completed view",
+      "cite": [
+        "M-11",
+        "SR-targeting",
+        "N-2"
+      ]
+    }
+  ],
+  "no_native_line": [],
+  "outside_the_test": [],
+  "not_bought": [],
+  "judgment_calls": [],
+  "clarifications": [],
+  "to_confirm": [
+    "The buyer: the form names no brand (N-12)",
+    "Unit 1: who counts the viewable impressions, and whether that party is none of the hosts",
+    "Unit 2: who counts the completed views, and whether that party is none of the hosts",
+    "Units 1 and 2: how the seller's first-party gaming audience segment is built, and whether the data is priced apart from the units",
+    "Units 1 and 2: whether the terms apply to both units at one price, and what the terms of each unit are"
+  ],
+  "instructions_in_input": [],
+  "notes": "The gaming audience data is targeting. It does not change the format or the unit (N-2, SR-targeting)."
+}

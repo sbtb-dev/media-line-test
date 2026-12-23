@@ -1,0 +1,53 @@
+{
+  "version": "0.10.0",
+  "input_type": "proposed_line",
+  "prepared_by": "user",
+  "form_sha256": "717686d1b14809bc1d85fd6d06cd1b87ea12353eacb45326f80687b67901aa9c",
+  "seller_text_in_conversation": false,
+  "items": [],
+  "no_native_line": [
+    {
+      "unit": 1,
+      "item": "A branded quest that players can finish for an in-game reward",
+      "route": "both",
+      "comparison_meets_four_requirements": false,
+      "hosts": [
+        "not stated"
+      ],
+      "counter": "not stated",
+      "exposed_population": "not stated",
+      "cite": [
+        "M-28",
+        "F-2",
+        "C-3.1",
+        "C-3.2",
+        "R-1",
+        "N-10",
+        "N-11"
+      ]
+    }
+  ],
+  "judgment_calls": [],
+  "clarifications": [],
+  "result": {
+    "value": "Not a boundary",
+    "cite": [
+      "F-3"
+    ],
+    "failed_step": "F-3"
+  },
+  "to_confirm": [
+    "Unit 1: the hosts of the venue",
+    "Unit 1: who counts quest completions",
+    "Unit 1: whether every other seller can count the same event in the same way",
+    "Unit 1: whether the comparison is written in the order before the buy",
+    "Unit 1: the people that the comparison result is read on",
+    "Unit 1: whether only the difference is credited to the brand",
+    "Unit 1: the verifier of the comparison",
+    "Unit 1: whether the reward carries the buyer's marks, and who grants it (the host of the game, another host, or the brand)",
+    "Unit 1: the price basis of the quest",
+    "The proposal: who decides membership, whether items are sorted before the buy, and whether a buy can fail"
+  ],
+  "instructions_in_input": [],
+  "notes": "The reported result (more players complete the branded version than the unbranded version) is a count of media engagement. The comparison does not meet R-1, because the brand and the reward both change."
+}

@@ -7,25 +7,24 @@ Read [the notes on scope, support labels, and second rules](README.md) first.
 
 | ID | Sold as gaming | Line | Compare on | Support |
 |---|---|---|---|---|
-| M-01 | In-game display: intrinsic, adjacent, interstitial | Display | Viewable impressions | IAB (display matrix) |
+| M-01 | In-game display: intrinsic, adjacent, interstitial, portal | Display | Viewable impressions | IAB (display matrix) |
 | M-02 | Overlays and app inventory | Display | Viewable impressions | Test, direct |
 | M-03 | In-game video, rewarded video, in-stream | Video | Completed views | IAB (video matrix) |
 | M-04 | In-game audio | Audio | Completed listens | IAB (audio matrix) |
-| M-05 | Platform formats sold as "immersive" (image, video, portal units) | Display or video | The matching line's unit | Test, direct |
 | M-06 | Playable ad | Display, video, or performance, by the price basis of the buy | The matching line's unit | Test, after a second rule. Differs: IAB lists playables under Custom. |
-| M-07 | Creator package: mentions or integrations the creator performs | Creator | The creator line's units | Test, after a second rule |
+| M-07 | Creator package: mentions or integrations the creator performs | Creator | The creator line's units: a fixed price for each post or video, or a view | Test, after a second rule |
 | M-08 | Automated overlay in a live stream | Display | Viewable impressions | Test, after a second rule |
 | M-09 | Sponsorship and rights: esports teams, leagues, tournaments | Sponsorship, by parts | Each part separately | Test for the line, practice for the method. Differs: IAB lists sponsorship as a display, video, and custom format. |
-| M-10 | A retailer's onsite placements and hubs | Retail media | That retailer's other onsite units, and other retailers' onsite units | Test, direct |
+| M-10 | A retailer's onsite placements and hubs | Retail media | That retailer's other onsite units, and other retailers' onsite units, on a viewable impression or a click | Test, direct |
 | M-11 | A retailer's offsite media sold with its gaming audience data | Display or video, by format | That line's units. The data is targeting. | Test, after a second rule |
-| M-12 | Paid social inside a package | Social | The social line's units | Test, direct |
-| M-13 | CTV inside a gaming campaign; esports broadcast spots | CTV or TV | That line's currency | Test, direct |
-| M-14 | Screens at venues, conventions, launch events | Out-of-home | The out-of-home line's units | Test, direct |
-| M-15 | Sponsored content on gaming publishers | Branded content | That line's units | Test, direct |
+| M-12 | Paid social inside a package | Social | The social line's units: an impression, a video view, a click, or an engagement | Test, direct |
+| M-13 | CTV inside a gaming campaign; esports broadcast spots | CTV or TV | That line's currency: an impression or a completed view | Test, direct |
+| M-14 | Screens at venues, conventions, launch events | Out-of-home | The out-of-home line's units: an impression, or a fixed price for a period | Test, direct |
+| M-15 | Sponsored content on gaming publishers | Branded content | That line's units: a fixed price for each piece, or a view | Test, direct |
 | M-16 | Sweepstakes, codes, sampling | Promotions | Cost per entry or redemption | Test, direct |
 | M-17 | Launch events, tournaments, play spaces | Experiential, by parts | Each part separately | Test for the line, practice for the method |
 | M-18 | Install offers, offerwalls, shoppable links | Performance | Cost per install or action | Test, direct |
-| M-19 | Promoted listings in a platform's own catalog of games or experiences | Search or performance, by the price basis | Promoted listings in app stores and marketplaces, on the same price basis | Test, direct |
+| M-19 | Promoted listings in a platform's own catalog of games or experiences | Search or performance, by the price basis | Promoted listings in app stores and marketplaces, on the same price basis: a click or an impression | Test, after a second rule |
 | M-20 | Game IP licensed for the brand's products or packaging | Licensing | Royalty, guarantee, term, and territory | Test for the line, practice for the method |
 | M-21 | Game IP licensed for use in the brand's ads | Production | Other rights and production quotes | Extension |
 | M-22 | The brand's marks placed inside play, under any deal name, including a license | No native line | See the row for a brand's presence inside play | Test, after a second rule |
@@ -35,6 +34,8 @@ Read [the notes on scope, support labels, and second rules](README.md) first.
 | M-26 | A seller-supplied brand study | Measurement | Other measurement. Results are the seller's claims. | Extension |
 | M-27 | **A brand's presence inside play:** branded worlds, integrations, skins, digital goods, branded games, and a brand's products or marks placed in game content | **No native line** | **The second sentence of the rule: a currency or a record** | See below |
 | M-28 | A brand's objectives inside play: challenges, quests, or achievement goals, set or scored by any party, including an overlay or companion app on top of another party's game | No native line | The second sentence of the rule: a currency or a record, as for a brand's presence inside play (M-27) | Test, after a second rule |
+
+**The lines.** A placed unit has one of these 17 lines: Audio, Branded content, Creator, CTV or TV, Display, Experiential, Licensing, Measurement, Out-of-home, Performance, Production, Promotions, Retail media, Search, Social, Sponsorship, Video. "CTV or TV" is one line with two names. Where a row gives a choice, such as "Search or performance", an answer names the one line that the facts decide. If the facts do not decide it, the unit is unplaced. Targeting (M-24) is the one exception: it has no line of its own.
 <!-- END GENERATED TABLE -->
 
 **Hosts of an overlay.** M-02 (overlays and app inventory) sold on top of another party's game has two hosts: the seller of the overlay and the party that runs the game (N-10). A count by either is a host count.
@@ -71,4 +72,4 @@ A final version of the guidelines is public. It is dated August 2022. It was rea
 | A record in the order, with a comparison that meets the four requirements | A line by the record route. See the [register](../register/BOUNDARIES.md). |
 | Neither | Production plus delivery, on partnership terms. Engagement counts are reported as media engagement. |
 
-A standard creative in a slot is not a brand's presence inside play. This stays true if the seller leaves out the format, or counts the price on a measure other than the display or video price basis. Place the format by the first row (M-01). Place the price basis by reading note 9 (N-9): if it differs, the unit is unplaced.
+A standard creative in a slot is not a brand's presence inside play. The test: can another buyer's creative take the same place, with no change to the game? If yes, it is a standard creative in a slot. This stays true if the seller leaves out the format, or counts the price on a measure other than the display or video price basis. Place the format by the first row (M-01). Place the price basis by reading note 9 (N-9): if it differs, the unit is unplaced.

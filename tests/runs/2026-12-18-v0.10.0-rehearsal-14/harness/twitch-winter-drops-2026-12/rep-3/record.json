@@ -1,0 +1,43 @@
+{
+  "key": "a0c6fec8dc3ba8075a151e670805540b4521167c07a4cf26e70241b3df15884b",
+  "key_fields": {
+    "manifest_hash": "7d4e02014331ddd483b2b19703360dd86813250ee12c28758f121bbacf912f67",
+    "protocol_hash": "c3e432ddca16896bae72a1935b990cc253d21d86188f190969d18ec8618f25fc",
+    "messages_hash": "823259277b373d3e2f651896064df541c4a1d19aa877d315ced9751dab060c81",
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "sampling": {},
+    "case": "twitch-winter-drops-2026-12",
+    "form_sha256": "7bdf7b57371ab71bf5cce582a031d139605db83395ba7c9eea5a3a95c807f188",
+    "reply_sha256": null,
+    "repetition": 3
+  },
+  "case": "twitch-winter-drops-2026-12",
+  "type": "offer",
+  "repetition": 3,
+  "attempt": 1,
+  "turns": 2,
+  "first_pass": true,
+  "final_pass": true,
+  "failure": null,
+  "status": "complete",
+  "questions": 2,
+  "first_message_findings": [],
+  "reply_sent": "no_user",
+  "compare": {
+    "answer": "answer.json",
+    "differences": 2,
+    "lines": [
+      "sponsorship    found: Presenting sponsorship of Winter Drops Fest 2026; line match",
+      "campaign       found: About 40 Drops campaigns of game publishers, each ; line MISMATCH (answer: unplaced); cites ABSENT (S-6.7)",
+      "subscription   found: New subscriptions and gift subscriptions that view; line match"
+    ]
+  },
+  "tokens": {
+    "input": 1774,
+    "output": 6550,
+    "cache_read": 76970,
+    "cache_write": 0
+  },
+  "attempts_of_calls": 2
+}

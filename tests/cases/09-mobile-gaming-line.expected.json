@@ -1,28 +1,31 @@
 {
   "case": "09-mobile-gaming-line",
   "status": "draft",
-  "notes": "Draft values. The result comes from the 'Expected result' section of 09-mobile-gaming-line.md. The items record the answer that proposed-line form step F-1 gives for a proposal that names only a label, which the owner chose on 2026-12-11: place the usual units of the label (display, video, audio) each on its own line, flag the judgment call that the text names no unit, and ask which formats the line holds. Every value is a draft. The owner confirms a value before it counts.",
+  "notes": "Draft values. The result comes from the 'Expected result' section of 09-mobile-gaming-line.md. The items record the answer that proposed-line form step F-1 gives for a proposal that names only a label, which the owner chose on 2026-12-11: place the usual units of the label (display, video, audio) each on its own line, flag the judgment call that the text names no unit, and ask which formats the line holds. Every value is a draft. The owner confirms a value before it counts. Since 0.10.0 the script finds an entry by the number of its unit in the form.",
   "result": {
     "value": "Placed",
     "status": "draft"
   },
   "items": [
     {
-      "item_key": "display",
+      "unit": 1,
+      "name": "display",
       "line": {
         "value": "Display",
         "status": "draft"
       }
     },
     {
-      "item_key": "video",
+      "unit": 2,
+      "name": "video",
       "line": {
         "value": "Video",
         "status": "draft"
       }
     },
     {
-      "item_key": "audio",
+      "unit": 3,
+      "name": "audio",
       "line": {
         "value": "Audio",
         "status": "draft"

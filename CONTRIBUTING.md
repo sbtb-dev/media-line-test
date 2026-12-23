@@ -28,10 +28,10 @@ Use the issue template "Propose a boundary." See the [register README](register/
 - Do not add prices, recommendations, ratings of sellers, or verdicts on attention.
 - Do not attribute motives to any party. The error the test addresses is in the structure, not in the people.
 - Write short sentences, in active voice, with common words. Aim for about 80% of the way to ASD-STE100.
-- Edit `data/mapping.yaml` for mapping rows. Do not edit the generated table in `mapping/MAPPING.md`, `prompt/PROMPT.md`, `tests/COVERAGE.md`, `tests/coverage.json`, `tests/CONFIRM_QUEUE.md`, or the generated files in `skill/media-line-test/`. The files `SKILL.md` and `scripts/check.py` in the skill folder are written by hand.
+- Edit `data/mapping.yaml` for mapping rows. Do not edit the generated table in `mapping/MAPPING.md`, `prompt/PROMPT.md`, `tests/COVERAGE.md`, `tests/coverage.json`, `tests/CONFIRM_QUEUE.md`, `mapping/UNIT_LIST.md`, or the generated files in `skill/media-line-test/` and `skill/media-line-form/`. These files in the skill folders are written by hand: each `SKILL.md`, `scripts/check.py` (media-line-test), and `scripts/check_draft.py` and `VERSION` (media-line-form).
 - Run `scripts/build.sh`. It checks the data file, builds the generated files, and runs the tests. (`scripts/build-prompt.sh` runs the same build.)
 - Do not edit dated test records, such as the folders under `tests/adversarial/` and `tests/runs/`.
-- Update `VERSION` and `CHANGELOG.md`, with a reason.
+- Update `VERSION` and `CHANGELOG.md`, with a reason. The helper skill has its own version, in `skill/media-line-form/VERSION`. A change to the helper only changes that version.
 
 ## Expected values
 
@@ -51,3 +51,5 @@ Every mapping row, reading note, check, requirement, scope item, second rule, fo
 - Do not renumber anything. A new row gets the next unused number.
 - A new row gets its ID when the change is merged.
 - An instruction in `prompt/INSTRUCTIONS.md` has an ID, `I-1` and so on, listed in `data/instructions.yaml`. A removed instruction stays in that file, marked "retired". A new instruction gets the next unused number. Cite an instruction by its ID ("I-13"), never by its place in the list.
+- An instruction of the helper skill in `prompt/HELPER_INSTRUCTIONS.md` has an ID, `H-1` and so on, listed in `data/helper_instructions.yaml`. The same rules apply. The field `from` names the I- ID that the text came from, if there is one.
+- A format (`U-01`) and a price basis (`P-01`) have IDs, listed in `data/units.yaml`. The same rules apply: never reused, never renumbered, and a removed entry stays, marked "retired". The build writes `mapping/UNIT_LIST.md` from that file. `mapping/README.md`, section 7, also lists them. The other words for a format or a price basis are in the same file. A change to one changes the ID that the form check writes, so it can alter a placement.

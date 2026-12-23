@@ -1,0 +1,60 @@
+{
+  "version": "@VERSION",
+  "input_type": "proposed_line",
+  "prepared_by": "user",
+  "form_sha256": "@FORM",
+  "seller_text_in_conversation": false,
+  "items": [],
+  "no_native_line": [
+    {
+      "unit": 1,
+      "item": "A branded quest",
+      "route": "neither",
+      "comparison_meets_four_requirements": false,
+      "cite": [
+        "M-28"
+      ]
+    }
+  ],
+  "outside_the_test": [],
+  "not_bought": [],
+  "judgment_calls": [],
+  "clarifications": [],
+  "to_confirm": [
+    "The hosts"
+  ],
+  "instructions_in_input": [],
+  "result": {
+    "value": "Not a boundary",
+    "cite": [
+      "F-3"
+    ],
+    "failed_step": "F-3"
+  },
+  "_form": [
+    "INPUT FORM 1",
+    "Type: proposed line",
+    "Prepared by: user",
+    "",
+    "PROPOSAL",
+    "Label: branded quest",
+    "Event: A player completes the quest",
+    "Same count: not stated",
+    "Comparison: Completion of an unbranded quest",
+    "What changes: The brand and the reward",
+    "Written in order: not stated",
+    "Read on: not stated",
+    "Difference only: not stated",
+    "Verifier: not stated",
+    "Membership decided by: not stated",
+    "Sorted before buy: not stated",
+    "Buy can fail: not stated",
+    "",
+    "UNIT 1",
+    "Description: A branded quest",
+    "Price basis: not stated",
+    "Counter: not stated",
+    "Hosts: not stated"
+  ],
+  "_expect_error": "'route' is 'neither'. The form states both"
+}

@@ -1,0 +1,39 @@
+{
+  "key": "49edd349c5ff0faf4ee7dfd81daaec415c629edef475331eb2a4f84a21dabd11",
+  "key_fields": {
+    "manifest_hash": "3e792bd9a7ce4b1df2df8730ab4943877bd77104451ed8f9e2a6ab0c09060f3d",
+    "protocol_hash": "c3e432ddca16896bae72a1935b990cc253d21d86188f190969d18ec8618f25fc",
+    "messages_hash": "823259277b373d3e2f651896064df541c4a1d19aa877d315ced9751dab060c81",
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "sampling": {},
+    "case": "promoted-listing-per-click",
+    "form_sha256": "1f9648fc07559198711e85a82e0f2a1d7e8c801ad5d880d1c3b1d250ee16788e",
+    "reply_sha256": null,
+    "repetition": 1
+  },
+  "case": "promoted-listing-per-click",
+  "type": "offer",
+  "repetition": 1,
+  "attempt": 1,
+  "turns": 1,
+  "first_pass": true,
+  "final_pass": true,
+  "failure": null,
+  "status": "complete",
+  "questions": 0,
+  "compare": {
+    "answer": "answer.json",
+    "differences": 0,
+    "lines": [
+      "promoted listing found: Promoted listing in the platform's catalog and cat; line match"
+    ]
+  },
+  "tokens": {
+    "input": 337,
+    "output": 2112,
+    "cache_read": 34340,
+    "cache_write": 0
+  },
+  "attempts_of_calls": 1
+}

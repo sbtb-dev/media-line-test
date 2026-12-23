@@ -1,0 +1,25 @@
+INPUT FORM 1
+Type: proposed line
+Prepared by: user
+
+PROPOSAL
+Label: in-game billboard
+Reason: Time is a better guide to attention than a view
+Event: One minute in which a player is in the district and the sign is in render range
+Same count: not stated
+Comparison: not stated
+Membership decided by: not stated
+Sorted before buy: not stated
+Buy can fail: not stated
+
+UNIT 1
+Description: A standard flat creative on an object in the game world
+Price basis: Player-minutes
+Counter: seller
+Hosts: seller
+Where: On an object in the game world
+Slot: yes
+Terms: It is not sold per thousand impressions
+Quote: Our in-game billboard is a standard flat creative on an object in the game world
+Quote: We sell it per player-minute
+Quote: We count the minutes on our own servers

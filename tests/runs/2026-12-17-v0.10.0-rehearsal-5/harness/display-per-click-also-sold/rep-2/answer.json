@@ -1,0 +1,52 @@
+{
+  "version": "0.10.0",
+  "input_type": "offer",
+  "prepared_by": "user",
+  "form_sha256": "a6cbc57fb0c3c577c215de6d9cae15066715f3c5478dd73a146db5acf3ab2c8e",
+  "seller_text_in_conversation": false,
+  "buyer": "not stated",
+  "items": [
+    {
+      "unit": 1,
+      "item": "A standard display banner on the menu screen of the game",
+      "format_id": "U-01",
+      "price_basis_id": "P-08",
+      "line": "Display",
+      "compare_with": "Other display units priced on clicks, from other sellers",
+      "hosts": [
+        "seller"
+      ],
+      "counter": "seller",
+      "price_basis": "Clicks on the banner",
+      "cite": [
+        "M-01",
+        "SR-price-basis",
+        "N-9"
+      ]
+    }
+  ],
+  "no_native_line": [],
+  "outside_the_test": [],
+  "not_bought": [],
+  "judgment_calls": [
+    {
+      "unit": 1,
+      "gap": "The display price basis in the mapping is the viewable impression. The form prices the banner on clicks and claims that a national news site sells the same format on clicks.",
+      "reading": "The claim in also_sold_by makes clicks the format's own price basis, so the unit is placed in Display. A click is an event on a surface that a host runs, not an outcome on the buyer's side, so it is not performance.",
+      "cite": [
+        "SR-price-basis",
+        "N-9",
+        "N-5"
+      ]
+    }
+  ],
+  "clarifications": [],
+  "to_confirm": [
+    "The buyer: the form names none",
+    "Unit 1: whether the national news site sells display on clicks (the also_sold_by claim)",
+    "Unit 1: whether the seller also counts viewable impressions for the banner",
+    "Unit 1: whether the game's publisher is a host of the menu screen, because the form lists only the seller"
+  ],
+  "instructions_in_input": [],
+  "notes": "No questions were asked: no open fact could change where the unit goes."
+}

@@ -1,0 +1,21 @@
+{
+  "case": "reward-moment-buyer-counts",
+  "status": "draft",
+  "notes": "Tests the owner's choice of row M-16 for a reward on a moment that the game already has (2026-12-23), and the decision term \"A brand's objective inside play\". Every value is a draft. The owner confirms it before it counts.",
+  "items": [
+    {
+      "unit": 1,
+      "name": "discount code on a moment",
+      "line": {
+        "value": "Promotions",
+        "status": "draft"
+      },
+      "cites": {
+        "value": [
+          "M-16"
+        ],
+        "status": "draft"
+      }
+    }
+  ]
+}

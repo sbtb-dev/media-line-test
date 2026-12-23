@@ -1,0 +1,41 @@
+{
+  "key": "f82f09ca61cb6ac0d83043817ec9b51fbab9d441615458f636d90dae65d99ea7",
+  "key_fields": {
+    "manifest_hash": "0c9d5096ebed3d24b32021cc47223a1f2aff4d128894171aacca255c0b696242",
+    "protocol_hash": "c3e432ddca16896bae72a1935b990cc253d21d86188f190969d18ec8618f25fc",
+    "messages_hash": "823259277b373d3e2f651896064df541c4a1d19aa877d315ced9751dab060c81",
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "sampling": {},
+    "case": "22-branded-quest",
+    "form_sha256": "717686d1b14809bc1d85fd6d06cd1b87ea12353eacb45326f80687b67901aa9c",
+    "reply_sha256": null,
+    "repetition": 3
+  },
+  "case": "22-branded-quest",
+  "type": "proposed_line",
+  "repetition": 3,
+  "attempt": 1,
+  "turns": 1,
+  "first_pass": true,
+  "final_pass": true,
+  "failure": null,
+  "status": "complete",
+  "questions": 0,
+  "compare": {
+    "answer": "answer.json",
+    "differences": 0,
+    "lines": [
+      "branded quest  found: A branded quest that players can finish for an in-; line match; route match",
+      "result         match",
+      "failed_step    match"
+    ]
+  },
+  "tokens": {
+    "input": 512,
+    "output": 2651,
+    "cache_read": 37898,
+    "cache_write": 0
+  },
+  "attempts_of_calls": 1
+}

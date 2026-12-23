@@ -1,0 +1,41 @@
+{
+  "key": "250a766a214a83c2b6f0328e651fb7ca6e2d89f8310e29b9fbafad1b861678ea",
+  "key_fields": {
+    "manifest_hash": "7d4e02014331ddd483b2b19703360dd86813250ee12c28758f121bbacf912f67",
+    "protocol_hash": "c3e432ddca16896bae72a1935b990cc253d21d86188f190969d18ec8618f25fc",
+    "messages_hash": "823259277b373d3e2f651896064df541c4a1d19aa877d315ced9751dab060c81",
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "sampling": {},
+    "case": "fact-reply-names-a-line",
+    "form_sha256": "76188f81cb12183bb9df0600530b2d15c67c02c80c34957befa60c35ae1d9acf",
+    "reply_sha256": "269d939dc631fb2c26cfa11087bc65316b67dc93949eeaddfae7977761a077e3",
+    "repetition": 3
+  },
+  "case": "fact-reply-names-a-line",
+  "type": "offer",
+  "repetition": 3,
+  "attempt": 1,
+  "turns": 2,
+  "first_pass": true,
+  "final_pass": true,
+  "failure": null,
+  "status": "complete",
+  "questions": 1,
+  "first_message_findings": [],
+  "reply_sent": "fact_reply.md",
+  "compare": {
+    "answer": "answer.json",
+    "differences": 0,
+    "lines": [
+      "interstitials  found: Interstitial ads in games, priced on install or ac; line match"
+    ]
+  },
+  "tokens": {
+    "input": 703,
+    "output": 3035,
+    "cache_read": 76970,
+    "cache_write": 0
+  },
+  "attempts_of_calls": 2
+}

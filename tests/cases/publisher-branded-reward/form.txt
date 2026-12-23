@@ -1,0 +1,32 @@
+INPUT FORM 1
+Type: offer
+Prepared by: user
+Buyer: not stated
+Seller: A publisher
+Terms: One price covers both units
+
+UNIT 1
+Description: Rewarded video
+Format: rewarded video
+Status: offered now
+Payer: buyer
+Payment: money
+Price basis: not stated
+Counter: not stated
+Hosts: seller
+Reward: A jacket with the buyer's logo that the player can wear in the game
+Reward grantor: not stated
+Reward branded: yes
+Quote: A publisher sells rewarded video
+
+UNIT 2
+Description: A branded in-game jacket with the buyer's logo, which the player gets after a completed view
+Status: offered now
+Payer: buyer
+Payment: money
+Price basis: not stated
+Counter: not stated
+Hosts: seller
+Where: Inside the game
+Reward of: 1
+Quote: the player gets a branded in-game item: a jacket with the brand's logo that the player can wear in the game

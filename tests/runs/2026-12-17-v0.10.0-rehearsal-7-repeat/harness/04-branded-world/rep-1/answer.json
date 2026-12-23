@@ -1,0 +1,41 @@
+{
+  "version": "0.10.0",
+  "input_type": "offer",
+  "prepared_by": "user",
+  "form_sha256": "15b642fbcaac38d39bf152281314b0b8a9618719d8db941e8fabbeda933a01a9",
+  "seller_text_in_conversation": false,
+  "buyer": "not stated",
+  "items": [],
+  "no_native_line": [
+    {
+      "unit": 1,
+      "item": "A branded world that the seller builds for the buyer",
+      "route": "neither",
+      "comparison_meets_four_requirements": false,
+      "hosts": [
+        "seller"
+      ],
+      "counter": "not stated",
+      "cite": [
+        "M-27",
+        "N-3",
+        "C-3.2"
+      ]
+    }
+  ],
+  "outside_the_test": [],
+  "not_bought": [],
+  "judgment_calls": [],
+  "clarifications": [],
+  "to_confirm": [
+    "The buyer: the form names no brand (N-12)",
+    "Unit 1: the price basis, and who counts the visits, the session duration, and the interactions",
+    "Unit 1: the hosts. The form lists only the seller. Confirm whether another party, such as a platform or a game publisher, also runs the venue (N-10)",
+    "Unit 1: how the payer pays (payment is not stated)",
+    "Unit 1: whether the seller offers an event that every seller counts the same way, or a comparison with the venue held constant, fixed before the buy, read on everyone the buy reached, and checked by a party that is not the seller and not a host",
+    "Unit 1: whether the build and the delivery are paid for separately. The build is production (M-25). If so, ask for one unit for each thing (S-6.1)",
+    "Unit 1: the reported results (eight minutes on average, visits, session duration, interactions) are the seller's claims, and no comparison comes with them"
+  ],
+  "instructions_in_input": [],
+  "notes": "The average of eight minutes, the visits, the session duration, and the interactions are media engagement counts. The form gives no comparison, so they do not show what the brand caused."
+}

@@ -1,0 +1,58 @@
+{
+  "version": "0.10.0",
+  "input_type": "offer",
+  "prepared_by": "user",
+  "form_sha256": "6ec26d83dc5b7b0924e1176eac5d23a07522bdef6240bf75da9637b87f406a4c",
+  "seller_text_in_conversation": false,
+  "buyer": "not stated",
+  "items": [
+    {
+      "unit": 1,
+      "item": "Rewarded video",
+      "format_id": "U-02",
+      "price_basis_id": "not_stated",
+      "line": "Video",
+      "compare_with": "Completed views",
+      "hosts": [
+        "seller"
+      ],
+      "counter": "not stated",
+      "price_basis": "not stated",
+      "cite": [
+        "M-03",
+        "N-11",
+        "SR-price-basis"
+      ]
+    }
+  ],
+  "no_native_line": [
+    {
+      "unit": 2,
+      "item": "A branded in-game jacket with the buyer's logo, given after a completed view",
+      "route": "neither",
+      "comparison_meets_four_requirements": false,
+      "hosts": [
+        "seller"
+      ],
+      "counter": "not stated",
+      "cite": [
+        "M-27",
+        "N-11"
+      ]
+    }
+  ],
+  "outside_the_test": [],
+  "not_bought": [],
+  "judgment_calls": [],
+  "clarifications": [],
+  "to_confirm": [
+    "The buyer: the form does not name the brand",
+    "Unit 1: what the price is counted on (completed views?), and who counts it",
+    "Unit 2: who grants the jacket: the seller, another host, or the buyer (N-11)",
+    "Unit 2: what the price is counted on, and whether any event or comparison is offered",
+    "The terms of each unit, because one price covers both units",
+    "Whether another party runs the game besides the seller (N-10)"
+  ],
+  "instructions_in_input": [],
+  "notes": "The branded jacket is a separate thing bought. It is not a term of the rewarded video."
+}

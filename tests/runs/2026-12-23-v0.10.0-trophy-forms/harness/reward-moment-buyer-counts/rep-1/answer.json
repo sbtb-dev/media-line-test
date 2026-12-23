@@ -1,0 +1,51 @@
+{
+  "version": "0.10.0",
+  "input_type": "offer",
+  "prepared_by": "user",
+  "form_sha256": "d064c670384fd0b7dcb3611200297a8e74ff3e38bc525f2b0747f32020fe680f",
+  "seller_text_in_conversation": false,
+  "buyer": "not stated",
+  "items": [
+    {
+      "unit": 1,
+      "item": "Discount code for players who reach a chosen moment in a game",
+      "format_id": "U-11",
+      "price_basis_id": "P-05",
+      "line": "Promotions",
+      "compare_with": "Cost per entry or redemption",
+      "hosts": [
+        "seller",
+        "The game studio"
+      ],
+      "counter": "buyer",
+      "price_basis": "Entry or redemption",
+      "cite": [
+        "M-16",
+        "N-11"
+      ]
+    }
+  ],
+  "no_native_line": [],
+  "outside_the_test": [],
+  "not_bought": [],
+  "judgment_calls": [
+    {
+      "unit": 1,
+      "gap": "The description does not say whether the chosen moment is one the game already has, or whether the brand sets or changes a goal inside play.",
+      "reading": "The moment is read as one the game already has, with no change to the goal. The reward is a code, so it is a promotion.",
+      "cite": [
+        "M-16",
+        "N-11"
+      ]
+    }
+  ],
+  "clarifications": [],
+  "to_confirm": [
+    "The buyer: the form names no brand",
+    "Unit 1: whether the chosen moment is one the game already has, or whether the brand sets or changes a goal inside play (M-28)",
+    "Unit 1: whether the discount code carries the buyer's marks as a branded reward item, which would need its own unit (N-11)",
+    "Unit 1: whether any host (the seller or the game studio) takes part in counting redemptions"
+  ],
+  "instructions_in_input": [],
+  "notes": "The form does not state the buyer, so this answer is written for an unnamed buyer that pays for the unit."
+}

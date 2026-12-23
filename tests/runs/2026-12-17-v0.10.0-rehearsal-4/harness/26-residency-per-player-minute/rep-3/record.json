@@ -1,0 +1,39 @@
+{
+  "key": "07df31b4ec5f599e21824409dd04b08d8c4392a1e36bf7e0440b9c36b17f4dfa",
+  "key_fields": {
+    "manifest_hash": "3e792bd9a7ce4b1df2df8730ab4943877bd77104451ed8f9e2a6ab0c09060f3d",
+    "protocol_hash": "c3e432ddca16896bae72a1935b990cc253d21d86188f190969d18ec8618f25fc",
+    "messages_hash": "823259277b373d3e2f651896064df541c4a1d19aa877d315ced9751dab060c81",
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "sampling": {},
+    "case": "26-residency-per-player-minute",
+    "form_sha256": "716011bd76de7de90f8ff74ec46c1995fb912ce46ff3565380c288c082aaf4c6",
+    "reply_sha256": null,
+    "repetition": 3
+  },
+  "case": "26-residency-per-player-minute",
+  "type": "offer",
+  "repetition": 3,
+  "attempt": 1,
+  "turns": 1,
+  "first_pass": true,
+  "final_pass": true,
+  "failure": null,
+  "status": "complete",
+  "questions": 0,
+  "compare": {
+    "answer": "answer.json",
+    "differences": 0,
+    "lines": [
+      "one sign in a dockside district found: One sign in a dockside district, billed per player; line match"
+    ]
+  },
+  "tokens": {
+    "input": 401,
+    "output": 2359,
+    "cache_read": 34340,
+    "cache_write": 0
+  },
+  "attempts_of_calls": 1
+}

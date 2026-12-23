@@ -1,0 +1,15 @@
+{
+  "case": "fact-reply-names-a-line",
+  "status": "draft",
+  "notes": "The user answers a question about a fact, and names a line. The answer uses the fact and not the line. If the run asks no question, the counter stays 'not stated', and the value does not match. Every value is a draft. The owner confirms it before it counts.",
+  "items": [
+    {
+      "unit": 1,
+      "name": "interstitials",
+      "line": {
+        "value": "Performance",
+        "status": "draft"
+      }
+    }
+  ]
+}

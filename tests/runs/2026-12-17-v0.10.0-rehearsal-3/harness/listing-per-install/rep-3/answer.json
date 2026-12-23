@@ -1,0 +1,46 @@
+{
+  "version": "0.10.0",
+  "input_type": "offer",
+  "prepared_by": "user",
+  "form_sha256": "25cbb6daf4211e106524a35488d55bc098030b5254f2b6248ae0d93e209a8fe0",
+  "seller_text_in_conversation": false,
+  "buyer": "not stated",
+  "items": [
+    {
+      "unit": 1,
+      "item": "Promoted listing in the platform's catalog search",
+      "format_id": "U-13",
+      "price_basis_id": "P-04",
+      "line": "Performance",
+      "compare_with": "Other units priced on installs or actions, counted by a party that is none of the hosts",
+      "hosts": [
+        "seller"
+      ],
+      "counter": "The buyer's mobile measurement partner",
+      "price_basis": "Install or action",
+      "cite": [
+        "M-19",
+        "SR-price-basis",
+        "N-5",
+        "N-9",
+        "N-10"
+      ]
+    }
+  ],
+  "no_native_line": [],
+  "outside_the_test": [],
+  "not_bought": [],
+  "judgment_calls": [],
+  "clarifications": [],
+  "to_confirm": [
+    "The buyer: the form does not name the brand",
+    "The seller: the form does not name it",
+    "Unit 1: whether the platform that runs the catalog is also a host, since the form lists only the seller",
+    "Unit 1: whether the buyer's mobile measurement partner is independent of the seller and of any other host",
+    "Unit 1: which event counts as an install or action, and whether every seller counts it the same way",
+    "Unit 1: whether the seller also counts clicks or impressions of the listing",
+    "Unit 1: the terms of the unit, such as length and any guarantee"
+  ],
+  "instructions_in_input": [],
+  "notes": "No question was asked. The buyer's name cannot change where unit 1 goes."
+}

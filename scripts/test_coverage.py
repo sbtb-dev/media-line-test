@@ -43,7 +43,7 @@ class Reports(unittest.TestCase):
         data = cov.build()
         names = cov.cases_mod.all_case_names(ROOT)
         self.assertEqual([r["case"] for r in data["by_version"]], names)
-        self.assertEqual(len(names), 46)
+        self.assertEqual(len(names), 51)
 
     def test_old_folders_read_version_and_model_from_results(self):
         runs = {r["folder"]: r for r in cov.read_runs(set(cov.cases_mod.all_case_names(ROOT)))}
@@ -53,8 +53,8 @@ class Reports(unittest.TestCase):
         self.assertFalse(runs["2026-12-08-v0.9.0-clean"]["harness"])
 
     def test_a_case_with_no_run_on_the_current_version_is_marked(self):
-        cases = [cov.cases_mod.load_case(ROOT, n) for n in ("past-buy-no-label", "overwolf-2026-11")]
-        runs = [run("past-buy-no-label", {}, version=CURRENT)]
+        cases = [cov.cases_mod.load_case(ROOT, n) for n in ("seller-counted-installs", "overwolf-2026-11")]
+        runs = [run("seller-counted-installs", {}, version=CURRENT)]
         rows = cov.table_by_version(cases, runs, CURRENT)
         self.assertEqual([r["no_run_on_current"] for r in rows], [False, True])
         self.assertEqual(rows[0]["models"], ["m1"])
@@ -63,6 +63,29 @@ class Reports(unittest.TestCase):
         old = cov.table_by_version(cases, [run("overwolf-2026-11", {}, version="0.8.0")], CURRENT)
         self.assertEqual(old[1]["last_version"], "0.8.0")
         self.assertTrue(old[1]["no_run_on_current"])
+
+    def test_runs_of_an_earlier_build_are_counted_apart(self):
+        cases = [cov.cases_mod.load_case(ROOT, n) for n in ("seller-counted-installs", "overwolf-2026-11")]
+        runs = [dict(run("seller-counted-installs", {}), build="old"),
+                dict(run("overwolf-2026-11", {}), build="old"), dict(run("overwolf-2026-11", {}, folder="f2"), build="new")]
+        rows = cov.table_by_version(cases, runs, CURRENT, "new")
+        self.assertEqual([(r["runs_on_current"], r["runs_on_build"], r["no_run_on_build"]) for r in rows],
+                         [(1, 0, True), (2, 1, False)])
+        by_model = {r["case"]: r for r in cov.table_by_model(runs, CURRENT, "new")}
+        self.assertEqual((by_model["overwolf-2026-11"]["runs"], by_model["overwolf-2026-11"]["runs_on_build"],
+                          by_model["overwolf-2026-11"]["passed_final_on_build"]), (2, 1, 1))
+        self.assertEqual(by_model["seller-counted-installs"]["runs_on_build"], 0)
+
+    def test_the_line_for_condition_4_reads_this_build_only(self):
+        data = cov.build()
+        row = {"case": "c", "model": "m", "distinct": 1, "differing_fields": [], "result": "agree", "result_agrees": None}
+        data["build"] = "aaaaaaaa1"
+        data["agreement"] = [dict(row, build="aaaaaaaa", runs=3, units=20, units_agree=19),
+                             dict(row, build="aaaaaaaa", runs=2, units=5, units_agree=0),
+                             dict(row, build="bbbbbbbb", runs=3, units=5, units_agree=0)]
+        self.assertIn("Units that agree in them: **19 of 20** (95%)", cov.render(data))
+        data["agreement"][0].update(units=1000, units_agree=949)  # 94.9 % must not show as 95 %
+        self.assertIn("**949 of 1000** (94%)", cov.render(data))
 
     def test_table_2_counts_passes_and_differences(self):
         good = {"first_pass": True, "final_pass": True, "compare": {"differences": 0}, "key_fields": {}}
@@ -77,7 +100,7 @@ class Reports(unittest.TestCase):
     def test_expected_values_count_confirmed_and_draft(self):
         cases = [cov.cases_mod.load_case(ROOT, n) for n in ("overwolf-2026-11", "01-retailer-gaming-hub")]
         rows, totals = cov.table_expected(cov.expected_values(cases))
-        self.assertGreater(rows[0]["confirmed"], 0)  # the owner confirmed some Overwolf values
+        self.assertEqual(rows[0]["confirmed"], 0)  # drafts again since the form is the input
         self.assertEqual(rows[1]["confirmed"], 0)
         self.assertEqual(rows[1]["values"], 5)
         self.assertEqual(totals["values"], totals["confirmed"] + totals["draft"])
@@ -111,7 +134,7 @@ class Reports(unittest.TestCase):
         self.assertIn("fail_price_in_text", " ".join(f for r in rows for f in r["fixtures"]))
         self.assertTrue(any(not r["fixtures"] for r in rows))  # the report lists errors with no fixture
         self.assertTrue(any(r["fixtures"] for r in rows))
-        self.assertEqual(by_error["%s: 'by' must be 'user'"]["fixtures"], ["fail_reading_correction_not_by_user"])
+        self.assertEqual(by_error["%s: the form has no unit %d"]["fixtures"], ["fail_form_unknown_unit"])
 
     def test_template_regex(self):
         pattern = cov.template_regex("%s: cited ID %s does not exist")
@@ -119,9 +142,9 @@ class Reports(unittest.TestCase):
         self.assertFalse(pattern.search("items[1]: cited ID M-99 is retired"))
 
     def test_table_6_agreement(self):
-        a1 = {"items": [{"item": "x", "line": "Display", "source": ["aaaa"]}]}
-        a2 = {"items": [{"item": "y", "line": "Display", "source": ["aaaa"]}]}
-        a3 = {"items": [{"item": "x", "line": "Video", "source": ["aaaa"]}]}
+        a1 = {"items": [{"unit": 1, "item": "x", "line": "Display"}]}
+        a2 = {"items": [{"unit": 1, "item": "y", "line": "Display"}]}
+        a3 = {"items": [{"unit": 1, "item": "x", "line": "Video"}]}
         # The agreement table reads stamp.json from tests/runs, so test the pure parts.
         from harness import cases  # noqa: F401
         import compare_runs
@@ -130,8 +153,8 @@ class Reports(unittest.TestCase):
 
     def test_table_6_groups_runs_by_build(self):
         import tempfile
-        a1 = {"items": [{"item": "x", "line": "Display", "source": ["aaaa"]}]}
-        a2 = {"items": [{"item": "x", "line": "Video", "source": ["aaaa"]}]}
+        a1 = {"items": [{"unit": 1, "item": "x", "line": "Display"}]}
+        a2 = {"items": [{"unit": 1, "item": "x", "line": "Video"}]}
         old_root = cov.ROOT
         with tempfile.TemporaryDirectory() as root:
             for folder, build in (("f1", "aaaaaaaa1"), ("f2", "aaaaaaaa1"), ("f3", "bbbbbbbb2")):
@@ -149,6 +172,7 @@ class Reports(unittest.TestCase):
         # run of the other build is alone, so it has no row.
         self.assertEqual(len(rows), 1)
         self.assertEqual((rows[0]["build"], rows[0]["runs"], rows[0]["result"]), ("aaaaaaaa", 2, "differ"))
+        self.assertEqual((rows[0]["units"], rows[0]["units_agree"], rows[0]["result_agrees"]), (1, 0, None))
 
     def test_no_run_on_the_current_version_gives_empty_tables(self):
         self.assertEqual(cov.table_by_model([], CURRENT), [])
@@ -175,20 +199,25 @@ class Queue(unittest.TestCase):
             self.assertEqual(handle.read(), cq.render(current, rows), "run scripts/build.sh")
 
     def test_no_confirmed_value_is_listed(self):
-        current, rows = cq.build()
-        self.assertFalse(any(r["case"] == "overwolf-2026-11" and r["field"] == "cites" and
-                             r["item"] == "rewarded" for r in rows))
+        real = cov.expected_values
+        one = lambda cases: {"c": {"file": "f", "values": [
+            {"item": i, "field": "line", "value": "Display", "status": s, "spec": {"unit": 1, "line": {"value": "Display"}}}
+            for i, s in (("yes", "confirmed"), ("no", "draft"))]}}
+        cov.expected_values = one
+        try:
+            _, rows = cq.build([])
+        finally:
+            cov.expected_values = real
+        self.assertEqual([r["item"] for r in rows], ["no"])
 
     def test_values_with_the_most_agreement_come_first(self):
         # 01: three runs. Two give Retail media for the onsite placements, one gives Display.
         def ans(line):
-            return {"items": [{"item": "Onsite placements", "line": line,
-                               "source": ["We sell onsite placements on the hub"]}]}
+            return {"items": [{"unit": 1, "item": "Onsite placements", "line": line}]}
         runs = [run("01-retailer-gaming-hub", ans("Retail media"), folder="f1"),
                 run("01-retailer-gaming-hub", ans("Retail media"), folder="f2"),
                 run("01-retailer-gaming-hub", ans("Display"), folder="f3"),
-                run("02-live-stream-package", {"items": [{"item": "x", "line": "Display",
-                                                          "source": ["an automated overlay shows your logo on screen"]}]})]
+                run("02-live-stream-package", {"items": [{"unit": 2, "item": "x", "line": "Display"}]})]
         current, rows = cq.build(runs)
         agree = [r["agree"] for r in rows]
         self.assertEqual(agree, sorted(agree, reverse=True))
@@ -199,7 +228,7 @@ class Queue(unittest.TestCase):
         self.assertIn("agrees", text)
 
     def test_runs_of_other_versions_are_not_counted(self):
-        answer = {"items": [{"item": "x", "line": "Retail media", "source": ["We sell onsite placements on the hub"]}]}
+        answer = {"items": [{"unit": 1, "item": "x", "line": "Retail media"}]}
         _, rows = cq.build([run("01-retailer-gaming-hub", answer, version="0.0.1")])
         self.assertEqual(sum(r["runs"] for r in rows), 0)
 

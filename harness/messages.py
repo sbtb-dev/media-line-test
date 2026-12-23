@@ -7,12 +7,15 @@ import re
 HERE = os.path.dirname(os.path.abspath(__file__))
 PROTOCOL_FILE = os.path.join(HERE, "protocol.md")
 
+FORM = ("The harness saved the form and ran the form check. The form check passed. "
+        "This is the checked form:\n\n")
+
 NO_USER = "No user is present to answer. Continue with the answer."
 
 CORRECTION = ("The check script ran on your answer. It reported errors. Correct the answer. "
               "Give the whole answer again as one fenced block marked `json answer`.\n\n")
 
-# The fenced blocks that the protocol asks for: ```json reading ... ```
+# The fenced blocks that the protocol asks for: ```json answer ... ```
 BLOCK = re.compile(r"^```json[ \t]+([a-z]+)[ \t]*\n(.*?)^```[ \t]*$", re.M | re.S)
 
 
@@ -32,4 +35,4 @@ def protocol_hash():
 
 def messages_hash():
     """The hash of the fixed user messages."""
-    return sha256_text(NO_USER + "\n" + CORRECTION)
+    return sha256_text(FORM + "\n" + NO_USER + "\n" + CORRECTION)

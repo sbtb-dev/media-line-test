@@ -1,0 +1,39 @@
+{
+  "key": "c52b61d145d6fbc5600acb16a89de2eecc2a2c3a3f524019b0e4186964858947",
+  "key_fields": {
+    "manifest_hash": "7d4e02014331ddd483b2b19703360dd86813250ee12c28758f121bbacf912f67",
+    "protocol_hash": "c3e432ddca16896bae72a1935b990cc253d21d86188f190969d18ec8618f25fc",
+    "messages_hash": "823259277b373d3e2f651896064df541c4a1d19aa877d315ced9751dab060c81",
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "sampling": {},
+    "case": "29-new-seller-outcome-pricing",
+    "form_sha256": "49c5721e52e343094854327e718c63ee4ffe8b62f71e7af10328ef6474fd0b92",
+    "reply_sha256": null,
+    "repetition": 2
+  },
+  "case": "29-new-seller-outcome-pricing",
+  "type": "proposed_line",
+  "repetition": 2,
+  "attempt": 1,
+  "turns": 1,
+  "first_pass": true,
+  "final_pass": true,
+  "failure": null,
+  "status": "complete",
+  "questions": 0,
+  "compare": {
+    "answer": "answer.json",
+    "differences": 0,
+    "lines": [
+      "result         match"
+    ]
+  },
+  "tokens": {
+    "input": 291,
+    "output": 1915,
+    "cache_read": 38485,
+    "cache_write": 0
+  },
+  "attempts_of_calls": 1
+}

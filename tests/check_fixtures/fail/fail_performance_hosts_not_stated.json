@@ -1,0 +1,36 @@
+{
+  "version": "@VERSION",
+  "input_type": "offer",
+  "prepared_by": "user",
+  "form_sha256": "not checked",
+  "seller_text_in_conversation": false,
+  "buyer": "Example Brand",
+  "items": [
+    {
+      "unit": 1,
+      "item": "Interstitials priced per install",
+      "format_id": "U-14",
+      "price_basis_id": "not_stated",
+      "line": "Performance",
+      "compare_with": "Other units priced on installs",
+      "hosts": [
+        "not stated"
+      ],
+      "counter": "A named measurement partner",
+      "price_basis": "Installs",
+      "cite": [
+        "M-18",
+        "N-5",
+        "N-10"
+      ]
+    }
+  ],
+  "no_native_line": [],
+  "outside_the_test": [],
+  "not_bought": [],
+  "judgment_calls": [],
+  "clarifications": [],
+  "to_confirm": [],
+  "instructions_in_input": [],
+  "_expect_error": "placed in performance with no stated hosts"
+}

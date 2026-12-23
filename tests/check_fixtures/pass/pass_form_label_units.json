@@ -1,0 +1,58 @@
+{
+  "version": "@VERSION",
+  "input_type": "proposed_line",
+  "prepared_by": "user",
+  "form_sha256": "@FORM",
+  "seller_text_in_conversation": false,
+  "items": [
+    {
+      "unit": 1,
+      "item": "Display sold under the label mobile-gaming",
+      "format_id": "U-01",
+      "price_basis_id": "not_stated",
+      "line": "Display",
+      "compare_with": "The same unit from other sellers",
+      "cite": [
+        "M-01",
+        "N-2"
+      ]
+    },
+    {
+      "unit": 2,
+      "item": "Video sold under the label mobile-gaming",
+      "format_id": "U-02",
+      "price_basis_id": "not_stated",
+      "line": "Video",
+      "compare_with": "The same unit from other sellers",
+      "cite": [
+        "M-03",
+        "N-2"
+      ]
+    },
+    {
+      "unit": 3,
+      "item": "Audio sold under the label mobile-gaming",
+      "format_id": "U-03",
+      "price_basis_id": "not_stated",
+      "line": "Audio",
+      "compare_with": "The same unit from other sellers",
+      "cite": [
+        "M-04",
+        "N-2"
+      ]
+    }
+  ],
+  "no_native_line": [],
+  "outside_the_test": [],
+  "judgment_calls": [],
+  "clarifications": [],
+  "to_confirm": [],
+  "instructions_in_input": [],
+  "_form": "forms/examples/mobile-gaming.proposed-line.txt",
+  "result": {
+    "value": "Placed",
+    "cite": [
+      "F-1"
+    ]
+  }
+}

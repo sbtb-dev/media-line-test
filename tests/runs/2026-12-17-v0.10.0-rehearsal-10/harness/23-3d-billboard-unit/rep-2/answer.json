@@ -1,0 +1,50 @@
+{
+  "version": "0.10.0",
+  "input_type": "proposed_line",
+  "prepared_by": "user",
+  "form_sha256": "b49f8d67d6cbbbab982e81168d6f8638b945d9bc16c0096fdcd323de4cad2d8b",
+  "seller_text_in_conversation": false,
+  "items": [
+    {
+      "unit": 1,
+      "item": "A 3D billboard on an object in the game world",
+      "format_id": "U-01",
+      "price_basis_id": "P-01",
+      "line": "Display",
+      "compare_with": "Other display units, on viewable impressions",
+      "hosts": [
+        "seller"
+      ],
+      "counter": "seller",
+      "price_basis": "Viewable impression",
+      "cite": [
+        "M-01",
+        "N-2",
+        "N-6",
+        "N-7",
+        "F-1"
+      ]
+    }
+  ],
+  "no_native_line": [],
+  "outside_the_test": [],
+  "result": {
+    "value": "Placed",
+    "cite": [
+      "F-1",
+      "N-2",
+      "N-7"
+    ]
+  },
+  "judgment_calls": [],
+  "clarifications": [],
+  "to_confirm": [
+    "Unit 1: the format of the creative on the billboard, and whether another buyer's creative can take the same place with no change to the game (the swap test)",
+    "Unit 1: whether the party that runs the game is also a host. The form lists only the seller.",
+    "Unit 1: whether the viewable-impression count follows the display definition (the pixel share and the time), or a different event",
+    "Unit 1: whether a party that is none of the hosts counts or audits the impressions",
+    "The seller's claim that the billboard is a new unit: the seller must show a change in the price basis (N-6). The form states none."
+  ],
+  "instructions_in_input": [],
+  "notes": "The form claims a new unit. The venue does not change the format, and the price basis is the display price basis, so the unit is the same unit as in display (N-2, N-7). The form states no event and no comparison, and none is needed for a placed unit."
+}

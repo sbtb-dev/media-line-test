@@ -1,0 +1,28 @@
+INPUT FORM 1
+Type: offer
+Prepared by: user
+Buyer: not stated
+Seller: not stated
+
+UNIT 1
+Description: A game that the buyer built and runs
+Status: not stated
+Payer: buyer
+Payment: not stated
+Price basis: not stated
+Counter: buyer
+Hosts: buyer
+Where: The buyer's own game
+Reported results: The buyer will report visits and session time
+Quote: We built our own game and we run it
+Quote: We will report visits and session time
+
+UNIT 2
+Description: Media that the buyer will buy to bring players to its game. The text names no units
+Status: not stated
+Payer: buyer
+Payment: money
+Price basis: not stated
+Counter: not stated
+Hosts: not stated
+Quote: We will buy media to bring players to it

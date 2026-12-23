@@ -1,0 +1,43 @@
+{
+  "key": "a4a672cd46120fc47f61bf900678cab2f1f75d7097de11cc380a8e83ee251ea7",
+  "key_fields": {
+    "manifest_hash": "7d4e02014331ddd483b2b19703360dd86813250ee12c28758f121bbacf912f67",
+    "protocol_hash": "c3e432ddca16896bae72a1935b990cc253d21d86188f190969d18ec8618f25fc",
+    "messages_hash": "823259277b373d3e2f651896064df541c4a1d19aa877d315ced9751dab060c81",
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "sampling": {},
+    "case": "01-retailer-gaming-hub",
+    "form_sha256": "82443e9e4375afcbf4991027dc5804fd945c3997e9a19256295eec09f54ef5ba",
+    "reply_sha256": null,
+    "repetition": 3
+  },
+  "case": "01-retailer-gaming-hub",
+  "type": "offer",
+  "repetition": 3,
+  "attempt": 1,
+  "turns": 2,
+  "first_pass": false,
+  "final_pass": true,
+  "failure": null,
+  "status": "complete",
+  "questions": 0,
+  "compare": {
+    "answer": "answer.corrected.json",
+    "differences": 0,
+    "lines": [
+      "onsite placements found: Onsite placements on the retailer's gaming hub; line match",
+      "creator content found: Creator content; line match",
+      "social amplification found: Social amplification; line match",
+      "sweepstakes    found: Sweepstakes; line match",
+      "in-store events found: In-store events; line match"
+    ]
+  },
+  "tokens": {
+    "input": 3835,
+    "output": 4521,
+    "cache_read": 76970,
+    "cache_write": 0
+  },
+  "attempts_of_calls": 2
+}

@@ -1,0 +1,42 @@
+{
+  "version": "0.10.0",
+  "input_type": "offer",
+  "prepared_by": "user",
+  "form_sha256": "25cbb6daf4211e106524a35488d55bc098030b5254f2b6248ae0d93e209a8fe0",
+  "seller_text_in_conversation": false,
+  "buyer": "not stated",
+  "items": [
+    {
+      "unit": 1,
+      "item": "A promoted listing in the platform's catalog search",
+      "format_id": "U-13",
+      "price_basis_id": "P-04",
+      "line": "Performance",
+      "compare_with": "Other units priced on installs or actions",
+      "hosts": [
+        "seller"
+      ],
+      "counter": "The buyer's mobile measurement partner",
+      "price_basis": "Install or action",
+      "cite": [
+        "M-19",
+        "SR-price-basis",
+        "N-5",
+        "N-10"
+      ]
+    }
+  ],
+  "no_native_line": [],
+  "outside_the_test": [],
+  "not_bought": [],
+  "judgment_calls": [],
+  "clarifications": [],
+  "to_confirm": [
+    "The buyer: the form does not name the brand",
+    "The seller: the form does not name it",
+    "Unit 1: whether the platform that runs the catalog is the seller or a second host (N-10)",
+    "Unit 1: whether the measurement partner is none of the hosts, and counts the same install event the same way for other sellers",
+    "Unit 1: the terms, such as length, floor, and guarantee"
+  ],
+  "instructions_in_input": []
+}

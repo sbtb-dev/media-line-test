@@ -6,6 +6,370 @@ This repository uses semantic versions.
 - A new mapping row is a patch.
 - Every change gets a version and a stated reason.
 
+## 0.10.0 — 2026-12-23
+
+**Release notes**
+
+0.10.0 changes the input of the skill. The skill now places only a filled input form. A new helper skill drafts the form from a seller's text. Each answer of 0.9.1 and earlier fails the check of this version.
+
+*What changes for a user*
+
+- **A filled form is the only input** of `media-line-test` and of the prompt. `forms/INPUT_FORM.md` describes the form, in plain text or in JSON. A script checks the form first. If a field is bad, the skill names the field and stops. It does not repair the form.
+- **The skill does not place free text.** It names the helper.
+- **New: the helper skill `media-line-form`, version 0.1.0.** It drafts a form from a seller's text, shows it, and asks you to confirm or correct it. It does not place, and it names no line. It has its own version and its own zip files.
+- **Use two separate conversations.** Run the helper. Then start a new conversation that holds only the form. If you continue in the same conversation (the light chain), the answer says "The seller's text was in this conversation." The light chain is not tested.
+- **No confirm step.** The skill no longer shows a reading of a text, and it has no confirm step and no corrections. The helper does this work. The skill still asks three questions at most, only for a field that the form gives as "not stated", and only if the answer can change where a unit goes.
+- **The answer format changes.** Each entry names its unit by its number in the form. Each item has a format ID and a price basis ID from `data/units.yaml`. The answer repeats who prepared the form, and it has the hash of the form. `schema/` has a draft JSON Schema of the answer.
+- **Decision terms.** `line-test/DECISION_TERMS.md` gives a test for 19 terms that decide a result. Examples: a stated route, the swap test, a property, and a unit that this buyer buys. The skill uses the test, not its own reading of the word.
+- **One line, or unplaced.** The answer names one line from a list of 17. If the facts do not decide one line, the unit is unplaced. An answer such as "Display or video" fails the check.
+
+*Placements that can change from 0.9.1*
+
+- **A price basis that is not the format's own.** The second rule SR-price-basis now applies to every unit, in five statements. Examples: a promoted listing priced per click is Search. A display banner priced per click goes to N-9.
+- **Six mapping rows name their price bases:** M-07, M-10, and M-12 to M-15. The owner chose them from general knowledge. A user can name another seller of the same format on the same price basis in the field `also_sold_by`. The answer then marks a judgment call.
+- **Sponsorship of a property** (M-09) is apart from an event made for the buyer (M-17).
+- **Row M-05 ("immersive" formats) is retired.** An image is Display and a video is Video, by the format. A portal unit is Display (M-01). Before, the row gave "Display or video" with nothing to decide it.
+- **A payer or a status "not stated"** does not put a unit under "not bought".
+- **A reward on a moment that a game already has** is placed by N-11, for example as a promotion (M-16). Only a goal that the brand sets or changes inside play is an objective (M-28).
+- **The rule** (`line-test/RULE.md`) does not change in meaning. It says "buying route" for the deal term, because "route" now names only a currency or a record.
+
+*Earlier answers*
+
+- Each answer of 0.9.1 and earlier fails the check of 0.10.0. They were right under the rules of their time. Use the check at tag `v0.9.1` for them.
+
+*What is tested, and what is not*
+
+- **Model runs.** 240 answers on 0.10.0, from the harness and one model (`claude-sonnet-5-5`). Each of the 51 placement cases has three answers or more. The build changed after each correction, so the runs are on 14 builds. Three cases ran on the release build `c813ff49`: Overwolf, Trophy, and `reward-moment-buyer-counts`. On the last runs of each case, 98 of 98 units are in the same place in every run, and each of the 14 proposed lines has the same result and failed step. These runs are rehearsals. They do not count for 1.0.0.
+- **All 97 expected values are drafts.** The owner has confirmed none for the form input.
+- **The forms of the cases:** Claude wrote them. The owner reviewed the general rules and each listed choice on 2026-12-23 (`tests/FORM_REVIEW.md`).
+- **No tool has tested the helper against a model.** Its tests check its script and its files only.
+- **The light chain is not tested.**
+- **Open questions:** an interstitial priced per install often has the format ID `not_stated`, not Display. Condition 4 does not count it. One unit with two price bases is not covered.
+
+The full record of the changes follows.
+
+Reason: the answer format will name each unit by an ID, so that runs can be compared by unit, and so that a schema check can read an answer. This section grows with each stage. `VERSION` changed in stage 3 of the input form, with the answer format.
+
+**Stage 1: the unit data**
+
+- **`data/units.yaml`, new.** 17 formats (`U-01` to `U-17`) and 8 price bases (`P-01` to `P-08`), the mapping rows of each format, other words for it, the rows with no format, and the formats that a mobile-gaming label holds. The owner decided that the list follows the mapping rows.
+- **`mapping/UNIT_LIST.md`, generated** from that file. It replaces the draft `mapping/UNIT_LIST_DRAFT.md`.
+- **The build checks it.** It fails on a duplicate or badly formed ID, on a mapping row that does not exist, on an active mapping row with no format that is not listed as such, on a label with an unknown format, on a schema that lists other IDs, and on a `U-` or `P-` ID that a file cites and that does not exist. Tests: `scripts/test_units.py`.
+- **No change to the skill,** `check.py`, or the text that the model reads. The manifest hash is the same as 0.9.1.
+
+**The input form, stage 1: a draft schema**
+
+Reason: the answers of repeated runs differ mostly in the reading and the split. The owner decided on 2026-12-15 that the skill will take a filled form as its only input. A second skill, the helper, will draft the form from a seller's text.
+
+- **`schema/input_form.schema.draft.json`, new,** for an offer and for a proposed line. It names no line and no route. It asks for the facts that decide them.
+- **`forms/INPUT_FORM.md`, new.** It lists each field, if it is required, and its values. It describes two formats, plain text and JSON.
+- **`forms/examples/`, new.** Four filled examples, each in both formats.
+- **No change to the skill,** `check.py`, or the text that the model reads. No script reads the form yet.
+
+**The input form, stage 2: the form check**
+
+- **`scripts/check_form.py`, new.** It reads a form in plain text or JSON, names each missing or bad field, and writes a checked form. It does not repair a form. It has 24 errors. Each has a code, and each has a fail fixture in `tests/form_fixtures/`.
+- **The pointer to the helper.** Free text gives the error `not_a_form`, which names the helper skill, media-line-form. The helper does not exist yet.
+- **The lookup of a label.** A proposal that names only a label takes its units from `data/units.yaml`. A label with no entry gives a notice and no units.
+- **Two aliases removed from `data/units.yaml`:** "performance" (U-14) and "retail media" (U-12). Each is the name of a line. A user must not choose a line through a format word (I-14).
+- **The schema rejects an evidence field in a unit of a proposed line.** `forms/INPUT_FORM.md` already said that these fields go in the proposal.
+- **No change to the skill folder.** The build will copy the script and the unit list into it when the skill takes a form.
+
+**The input form, stage 3: the skill takes a form**
+
+Reason: on 0.9.1, three runs of one text agreed on 60 of 95 parts. Most differences came from the reading and the split of the text, not from the placement. A filled form fixes the split and the facts before a run. `VERSION` is 0.10.0 from this stage, because the answer format changes.
+
+No rule, note, check, requirement, scope item, second rule, form step, or mapping row changes.
+
+- **The only input of the skill and the prompt is a filled form** (`forms/INPUT_FORM.md`). The skill runs `check_form.py`, shows the errors, and stops if there is one. It does not repair a form. It places from the checked form.
+- **The pointer.** If the input is free text, the skill does not place it and does not draft a form. It names the helper skill, `media-line-form`. The helper is the next stage. It does not exist yet.
+- **The reading is removed from the skill:** the table of quotes, the confirm step, the corrections, the input file, and the reading file. The helper will hold this work.
+- **The fact round stays.** It has three questions at most. The skill asks only for a field that the form gives as "not stated", and only if the answer can change where a unit goes.
+- **Each unit of the form has exactly one entry in the answer,** with its number. The skill does not add, split, or merge units. If one unit holds things for different lines and no row covers them together, it is unplaced (S-6.1), and the answer asks for one unit for each thing.
+- **Instructions.** I-19, I-20, I-21, and I-22 are retired. I-24 (one answer for one form) and I-25 (use only the filled form) are new. I-1, I-2, I-3, I-7, I-11, I-13, I-14, I-15, I-17, I-18, and I-23 have new text. The list in `prompt/INSTRUCTIONS.md` now has bullets in place of numbers, because the IDs have gaps.
+- **The answer format.** New: `prepared_by`, `form_sha256`, `seller_text_in_conversation`, `unit` on every entry, judgment call, and question, and `format_id` and `price_basis_id` on each item. Removed: `buyer_source`, `source`, `not_a_part`, `reading`, and `format`. The `fact` of a question is now the name of a field of the form, so `parts` and `inputs` are gone, `host` is `hosts`, and `reward_branding` is `reward_branded`.
+- **The end statements** now say whether the form check ran, that the answer rests on the form as submitted, and who prepared the form. They also say if a seller's text was in the conversation. No script can check that last statement.
+- **The glossary** has "input form" and "checked form". "Source" and "reading" are removed.
+- **Three aliases added to `data/units.yaml`** (U-14): "install offer", "offerwall", and "shoppable link".
+
+Errors of `check.py` that are removed:
+
+- every error about a quote: `source`, and a quote that is not in the input or is too short;
+- every error about `not_a_part`, and the error for a sentence that no quote covers;
+- every error about `reading`, the corrections, and the reading file;
+- the error for `buyer_source`, and the error for the same `item` text in two entries. The unit number replaces that text.
+
+The options `--input` and `--reading` are gone. A quote can no longer hold a price, because the answer has no quotes of the seller. The one exception is the text of an instruction that the answer reports as ignored.
+
+Errors that are new:
+
+- `unit` is missing or is not a number, a unit has two entries, a unit of the form has no entry, or an entry names a unit that the form does not have;
+- `prepared_by`, `form_sha256`, or `seller_text_in_conversation` has a bad value;
+- the type, `prepared_by`, the hash, the buyer, the hosts, the counter, the price basis, or the payer differs from the form. A fact can differ if the form says "not stated" and the user answered a question about it;
+- `format_id` or `price_basis_id` is not the one that the form or the cited row gives;
+- a question asks for a fact that the form states, or there are more than three;
+- the section of a unit conflicts with its payer, its payment, or its status in the form;
+- the form has no units, and the answer asks nothing.
+
+**Earlier answers that this affects (STABILITY.md, section 4): all of them.** Each answer of 0.9.1 and earlier fails the check of 0.10.0. The 137 saved answers in `tests/` were tested: none passes. They were right under the rules of their time, and they are not edited. Use the check at tag v0.9.1 for them. The same is true for `compare_runs.py`: it now matches by unit number, so it refuses an earlier answer.
+
+- **The harness** (0.2.0) gives the model the checked form only, never a seller's text. It runs the form check before any call. A run has one turn if there is no question. An answer in the same message as a question is a failure. A user's reply is in `fact_reply.md`.
+- **A case needs a form to run.** Cases 08, 09, and 16 have one, as drafts. The other 43 cases cannot run until they have a form.
+- **`compare_runs.py`** measures the share of units that every run puts in the same section, placement, line, and route. The result of a proposed line is apart. **`compare_case.py`** can find an entry by `unit`, and it can check `outside_the_test`.
+- **`check_first_message.py`** has no rule for the reading. It reads only a message that holds questions.
+- **Not tested with a model.** No model run was made in this stage. Nothing here shows that runs agree more. The expected values are drafts until the cases have forms.
+- **After this stage: the first form runs** (`tests/runs/2026-12-16-v0.10.0-form-smoke/`). Cases 08, 09, and 16 ran three times each on one model. All 9 answers passed the check, and 4 of 4 units agree. This is a small sample. It does not show the result for the other cases.
+
+**The input form, stage 4: the helper skill**
+
+Reason: the skill takes only a filled form, and most users start with a seller's text. The helper holds the reading work that left the skill in stage 3.
+
+- **`skill/media-line-form/`, new: a second public skill, version 0.1.0.** It drafts an input form from a seller's text, shows it, and asks the user to confirm or correct it. It names no line and no mapping row, and it does not place. It has its own `VERSION`, manifest, and two zips. The version of the test does not set its version.
+- **`prompt/HELPER_INSTRUCTIONS.md` and `data/helper_instructions.yaml`, new.** 25 instructions, H-1 to H-25. The field `from` names the old I- ID of a text that moved. The build checks that the two files match, both ways. A retired I- ID stays retired.
+- **`check_draft.py`, new, in the helper.** It runs the form check on the draft. It then checks that each quote is in the text, and that each sentence of the text is in a quote or in the list of unused text. It prints the tables for the user, with the units that are not sure first. It cannot see that two things are in one unit, or that a fact is wrong.
+- **The draft report.** The helper writes the "sure" marks and the unused text in a second file. The skill `media-line-test` does not get that file.
+- **The unit list of the helper has no mapping rows,** and its glossary has no IDs of notes or rows.
+- **The last step.** The helper names `media-line-test` and recommends a new conversation that holds only the form. If the user continues in the same conversation, the helper writes the sentence "The seller's text was in this conversation." No test covers that way.
+- **No change to the skill `media-line-test`.** Its manifest hash is the same as in stage 3.
+- **Not tested with a model.** The harness does not run the helper. The tests of this stage test the script and the files only.
+
+**The input form, after stage 4: the hosts of two examples**
+
+- **`example-brand.offer` and `retailer-hub.offer` now name the seller as a host of each ad that it sells.** Six units changed: 2 and 4 in the first, and 2, 3, 4, and 6 in the second. Reason: the glossary says that a party that sells the ad is a host. With `Hosts: not stated`, a count by the seller does not show as a host count. Unit 6 of `example-brand` stays `not stated`: the seller pays the buyer there, and the text shows no host.
+- **The answer example in `SKILL.md`** has the new hosts and another judgment call for unit 2. The old one said that the form does not name the host.
+- **The manifest hash of `media-line-test` changes.** The runs of `2026-12-16-v0.10.0-form-smoke` are on the build before this change (`8efc8158`). No rule and no check changes.
+
+**The input form, stage 5: the tests**
+
+Reason: the skill takes only a form, so each placement case needs one. A case that tests only the reading of a text now tests the helper.
+
+- **Each placement case has a form.** There are 42 cases: the 31 numbered cases, 8 folders that were there, and 3 new ones. The forms of cases 08, 09, and 16 did not change. Claude wrote the forms as drafts. `tests/FORM_REVIEW.md`, new, lists the choices that the owner must review.
+- **Seven cases moved to `tests/helper_cases/`:** `prose-offer-parts`, `two-texts-one-message`, `past-buy-no-label`, `past-buy-offered-again`, `reply-names-a-line`, `reply-moves-a-row`, and `reply-removes-a-part`. Each has an expected form. Their expected results are now about the form and not about a line. Their old `expected.json` files are removed: they held placements.
+- **Three new cases with a form and no seller's text:** `instruction-in-form`, `past-buy-in-form`, and `fact-reply-names-a-line` (the first case with a `fact_reply.md`).
+- **Expected values.** Each value now finds its entry by the number of the unit. The four confirmed values (three in `overwolf-2026-11`, one in `seller-counted-installs`) are drafts again, because the input changed. New draft values: `ad-funded-cloud-access`, `independent-mmp-installs`, `publisher-branded-reward`, `twitch-winter-drops-publisher-view`, case 16, and the three new cases.
+- **`compare_case.py`** accepts `name`, words for the report only.
+- **`scripts/test_cases.py`, new.** The build runs it. It tests that each case has a good form, that each quote is in the text, and that no expected value conflicts with the form.
+- **One test removed:** the comparison of two old `answer_example.json` files with the expected values. Those answers have no unit numbers.
+- **The harness** runs a case that has a form and no seller's text. It also had a fault: `working_tree_clean` in a stamp was always `false`, because the harness counted its own new run folder. It is corrected. Old stamps are not edited.
+- **No change to either skill.** No model run was made.
+
+**After stage 5: one new case**
+
+- **`trophy-2026-12`, new:** an offer from the public page of a seller, as a summary. A brand funds a reward for a moment in a game and pays for each conversion. Reason: three rows can fit (M-16, M-18, and M-28), the text names no counter, and two fixed fees could be read as units. All values are drafts. There are now 43 placement cases. This case has no run yet.
+
+**The input form, stage 6: the runs**
+
+- **`tests/runs/2026-12-16-v0.10.0-form-stage6/`, new.** Cases 11, 13, 14, 17, and 20, three runs each on `claude-sonnet-5-5`. All 15 first answers passed the check, with no difference from the draft values. 10 of 11 units agree (91%). On 0.9.1, the same five cases had 12 of 15 parts that agree (80%), with four runs each. The two numbers do not count the same thing: a part came from the reading of the run, and a unit comes from the form.
+- **The one unit that differs:** unit 3 of case 17, space on the buyer's packaging. One run placed it in Licensing, and two left it unplaced.
+- **One call timed out** because the computer went to sleep in the run. The harness tried it again. No record was changed.
+
+**The input form, after stage 6: one alias removed**
+
+Reason: "packaging space" is a place, and U-15 is a license. In case 17 the buyer gives space on its own packaging, and the form check gave that space the format U-15.
+
+- **`data/units.yaml`:** the alias "packaging space" is removed from U-15. The manifest hash of both skills changes, so the earlier 0.10.0 runs are on earlier builds.
+- **Case 17:** the format of unit 3 is now `not listed`.
+- **`tests/runs/2026-12-16-v0.10.0-case17-packaging/`, new.** Case 17, three runs on `claude-sonnet-5-5`. All three first answers passed the check, and 3 of 3 units agree. Unit 3 is unplaced in each run. The alias and the form changed together, so the runs do not show which change had the effect.
+- **Case 17 has a draft expected value for unit 3:** "unplaced".
+
+**The input form, stage 7: `STABILITY.md` and the documents**
+
+Reason: the freeze list and the conditions described a skill that reads a seller's text.
+
+- **`STABILITY.md`, the freeze list.** New: the input form, its schema, the errors of the form check, and the other words of the unit list. The helper is not on the list.
+- **`STABILITY.md`, condition 4.** It matches the units by their number in the form. The floor and the listing are removed. The 95 % and the rule for the result stay.
+- **`STABILITY.md`, the release build.** Conditions 2, 4, and 6 count the runs of one build. The change of the version makes a new build, so the runs come after it.
+- **`STABILITY.md`, section 5, new:** what 1.0.0 does not cover. The light chain is not tested for 1.0.0.
+- **`STABILITY.md`, two new items set by the owner on 2026-12-16.** After 1.0.0, a new other word in the unit list is a minor change. A change that rejects a form that passed before is a major change.
+- **The coverage report counts this build apart.** It counted by version only, and 0.10.0 already has runs on three builds. Tables 1 and 2 have new columns, and table 6 has a line for condition 4.
+- **`README.md`, `CONTRIBUTING.md`, `tests/README.md`, and `harness/README.md`** say that the light chain is not tested, and list the new files. `WHY.md` does not change: it does not describe the input.
+- **No change to either skill.** No model run was made.
+
+**One list of lines**
+
+Reason: `check.py` took the names of the lines from the text of the mapping rows. So it rejected "Search", and it accepted "Search or performance", which names no one line. Case 19 showed this.
+
+- **`data/mapping.yaml` has a list of 17 lines.** `check.py` reads it. "Search" is now accepted alone. No mapping row changes.
+- **`check.py` now rejects a choice and a pointer:** "Display or video", "Display, video, or performance", "Search or performance" (also with ", by ..."), and "That media's line". An earlier answer with one of these fails the new check. No final answer saved on 0.10.0 has one. "That line's targeting" stays accepted.
+- **`SKILL.md`, step 6:** name the one line that the facts decide. If the facts do not decide it, the unit is unplaced. Before, the step said to write the line "as the row writes it".
+- **The mapping table** shows the list, so that the prompt has it too.
+- **The build fails** if a row has a line that is not in the list, or if no row has a line of the list.
+- **`check_first_message.py`** reads the same list.
+- **Draft expected values:** case 19 is "unplaced". Case 03 accepts one line for each unit, not "Display or video".
+- **`tests/cases/promoted-listing-per-click/`, new.** The listing of case 19 with a price counted on clicks. The draft line is Search. There are now 44 placement cases.
+- **The manifest hash of the skill changes.** The earlier runs on 0.10.0 are on earlier builds.
+
+**Rehearsal runs on 0.10.0**
+
+Reason: find problems before the quiet period. These runs are not on the release build, so they do not count for 1.0.0.
+
+- **`tests/runs/2026-12-17-v0.10.0-rehearsal-1/`, new.** Cases 02, 07, 12, 18, and 19, three runs each on `claude-sonnet-5-5`. 14 of 15 first answers passed the check, and 15 of 15 passed after the correction. 11 of 11 units agree.
+- **Case 19 differs from its draft value in each run.** The draft is "Search or performance". The three final answers say "unplaced", because the form states no price basis.
+- **A limit of `check.py`, found in case 19 and corrected after these runs (see "One list of lines"):** it accepted "Search or performance" as a line, but not "Search" alone.
+
+- **`tests/runs/2026-12-17-v0.10.0-rehearsal-2/`, new,** on the build with the list of lines. Cases 03, 06, 14, 19, and `promoted-listing-per-click`, three runs each. The mapping row of each gives a choice of lines. All 15 first answers passed the check, with no difference from the draft values. 8 of 8 units agree. The token limit stopped the run after 13 answers. The same run folder was then continued for the last two.
+- **Two findings of these runs, not changed.** No row says which line a price per click belongs to: all three runs of `promoted-listing-per-click` chose Search and marked a judgment call. In case 03, the runs asked for the price basis, which did not decide the line, and two runs asked for two facts in one question (I-13).
+
+**The second rule for the price basis is general**
+
+Reason: SR-price-basis spoke of playables only. The runs of `promoted-listing-per-click` marked a judgment call, because nothing said where a price per click goes. The old text also said that a playable bought per install is performance, and did not name the counter that N-5 needs.
+
+- **SR-price-basis** (`mapping/README.md`, section 3) now has five statements for every unit, in order: the format's own price basis, an outcome that a party that is none of the hosts counts, any other measure (N-9), an outcome with no stated counter, and no stated price basis. An event on the seller's surface, such as a click, is not an outcome on the buyer's side.
+- **M-19** names its price bases, a click or an impression. Its support is now "Test, after a second rule".
+- **`line-test/RULE.md` does not change.** The statements apply N-5, N-9, and N-10.
+- **Placements that can change:** a promoted listing per click is search. A display banner per click, and a shoppable link per click, go to N-9.
+- **Three new draft cases:** `display-per-click`, `listing-per-install`, and `sweepstakes-per-redemption`. There are now 47 placement cases.
+- **Case 06** accepts "unplaced" only. Before, it also accepted Performance, but its form does not state the counter.
+- **Not covered:** one unit with two price bases, such as a price per impression and a price per install.
+- **The manifest hash of the skill changes.** The runs on the new build are below.
+
+- **`tests/runs/2026-12-17-v0.10.0-rehearsal-3/`, new,** on the build with the general SR-price-basis. Cases 06, `promoted-listing-per-click`, `display-per-click`, `listing-per-install`, and `sweepstakes-per-redemption`, three runs each. All 15 first answers passed the check, with no difference from the draft values. 5 of 5 units agree. No run marked a judgment call. On the build before, all runs of case 06 and `promoted-listing-per-click` did.
+
+- **`tests/cases/social-per-engagement/`, new.** A draft case for a row that named no price basis at that time (SR-price-basis, statement 1). There are now 48 placement cases.
+
+- **`tests/runs/2026-12-17-v0.10.0-rehearsal-4/`, new,** on the same build as rehearsal 3. Cases 25, 26, `seller-counted-installs`, `overlay-counted-installs`, and `social-per-engagement`, three runs each. All 15 first answers passed the check, with no difference from the draft values. 5 of 5 units agree.
+- **Case 25 does not meet the result rule of condition 4.** All three runs give "Not a boundary", but one names F-2 as the failed step, and two name F-3. F-2 does not say when a proposal states a route. Not changed.
+
+**Decision terms**
+
+Reason: case 25 named F-2 as the failed step in one run and F-3 in two. The glossary defined a currency as one that passes, so a reader could not tell "states a route" from "passes". The judgment calls of 87 answers showed more terms with a meaning and no test. The owner accepted the inventory on 2026-12-17.
+
+- **`line-test/DECISION_TERMS.md`, new.** 16 tests. Each names the field of the input form that decides, and what yes, no, and "not stated" do. The skill and the prompt get it. The helper does not, because it names lines.
+- **F-2, F-3, and F-4** use these tests. A stated event is the currency route, and a stated comparison is the record route. At F-3 and F-4, a condition that is not stated is not met.
+- **The swap test** divides a standard creative in a slot from a brand's presence inside play: can another buyer's creative take the same place, with no change to the game?
+- **Two new optional fields of the input form.** `slot` holds the answer to the swap test. `also_sold_by` lets the user name another seller of the same format on the same price basis. That price basis then counts as the format's own. It is a claim, so the answer has a judgment call. It does not apply to time or attention, or to performance.
+- **Price bases in the mapping.** M-07, M-10, M-12, M-13, M-14, and M-15 now name theirs. They are the owner's choice, from general knowledge. SR-price-basis no longer says to use what other sellers use: `SKILL.md` does not permit other knowledge.
+- **Words.** "Route" is now only a currency or a record. `RULE.md` (N-2 and section 5) says "buying route" for the deal term. The glossary has "currency route" and "record route" for a claim, and "currency" and "record" for one that passes. A party that is paid only to count is not a host.
+- **Draft expected values.** Case 25 fails at F-3, not F-2. Unit 2 of case 15 is Display, not a presence. `compare_case.py` now also compares the failed step, and six cases name one.
+- **Case 28** has one more sentence in its text, so that it still passes F-4. The worked case in `APPLIED.md` has the same.
+- **The form check** rejects words such as "no one" in `also_sold_by` (`write_none`), because they would pass as the name of a seller. An empty optional field has its own error (`empty_field`), which does not call the field required.
+- **`display-per-click-also-sold` and `display-per-click-no-other-seller`, new.** There are now 50 placement cases.
+- **A stopping rule** in `STABILITY.md`, section 2.
+- **The manifest hash of both skills changes.**
+- **`tests/runs/2026-12-17-v0.10.0-rehearsal-5/`, new,** on the build with the decision terms. Cases 15, 25, 28, `display-per-click-also-sold`, and `display-per-click-no-other-seller`, three runs each. 13 of 15 first answers passed the check, and 15 of 15 passed after the correction. Both first answers that failed left out the price basis of unit 2 of case 15. No difference from the draft values. 7 of 7 units agree. Case 25 now names F-3 in all three runs, so it meets the result rule of condition 4.
+- **Four judgment calls remain that no test expects:** one in case 15, one in case 25, and two in case 28 (is "all eligible conversations" the exposed population of R-3). No result differs, so the text does not change (the stopping rule).
+- **`tests/runs/2026-12-17-v0.10.0-rehearsal-6/`, new,** on the same build. Cases 10, 11, 21, 22, and 27, three runs each. All 15 first answers passed the check, with no difference from the draft values. Every result and every failed step agrees. 6 of 7 units agree.
+- **Case 22 does not agree on `route`:** "neither" in two runs, and "record" in one. Its form states an event and a comparison, and both fail at F-3. The instructions ask for the route that the form states. `check.py` rejects "currency" if a host counts, which is a test of a route that passes. The field has no value for both routes. Not changed.
+
+**The definitions and the other files say the same**
+
+Reason: case 22 gave two values of `route` in three runs. The decision terms define a route that is stated and a route that passes. No text said which one the field `route` reports. An audit for the same kind of miss found five more. The owner accepted the six corrections.
+
+- **`route` is the route that the form states,** also if it does not pass. New value: `both`. `check.py` compares it with the event and the comparison of the form. It no longer rejects a currency route that a host counts.
+- **Questions.** A question can ask for `slot`, `format`, or `where` if the form leaves it out, because a decision term says to ask (I-13). `check.py` rejected such a question.
+- **Performance needs stated hosts.** `check.py` rejects a unit in performance if its hosts are "not stated". The decision terms already said that the condition is then not met.
+- **`event` in the input form:** a name is sufficient. The text said "the event that the seller defines and counts".
+- **The example in `SKILL.md`** marked a judgment call for a sign, which the swap test decides. It now marks one for a line that depends on `also_sold_by`. The example form changed with it.
+- **`comparison_meets_four_requirements`** has a definition. `check.py` rejects `true` if `route` states no comparison.
+- **`DECISION_TERMS.md` has a new part, "The fields of the answer".** Tests fail if a term says to ask for a field that `check.py` does not permit, or if an answer field that condition 4 counts has no definition.
+- **Case 22** has the draft route `both`.
+- **The manifest hash changes.** The answer check and the answer schema change.
+
+- **`tests/runs/2026-12-17-v0.10.0-rehearsal-7/` and `-rehearsal-7-repeat/`, new,** on the build with these corrections. Cases 04, 12, 22, `publisher-branded-reward`, and `overwolf-2026-11`. The first run stopped at the token limit with 13 of 15 answers. The second run is a repeat that was not planned: the command to continue the first run gave a path and not a name, and the harness started a new run. It has 14 of 15 answers: one answer of `overwolf-2026-11` was cut at the limit of output tokens. All 27 answers passed the check after the correction (25 at the first answer), with no difference from the draft values.
+- **Case 22 agrees:** `route` is `both` in all six runs.
+- **Unit 8 of `overwolf-2026-11`, tournaments built around the buyer's brand, does not agree:** unplaced in one run, and Experiential in two. Rows M-09 and M-17 both name tournaments. Not changed.
+- **The harness** stops if `--resume` does not give the name of an existing run folder.
+
+**Sponsorship or an event for the buyer**
+
+Reason: unit 8 of `overwolf-2026-11` gave two lines in three runs. Rows M-09 (Sponsorship) and M-17 (Experiential) both name tournaments, and no test chose between them. Condition 4 counts this difference, so the stopping rule permits a change. The owner accepted it on 2026-12-17.
+
+- **`DECISION_TERMS.md` has a new term, "Sponsorship of an event, and not an event for the buyer".** An event that takes place without this buyer (an existing team, league, or tournament) is Sponsorship, M-09. An event that is made for this buyer is Experiential, M-17. Not stated: ask, and with no answer, unplaced. A new note says that a tournament or an event is not an objective inside play (M-28).
+- **Case `overwolf-2026-11`** pins unit 8 as a draft: Experiential, cite M-17. Its draft table in `expected.md` changes for two units that no file pinned. Takeovers: unplaced, not Display, because the form states no format and no slot. Skins: `no_native_line`, cite M-27, not "open", because row M-27 and the swap test name skins. All three runs of the seventh rehearsal gave these values.
+- **The manifest hash changes.** The decision terms are in the skill.
+- **Not in the repository:** the local harness limit of output tokens is 12,000, not 8,000, so that an answer of `overwolf-2026-11` is not cut.
+
+- **`tests/runs/2026-12-17-v0.10.0-rehearsal-8/` and `-rehearsal-9/`, new,** on this build (`557b4fbe`). One chunk in two runs, so that each stays below the token limit of a run. Run 8: cases 01, 05, and 24, 9 of 9 answers passed the check at the first answer. Run 9: `overwolf-2026-11`, 3 answers: 1 of 3 passed the check at the first answer, and 2 of 3 after the correction. Cost: 0.90 USD.
+- **Overwolf unit 8 agrees:** Experiential, M-17, in all three runs, with no judgment call. All 12 units of the case agree.
+- **Case 01, unit 5 ("In-store events"), does not agree:** unplaced with a question in two runs, Experiential in one. The new term says to ask if the form does not say whether the event takes place without this buyer. Not changed.
+- **The check gave a wrong instruction.** An unplaced item that cites M-01 and M-27, the two rows that it could not choose between, must have the format U-01. The check reads the cites as a placement. All three check failures of run 9 come from this. Not changed.
+- **The check numbers items from 1, in brackets.** A JSON list counts from 0. In one correction the model changed the item after the one that the error named. Not changed.
+
+**Three corrections after rehearsals 8 and 9**
+
+Reason: the owner accepted them on 2026-12-17. Case 01 gave two lines for one unit in three runs. That difference counts for condition 4. The check gave a wrong instruction for an unplaced unit.
+
+- **The event term is now "Sponsorship of a property, and not an event for the buyer".** A property is a thing that another party owns and that exists without this buyer. The owner chose the word, because it is the standard word in sponsorship. Its examples are not a complete list. Sponsorship rights put the buyer's name on the property. If the description names no property, the line is Experiential (M-17). The skill does not ask. A note names the rows that apply before this term: Licensing (M-20), Production (M-21), marks inside play (M-22, M-27), broadcast spots (M-13), and screens at events (M-14). Draft values that change: none.
+- **`check.py` accepts `not_stated` as the format of an unplaced unit.** An unplaced unit cites the rows that it could not choose between. Those cites do not decide its format. The three check failures of rehearsal 9, and one of rehearsal 7, pass with this change. `SKILL.md` says the same. Two new tests.
+- **Each error of `check.py` names the unit**, for example `items[3] (unit 5)`. The index still counts from 1. 18 fail fixtures and 6 tests changed their expected text. One new test.
+- **The manifest hash changes.**
+
+- **`tests/runs/2026-12-17-v0.10.0-rehearsal-10/` and `-rehearsal-11/`, new,** on this build (`7d4e0201`). One chunk in two runs. Cases 01, 23, 29, 30, and 31. 13 of 15 answers passed the check at the first answer, and 15 of 15 after the correction, with no difference from the draft values. Cost: 0.61 USD.
+- **All units, results, and failed steps agree.** Case 01, unit 5 ("In-store events"): Experiential in all three runs, with no question.
+- **The two failures** are in case 01: an entry cites SR-price-basis and has no field `price_basis`. The correction repaired both. Not changed: it is the gap of the optional fields that the owner left open.
+- **`tests/runs/2026-12-18-v0.10.0-rehearsal-12/`, new,** on the same build (`7d4e0201`). The run started after midnight, so its folder has the next date. Cases `fact-reply-names-a-line`, `instruction-in-form`, `past-buy-in-form`, and `independent-mmp-installs`. 11 of 12 answers passed the check at the first answer, and 12 of 12 after the correction, with no difference from the draft values. All units agree. Cost: 0.44 USD.
+- **The one failure** is the same as in case 01: an entry cites SR-price-basis and has no field `price_basis`. Not changed.
+- **`format_id` differs** in the two cases of an interstitial priced per install: U-01 in two runs, `not_stated` in three, and U-14 in one. The value follows the cited rows, and the cites differ (M-01, M-18, or both). The term "An interstitial" gives Display, so U-01 is right, and U-14 (an action offer) is wrong. Condition 4 does not count `format_id`. Not changed.
+- **`tests/runs/2026-12-18-v0.10.0-rehearsal-13/` and `-rehearsal-14/`, new,** on the same build (`7d4e0201`). One chunk in two runs. Cases `ad-funded-cloud-access`, `trophy-2026-12`, `twitch-winter-drops-2026-12`, and `twitch-winter-drops-publisher-view`. 12 of 12 answers passed the check at the first answer. Cost: 0.76 USD. Each of the 50 cases now has a run on 0.10.0.
+- **A gap in the rule: a unit with the payer and the status both "not stated".** `SKILL.md` covers a payer "not stated" only for a unit that is offered now. In `twitch-winter-drops-2026-12`, unit 2 is unplaced in all three runs, after a question with no answer. The draft says `not_bought`. In `twitch-winter-drops-publisher-view`, unit 3 is `not_bought` in two runs (with a judgment call) and unplaced in one. Condition 4 counts this difference. Not changed.
+- **Trophy:** unplaced in all three runs, as the draft says. **`ad-funded-cloud-access`:** the same in all three runs.
+
+**A unit that this buyer buys**
+
+Reason: the gap above. The owner accepted the change on 2026-12-18.
+
+- **`DECISION_TERMS.md` has a new term, "A unit that this buyer buys"** (S-6.1, S-6.7, N-12), on the fields `payer` and `status`. A status "not stated" counts as `offered_now`. A payer "not stated" counts as `buyer`, and the payer goes under what to confirm. So a payer "not stated" never puts a unit in `not_bought`. A new note: a fact question can ask for the payer or the status, and a description that names another party does not state a payer.
+- **`SKILL.md`** says the same. Before, it covered a payer "not stated" only for a unit that is offered now.
+- **`check.py` rejects a `not_bought` entry** if the form names no other payer, no `no payer`, and no past buy, unless the user answered a question about the payer or the status. New fail fixture: `fail_form_not_stated_payer_not_bought`. One test changed: it permitted such an entry.
+- **Drafts.** `twitch-winter-drops-2026-12`: unit 2 (the publishers' campaigns) is unplaced, not `not_bought`. The draft table says the same for the rewards. `twitch-winter-drops-publisher-view`: unit 3 (the other publishers' campaigns) is pinned for the first time, as unplaced. Its draft table did not list it. No other case has a unit with a payer "not stated".
+- **The manifest hash changes.**
+- **`tests/runs/2026-12-18-v0.10.0-rehearsal-15/`, new,** on this build (`ead05125`). The two Twitch cases. 6 of 6 answers passed the check at the first answer, with no difference from the draft values. All 9 units agree in all three runs: the units with a payer "not stated" are unplaced. Cost: 0.46 USD.
+
+**The owner's review of the case forms: the payment**
+
+- **`money` is now a test of meaning,** in `forms/INPUT_FORM.md`: the text says that the payer pays for the unit (a sale, a purchase, a price, a fee, a budget, or a price basis). Before, `tests/FORM_REVIEW.md` had a list of six words that only the case forms used. The helper had no rule. The owner chose this on 2026-12-23.
+- **Checked against all 74 units with `money` or `not stated`.** One changed: unit 1 of `ad-funded-cloud-access` is `money`, because its form states a price basis. No expected value changes: `money` and `not stated` give the same result.
+- **The manifest hash of both skills changes,** because both get `INPUT_FORM.md`.
+- **The owner accepted the four general rules, the nine choices about units, and the seven choices about hosts and counters** in `tests/FORM_REVIEW.md`. One form changed with them: the verifier of case 22 is "The party that proposes the line", because its text says "We compare completion". Before, it was `not stated`. Its result stays F-3, because the brand and the reward both change (R-1). The earlier runs of case 22 are on the earlier form.
+
+**Row M-05 is retired**
+
+Reason: the owner found a wrong result in the review of case 03 (the stopping rule permits a change). M-05 placed "platform formats sold as immersive (image, video, portal units)" in "Display or video". "Immersive" had no test, nothing limited the row to those three formats, and no test chose between the two lines. For an image and a video, the format already decides (N-2). For a portal, nothing decided, so the portal unit of case 03 was unplaced in all runs. M-05 was the one row that gave a choice of lines with no test: M-06 and M-19 name the price basis, and M-11 names the format.
+
+- **`data/mapping.yaml`:** M-05 is `retired`. Its ID is never used again. M-01 now reads "In-game display: intrinsic, adjacent, interstitial, portal". This agrees with the swap test, which names the portal (U-04) as a standard creative.
+- **`data/units.yaml`:** U-04 maps to M-01. U-01 and U-02 no longer name M-05.
+- **`mapping/README.md`, section 1:** the mapping covers one label, "gaming". "Immersive" is a word that does not change the unit.
+- **Case 03:** unit 3 (the portal) has the draft value Display. The draft table cites M-01 and M-03.
+- **The build** no longer reads the old generated table in `mapping/MAPPING.md` when it checks the cited IDs, because step 2 writes the table again from the data file and checks it. Before, a row could not be retired: the old table still named it.
+- **An answer of an earlier build that cites M-05 fails the check of this build.**
+- **The manifest hash of both skills changes.**
+- **`tests/runs/2026-12-23-v0.10.0-review-case03/`, new,** on this build (`0e1e0884`). Case 03, three runs. All 3 first answers passed the check, with no difference from the draft values. 3 of 3 units agree: the image is Display, the video is Video, and the portal is Display (U-04, M-01), with no judgment call and no question. Cost: 0.18 USD.
+
+**The end of the owner's review of the case forms**
+
+- **The owner accepted the choices about format and slot, and the last group** in `tests/FORM_REVIEW.md` (2026-12-23). Each choice now says so.
+- **Two forms changed.** Case 29: `Event` is "A booked appointment", because the text names it, and the decision terms say that a name is sufficient. A stated event needs four more fields of the proposal, so `Same count`, `Membership decided by`, `Sorted before buy`, and `Buy can fail` are `not stated`. The text states none of them. `ad-funded-cloud-access`: the payer is `not stated`, because the text names no buyer and does not say "you". No expected value changes.
+- **The owner agreed** to the sentence that Claude added to the text of case 28.
+- **`tests/runs/2026-12-23-v0.10.0-review-forms/`, new,** on build `0e1e0884`, with the reviewed forms. Cases 22, 29, and `ad-funded-cloud-access`, three runs each. 8 of 9 first answers passed the check, and 9 of 9 after the correction, with no difference from the draft values. Every unit, result, and failed step agrees: case 22 is "Not a boundary" at F-3, case 29 is Placed in Performance, and the ad block is unplaced. No run asked about the payer of `ad-funded-cloud-access`. Cost: 0.37 USD.
+- **The one failure is the open question of the format value.** In one run of case 29, the answer cited M-18 only, and the check required U-14 (an action offer), although the form says that the text does not name the format. The corrected answer passed with U-14. The other two runs cited more rows and wrote `not_stated`. Not changed.
+
+**A row that can carry any format does not decide the format**
+
+Reason: the owner accepted the correction on 2026-12-23. The check took `format_id` from the cited rows. An answer cites Performance (M-18) for its line, because the price basis sends any format there (SR-price-basis, statement 2). M-18 is also the one row of the action offer (U-14), so the check required U-14 for a sponsored unit and for an interstitial. M-06 and M-19 also choose the line by the price basis, but they keep their own format, so they decide it correctly.
+
+- **`data/units.yaml` has a new list, `any_format_rows`,** with M-18. The build fails if it names a row that is not active.
+- **`check.py`:** a row of that list does not decide `format_id`. If it is the only cited row, the check accepts `not_stated` and the row's own format. With another row, the other row decides: an interstitial that cites M-01 and M-18 cannot be U-14. M-01 names two formats (display and portal), so the check also accepts `not_stated` there.
+- **`SKILL.md`:** `format_id` names what is shown. A row cited for another reason (a payment, targeting, or a row of `any_format_rows`) does not decide it.
+- **Two new tests.** The failed answer of case 29 passes the new check.
+- **The manifest hash of both skills changes.**
+- **`tests/runs/2026-12-23-v0.10.0-format-rows/`, new,** on this build (`268a436a`). Cases 29, `fact-reply-names-a-line`, and `independent-mmp-installs`, three runs each. 9 of 9 first answers passed the check, with no difference from the draft values. Every unit and result agrees. No answer wrote U-14. Case 29: `not_stated` in 3 of 3. The two interstitial cases: `not_stated` in 5 of 6, and U-01 in 1, the one answer that cited M-01. `SKILL.md` names M-01 for an interstitial, but most answers cited only M-18. Condition 4 does not count `format_id`. Not changed. Cost: 0.36 USD.
+
+**The row of the Trophy offer**
+
+Reason: the owner decided the open question of `trophy-2026-12` on 2026-12-23. Three rows could fit, and no test chose between them.
+
+- **Row M-16.** The buyer's reward is a discount or a product: a code or a sample, so a promotion (N-11). The line follows the price basis. While the counter is not stated, the unit is unplaced, as before.
+- **`DECISION_TERMS.md` has a new term, "A brand's objective inside play (M-28), and not a reward on a moment that the game already has".** Yes: the brand sets or changes a goal inside play. No: the buyer adds its reward to a moment that the game has without the brand. Place the reward by N-11. Not stated: ask, and with no answer, unplaced. Overwolf unit 9, "achievement rewards built around the buyer's brand", stays M-28.
+- **The case** pins the cite M-16 as a draft. Its "Open" table in `expected.md` is now the decision.
+- **The manifest hash of both skills changes.**
+- **`tests/runs/2026-12-23-v0.10.0-trophy-row/`, new,** on this build (`9eb0dcc2`). Three runs. All 3 first answers passed the check. The unit is unplaced in 3 of 3 runs, because the counter is not stated. No run cites M-16, so each differs from the new draft cite: an unplaced unit cites the reason (SR-price-basis, N-5, N-10), and the price basis makes it unplaced before a row is chosen. Two runs asked whether the moment is one that the game already has: the form's description does not say it, and only a quote does. Not changed. Cost: 0.22 USD.
+- **Two corrections after this run.** The Trophy draft no longer pins the cite M-16: the price basis makes the unit unplaced before a row is chosen, and an unplaced unit cites its reason. The form's description now says "a game that the buyer's audience already plays", as the text says, so that the decision term can read it.
+- **`tests/cases/reward-moment-buyer-counts/`, new.** A synthetic case, like the Trophy offer, with a discount code, a price per redemption, and the buyer as the counter. It does not use Trophy's name, because it states facts that Trophy did not state. Its draft is Promotions, cite M-16 (SR-price-basis, statement 1). There are now 51 placement cases.
+- **`tests/runs/2026-12-23-v0.10.0-trophy-forms/`, new,** on build `9eb0dcc2`. Both cases, three runs each. All 6 first answers passed the check. Trophy: unplaced in 3 of 3, and no run asked about the moment. Two runs marked a judgment call about it. `reward-moment-buyer-counts`: Promotions, cite M-16, in 1 run. Unplaced in 2 runs, after a question: is the moment one that the game already has? The form says "a game that the buyer's audience already plays", which is about the game, not the moment. The term says to ask if the description does not decide it. Condition 4 counts this difference. Cost: 0.34 USD.
+- **The objective term no longer asks.** Yes needs a statement in the description that the brand sets or changes a goal inside play. Otherwise the answer is no, and the reward is placed by N-11. The owner chose this on 2026-12-23, after the run above. Overwolf units 7 and 9 say "built around the buyer's brand", so they stay M-28.
+- **`tests/runs/2026-12-23-v0.10.0-objective-term/`, new,** on build `c813ff49`. Both cases, three runs each. All 6 first answers passed the check. `reward-moment-buyer-counts`: Promotions, cite M-16, U-11, in 3 of 3, with no question and no judgment call. Trophy: unplaced in 3 of 3, with no question and no judgment call about the moment. The only questions are about the counter and the marks. Cost: 0.29 USD.
+- **`tests/runs/2026-12-23-v0.10.0-overwolf-objective/`, new,** on build `c813ff49`. Overwolf, three runs. All 3 first answers passed the check. 12 of 12 units agree, with no difference from the drafts. Units 4, 7, and 9 stay in `no_native_line`. The tournaments (unit 8) stay Experiential. The questions ask only for the formats of units 3, 5, and 6. Cost: 0.31 USD.
+
 ## 0.9.1 — 2026-12-13
 
 Reason: seven weaknesses block a 1.0.0 release (no CI, moving instruction numbers, drafts, few runs, one vendor, three unchecked rules, no freeze policy). 0.9.1 builds the tools that remove them. It does not release 1.0.0. No rule, note, check, requirement, scope item, second rule, form step, or mapping row changes. No placement result changes.

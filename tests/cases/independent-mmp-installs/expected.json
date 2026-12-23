@@ -1,0 +1,15 @@
+{
+  "case": "independent-mmp-installs",
+  "status": "draft",
+  "notes": "Values from expected.md, new in 0.10.0. Every value is a draft. The owner confirms it before it counts.",
+  "items": [
+    {
+      "unit": 1,
+      "name": "interstitials",
+      "line": {
+        "value": "Performance",
+        "status": "draft"
+      }
+    }
+  ]
+}

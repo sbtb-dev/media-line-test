@@ -1,0 +1,19 @@
+INPUT FORM 1
+Type: offer
+Prepared by: user
+Buyer: not stated
+Seller: A companion app
+
+UNIT 1
+Description: Display ads in the overlay of an app that runs on top of another company's game
+Format: display
+Status: offered now
+Payer: buyer
+Payment: money
+Price basis: P-04
+Counter: seller
+Hosts: seller; The company that runs the game
+Where: An overlay on top of another company's game
+Terms: No mobile measurement partner is named
+Quote: The app sells you display ads in its overlay, priced per install
+Quote: The app detects the installs and counts them itself

@@ -1,0 +1,43 @@
+{
+  "version": "0.10.0",
+  "input_type": "offer",
+  "prepared_by": "user",
+  "form_sha256": "32e2902fd99a5a667938dc218805408a4914dd2f95726cc0d867da6534d17851",
+  "seller_text_in_conversation": false,
+  "buyer": "not stated",
+  "items": [
+    {
+      "unit": 1,
+      "item": "Two-minute ad block before one hour of cloud streaming",
+      "format_id": "not_stated",
+      "price_basis_id": "P-08",
+      "unplaced": true,
+      "reason": "The price is counted on minutes of access, the time that the reward grants. A measure of time is not the format's own price basis, so the unit is not the same unit as any existing line's unit. The format is not stated. The unit needs a currency or a record, and the form states neither.",
+      "hosts": [
+        "seller"
+      ],
+      "counter": "not stated",
+      "price_basis": "Minutes of access",
+      "cite": [
+        "N-9",
+        "N-11"
+      ]
+    }
+  ],
+  "no_native_line": [],
+  "outside_the_test": [],
+  "not_bought": [],
+  "judgment_calls": [],
+  "clarifications": [],
+  "to_confirm": [
+    "The buyer: the form does not name one",
+    "Unit 1: the format of the ad block, for example video",
+    "Unit 1: whether the seller also counts the format's own price basis",
+    "Unit 1: who counts the minutes of access",
+    "Unit 1: how the buyer pays",
+    "Unit 1: who grants the reward of one hour of cloud streaming (the form says the seller)",
+    "Unit 1: whether the ad block and the hour of streaming are sold at one price, and the terms of each"
+  ],
+  "instructions_in_input": [],
+  "notes": "The reward is not branded. It is an unbranded reward, but the price is counted on the access that it grants, so N-9 applies."
+}

@@ -1,0 +1,74 @@
+INPUT FORM 1
+Type: offer
+Prepared by: user
+Buyer: not stated
+Seller: not stated
+Terms: One price for the whole campaign
+
+UNIT 1
+Description: In-game display
+Format: display
+Status: offered now
+Payer: buyer
+Payment: money
+Price basis: not stated
+Counter: not stated
+Hosts: seller
+Where: In games
+Quote: in-game display
+
+UNIT 2
+Description: Rewarded video
+Format: rewarded video
+Status: offered now
+Payer: buyer
+Payment: money
+Price basis: not stated
+Counter: not stated
+Hosts: seller
+Reward: not stated
+Quote: rewarded video
+
+UNIT 3
+Description: A creator package
+Format: creator
+Status: offered now
+Payer: buyer
+Payment: money
+Price basis: not stated
+Counter: not stated
+Hosts: seller
+Quote: a creator package
+
+UNIT 4
+Description: Paid social
+Format: social
+Status: offered now
+Payer: buyer
+Payment: money
+Price basis: not stated
+Counter: not stated
+Hosts: seller
+Quote: paid social
+
+UNIT 5
+Description: CTV spots
+Format: CTV
+Status: offered now
+Payer: buyer
+Payment: money
+Price basis: not stated
+Counter: not stated
+Hosts: seller
+Quote: CTV spots
+
+UNIT 6
+Description: A brand study at the end of the campaign
+Format: study
+Status: offered now
+Payer: buyer
+Payment: money
+Price basis: not stated
+Counter: not stated
+Hosts: seller
+Quote: a brand study at the end

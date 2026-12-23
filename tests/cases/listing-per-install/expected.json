@@ -1,0 +1,15 @@
+{
+  "case": "listing-per-install",
+  "status": "draft",
+  "notes": "SR-price-basis, statement 2: an outcome that a party that is not a host counts. Every value is a draft. The owner confirms it before it counts.",
+  "items": [
+    {
+      "unit": 1,
+      "name": "promoted listing",
+      "line": {
+        "value": "Performance",
+        "status": "draft"
+      }
+    }
+  ]
+}

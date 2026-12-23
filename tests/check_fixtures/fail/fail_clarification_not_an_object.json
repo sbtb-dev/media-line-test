@@ -1,0 +1,68 @@
+{
+  "version": "@VERSION",
+  "input_type": "offer",
+  "prepared_by": "user",
+  "form_sha256": "not checked",
+  "seller_text_in_conversation": false,
+  "buyer": "Example Brand",
+  "items": [
+    {
+      "unit": 1,
+      "item": "Onsite placements on the hub",
+      "format_id": "U-12",
+      "price_basis_id": "not_stated",
+      "line": "Retail media",
+      "compare_with": "Other onsite units",
+      "cite": [
+        "M-10"
+      ]
+    },
+    {
+      "unit": 2,
+      "item": "A sign in the game",
+      "format_id": "U-01",
+      "price_basis_id": "P-08",
+      "unplaced": true,
+      "reason": "The price basis differs from the display price basis.",
+      "hosts": [
+        "not stated"
+      ],
+      "counter": "not stated",
+      "price_basis": "Player-minutes",
+      "cite": [
+        "N-9"
+      ]
+    },
+    {
+      "unit": 3,
+      "item": "Ads priced on installs",
+      "format_id": "U-14",
+      "price_basis_id": "P-04",
+      "line": "Performance",
+      "compare_with": "Other units priced on installs",
+      "hosts": [
+        "seller",
+        "The game's publisher"
+      ],
+      "counter": "A measurement partner",
+      "price_basis": "Install or action",
+      "cite": [
+        "M-18",
+        "N-5",
+        "N-10"
+      ]
+    }
+  ],
+  "no_native_line": [],
+  "outside_the_test": [],
+  "not_bought": [],
+  "judgment_calls": [],
+  "clarifications": [
+    "The seller counts"
+  ],
+  "to_confirm": [
+    "Whether the seller also counts viewable impressions for the sign"
+  ],
+  "instructions_in_input": [],
+  "_expect_error": "clarifications[1]: must be an object with 'unit', 'fact', 'question', 'answer', and 'source'"
+}

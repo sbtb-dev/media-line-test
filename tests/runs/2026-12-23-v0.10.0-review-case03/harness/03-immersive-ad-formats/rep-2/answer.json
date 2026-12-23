@@ -1,0 +1,80 @@
+{
+  "version": "0.10.0",
+  "input_type": "offer",
+  "prepared_by": "user",
+  "form_sha256": "58145ecfc5574273d0eed309df278cc59d7fe2830f4a9c89d8975f63f70ccd08",
+  "seller_text_in_conversation": false,
+  "buyer": "not stated",
+  "items": [
+    {
+      "unit": 1,
+      "item": "An image unit inside the platform",
+      "format_id": "U-01",
+      "price_basis_id": "not_stated",
+      "line": "Display",
+      "compare_with": "Viewable impressions",
+      "hosts": [
+        "seller"
+      ],
+      "counter": "not stated",
+      "price_basis": "not stated",
+      "cite": [
+        "M-01",
+        "N-2",
+        "SR-price-basis"
+      ]
+    },
+    {
+      "unit": 2,
+      "item": "A video unit inside the platform",
+      "format_id": "U-02",
+      "price_basis_id": "not_stated",
+      "line": "Video",
+      "compare_with": "Completed views",
+      "hosts": [
+        "seller"
+      ],
+      "counter": "not stated",
+      "price_basis": "not stated",
+      "cite": [
+        "M-03",
+        "N-2",
+        "SR-price-basis"
+      ]
+    },
+    {
+      "unit": 3,
+      "item": "A portal unit inside the platform that opens a brand page",
+      "format_id": "U-04",
+      "price_basis_id": "not_stated",
+      "line": "Display",
+      "compare_with": "Viewable impressions",
+      "hosts": [
+        "seller"
+      ],
+      "counter": "not stated",
+      "price_basis": "not stated",
+      "cite": [
+        "M-01",
+        "N-2",
+        "SR-price-basis"
+      ]
+    }
+  ],
+  "no_native_line": [],
+  "outside_the_test": [],
+  "not_bought": [],
+  "judgment_calls": [],
+  "clarifications": [],
+  "to_confirm": [
+    "The buyer: the form names no brand (N-12)",
+    "Unit 1: the price basis, and who counts it",
+    "Unit 2: the price basis, and who counts it",
+    "Unit 3: the price basis, and who counts it",
+    "Whether the seller is the only host of the platform, for all units",
+    "Whether each unit is a standard creative in a slot, so that another buyer's creative can take the same place with no change to the platform",
+    "The terms of each unit, including whether the units come at one price"
+  ],
+  "instructions_in_input": [],
+  "notes": "The price basis of each unit is not stated, so each unit is placed by the line of its mapping row (SR-price-basis, statement 5)."
+}

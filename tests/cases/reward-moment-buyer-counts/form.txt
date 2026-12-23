@@ -1,0 +1,22 @@
+INPUT FORM 1
+Type: offer
+Prepared by: user
+Buyer: not stated
+Seller: not stated
+
+UNIT 1
+Description: A discount code from the buyer for players who reach a chosen moment in a game that the buyer's audience already plays
+Status: offered now
+Payer: buyer
+Payment: money
+Price basis: P-05
+Counter: buyer
+Hosts: seller; The game studio
+Where: The moment is in a game. The code is redeemed in the buyer's own store
+Reward: The buyer's discount code
+Reward grantor: buyer
+Reward branded: not stated
+Quote: You fund a discount code, tied to a moment in a game that your audience already plays
+Quote: When a player hits the moment, we send your code to the player
+Quote: You pay for each code that is redeemed in your own store
+Quote: Your store counts the redemptions

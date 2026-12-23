@@ -1,0 +1,21 @@
+INPUT FORM 1
+Type: proposed line
+Prepared by: user
+
+PROPOSAL
+Label: gaming
+Event: not stated
+Comparison: The same sign with no brand
+What changes: Only the brand
+Written in order: yes
+Read on: not stated
+Difference only: yes
+Verifier: not stated
+Sorted before buy: yes
+Buy can fail: yes
+
+UNIT 1
+Description: A branded sign in the game world
+Price basis: Player-minutes
+Counter: seller
+Hosts: seller

@@ -1,0 +1,9 @@
+INPUT FORM 1
+Type: proposed line
+Prepared by: user
+
+PROPOSAL
+Label: mobile-gaming
+Reason: Mobile gaming has higher attention, so it needs its own benchmark
+Event: not stated
+Comparison: not stated

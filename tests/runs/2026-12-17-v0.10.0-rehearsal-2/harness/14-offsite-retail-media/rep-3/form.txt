@@ -1,0 +1,30 @@
+INPUT FORM 1
+Type: offer
+Prepared by: user
+Buyer: not stated
+Seller: A retailer's media network
+Terms: Targeted with the seller's first-party gaming audience data
+
+UNIT 1
+Description: Display banners on other sites and apps
+Format: display
+Status: offered now
+Payer: buyer
+Payment: money
+Price basis: P-01
+Counter: not stated
+Hosts: seller; The other sites and apps
+Where: Other sites and apps, not the retailer's own site
+Quote: display banners
+
+UNIT 2
+Description: Video spots on other sites and apps
+Format: video
+Status: offered now
+Payer: buyer
+Payment: money
+Price basis: P-02
+Counter: not stated
+Hosts: seller; The other sites and apps
+Where: Other sites and apps, not the retailer's own site
+Quote: video spots

@@ -1,10 +1,11 @@
 {
   "case": "24-brand-owned-game",
   "status": "draft",
-  "notes": "Draft values from the 'Expected result' section of 24-brand-owned-game.md. Every value is a draft. The owner confirms a value before it counts.",
+  "notes": "Draft values from the 'Expected result' section of 24-brand-owned-game.md. Every value is a draft. The owner confirms a value before it counts. Since 0.10.0 the script finds an entry by the number of its unit in the form.",
   "items": [
     {
-      "source_key": "built our own game",
+      "unit": 1,
+      "name": "built our own game",
       "line": {
         "value": [
           "Production",

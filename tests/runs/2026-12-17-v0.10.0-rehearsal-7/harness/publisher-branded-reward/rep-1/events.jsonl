@@ -1,0 +1,8 @@
+{"seq": 1, "t": "2026-12-17T19:00:00.424970Z", "event": "form_saved"}
+{"seq": 2, "t": "2026-12-17T19:00:00.425114Z", "event": "call_start", "turn": 1, "attempt": 1}
+{"seq": 3, "t": "2026-12-17T19:00:18.095603Z", "event": "call_end", "turn": 1, "attempt": 1, "stop_reason": "end_turn"}
+{"seq": 4, "t": "2026-12-17T19:00:18.136789Z", "event": "check_run", "answer": "answer.json", "exit_code": 1}
+{"seq": 5, "t": "2026-12-17T19:00:18.137052Z", "event": "call_start", "turn": 2, "attempt": 1}
+{"seq": 6, "t": "2026-12-17T19:00:25.056517Z", "event": "call_end", "turn": 2, "attempt": 1, "stop_reason": "end_turn"}
+{"seq": 7, "t": "2026-12-17T19:00:25.097568Z", "event": "check_run", "answer": "answer.corrected.json", "exit_code": 0}
+{"seq": 8, "t": "2026-12-17T19:00:25.099805Z", "event": "case_end", "status": "complete"}

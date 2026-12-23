@@ -3,18 +3,17 @@
 
 Pass fixtures must exit 0. Fail fixtures must exit 1 and print the message in their
 field "_expect_error". A fixture can set "version" to "@VERSION". The runner then
-writes the current version from the VERSION file into a temporary copy. If a fixture
-has the field "_input" (a string), the runner writes it to a temporary file and
-passes it with --input. The field "_reading" (the rows of a proposed reading) goes
-to a second file and is passed with --reading.
+writes the current version from the VERSION file into a temporary copy.
 
-A fail fixture whose name starts with "fail_reading_" must print one error only.
+The field "_form" gives the form of the answer:
+- a list: the lines of a plain-text form;
+- a string: the path of a form file, from the root of the repository;
+- an object: a file that is passed as it is, without the form check.
+The runner checks a list or a file with scripts/check_form.py, and passes the checked form
+with --form. A fixture can set "form_sha256" to "@FORM" for the hash of that form.
 
-A pass fixture with "_reading" must report that the answer was compared with it. A
-pass fixture without it must report that the answer was not compared.
-
-A pass fixture with "_input" must report that the split was checked. A pass fixture
-without it must report that the split was not checked.
+A fail fixture with "_form" must print one error only. A pass fixture with "_form" must
+report that the answer was compared with it. One without it must report that it was not.
 Run: python3 -B tests/run_check_tests.py
 Standard library only. No network."""
 import glob
@@ -26,29 +25,45 @@ import tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CHECK = os.path.join(ROOT, "skill", "media-line-test", "scripts", "check.py")
+CHECK_FORM = os.path.join(ROOT, "scripts", "check_form.py")
 FIXTURES = os.path.join(ROOT, "tests", "check_fixtures")
+
+
+def checked_form(source, folder):
+    """Write the checked form of a fixture. Return its path and its hash."""
+    out = os.path.join(folder, "checked.json")
+    if isinstance(source, dict):
+        with open(out, "w", encoding="utf-8") as handle:
+            json.dump(source, handle)
+        return out, None
+    if isinstance(source, list):
+        path = os.path.join(folder, "form.txt")
+        with open(path, "w", encoding="utf-8") as handle:
+            handle.write("\n".join(source) + "\n")
+    else:
+        path = os.path.join(ROOT, *source.split("/"))
+    result = subprocess.run([sys.executable, "-B", CHECK_FORM, path, "--out", out],
+                            capture_output=True, text=True)
+    if result.returncode != 0:
+        raise ValueError("the form of the fixture is bad:\n" + result.stdout + result.stderr)
+    with open(out, encoding="utf-8") as handle:
+        return out, json.load(handle)["form_sha256"]
 
 
 def run_fixture(file, version):
     with open(file, encoding="utf-8") as handle:
         answer = json.load(handle)
-    if isinstance(answer, dict) and answer.get("version") == "@VERSION":
+    if answer.get("version") == "@VERSION":
         answer["version"] = version
     with tempfile.TemporaryDirectory() as folder:
-        copy = os.path.join(folder, "answer.json")
-        with open(copy, "w", encoding="utf-8") as handle:
+        command = [sys.executable, "-B", CHECK, os.path.join(folder, "answer.json")]
+        if "_form" in answer:
+            form, sha = checked_form(answer["_form"], folder)
+            command += ["--form", form]
+            if answer.get("form_sha256") == "@FORM":
+                answer["form_sha256"] = sha
+        with open(command[3], "w", encoding="utf-8") as handle:
             json.dump(answer, handle)
-        command = [sys.executable, "-B", CHECK, copy]
-        if isinstance(answer, dict) and isinstance(answer.get("_input"), str):
-            source = os.path.join(folder, "input.md")
-            with open(source, "w", encoding="utf-8", newline="") as handle:
-                handle.write(answer["_input"])
-            command += ["--input", source]
-        if isinstance(answer, dict) and "_reading" in answer:
-            reading = os.path.join(folder, "reading.json")
-            with open(reading, "w", encoding="utf-8") as handle:
-                json.dump(answer["_reading"], handle)
-            command += ["--reading", reading]
         result = subprocess.run(command, capture_output=True, text=True)
     return answer, result
 
@@ -65,27 +80,21 @@ def main():
             answer, result = run_fixture(file, version)
             if result.returncode != expected_code:
                 failures.append("%s: exit code %d, expected %d\n%s" % (
-                    name, result.returncode, expected_code, result.stdout))
+                    name, result.returncode, expected_code, result.stdout + result.stderr))
             elif kind == "pass":
-                expect = "Split checked against input" if "_input" in answer \
-                    else "The split was not checked against the input."
+                expect = "Compared with form" if "_form" in answer \
+                    else "The answer was not compared with a form."
                 if expect not in result.stdout:
-                    failures.append("%s: expected %r in output:\n%s" % (name, expect, result.stdout))
-                compared = "Compared with proposed reading" if "_reading" in answer \
-                    else "The answer was not compared with a proposed reading."
-                if compared not in result.stdout:
-                    failures.append("%s: expected %r in output:\n%s" % (name, compared, result.stdout))
+                    failures.append("%s: expected %r in output:\n%s" % (name, expect, result.stdout + result.stderr))
             elif kind == "fail":
-                expect = answer.get("_expect_error") if isinstance(answer, dict) else None
+                expect = answer.get("_expect_error")
                 if not expect:
                     failures.append("%s: a fail fixture needs '_expect_error'" % name)
                 elif expect not in result.stdout:
                     failures.append("%s: expected message %r not in output:\n%s" % (
-                        name, expect, result.stdout))
-                elif os.path.basename(file).startswith("fail_reading_") \
-                        and "\n1 error(s)." not in result.stdout:
-                    failures.append("%s: must fail for its own reason only:\n%s" % (
-                        name, result.stdout))
+                        name, expect, result.stdout + result.stderr))
+                elif isinstance(answer.get("_form"), (list, str)) and "\n1 error(s)." not in result.stdout:
+                    failures.append("%s: must fail for its own reason only:\n%s" % (name, result.stdout))
     if count == 0:
         failures.append("no fixtures found in %s" % FIXTURES)
     for failure in failures:

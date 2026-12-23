@@ -1,0 +1,14 @@
+INPUT FORM 1
+Type: line
+Prepared by: user
+
+PROPOSAL
+Label: gaming
+Event: not stated
+Comparison: not stated
+
+UNIT 1
+Description: A branded sign in the game world
+Price basis: Player-minutes
+Counter: seller
+Hosts: seller

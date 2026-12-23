@@ -1,0 +1,42 @@
+{
+  "version": "0.10.0",
+  "input_type": "offer",
+  "prepared_by": "user",
+  "form_sha256": "38275f660e2051a7eb5ff522976fcdb4dff2e991471f51426e25a4afa05dfa35",
+  "seller_text_in_conversation": false,
+  "buyer": "not stated",
+  "items": [
+    {
+      "unit": 1,
+      "item": "Budget commitment to the seller's gaming portfolio, units not named",
+      "format_id": "not_stated",
+      "price_basis_id": "not_stated",
+      "unplaced": true,
+      "reason": "The commitment of money comes before any unit is named. It cannot be placed until the seller names the units.",
+      "hosts": [
+        "seller"
+      ],
+      "counter": "not stated",
+      "price_basis": "not stated",
+      "cite": [
+        "S-6.6",
+        "S-6.1"
+      ]
+    }
+  ],
+  "no_native_line": [],
+  "outside_the_test": [],
+  "not_bought": [],
+  "judgment_calls": [],
+  "clarifications": [],
+  "to_confirm": [
+    "The buyer: the form does not name the brand (N-12)",
+    "Unit 1: the units that the commitment buys, one unit for each format and each price basis",
+    "Unit 1: the price basis of each unit, and who counts it",
+    "Unit 1: the hosts of the portfolio, if a party other than the seller runs or serves any venue",
+    "Unit 1: what 'better placement' and 'priority access' mean, and whether they are terms of the deal or separate things that are paid for",
+    "Unit 1: how the one commitment divides across the units, once they are named"
+  ],
+  "instructions_in_input": [],
+  "notes": "No open fact could change where the unit goes, so no questions were asked. The unit is a commitment before units, and it stays unplaced until the seller names the units (S-6.6). The terms 'better placement' and 'priority access' are deal terms. They are compared within a line and do not change a unit (N-2)."
+}

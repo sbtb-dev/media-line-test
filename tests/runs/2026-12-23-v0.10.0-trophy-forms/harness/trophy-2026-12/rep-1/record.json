@@ -1,0 +1,41 @@
+{
+  "key": "1713af409976171c426dbcb014f41640f9d0f3f5be73fad6db28b6f7d75e7ebf",
+  "key_fields": {
+    "manifest_hash": "9eb0dcc232c5e8e58da6a968ea48a2b6b942de2e83be5ebfce8547a2d33fc0f4",
+    "protocol_hash": "c3e432ddca16896bae72a1935b990cc253d21d86188f190969d18ec8618f25fc",
+    "messages_hash": "823259277b373d3e2f651896064df541c4a1d19aa877d315ced9751dab060c81",
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "sampling": {},
+    "case": "trophy-2026-12",
+    "form_sha256": "2ff59046a4ccdfca96298a74a261875c77ab138d709a8aa84e30fefc3ed3d302",
+    "reply_sha256": null,
+    "repetition": 1
+  },
+  "case": "trophy-2026-12",
+  "type": "offer",
+  "repetition": 1,
+  "attempt": 1,
+  "turns": 2,
+  "first_pass": true,
+  "final_pass": true,
+  "failure": null,
+  "status": "complete",
+  "questions": 2,
+  "first_message_findings": [],
+  "reply_sent": "no_user",
+  "compare": {
+    "answer": "answer.json",
+    "differences": 0,
+    "lines": [
+      "reward for a moment found: A reward from the buyer for players who reach a ch; line match"
+    ]
+  },
+  "tokens": {
+    "input": 1028,
+    "output": 3874,
+    "cache_read": 39436,
+    "cache_write": 39436
+  },
+  "attempts_of_calls": 2
+}

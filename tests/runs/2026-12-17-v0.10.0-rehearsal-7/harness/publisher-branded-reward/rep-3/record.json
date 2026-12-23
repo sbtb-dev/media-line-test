@@ -1,0 +1,40 @@
+{
+  "key": "f0774f2362e274941f0d6812ebe74bfcd003a6935e0fe2dd76ec9712aee23eed",
+  "key_fields": {
+    "manifest_hash": "0c9d5096ebed3d24b32021cc47223a1f2aff4d128894171aacca255c0b696242",
+    "protocol_hash": "c3e432ddca16896bae72a1935b990cc253d21d86188f190969d18ec8618f25fc",
+    "messages_hash": "823259277b373d3e2f651896064df541c4a1d19aa877d315ced9751dab060c81",
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "sampling": {},
+    "case": "publisher-branded-reward",
+    "form_sha256": "6ec26d83dc5b7b0924e1176eac5d23a07522bdef6240bf75da9637b87f406a4c",
+    "reply_sha256": null,
+    "repetition": 3
+  },
+  "case": "publisher-branded-reward",
+  "type": "offer",
+  "repetition": 3,
+  "attempt": 1,
+  "turns": 1,
+  "first_pass": true,
+  "final_pass": true,
+  "failure": null,
+  "status": "complete",
+  "questions": 0,
+  "compare": {
+    "answer": "answer.json",
+    "differences": 0,
+    "lines": [
+      "rewarded video found: Rewarded video; line match; cites present",
+      "branded jacket found: A branded in-game jacket with the buyer's logo; line match; route match; cites present"
+    ]
+  },
+  "tokens": {
+    "input": 536,
+    "output": 2717,
+    "cache_read": 37898,
+    "cache_write": 0
+  },
+  "attempts_of_calls": 1
+}

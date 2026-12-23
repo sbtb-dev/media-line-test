@@ -1,0 +1,125 @@
+{
+  "input_form": 1,
+  "type": "offer",
+  "prepared_by": "helper_confirmed",
+  "buyer": "Example Brand",
+  "seller": "not stated",
+  "terms": "All parts come at one price",
+  "units": [
+    {
+      "unit": 1,
+      "description": "Onsite placements on the seller's hub",
+      "status": "offered_now",
+      "payer": "buyer",
+      "payment": "money",
+      "price_basis": "Views of the hub page",
+      "counter": "not stated",
+      "hosts": [
+        "seller"
+      ],
+      "also_sold_by": "Another retailer",
+      "where": "The seller's hub",
+      "quote": [
+        "onsite placements on our hub, billed per view of the hub page. Another retailer sells them in the same way"
+      ]
+    },
+    {
+      "unit": 2,
+      "description": "A sign in the game",
+      "format": "display",
+      "status": "offered_now",
+      "payer": "buyer",
+      "payment": "money",
+      "price_basis": "Player-minutes",
+      "counter": "not stated",
+      "hosts": [
+        "seller",
+        "The game's publisher"
+      ],
+      "quote": [
+        "a sign billed per player-minute"
+      ]
+    },
+    {
+      "unit": 3,
+      "description": "Ads priced on installs",
+      "status": "offered_now",
+      "payer": "buyer",
+      "payment": "money",
+      "price_basis": "P-04",
+      "counter": "A named measurement partner",
+      "hosts": [
+        "seller",
+        "The game's publisher"
+      ],
+      "quote": [
+        "We count installs through a named measurement partner"
+      ]
+    },
+    {
+      "unit": 4,
+      "description": "The buyer's logo inside the game",
+      "status": "offered_now",
+      "payer": "buyer",
+      "payment": "money",
+      "price_basis": "not stated",
+      "counter": "not stated",
+      "hosts": [
+        "seller",
+        "The game's publisher"
+      ],
+      "where": "Inside the game",
+      "quote": [
+        "Your logo appears inside the game"
+      ]
+    },
+    {
+      "unit": 5,
+      "description": "A daily challenge that the seller's overlay scores",
+      "status": "offered_now",
+      "payer": "buyer",
+      "payment": "money",
+      "price_basis": "not stated",
+      "counter": "seller",
+      "hosts": [
+        "seller",
+        "The game's publisher"
+      ],
+      "where": "An overlay on top of another company's game",
+      "quote": [
+        "Our overlay scores a daily challenge"
+      ]
+    },
+    {
+      "unit": 6,
+      "description": "A fee that the seller pays for the buyer's marks",
+      "status": "offered_now",
+      "payer": "seller",
+      "payment": "paid_to_buyer",
+      "price_basis": "not stated",
+      "counter": "not stated",
+      "hosts": [
+        "not stated"
+      ],
+      "quote": [
+        "We pay you a fee for your marks"
+      ]
+    },
+    {
+      "unit": 7,
+      "description": "The rewards that the game's publisher gives to players",
+      "status": "offered_now",
+      "payer": "The game's publisher",
+      "payment": "not stated",
+      "price_basis": "not stated",
+      "counter": "not stated",
+      "hosts": [
+        "The game's publisher"
+      ],
+      "reported_results": "not stated",
+      "quote": [
+        "The game's publisher grants its own rewards"
+      ]
+    }
+  ]
+}

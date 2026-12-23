@@ -1,0 +1,15 @@
+{
+  "case": "promoted-listing-per-click",
+  "status": "draft",
+  "notes": "The same listing as case 19, with a price counted on clicks. Every value is a draft. The owner confirms it before it counts.",
+  "items": [
+    {
+      "unit": 1,
+      "name": "promoted listing",
+      "line": {
+        "value": "Search",
+        "status": "draft"
+      }
+    }
+  ]
+}

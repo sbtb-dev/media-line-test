@@ -1,0 +1,35 @@
+{
+  "input_form": 1,
+  "type": "proposed_line",
+  "prepared_by": "user",
+  "seller": "not stated",
+  "proposal": {
+    "label": "trip",
+    "event": "One panel opening: a rider taps the branded panel on the trip screen",
+    "same_count": "not stated",
+    "comparison": "The same panel with no brand, shown to one rider in ten",
+    "what_changes": "Only the brand",
+    "written_in_order": "yes",
+    "read_on": "Every rider who gets either panel",
+    "difference_only": "yes",
+    "verifier": "An audit firm that the seller does not pay",
+    "membership_decided_by": "The written definition of the panel",
+    "sorted_before_buy": "yes",
+    "buy_can_fail": "yes"
+  },
+  "units": [
+    {
+      "unit": 1,
+      "description": "A branded panel on the trip screen of a transit app",
+      "price_basis": "Panel openings",
+      "counter": "seller",
+      "hosts": [
+        "seller"
+      ],
+      "where": "The trip screen of the app",
+      "quote": [
+        "a branded panel on the trip screen, billed per opening"
+      ]
+    }
+  ]
+}

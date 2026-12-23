@@ -1,0 +1,73 @@
+{
+  "version": "0.10.0",
+  "input_type": "proposed_line",
+  "prepared_by": "user",
+  "form_sha256": "93a9ff4fad386e153f896ec543f6bd1ee5b63eb78e3f76bee6ed7b589dd2bec2",
+  "seller_text_in_conversation": false,
+  "items": [],
+  "no_native_line": [
+    {
+      "unit": 1,
+      "item": "A branded object rendered on a player's screen",
+      "route": "currency",
+      "comparison_meets_four_requirements": false,
+      "hosts": [
+        "The platforms"
+      ],
+      "counter": "A party that is not the host",
+      "cite": [
+        "M-27",
+        "C-3.1",
+        "N-3",
+        "N-10"
+      ]
+    }
+  ],
+  "outside_the_test": [],
+  "not_bought": [],
+  "result": {
+    "value": "A boundary on paper",
+    "cite": [
+      "F-1",
+      "F-2",
+      "F-3",
+      "F-4",
+      "F-5",
+      "C-3.1"
+    ]
+  },
+  "in_practice": "A counter that is none of the hosts counts the same defined event. At least one other seller counts the same event the same way (exchange check). The records show that membership is decided by the definition of the event and not by a seller, and that a buy can fail.",
+  "judgment_calls": [
+    {
+      "unit": 1,
+      "gap": "The form does not say if the branded object is a standard creative in a slot.",
+      "reading": "It is a brand's presence inside play, so it has no native line and goes to step F-2. It is not display.",
+      "cite": [
+        "M-27",
+        "M-01",
+        "F-1"
+      ]
+    },
+    {
+      "unit": 1,
+      "gap": "The form does not say if the event adapts the display price basis or is a different event.",
+      "reading": "The event has no minimum pixel share and no minimum time, so it is a different event and not an adaptation of the display viewable impression. The seller carries the burden.",
+      "cite": [
+        "N-8",
+        "N-6",
+        "M-01"
+      ]
+    }
+  ],
+  "clarifications": [],
+  "to_confirm": [
+    "Unit 1: the format of the branded object, and whether it is a standard creative in a slot",
+    "Unit 1: the name of the counter, and that it is none of the hosts",
+    "The hosts: whether the form lists every host. It lists only the platforms.",
+    "Whether a second seller counts the same event in the same way",
+    "The comparison is not stated. Any engagement count is media engagement, and the currency supports a price for exposure only.",
+    "Whether the event is a different event from the display viewable impression, or an adaptation of it"
+  ],
+  "instructions_in_input": [],
+  "notes": "The result applies to the description given. It is not a verdict on any seller or buy."
+}

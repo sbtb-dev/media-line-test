@@ -1,0 +1,28 @@
+INPUT FORM 1
+Type: proposed line
+Prepared by: user
+
+PROPOSAL
+Label: answer
+Reason: The standard units are sold per thousand impressions. The new unit is billed per qualified follow-up
+Event: Within three turns of the unit, the user asks a follow-up in the advertiser's product category
+Same count: not stated
+Comparison: A random 10% of eligible conversations, held out. The slot is suppressed, and the answer shows no unit
+What changes: The held-out group has no slot and no unit
+Written in order: yes
+Read on: All eligible conversations in both groups
+Difference only: yes
+Verifier: An independent firm
+Membership decided by: not stated
+Sorted before buy: not stated
+Buy can fail: yes
+
+UNIT 1
+Description: A new ad unit in the seller's AI assistant
+Price basis: Qualified follow-ups
+Counter: seller
+Hosts: seller
+Where: The seller's AI assistant
+Terms: A make-good applies if there is no significant lift
+Quote: The new unit is billed per qualified follow-up
+Quote: We log the follow-ups

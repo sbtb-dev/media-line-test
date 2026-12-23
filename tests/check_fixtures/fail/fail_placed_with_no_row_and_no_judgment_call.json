@@ -1,23 +1,20 @@
 {
   "version": "@VERSION",
   "input_type": "offer",
-  "buyer": "The brand the offer addresses as you",
-  "buyer_source": "input",
-  "reading": {
-    "status": "not_confirmed",
-    "corrections": []
-  },
+  "prepared_by": "user",
+  "form_sha256": "not checked",
+  "seller_text_in_conversation": false,
+  "buyer": "Example Brand",
   "items": [
     {
+      "unit": 1,
       "item": "Onsite placements on the hub",
-      "format": "retail media",
+      "format_id": "not_stated",
+      "price_basis_id": "not_stated",
       "line": "Retail media",
       "compare_with": "Other onsite units",
       "cite": [
         "N-2"
-      ],
-      "source": [
-        "onsite placements on the hub"
       ]
     }
   ],
@@ -28,7 +25,5 @@
   "clarifications": [],
   "to_confirm": [],
   "instructions_in_input": [],
-  "not_a_part": [],
-  "_input": "We sell onsite placements on the hub.",
-  "_expect_error": "items[1]: placed with no mapping row and no judgment call."
+  "_expect_error": "items[1] (unit 1): placed with no mapping row and no judgment call."
 }

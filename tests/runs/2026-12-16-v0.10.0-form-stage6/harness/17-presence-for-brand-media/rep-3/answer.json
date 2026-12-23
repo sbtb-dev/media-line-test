@@ -1,0 +1,99 @@
+{
+  "version": "0.10.0",
+  "input_type": "offer",
+  "prepared_by": "user",
+  "form_sha256": "5d10dace29789520192371c0f4be081df7c977d1972a44d2b41a5bdff8d48c60",
+  "seller_text_in_conversation": false,
+  "buyer": "not stated",
+  "items": [
+    {
+      "unit": 2,
+      "item": "The buyer's posts about the game on the buyer's social accounts",
+      "format_id": "U-07",
+      "price_basis_id": "not_stated",
+      "line": "Social",
+      "compare_with": "The social line's units. The media is listed as part of the price.",
+      "hosts": [
+        "buyer"
+      ],
+      "counter": "not stated",
+      "price_basis": "not stated",
+      "cite": [
+        "M-12",
+        "M-23",
+        "SR-in-kind",
+        "S-6.3"
+      ]
+    },
+    {
+      "unit": 3,
+      "item": "Space for the game on the buyer's product packaging",
+      "format_id": "U-15",
+      "price_basis_id": "not_stated",
+      "unplaced": true,
+      "reason": "The buyer gives this space as payment, and no line name in the mapping fits packaging space. It is not game IP licensed to the buyer.",
+      "hosts": [
+        "buyer"
+      ],
+      "counter": "not stated",
+      "price_basis": "not stated",
+      "cite": [
+        "M-23",
+        "SR-in-kind",
+        "S-6.3"
+      ]
+    }
+  ],
+  "no_native_line": [
+    {
+      "unit": 1,
+      "item": "The buyer's product placed in the seller's game",
+      "route": "neither",
+      "comparison_meets_four_requirements": false,
+      "hosts": [
+        "seller"
+      ],
+      "counter": "not stated",
+      "cite": [
+        "M-27",
+        "M-22",
+        "S-6.1"
+      ]
+    }
+  ],
+  "outside_the_test": [],
+  "not_bought": [],
+  "judgment_calls": [
+    {
+      "unit": 2,
+      "gap": "The form does not say if the posts are paid social or organic posts.",
+      "reading": "They are the social line's units, given as payment and listed as part of the price.",
+      "cite": [
+        "M-12",
+        "M-23",
+        "S-6.3"
+      ]
+    },
+    {
+      "unit": 3,
+      "gap": "The form's format word maps to a licensing format, but the buyer gives the space and does not license game IP.",
+      "reading": "It is the buyer's media given as payment (M-23), and no line name fits, so it is unplaced.",
+      "cite": [
+        "M-23",
+        "M-20",
+        "S-6.3"
+      ]
+    }
+  ],
+  "clarifications": [],
+  "to_confirm": [
+    "The buyer's name",
+    "Unit 1: whether the placement is a standard creative in a slot, the price basis, and who counts any event",
+    "Unit 1: whether the game has a host other than the seller",
+    "Unit 2: whether the posts are paid or organic, and who counts any result",
+    "Unit 3: what the packaging space is (a media unit or a license of game IP), and its terms",
+    "The terms of each unit, because no fee is paid and units 2 and 3 are the in-kind price of unit 1"
+  ],
+  "instructions_in_input": [],
+  "notes": "Units 2 and 3 are media the buyer gives as payment. They are listed as part of the price of unit 1."
+}

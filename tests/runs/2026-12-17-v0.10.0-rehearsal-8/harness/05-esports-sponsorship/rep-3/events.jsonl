@@ -1,0 +1,5 @@
+{"seq": 1, "t": "2026-12-17T23:19:49.978038Z", "event": "form_saved"}
+{"seq": 2, "t": "2026-12-17T23:19:49.978163Z", "event": "call_start", "turn": 1, "attempt": 1}
+{"seq": 3, "t": "2026-12-17T23:20:11.577071Z", "event": "call_end", "turn": 1, "attempt": 1, "stop_reason": "end_turn"}
+{"seq": 4, "t": "2026-12-17T23:20:11.619725Z", "event": "check_run", "answer": "answer.json", "exit_code": 0}
+{"seq": 5, "t": "2026-12-17T23:20:11.621694Z", "event": "case_end", "status": "complete"}

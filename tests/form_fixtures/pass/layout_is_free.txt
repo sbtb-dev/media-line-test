@@ -1,0 +1,17 @@
+# A comment before the first line
+INPUT FORM 1
+Type: offer
+Prepared by: user
+Buyer: Example Brand
+
+UNIT 1
+Description: A display banner on the home screen of the game
+Format: display
+STATUS:   Offered_Now
+Payer: buyer
+Payment: money
+price_basis: viewable
+  impression
+Counter: A named measurement firm
+Hosts: seller; The game's publisher
+Quote: a banner on the home screen, $5 for each thousand

@@ -1,0 +1,28 @@
+INPUT FORM 1
+Type: offer
+Prepared by: user
+Buyer: not stated
+Seller: not stated
+
+UNIT 1
+Description: The creator mentions the buyer's product three times in each stream and explains why they like it
+Format: creator mentions
+Status: offered now
+Payer: buyer
+Payment: not stated
+Price basis: not stated
+Counter: not stated
+Hosts: seller
+Where: A live stream
+Quote: the creator mentions your product three times per stream and explains why they like it
+
+UNIT 2
+Description: An automated overlay that shows the buyer's logo on screen during the stream
+Status: offered now
+Payer: buyer
+Payment: not stated
+Price basis: not stated
+Counter: not stated
+Hosts: seller
+Where: A live stream
+Quote: an automated overlay shows your logo on screen during the stream

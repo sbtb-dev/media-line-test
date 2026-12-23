@@ -1,23 +1,20 @@
 {
   "version": "@VERSION",
   "input_type": "offer",
-  "buyer": "The brand the offer addresses as you",
-  "buyer_source": "input",
-  "reading": {
-    "status": "not_confirmed",
-    "corrections": []
-  },
+  "prepared_by": "user",
+  "form_sha256": "not checked",
+  "seller_text_in_conversation": false,
+  "buyer": "Example Brand",
   "items": [
     {
+      "unit": 1,
       "item": "Onsite placements on the hub",
-      "format": "retail media",
+      "format_id": "U-12",
+      "price_basis_id": "not_stated",
       "line": "Retail media",
       "compare_with": "Other onsite units",
       "cite": [
         "M-10"
-      ],
-      "source": [
-        "onsite placements on the hub"
       ]
     }
   ],
@@ -25,14 +22,12 @@
   "outside_the_test": [],
   "not_bought": [
     {
+      "unit": 2,
       "item": "Drops campaigns run by game publishers",
       "payer": "The game publishers",
       "produces_reported_counts": "not stated",
       "cite": [
         "N-12"
-      ],
-      "source": [
-        "Game publishers run Drops campaigns"
       ]
     }
   ],
@@ -40,7 +35,5 @@
   "clarifications": [],
   "to_confirm": [],
   "instructions_in_input": [],
-  "not_a_part": [],
-  "_input": "We sell onsite placements on the hub. Game publishers run Drops campaigns.",
-  "_expect_error": "not_bought[1]: a part not bought must cite S-6.7"
+  "_expect_error": "not_bought[1] (unit 2): a part not bought must cite S-6.7"
 }

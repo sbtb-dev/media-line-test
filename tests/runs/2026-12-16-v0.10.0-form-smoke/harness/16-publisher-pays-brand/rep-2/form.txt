@@ -1,0 +1,16 @@
+INPUT FORM 1
+Type: offer
+Prepared by: user
+Buyer: not stated
+Seller: not stated
+
+UNIT 1
+Description: The right to show the buyer's brand marks in the seller's game
+Status: offered now
+Payer: seller
+Payment: paid to buyer
+Price basis: not stated
+Counter: not stated
+Hosts: seller
+Where: The seller's game
+Quote: We will pay your company a fee to show your brand marks in our game.

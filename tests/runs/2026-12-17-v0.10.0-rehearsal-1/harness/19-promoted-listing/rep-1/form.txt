@@ -1,0 +1,19 @@
+INPUT FORM 1
+Type: offer
+Prepared by: user
+Buyer: not stated
+Seller: not stated
+
+UNIT 1
+Description: A promoted listing that shows the buyer's experience higher in the platform's catalog and in catalog search
+Format: promoted listing
+Status: offered now
+Payer: buyer
+Payment: money
+Price basis: not stated
+Counter: not stated
+Hosts: seller
+Where: The platform's own catalog and catalog search
+Terms: The buyer sets a budget, and the seller runs the placement
+Quote: Promote your experience in our platform's catalog
+Quote: Your listing shows higher in the catalog and in catalog search

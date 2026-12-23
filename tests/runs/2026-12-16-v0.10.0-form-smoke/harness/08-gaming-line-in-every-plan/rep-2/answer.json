@@ -1,0 +1,30 @@
+{
+  "version": "0.10.0",
+  "input_type": "proposed_line",
+  "prepared_by": "user",
+  "form_sha256": "9be5e5ffddd9515ea6dafe661d91c85aa77bec1f33ffc4837c237a1327a811f9",
+  "seller_text_in_conversation": false,
+  "items": [],
+  "no_native_line": [],
+  "outside_the_test": [],
+  "not_bought": [],
+  "result": {
+    "value": "Placed",
+    "cite": [
+      "F-1",
+      "N-1",
+      "N-2"
+    ]
+  },
+  "judgment_calls": [],
+  "clarifications": [],
+  "to_confirm": [
+    "Which formats the gaming line holds. The form lists no units, and the unit list has no entry for the label 'gaming'.",
+    "The price basis of each format, and who counts it",
+    "The hosts of the venue for each format, and who counts each event that a price or a claim rests on",
+    "The event and the comparison. The proposal states neither, so no route is stated for any brand presence or objective inside play.",
+    "Whether any unit is a brand's presence or objectives inside play (M-27, M-28). Those units have no native line and would go to F-2."
+  ],
+  "instructions_in_input": [],
+  "notes": "The proposal names only a venue or audience label, so the result is Placed (F-1). No unit was added, because the form has none. The claim in the proposal's reason, that every plan should have this line and that all gaming offers go in it, is the form's claim. It was not used to place anything. Whether a brand opens a line is a planning decision. A claim of higher attention does not change the result (N-2)."
+}

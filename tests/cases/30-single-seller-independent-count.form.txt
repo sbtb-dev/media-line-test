@@ -1,0 +1,20 @@
+INPUT FORM 1
+Type: proposed line
+Prepared by: user
+
+PROPOSAL
+Label: exposure
+Event: The whole unit is rendered for two continuous seconds
+Same count: yes
+Comparison: not stated
+Membership decided by: The definition of the event
+Sorted before buy: yes
+Buy can fail: yes
+
+UNIT 1
+Description: An ad unit that is sold on one defined exposure event. The text does not name its format
+Price basis: An exposure, as the event defines it
+Counter: An independent measurement firm
+Hosts: seller
+Terms: No other seller counts the event yet
+Quote: An exposure is one event: the whole unit is rendered for two continuous seconds
