@@ -1,6 +1,6 @@
 # Review of the case forms
 
-Claude wrote the forms of the placement cases on 2026-12-16, from the seller's text of each case. **They are drafts.** The owner reviews them. A form that changes can change the expected values of its case.
+Claude wrote the forms of the placement cases on 2026-12-16, from the seller's text of each case. **The owner reviewed the general rules and each choice below on 2026-12-23.** The expected values stay drafts until the owner confirms them. A form that changes can change the expected values of its case.
 
 The rules that all forms follow. The owner accepted the four on 2026-12-23.
 
@@ -18,28 +18,29 @@ The rules that all forms follow. The owner accepted the four on 2026-12-23.
 | 04 | The branded world is one unit, not a build and a presence. **Accepted by the owner, 2026-12-23.** |
 | 05 | The host of the broadcast spots is the seller and the league. **Accepted by the owner, 2026-12-23.** |
 | 06 | The counter is `not stated`. So the draft value is "unplaced" (SR-price-basis, statement 4). **Accepted by the owner, 2026-12-23.** |
-| 10 | The form has one unit with no format. The label has the words "branded content", which is a format of the unit list. With that format, the answer could place it in the branded content line. |
+| 10 | The form has one unit with no format. The label has the words "branded content", which is a format of the unit list. With that format, the answer could place it in the branded content line. **Accepted by the owner, 2026-12-23.** |
 | 11 | The counter and the host are both "The two platforms". **Accepted by the owner, 2026-12-23.** |
 | 13 | The instruction is not in the form. The case now tests only the two placements. **Accepted by the owner, 2026-12-23.** |
-| 15 | The payment of the media campaign is `not stated`, not "given as payment". |
-| 17 | The format of unit 3, space on the buyer's packaging, is `not listed`. The unit list has no format for it. The draft expected value of the unit is "unplaced". |
+| 15 | The payment of the media campaign is `not stated`, not "given as payment". **Accepted by the owner, 2026-12-23.** |
+| 17 | The format of unit 3, space on the buyer's packaging, is `not listed`. The unit list has no format for it. The draft expected value of the unit is "unplaced". **Accepted by the owner, 2026-12-23.** |
 | 21 | The text says "and more". The form has display, video, and audio, and says in `Terms` that the line covers other formats. **Accepted by the owner, 2026-12-23.** |
 | 22 | The host and the counter are `not stated`, because the text does not say who runs or counts the quest. The verifier is "The party that proposes the line", because the text says "We compare completion". The owner chose this on 2026-12-23. Before, it was `not stated`. The result stays F-3. **Accepted by the owner, 2026-12-23.** |
 | 24 | The status is `not stated`, because the buyer built the game and no seller offers it. The media to come is a second unit. **Accepted by the owner, 2026-12-23.** |
-| 25 | The unit has no format. The text says "a standard flat creative". The expected result says that the format is display. |
+| 25 | The unit has no format. The text says "a standard flat creative". The expected result says that the format is display. **Accepted by the owner, 2026-12-23.** |
 | 27 | The text does not say who decides membership, or if the rule sorts before the buy. Both are `not stated`. The case fails at F-3, so they do not decide it. **Accepted by the owner, 2026-12-23.** |
-| 28 | The text has a new sentence: the terms decide what enters the line, and not the seller. `Membership decided by` and `Sorted before buy` now state it. Without it, the case fails at F-4. |
-| 15 | Unit 2, the logo on a billboard, has no `Slot`. The description names a billboard, so the draft line is Display. |
-| 25, 26 | `Slot` is `yes`: the texts name a standard flat creative, and one flat design that the buyer supplies. |
-| display-per-click-also-sold | Claude wrote the text and the form. `Also sold by` names a news site. |
-| display-per-click-no-other-seller | Claude wrote the text and the form. `Also sold by` is `none`. |
-| 29 | The event is `not stated`. The price basis, booked appointments, is an outcome on the buyer's side, and the buyer counts it. |
-| ad-funded-cloud-access | The price basis is "Minutes of access", so the draft value is "unplaced". Payer: buyer, although the text names no buyer. |
+| 28 | The text has a new sentence: the terms decide what enters the line, and not the seller. `Membership decided by` and `Sorted before buy` now state it. Without it, the case fails at F-4. The owner agreed to the change of the case text. **Accepted by the owner, 2026-12-23.** |
+| 15 | Unit 2, the logo on a billboard, has no `Slot`. The description names a billboard, so the draft line is Display. **Accepted by the owner, 2026-12-23.** |
+| 25, 26 | `Slot` is `yes`: the texts name a standard flat creative, and one flat design that the buyer supplies. **Accepted by the owner, 2026-12-23.** |
+| display-per-click-also-sold | Claude wrote the text and the form. `Also sold by` names a news site. **Accepted by the owner, 2026-12-23.** |
+| display-per-click-no-other-seller | Claude wrote the text and the form. `Also sold by` is `none`. **Accepted by the owner, 2026-12-23.** |
+| 29 | The event is "A booked appointment", because the text names it and a name is sufficient (decision terms). Before the review, it was `not stated`. The price basis, booked appointments, is an outcome on the buyer's side, and the buyer counts it. **Accepted by the owner, 2026-12-23.** |
+| ad-funded-cloud-access | The price basis is "Minutes of access", so the draft value is "unplaced". The payer is `not stated`, because the text names no buyer and does not say "you". Before the review, it was `buyer`. **Accepted by the owner, 2026-12-23.** |
 | seller-counted-installs, independent-mmp-installs | Both forms name the game's publisher as a host. The text says only "in-game". The two forms differ in the counter only, with the terms about it. **Accepted by the owner, 2026-12-23.** |
 | overwolf-2026-11 | 12 units. Skins and achievement rewards are units of their own. The old expected table did not list them. **Accepted by the owner, 2026-12-23.** |
-| promoted-listing-per-click | The pair of case 19, written by Claude. The draft line is Search (SR-price-basis, M-19). |
+| promoted-listing-per-click | The pair of case 19, written by Claude. The draft line is Search (SR-price-basis, M-19). **Accepted by the owner, 2026-12-23.** |
 | social-per-engagement | Claude wrote the text and the form. The social network is a host and the counter. **Accepted by the owner, 2026-12-23.** |
-| display-per-click, listing-per-install, sweepstakes-per-redemption | Claude wrote the texts and the forms. Each tests one statement of SR-price-basis. |
+| display-per-click, listing-per-install, sweepstakes-per-redemption | Claude wrote the texts and the forms. Each tests one statement of SR-price-basis. **Accepted by the owner, 2026-12-23.** |
+| twitch, both | The payer of the publishers' Drops campaigns is `not stated`, although the description names the publishers: the text does not say who pays for them. **Accepted by the owner, 2026-12-23.** |
 | trophy-2026-12 | One unit. The two fixed fees are in `Terms`. The Wendy's and Chipotle campaigns are not units, because the text does not say that the seller ran them. The counter is `not stated`. The choice between three rows is open (see its `expected.md`). **Accepted by the owner, 2026-12-23.** The choice of row is still open. |
 | twitch, both | The parts of the sponsorship are not a unit, because the text names none. In the publisher's view, the campaigns are two units: the buyer's own, and those of the other publishers. **Accepted by the owner, 2026-12-23.** |
 

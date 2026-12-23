@@ -40,7 +40,7 @@ This repository uses semantic versions.
 
 - **Model runs.** 202 answers on 0.10.0, from the harness and one model (`claude-sonnet-5-5`). Each of the 50 placement cases has three answers or more. The build changed after each correction, so the runs are on 10 builds. No run is on the release build: the owner's review of the case forms changed the build after the last run. On the last runs of each case, 97 of 97 units are in the same place in every run, and each of the 14 proposed lines has the same result and failed step. These runs are rehearsals. They do not count for 1.0.0.
 - **All 94 expected values are drafts.** The owner has confirmed none for the form input.
-- **The forms of the cases are drafts.** Claude wrote them. `tests/FORM_REVIEW.md` lists the choices for the owner's review.
+- **The forms of the cases:** Claude wrote them. The owner reviewed the general rules and each listed choice on 2026-12-23 (`tests/FORM_REVIEW.md`).
 - **No tool has tested the helper against a model.** Its tests check its script and its files only.
 - **The light chain is not tested.**
 - **Open questions:** which mapping row fits the Trophy offer (M-16, M-18, or M-28). The format ID of a unit that a price basis places in Performance can differ between runs. Condition 4 does not count it. One unit with two price bases is not covered.
@@ -333,6 +333,12 @@ Reason: the owner found a wrong result in the review of case 03 (the stopping ru
 - **An answer of an earlier build that cites M-05 fails the check of this build.**
 - **The manifest hash of both skills changes.**
 - **`tests/runs/2026-12-23-v0.10.0-review-case03/`, new,** on this build (`0e1e0884`). Case 03, three runs. All 3 first answers passed the check, with no difference from the draft values. 3 of 3 units agree: the image is Display, the video is Video, and the portal is Display (U-04, M-01), with no judgment call and no question. Cost: 0.18 USD.
+
+**The end of the owner's review of the case forms**
+
+- **The owner accepted the choices about format and slot, and the last group** in `tests/FORM_REVIEW.md` (2026-12-23). Each choice now says so.
+- **Two forms changed.** Case 29: `Event` is "A booked appointment", because the text names it, and the decision terms say that a name is sufficient. A stated event needs four more fields of the proposal, so `Same count`, `Membership decided by`, `Sorted before buy`, and `Buy can fail` are `not stated`. The text states none of them. `ad-funded-cloud-access`: the payer is `not stated`, because the text names no buyer and does not say "you". No expected value changes.
+- **The owner agreed** to the sentence that Claude added to the text of case 28.
 
 ## 0.9.1 — 2026-12-13
 

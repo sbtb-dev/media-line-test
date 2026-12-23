@@ -7,7 +7,7 @@ Seller: A console maker
 UNIT 1
 Description: A two-minute block of ads that a player watches before one hour of cloud streaming
 Status: offered now
-Payer: buyer
+Payer: not stated
 Payment: money
 Price basis: Minutes of access
 Counter: not stated

@@ -4,8 +4,12 @@ Prepared by: user
 
 PROPOSAL
 Label: sponsored unit
-Event: not stated
+Event: A booked appointment
+Same count: not stated
 Comparison: none
+Membership decided by: not stated
+Sorted before buy: not stated
+Buy can fail: not stated
 
 UNIT 1
 Description: The seller's sponsored unit. The text does not name its format
