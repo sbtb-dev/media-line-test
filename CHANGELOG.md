@@ -339,6 +339,8 @@ Reason: the owner found a wrong result in the review of case 03 (the stopping ru
 - **The owner accepted the choices about format and slot, and the last group** in `tests/FORM_REVIEW.md` (2026-12-23). Each choice now says so.
 - **Two forms changed.** Case 29: `Event` is "A booked appointment", because the text names it, and the decision terms say that a name is sufficient. A stated event needs four more fields of the proposal, so `Same count`, `Membership decided by`, `Sorted before buy`, and `Buy can fail` are `not stated`. The text states none of them. `ad-funded-cloud-access`: the payer is `not stated`, because the text names no buyer and does not say "you". No expected value changes.
 - **The owner agreed** to the sentence that Claude added to the text of case 28.
+- **`tests/runs/2026-12-23-v0.10.0-review-forms/`, new,** on build `0e1e0884`, with the reviewed forms. Cases 22, 29, and `ad-funded-cloud-access`, three runs each. 8 of 9 first answers passed the check, and 9 of 9 after the correction, with no difference from the draft values. Every unit, result, and failed step agrees: case 22 is "Not a boundary" at F-3, case 29 is Placed in Performance, and the ad block is unplaced. No run asked about the payer of `ad-funded-cloud-access`. Cost: 0.37 USD.
+- **The one failure is the open question of the format value.** In one run of case 29, the answer cited M-18 only, and the check required U-14 (an action offer), although the form says that the text does not name the format. The corrected answer passed with U-14. The other two runs cited more rows and wrote `not_stated`. Not changed.
 
 ## 0.9.1 — 2026-12-13
 

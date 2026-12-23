@@ -12,6 +12,57 @@ Draft values: **95**. With at least one run on 0.10.0: **95**. With no run: **0*
 
 ## Values with runs
 
+### 22-branded-quest: (result), `result`
+
+- File: `tests/cases/22-branded-quest.expected.json`. Draft value: `Not a boundary`.
+- Runs: 12. In agreement: 12.
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-6/22-branded-quest/rep-1: agrees. match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-6/22-branded-quest/rep-2: agrees. match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-6/22-branded-quest/rep-3: agrees. match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7/22-branded-quest/rep-1: agrees. match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7/22-branded-quest/rep-2: agrees. match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7/22-branded-quest/rep-3: agrees. match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7-repeat/22-branded-quest/rep-1: agrees. match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7-repeat/22-branded-quest/rep-2: agrees. match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7-repeat/22-branded-quest/rep-3: agrees. match
+  - claude-sonnet-5-5, 2026-12-23-v0.10.0-review-forms/22-branded-quest/rep-1: agrees. match
+  - claude-sonnet-5-5, 2026-12-23-v0.10.0-review-forms/22-branded-quest/rep-2: agrees. match
+  - claude-sonnet-5-5, 2026-12-23-v0.10.0-review-forms/22-branded-quest/rep-3: agrees. match
+
+### 22-branded-quest: branded quest, `line`
+
+- File: `tests/cases/22-branded-quest.expected.json`. Draft value: `no_native_line`.
+- Runs: 12. In agreement: 12.
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-6/22-branded-quest/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-6/22-branded-quest/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-6/22-branded-quest/rep-3: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7/22-branded-quest/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7/22-branded-quest/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7/22-branded-quest/rep-3: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7-repeat/22-branded-quest/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7-repeat/22-branded-quest/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7-repeat/22-branded-quest/rep-3: agrees. line match
+  - claude-sonnet-5-5, 2026-12-23-v0.10.0-review-forms/22-branded-quest/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-23-v0.10.0-review-forms/22-branded-quest/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-23-v0.10.0-review-forms/22-branded-quest/rep-3: agrees. line match
+
+### 22-branded-quest: branded quest, `route`
+
+- File: `tests/cases/22-branded-quest.expected.json`. Draft value: `both`.
+- Runs: 12. In agreement: 9.
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-6/22-branded-quest/rep-1: DIFFERS. route MISMATCH (answer: neither)
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-6/22-branded-quest/rep-2: DIFFERS. route MISMATCH (answer: neither)
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-6/22-branded-quest/rep-3: DIFFERS. route MISMATCH (answer: record)
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7/22-branded-quest/rep-1: agrees. route match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7/22-branded-quest/rep-2: agrees. route match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7/22-branded-quest/rep-3: agrees. route match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7-repeat/22-branded-quest/rep-1: agrees. route match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7-repeat/22-branded-quest/rep-2: agrees. route match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7-repeat/22-branded-quest/rep-3: agrees. route match
+  - claude-sonnet-5-5, 2026-12-23-v0.10.0-review-forms/22-branded-quest/rep-1: agrees. route match
+  - claude-sonnet-5-5, 2026-12-23-v0.10.0-review-forms/22-branded-quest/rep-2: agrees. route match
+  - claude-sonnet-5-5, 2026-12-23-v0.10.0-review-forms/22-branded-quest/rep-3: agrees. route match
+
 ### 12-in-world-impression-independent-counter: (result), `result`
 
 - File: `tests/cases/12-in-world-impression-independent-counter.expected.json`. Draft value: `A boundary on paper`.
@@ -25,48 +76,6 @@ Draft values: **95**. With at least one run on 0.10.0: **95**. With no run: **0*
   - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7-repeat/12-in-world-impression-independent-counter/rep-1: agrees. match
   - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7-repeat/12-in-world-impression-independent-counter/rep-2: agrees. match
   - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7-repeat/12-in-world-impression-independent-counter/rep-3: agrees. match
-
-### 22-branded-quest: (result), `result`
-
-- File: `tests/cases/22-branded-quest.expected.json`. Draft value: `Not a boundary`.
-- Runs: 9. In agreement: 9.
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-6/22-branded-quest/rep-1: agrees. match
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-6/22-branded-quest/rep-2: agrees. match
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-6/22-branded-quest/rep-3: agrees. match
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7/22-branded-quest/rep-1: agrees. match
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7/22-branded-quest/rep-2: agrees. match
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7/22-branded-quest/rep-3: agrees. match
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7-repeat/22-branded-quest/rep-1: agrees. match
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7-repeat/22-branded-quest/rep-2: agrees. match
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7-repeat/22-branded-quest/rep-3: agrees. match
-
-### 22-branded-quest: branded quest, `line`
-
-- File: `tests/cases/22-branded-quest.expected.json`. Draft value: `no_native_line`.
-- Runs: 9. In agreement: 9.
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-6/22-branded-quest/rep-1: agrees. line match
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-6/22-branded-quest/rep-2: agrees. line match
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-6/22-branded-quest/rep-3: agrees. line match
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7/22-branded-quest/rep-1: agrees. line match
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7/22-branded-quest/rep-2: agrees. line match
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7/22-branded-quest/rep-3: agrees. line match
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7-repeat/22-branded-quest/rep-1: agrees. line match
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7-repeat/22-branded-quest/rep-2: agrees. line match
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7-repeat/22-branded-quest/rep-3: agrees. line match
-
-### 22-branded-quest: branded quest, `route`
-
-- File: `tests/cases/22-branded-quest.expected.json`. Draft value: `both`.
-- Runs: 9. In agreement: 6.
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-6/22-branded-quest/rep-1: DIFFERS. route MISMATCH (answer: neither)
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-6/22-branded-quest/rep-2: DIFFERS. route MISMATCH (answer: neither)
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-6/22-branded-quest/rep-3: DIFFERS. route MISMATCH (answer: record)
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7/22-branded-quest/rep-1: agrees. route match
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7/22-branded-quest/rep-2: agrees. route match
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7/22-branded-quest/rep-3: agrees. route match
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7-repeat/22-branded-quest/rep-1: agrees. route match
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7-repeat/22-branded-quest/rep-2: agrees. route match
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7-repeat/22-branded-quest/rep-3: agrees. route match
 
 ### 01-retailer-gaming-hub: creator content, `line`
 
@@ -243,6 +252,39 @@ Draft values: **95**. With at least one run on 0.10.0: **95**. With no run: **0*
   - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-2/19-promoted-listing/rep-1: agrees. line match
   - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-2/19-promoted-listing/rep-2: agrees. line match
   - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-2/19-promoted-listing/rep-3: agrees. line match
+
+### 29-new-seller-outcome-pricing: (result), `result`
+
+- File: `tests/cases/29-new-seller-outcome-pricing.expected.json`. Draft value: `Placed`.
+- Runs: 6. In agreement: 6.
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-10/29-new-seller-outcome-pricing/rep-1: agrees. match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-10/29-new-seller-outcome-pricing/rep-2: agrees. match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-10/29-new-seller-outcome-pricing/rep-3: agrees. match
+  - claude-sonnet-5-5, 2026-12-23-v0.10.0-review-forms/29-new-seller-outcome-pricing/rep-1: agrees. match
+  - claude-sonnet-5-5, 2026-12-23-v0.10.0-review-forms/29-new-seller-outcome-pricing/rep-2: agrees. match
+  - claude-sonnet-5-5, 2026-12-23-v0.10.0-review-forms/29-new-seller-outcome-pricing/rep-3: agrees. match
+
+### ad-funded-cloud-access: ad block, `cites`
+
+- File: `tests/cases/ad-funded-cloud-access/expected.json`. Draft value: `N-9`.
+- Runs: 6. In agreement: 6.
+  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-13/ad-funded-cloud-access/rep-1: agrees. cites present
+  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-13/ad-funded-cloud-access/rep-2: agrees. cites present
+  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-13/ad-funded-cloud-access/rep-3: agrees. cites present
+  - claude-sonnet-5-5, 2026-12-23-v0.10.0-review-forms/ad-funded-cloud-access/rep-1: agrees. cites present
+  - claude-sonnet-5-5, 2026-12-23-v0.10.0-review-forms/ad-funded-cloud-access/rep-2: agrees. cites present
+  - claude-sonnet-5-5, 2026-12-23-v0.10.0-review-forms/ad-funded-cloud-access/rep-3: agrees. cites present
+
+### ad-funded-cloud-access: ad block, `line`
+
+- File: `tests/cases/ad-funded-cloud-access/expected.json`. Draft value: `unplaced`.
+- Runs: 6. In agreement: 6.
+  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-13/ad-funded-cloud-access/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-13/ad-funded-cloud-access/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-13/ad-funded-cloud-access/rep-3: agrees. line match
+  - claude-sonnet-5-5, 2026-12-23-v0.10.0-review-forms/ad-funded-cloud-access/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-23-v0.10.0-review-forms/ad-funded-cloud-access/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-23-v0.10.0-review-forms/ad-funded-cloud-access/rep-3: agrees. line match
 
 ### overwolf-2026-11: Epic Games, `line`
 
@@ -759,14 +801,6 @@ Draft values: **95**. With at least one run on 0.10.0: **95**. With no run: **0*
   - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-5/28-answer-unit-runner-up-control/rep-2: agrees. match
   - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-5/28-answer-unit-runner-up-control/rep-3: agrees. match
 
-### 29-new-seller-outcome-pricing: (result), `result`
-
-- File: `tests/cases/29-new-seller-outcome-pricing.expected.json`. Draft value: `Placed`.
-- Runs: 3. In agreement: 3.
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-10/29-new-seller-outcome-pricing/rep-1: agrees. match
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-10/29-new-seller-outcome-pricing/rep-2: agrees. match
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-10/29-new-seller-outcome-pricing/rep-3: agrees. match
-
 ### 30-single-seller-independent-count: (result), `result`
 
 - File: `tests/cases/30-single-seller-independent-count.expected.json`. Draft value: `A boundary on paper`.
@@ -782,22 +816,6 @@ Draft values: **95**. With at least one run on 0.10.0: **95**. With no run: **0*
   - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-11/31-offer-outcome-price/rep-1: agrees. line match
   - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-11/31-offer-outcome-price/rep-2: agrees. line match
   - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-11/31-offer-outcome-price/rep-3: agrees. line match
-
-### ad-funded-cloud-access: ad block, `cites`
-
-- File: `tests/cases/ad-funded-cloud-access/expected.json`. Draft value: `N-9`.
-- Runs: 3. In agreement: 3.
-  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-13/ad-funded-cloud-access/rep-1: agrees. cites present
-  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-13/ad-funded-cloud-access/rep-2: agrees. cites present
-  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-13/ad-funded-cloud-access/rep-3: agrees. cites present
-
-### ad-funded-cloud-access: ad block, `line`
-
-- File: `tests/cases/ad-funded-cloud-access/expected.json`. Draft value: `unplaced`.
-- Runs: 3. In agreement: 3.
-  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-13/ad-funded-cloud-access/rep-1: agrees. line match
-  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-13/ad-funded-cloud-access/rep-2: agrees. line match
-  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-13/ad-funded-cloud-access/rep-3: agrees. line match
 
 ### display-per-click: display banner, `line`
 
