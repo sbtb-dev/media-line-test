@@ -363,6 +363,8 @@ Reason: the owner decided the open question of `trophy-2026-12` on 2026-12-23. T
 - **The case** pins the cite M-16 as a draft. Its "Open" table in `expected.md` is now the decision.
 - **The manifest hash of both skills changes.**
 - **`tests/runs/2026-12-23-v0.10.0-trophy-row/`, new,** on this build (`9eb0dcc2`). Three runs. All 3 first answers passed the check. The unit is unplaced in 3 of 3 runs, because the counter is not stated. No run cites M-16, so each differs from the new draft cite: an unplaced unit cites the reason (SR-price-basis, N-5, N-10), and the price basis makes it unplaced before a row is chosen. Two runs asked whether the moment is one that the game already has: the form's description does not say it, and only a quote does. Not changed. Cost: 0.22 USD.
+- **Two corrections after this run.** The Trophy draft no longer pins the cite M-16: the price basis makes the unit unplaced before a row is chosen, and an unplaced unit cites its reason. The form's description now says "a game that the buyer's audience already plays", as the text says, so that the decision term can read it.
+- **`tests/cases/reward-moment-buyer-counts/`, new.** A synthetic case, like the Trophy offer, with a discount code, a price per redemption, and the buyer as the counter. It does not use Trophy's name, because it states facts that Trophy did not state. Its draft is Promotions, cite M-16 (SR-price-basis, statement 1). There are now 51 placement cases.
 
 ## 0.9.1 — 2026-12-13
 

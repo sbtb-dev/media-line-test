@@ -1,19 +1,13 @@
 {
   "case": "trophy-2026-12",
   "status": "draft",
-  "notes": "The place and the row are pinned. The owner chose row M-16 on 2026-12-23 (see expected.md). Every value is a draft. The owner confirms it before it counts.",
+  "notes": "Only the place is pinned. The owner chose row M-16 on 2026-12-23, but an unplaced unit cites its reason and not a row, so the row is not pinned here. The case reward-moment-buyer-counts tests the row. Every value is a draft. The owner confirms it before it counts.",
   "items": [
     {
       "unit": 1,
       "name": "reward for a moment",
       "line": {
         "value": "unplaced",
-        "status": "draft"
-      },
-      "cites": {
-        "value": [
-          "M-16"
-        ],
         "status": "draft"
       }
     }

@@ -8,7 +8,7 @@ This worksheet is for the owner. It lists each draft expected value, and what ea
 
 **What it does not show.** A run that agrees with a draft value does not show that the value is right. A model's answer is not a record. Only the owner sets `"status": "confirmed"`, by hand, in the `expected.json` file. This script never changes an `expected.json` file. See `CONTRIBUTING.md`.
 
-Draft values: **96**. With at least one run on 0.10.0: **96**. With no run: **0**.
+Draft values: **97**. With at least one run on 0.10.0: **95**. With no run: **2**.
 
 ## Values with runs
 
@@ -949,18 +949,9 @@ Draft values: **96**. With at least one run on 0.10.0: **96**. With no run: **0*
   - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-3/sweepstakes-per-redemption/rep-2: agrees. line match
   - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-3/sweepstakes-per-redemption/rep-3: agrees. line match
 
-### trophy-2026-12: reward for a moment, `cites`
-
-- File: `tests/cases/trophy-2026-12/expected.json`. Draft value: `M-16`.
-- Runs: 6. In agreement: 0.
-  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-13/trophy-2026-12/rep-1: DIFFERS. cites ABSENT (M-16)
-  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-13/trophy-2026-12/rep-2: DIFFERS. cites ABSENT (M-16)
-  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-13/trophy-2026-12/rep-3: DIFFERS. cites ABSENT (M-16)
-  - claude-sonnet-5-5, 2026-12-23-v0.10.0-trophy-row/trophy-2026-12/rep-1: DIFFERS. cites ABSENT (M-16)
-  - claude-sonnet-5-5, 2026-12-23-v0.10.0-trophy-row/trophy-2026-12/rep-2: DIFFERS. cites ABSENT (M-16)
-  - claude-sonnet-5-5, 2026-12-23-v0.10.0-trophy-row/trophy-2026-12/rep-3: DIFFERS. cites ABSENT (M-16)
-
 ## Values with no run on 0.10.0
 
 | Case | Item | Field | Draft value |
 | --- | --- | --- | --- |
+| reward-moment-buyer-counts | discount code on a moment | cites | M-16 |
+| reward-moment-buyer-counts | discount code on a moment | line | Promotions |

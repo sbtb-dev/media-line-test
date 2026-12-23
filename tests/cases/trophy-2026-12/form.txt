@@ -5,7 +5,7 @@ Buyer: not stated
 Seller: Trophy
 
 UNIT 1
-Description: A reward from the buyer for players who reach a chosen moment in a game, sold on verified conversions
+Description: A reward from the buyer for players who reach a chosen moment in a game that the buyer's audience already plays, sold on verified conversions
 Status: offered now
 Payer: buyer
 Payment: money

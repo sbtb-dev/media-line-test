@@ -58,7 +58,7 @@ class Cases(unittest.TestCase):
             case = cases_mod.load_case(ROOT, name)
             cases_mod.check_form(ROOT, case)
             count += 1
-        self.assertEqual(count, 50)
+        self.assertEqual(count, 51)
 
     def test_the_run_folder_does_not_make_the_working_tree_dirty(self):
         import subprocess

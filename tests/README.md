@@ -34,7 +34,7 @@ The case [promoted-listing-per-click](cases/promoted-listing-per-click/) is the 
 
 Three more cases test the statements of SR-price-basis: [display-per-click](cases/display-per-click/) (N-9 applies), [listing-per-install](cases/listing-per-install/) (performance), and [sweepstakes-per-redemption](cases/sweepstakes-per-redemption/) (promotions, not performance). The case [social-per-engagement](cases/social-per-engagement/) has a price per engagement, which the row names. The case [display-per-click-also-sold](cases/display-per-click-also-sold/) is the pair of `display-per-click`: the form names another seller on the same price basis (`also_sold_by`). In [display-per-click-no-other-seller](cases/display-per-click-no-other-seller/), that field is `none`.
 
-The case [trophy-2026-12](cases/trophy-2026-12/) is a real offer that more than one row can fit. The owner has not chosen the row.
+The case [trophy-2026-12](cases/trophy-2026-12/) is a real offer that more than one row can fit. The owner chose M-16 (promotions) on 2026-12-23. The form states no counter, so the unit is unplaced. The synthetic case [reward-moment-buyer-counts](cases/reward-moment-buyer-counts/) states a counter and tests the row: Promotions.
 
 ### Checks of the first message, and the comparison of runs
 
