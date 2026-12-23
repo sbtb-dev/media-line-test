@@ -6,9 +6,9 @@ This repository uses semantic versions.
 - A new mapping row is a patch.
 - Every change gets a version and a stated reason.
 
-## 0.10.0 — not released
+## 0.10.0 — 2026-12-23
 
-**Release notes (draft: the owner reviews this part before the release)**
+**Release notes**
 
 0.10.0 changes the input of the skill. The skill now places only a filled input form. A new helper skill drafts the form from a seller's text. Each answer of 0.9.1 and earlier fails the check of this version.
 
@@ -20,7 +20,7 @@ This repository uses semantic versions.
 - **Use two separate conversations.** Run the helper. Then start a new conversation that holds only the form. If you continue in the same conversation (the light chain), the answer says "The seller's text was in this conversation." The light chain is not tested.
 - **No confirm step.** The skill no longer shows a reading of a text, and it has no confirm step and no corrections. The helper does this work. The skill still asks three questions at most, only for a field that the form gives as "not stated", and only if the answer can change where a unit goes.
 - **The answer format changes.** Each entry names its unit by its number in the form. Each item has a format ID and a price basis ID from `data/units.yaml`. The answer repeats who prepared the form, and it has the hash of the form. `schema/` has a draft JSON Schema of the answer.
-- **Decision terms.** `line-test/DECISION_TERMS.md` gives a test for 18 terms that decide a result. Examples: a stated route, the swap test, a property, and a unit that this buyer buys. The skill uses the test, not its own reading of the word.
+- **Decision terms.** `line-test/DECISION_TERMS.md` gives a test for 19 terms that decide a result. Examples: a stated route, the swap test, a property, and a unit that this buyer buys. The skill uses the test, not its own reading of the word.
 - **One line, or unplaced.** The answer names one line from a list of 17. If the facts do not decide one line, the unit is unplaced. An answer such as "Display or video" fails the check.
 
 *Placements that can change from 0.9.1*
@@ -39,8 +39,8 @@ This repository uses semantic versions.
 
 *What is tested, and what is not*
 
-- **Model runs.** 202 answers on 0.10.0, from the harness and one model (`claude-sonnet-5-5`). Each of the 50 placement cases has three answers or more. The build changed after each correction, so the runs are on 10 builds. No run is on the release build: the owner's review of the case forms changed the build after the last run. On the last runs of each case, 97 of 97 units are in the same place in every run, and each of the 14 proposed lines has the same result and failed step. These runs are rehearsals. They do not count for 1.0.0.
-- **All 94 expected values are drafts.** The owner has confirmed none for the form input.
+- **Model runs.** 240 answers on 0.10.0, from the harness and one model (`claude-sonnet-5-5`). Each of the 51 placement cases has three answers or more. The build changed after each correction, so the runs are on 14 builds. Three cases ran on the release build `c813ff49`: Overwolf, Trophy, and `reward-moment-buyer-counts`. On the last runs of each case, 98 of 98 units are in the same place in every run, and each of the 14 proposed lines has the same result and failed step. These runs are rehearsals. They do not count for 1.0.0.
+- **All 97 expected values are drafts.** The owner has confirmed none for the form input.
 - **The forms of the cases:** Claude wrote them. The owner reviewed the general rules and each listed choice on 2026-12-23 (`tests/FORM_REVIEW.md`).
 - **No tool has tested the helper against a model.** Its tests check its script and its files only.
 - **The light chain is not tested.**
