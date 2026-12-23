@@ -286,6 +286,9 @@ def validate_units(units, data):
             if not entry.get("mapping_rows"):
                 problems.append("unit %s: field 'mapping_rows' is missing" % ident)
             covered.update(entry.get("mapping_rows", []))
+    for row in units.get("any_format_rows", []):
+        if rows.get(row) != "active":
+            problems.append("any_format_rows names %s, which is not an active mapping row" % row)
     for row in sorted(covered):
         if rows.get(row) != "active":
             problems.append("data/units.yaml names %s, which is not an active mapping row" % row)

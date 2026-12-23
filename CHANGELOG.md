@@ -342,6 +342,16 @@ Reason: the owner found a wrong result in the review of case 03 (the stopping ru
 - **`tests/runs/2026-12-23-v0.10.0-review-forms/`, new,** on build `0e1e0884`, with the reviewed forms. Cases 22, 29, and `ad-funded-cloud-access`, three runs each. 8 of 9 first answers passed the check, and 9 of 9 after the correction, with no difference from the draft values. Every unit, result, and failed step agrees: case 22 is "Not a boundary" at F-3, case 29 is Placed in Performance, and the ad block is unplaced. No run asked about the payer of `ad-funded-cloud-access`. Cost: 0.37 USD.
 - **The one failure is the open question of the format value.** In one run of case 29, the answer cited M-18 only, and the check required U-14 (an action offer), although the form says that the text does not name the format. The corrected answer passed with U-14. The other two runs cited more rows and wrote `not_stated`. Not changed.
 
+**A row that can carry any format does not decide the format**
+
+Reason: the owner accepted the correction on 2026-12-23. The check took `format_id` from the cited rows. An answer cites Performance (M-18) for its line, because the price basis sends any format there (SR-price-basis, statement 2). M-18 is also the one row of the action offer (U-14), so the check required U-14 for a sponsored unit and for an interstitial. M-06 and M-19 also choose the line by the price basis, but they keep their own format, so they decide it correctly.
+
+- **`data/units.yaml` has a new list, `any_format_rows`,** with M-18. The build fails if it names a row that is not active.
+- **`check.py`:** a row of that list does not decide `format_id`. If it is the only cited row, the check accepts `not_stated` and the row's own format. With another row, the other row decides: an interstitial that cites M-01 and M-18 cannot be U-14. M-01 names two formats (display and portal), so the check also accepts `not_stated` there.
+- **`SKILL.md`:** `format_id` names what is shown. A row cited for another reason (a payment, targeting, or a row of `any_format_rows`) does not decide it.
+- **Two new tests.** The failed answer of case 29 passes the new check.
+- **The manifest hash of both skills changes.**
+
 ## 0.9.1 — 2026-12-13
 
 Reason: seven weaknesses block a 1.0.0 release (no CI, moving instruction numbers, drafts, few runs, one vendor, three unchecked rules, no freeze policy). 0.9.1 builds the tools that remove them. It does not release 1.0.0. No rule, note, check, requirement, scope item, second rule, form step, or mapping row changes. No placement result changes.

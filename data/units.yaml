@@ -12,6 +12,10 @@ special_price_bases: ["not_stated"]
 # Mapping rows whose item has no format: bundles (M-09, M-17), presence or objectives inside play
 # (M-22, M-27, M-28), payment in kind (M-23), and targeting (M-24).
 no_format_rows: ["M-09", "M-17", "M-22", "M-23", "M-24", "M-27", "M-28"]
+# Mapping rows that an answer can cite for their line, whatever the format of the unit. Such a
+# row does not decide format_id (SKILL.md). Performance (M-18): the price basis sends any format
+# there (SR-price-basis, statement 2). A future row of the same kind joins this list.
+any_format_rows: ["M-18"]
 others:
   - id: "U-01"
     title: "Display"

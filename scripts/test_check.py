@@ -551,6 +551,24 @@ class AgainstTheForm(unittest.TestCase):
         placed["items"][0]["format_id"] = "not_stated"
         self.assertEqual(len(self.errors(placed, form)), 1)
 
+    def test_a_row_that_can_carry_any_format_does_not_decide_the_format(self):
+        # Case 29: a unit in Performance that cites only M-18 is not an action offer (U-14).
+        form = checked(FORM_LINES.replace("Description: Onsite placements", "Description: Interstitial ads in games")
+                       .replace("Price basis: not stated", "Price basis: P-04")
+                       .replace("Counter: The seller's ad server", "Counter: A measurement partner")
+                       .replace("Hosts: not stated", "Hosts: seller"))
+        answer = form_offer(form)
+        item = dict(performance_item(), hosts=["seller"], price_basis="Install or action", item="Interstitial ads in games")
+        answer["items"] = [item]
+        for value, errors in (("not_stated", 0), ("U-14", 0), ("U-01", 1)):
+            item["format_id"] = value
+            self.assertEqual(len(self.errors(answer, form)), errors, value)
+        # M-01 names two formats (display and portal), so the check accepts not_stated there too.
+        item["cite"] = ["M-01", "M-18", "N-5", "N-10"]
+        for value, errors in (("U-01", 0), ("not_stated", 0), ("U-14", 1)):
+            item["format_id"] = value
+            self.assertEqual(len(self.errors(answer, form)), errors, ("M-01", value))
+
     def test_an_error_names_the_unit_of_the_entry(self):
         self.assertEqual(check.locate("items", 3, {"unit": 5}), "items[3] (unit 5)")
         self.assertEqual(check.locate("items", 3, {"unit": "5"}), "items[3]")

@@ -151,7 +151,7 @@ Fields:
 | `item` | Required on every entry of these four lists. A short name for the unit. |
 | `items[].line`, `compare_with` | A placed unit has `line`, `compare_with`, and `cite`. |
 | `items[].unplaced` | `true` for an unplaced unit. It then has `reason` and `cite`, and no `line`. |
-| `items[].format_id` | If the checked form has a `format_id` that is not `not_stated`, copy it. If not, write the format of the mapping row that the entry cites (`data/units.yaml`). Write `not_stated` if the rows have more than one format, or none, or if the entry is unplaced. |
+| `items[].format_id` | It names what is shown. If the checked form has a `format_id` that is not `not_stated`, copy it. If not, write the format of the cited mapping row that names what is shown (`data/units.yaml`), for example M-01 for an interstitial. A row that you cite for another reason does not decide it: a payment (M-23), targeting (M-24), or a row in `any_format_rows` of `data/units.yaml`, such as Performance (M-18), which a price basis can choose for any format. If only such a row is cited, write `not_stated`. Write `not_stated` also if the other rows have more than one format, or none, or if the entry is unplaced. |
 | `items[].price_basis_id` | If the checked form has a `price_basis_id`, copy it. If not, choose the ID in `data/units.yaml` that fits the words of the form. Write `P-08` if none fits. |
 | `hosts`, `counter`, `price_basis` | The values of the checked form, with the same words. `hosts` is a list. Required when the entry cites a listed ID or is placed in performance (see below). |
 | `cite` | A list of IDs. Use mapping rows (M-), reading notes (N-), checks (C-), requirements (R-), scope items (S-), second rules (SR-), and form steps (F-). |

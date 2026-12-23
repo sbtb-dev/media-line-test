@@ -167,6 +167,7 @@ def check_answer(answer, data, version, form=None, units_data=None):
     lines = line_names(data)
     units_data = units_data if units_data is not None else load_data(UNITS_FILE)
     row_formats = formats_of_rows(units_data)
+    any_format = set(units_data.get("any_format_rows", []))
     active_units = {e["id"] for e in units_data["others"] if e.get("status") == "active"}
     form_units = {u["unit"]: u for u in form["units"]} if form else {}
 
@@ -239,9 +240,16 @@ def check_answer(answer, data, version, form=None, units_data=None):
         if stated and stated != "not_stated" and not answered(entry.get("unit"), "format"):
             allowed = {stated}
         else:
-            allowed = set()
+            allowed, own = set(), set()
             for cite in cites if isinstance(cites, list) else []:
-                allowed |= row_formats.get(cite, set()) if isinstance(cite, str) else set()
+                if not isinstance(cite, str):
+                    continue
+                # A row that can carry any format is cited for its line, not for the format.
+                (own if cite in any_format else allowed).update(row_formats.get(cite, set()))
+            if not allowed:
+                allowed = set(own)
+                if own:
+                    allowed |= {"not_stated", None}
             if len(allowed) != 1 or form is None or entry.get("unplaced") is True:
                 # An unplaced unit cites the rows that it could not choose between.
                 # They do not decide its format.

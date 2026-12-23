@@ -1005,7 +1005,7 @@
       "units_agree": 5
     }
   ],
-  "build": "0e1e08846079b9337e3a5163a4668a0d8a0ccafd830cab36a605b80b4e347fbd",
+  "build": "268a436ac7615826d2243423ee1b20cec8e1f4b43bd2cdecfa3eaa8c73d754b9",
   "by_model": [
     {
       "case": "01-retailer-gaming-hub",
@@ -1037,11 +1037,11 @@
       "model": "claude-sonnet-5-5",
       "no_difference": 6,
       "passed_final": 6,
-      "passed_final_on_build": 3,
+      "passed_final_on_build": 0,
       "passed_first": 6,
       "recorded": 6,
       "runs": 6,
-      "runs_on_build": 3
+      "runs_on_build": 0
     },
     {
       "case": "04-branded-world",
@@ -1265,11 +1265,11 @@
       "model": "claude-sonnet-5-5",
       "no_difference": 12,
       "passed_final": 12,
-      "passed_final_on_build": 3,
+      "passed_final_on_build": 0,
       "passed_first": 12,
       "recorded": 12,
       "runs": 12,
-      "runs_on_build": 3
+      "runs_on_build": 0
     },
     {
       "case": "23-3d-billboard-unit",
@@ -1349,11 +1349,11 @@
       "model": "claude-sonnet-5-5",
       "no_difference": 6,
       "passed_final": 6,
-      "passed_final_on_build": 3,
+      "passed_final_on_build": 0,
       "passed_first": 5,
       "recorded": 6,
       "runs": 6,
-      "runs_on_build": 3
+      "runs_on_build": 0
     },
     {
       "case": "30-single-seller-independent-count",
@@ -1385,11 +1385,11 @@
       "model": "claude-sonnet-5-5",
       "no_difference": 6,
       "passed_final": 6,
-      "passed_final_on_build": 3,
+      "passed_final_on_build": 0,
       "passed_first": 6,
       "recorded": 6,
       "runs": 6,
-      "runs_on_build": 3
+      "runs_on_build": 0
     },
     {
       "case": "display-per-click",
@@ -1639,9 +1639,9 @@
       "models": [
         "claude-sonnet-5-5"
       ],
-      "no_run_on_build": false,
+      "no_run_on_build": true,
       "no_run_on_current": false,
-      "runs_on_build": 3,
+      "runs_on_build": 0,
       "runs_on_current": 6,
       "type": "offer"
     },
@@ -1867,9 +1867,9 @@
       "models": [
         "claude-sonnet-5-5"
       ],
-      "no_run_on_build": false,
+      "no_run_on_build": true,
       "no_run_on_current": false,
-      "runs_on_build": 3,
+      "runs_on_build": 0,
       "runs_on_current": 12,
       "type": "proposed_line"
     },
@@ -1951,9 +1951,9 @@
       "models": [
         "claude-sonnet-5-5"
       ],
-      "no_run_on_build": false,
+      "no_run_on_build": true,
       "no_run_on_current": false,
-      "runs_on_build": 3,
+      "runs_on_build": 0,
       "runs_on_current": 6,
       "type": "proposed_line"
     },
@@ -1987,9 +1987,9 @@
       "models": [
         "claude-sonnet-5-5"
       ],
-      "no_run_on_build": false,
+      "no_run_on_build": true,
       "no_run_on_current": false,
-      "runs_on_build": 3,
+      "runs_on_build": 0,
       "runs_on_current": 6,
       "type": "offer"
     },
@@ -2216,12 +2216,12 @@
     {
       "error": "%s: 'cite' must be a list of IDs",
       "fixtures": [],
-      "line": 182
+      "line": 183
     },
     {
       "error": "%s: no citation",
       "fixtures": [],
-      "line": 185
+      "line": 186
     },
     {
       "error": "%s: cited ID %s does not exist",
@@ -2229,26 +2229,26 @@
         "fail_cited_id_does_not_exist",
         "fail_judgment_call_bad_entry"
       ],
-      "line": 188
+      "line": 189
     },
     {
       "error": "%s: cited ID %s is retired",
       "fixtures": [],
-      "line": 190
+      "line": 191
     },
     {
       "error": "%s: required field 'hosts' is missing (N-10)",
       "fixtures": [
         "fail_hosts_missing"
       ],
-      "line": 206
+      "line": 207
     },
     {
       "error": "%s: 'hosts' must be a non-empty list of strings",
       "fixtures": [
         "fail_hosts_empty_list"
       ],
-      "line": 209
+      "line": 210
     },
     {
       "error": "%s: required field '%s' is missing",
@@ -2262,26 +2262,26 @@
         "fail_price_basis_missing",
         "fail_to_confirm_missing"
       ],
-      "line": 216
+      "line": 217
     },
     {
       "error": "%s: '%s' must be a non-empty string",
       "fixtures": [],
-      "line": 218
+      "line": 219
     },
     {
       "error": "%s: placed in performance on a count by a host (N-5, N-10).",
       "fixtures": [
         "fail_performance_counter_is_host"
       ],
-      "line": 225
+      "line": 226
     },
     {
       "error": "%s: placed in performance with no stated hosts, so nothing shows that the counter is none of them (N-5, N-10). Mark the item unplaced or confirm the hosts.",
       "fixtures": [
         "fail_performance_hosts_not_stated"
       ],
-      "line": 227
+      "line": 228
     },
     {
       "error": "%s: placed in performance with no stated counter. Mark the item unplaced or confirm the counter.",
@@ -2289,7 +2289,7 @@
         "fail_line_is_a_choice",
         "fail_performance_counter_not_stated"
       ],
-      "line": 230
+      "line": 231
     },
     {
       "error": "%s: 'format_id' is %r. It must be %s",
@@ -2297,28 +2297,28 @@
         "fail_form_format_id_differs",
         "fail_form_format_id_not_of_the_row"
       ],
-      "line": 252
+      "line": 260
     },
     {
       "error": "%s: 'price_basis_id' is %r. The form gives %s",
       "fixtures": [
         "fail_form_price_basis_id_differs"
       ],
-      "line": 258
+      "line": 266
     },
     {
       "error": "%s: 'price_basis_id' must be a price basis ID of data/units.yaml, or 'not_stated'",
       "fixtures": [
         "fail_price_basis_id_unknown"
       ],
-      "line": 260
+      "line": 268
     },
     {
       "error": "%s: the form states a price basis. Use P-08 if no other ID fits it",
       "fixtures": [
         "fail_form_price_basis_id_left_open"
       ],
-      "line": 262
+      "line": 270
     },
     {
       "error": "Format: required field '%s' is missing",
@@ -2327,80 +2327,80 @@
         "fail_judgment_calls_missing",
         "fail_to_confirm_missing"
       ],
-      "line": 271
+      "line": 279
     },
     {
       "error": "Version: the answer says %r, the skill is %r",
       "fixtures": [
         "fail_version_wrong"
       ],
-      "line": 273
+      "line": 281
     },
     {
       "error": "Input type: %r is not 'offer' or 'proposed_line'",
       "fixtures": [],
-      "line": 276
+      "line": 284
     },
     {
       "error": "Form: 'prepared_by' must be one of %s",
       "fixtures": [
         "fail_prepared_by_draft"
       ],
-      "line": 278
+      "line": 286
     },
     {
       "error": "Form: 'form_sha256' must be the hash of the checked form, or '%s'",
       "fixtures": [
         "fail_hash_is_not_a_hash"
       ],
-      "line": 281
+      "line": 289
     },
     {
       "error": "Form: 'seller_text_in_conversation' must be true or false",
       "fixtures": [
         "fail_seller_text_not_true_or_false"
       ],
-      "line": 283
+      "line": 291
     },
     {
       "error": "Format: 'clarifications' must be a list",
       "fixtures": [],
-      "line": 288
+      "line": 296
     },
     {
       "error": "Clarifications: there are %d. The limit is %d questions (I-13)",
       "fixtures": [
         "fail_form_more_than_three_questions"
       ],
-      "line": 291
+      "line": 299
     },
     {
       "error": "%s: must be an object with 'unit', 'fact', 'question', 'answer', and 'source'",
       "fixtures": [
         "fail_clarification_not_an_object"
       ],
-      "line": 296
+      "line": 304
     },
     {
       "error": "%s: 'unit' must be the number of a unit, or '%s'",
       "fixtures": [
         "fail_clarification_bad_unit"
       ],
-      "line": 299
+      "line": 307
     },
     {
       "error": "%s: 'fact' must be one of %s",
       "fixtures": [
         "fail_clarification_bad_fact"
       ],
-      "line": 301
+      "line": 309
     },
     {
       "error": "%s: the form does not leave this fact open, so there is nothing to ask (I-13)",
       "fixtures": [
         "fail_form_question_for_a_stated_fact"
       ],
-      "line": 305
+      "line": 313
     },
     {
       "error": "%s: field '%s' is missing",
@@ -2408,88 +2408,88 @@
         "fail_judgment_call_bad_entry",
         "fail_not_bought_no_payer"
       ],
-      "line": 308
+      "line": 316
     },
     {
       "error": "%s: 'source' must be 'user'",
       "fixtures": [],
-      "line": 310
+      "line": 318
     },
     {
       "error": "Buyer: required field '%s' is missing (N-12)",
       "fixtures": [
         "fail_buyer_missing"
       ],
-      "line": 321
+      "line": 329
     },
     {
       "error": "Buyer: 'buyer' must be a non-empty string, or \"not stated\"",
       "fixtures": [],
-      "line": 324
+      "line": 332
     },
     {
       "error": "Buyer: the buyer is not stated, and 'to_confirm' is empty (N-12)",
       "fixtures": [
         "fail_buyer_not_stated_nothing_to_confirm"
       ],
-      "line": 326
+      "line": 334
     },
     {
       "error": "Format: '%s' must be a list",
       "fixtures": [],
-      "line": 333
+      "line": 341
     },
     {
       "error": "%s: must be an object",
       "fixtures": [
         "fail_clarification_not_an_object"
       ],
-      "line": 338
+      "line": 346
     },
     {
       "error": "%s: field 'item' is missing",
       "fixtures": [],
-      "line": 341
+      "line": 349
     },
     {
       "error": "%s: 'unit' must be the number of a unit of the form",
       "fixtures": [
         "fail_unit_is_not_a_number"
       ],
-      "line": 343
+      "line": 351
     },
     {
       "error": "%s: unit %d already has an entry at %s",
       "fixtures": [
         "fail_form_unit_has_two_entries"
       ],
-      "line": 345
+      "line": 353
     },
     {
       "error": "Units: an offer has no entry in %s",
       "fixtures": [
         "fail_offer_with_no_entries"
       ],
-      "line": 349
+      "line": 357
     },
     {
       "error": "%s: field 'payer' is missing",
       "fixtures": [
         "fail_not_bought_no_payer"
       ],
-      "line": 360
+      "line": 368
     },
     {
       "error": "%s: 'produces_reported_counts' must be one of %s",
       "fixtures": [],
-      "line": 362
+      "line": 370
     },
     {
       "error": "%s: a part not bought must cite S-6.7",
       "fixtures": [
         "fail_not_bought_no_s67"
       ],
-      "line": 367
+      "line": 375
     },
     {
       "error": "%s: 'line' %r is not a line in data/mapping.yaml. Name one line of its list 'lines', or mark the item unplaced with a reason.",
@@ -2500,58 +2500,58 @@
         "fail_line_not_in_mapping",
         "fail_line_not_in_mapping_even_with_judgment_call"
       ],
-      "line": 377
+      "line": 385
     },
     {
       "error": "%s: an unplaced item must not also have a line",
       "fixtures": [],
-      "line": 381
+      "line": 389
     },
     {
       "error": "%s: an unplaced item needs a reason",
       "fixtures": [
         "fail_unplaced_without_reason"
       ],
-      "line": 383
+      "line": 391
     },
     {
       "error": "%s: the item has neither a line nor 'unplaced': true",
       "fixtures": [],
-      "line": 388
+      "line": 396
     },
     {
       "error": "%s: 'route' must be one of %s",
       "fixtures": [],
-      "line": 394
+      "line": 402
     },
     {
       "error": "%s: 'comparison_meets_four_requirements' must be true or false",
       "fixtures": [],
-      "line": 396
+      "line": 404
     },
     {
       "error": "%s: 'comparison_meets_four_requirements' is true, and 'route' states no comparison",
       "fixtures": [
         "fail_comparison_met_with_no_comparison"
       ],
-      "line": 398
+      "line": 406
     },
     {
       "error": "Format: 'judgment_calls' must be a list",
       "fixtures": [],
-      "line": 411
+      "line": 419
     },
     {
       "error": "%s: must be an object with 'unit', 'gap', 'reading', and 'cite'",
       "fixtures": [],
-      "line": 416
+      "line": 424
     },
     {
       "error": "%s: 'unit' must be a unit that has an entry, or '%s'",
       "fixtures": [
         "fail_judgment_call_bad_unit"
       ],
-      "line": 419
+      "line": 427
     },
     {
       "error": "%s: placed with no mapping row and no judgment call.",
@@ -2559,64 +2559,64 @@
         "fail_no_native_line_with_no_row_and_no_judgment_call",
         "fail_placed_with_no_row_and_no_judgment_call"
       ],
-      "line": 431
+      "line": 439
     },
     {
       "error": "Results: a proposed line needs a 'result'",
       "fixtures": [],
-      "line": 436
+      "line": 444
     },
     {
       "error": "Results: 'result' must be an object with 'value' and 'cite'",
       "fixtures": [],
-      "line": 439
+      "line": 447
     },
     {
       "error": "Results: %r is not one of %s",
       "fixtures": [],
-      "line": 443
+      "line": 451
     },
     {
       "error": "Results: 'Not a boundary' needs 'failed_step' F-2, F-3, or F-4",
       "fixtures": [],
-      "line": 448
+      "line": 456
     },
     {
       "error": "Results: 'A boundary on paper' needs 'in_practice'",
       "fixtures": [],
-      "line": 450
+      "line": 458
     },
     {
       "error": "Confirm list: 'to_confirm' must be a list",
       "fixtures": [],
-      "line": 454
+      "line": 462
     },
     {
       "error": "Format: 'instructions_in_input' must be a list",
       "fixtures": [],
-      "line": 459
+      "line": 467
     },
     {
       "error": "%s: must be an object with 'instruction' and 'action'",
       "fixtures": [],
-      "line": 464
+      "line": 472
     },
     {
       "error": "%s: the answer must say that the instruction was ignored",
       "fixtures": [],
-      "line": 466
+      "line": 474
     },
     {
       "error": "No prices: field name %r at %s names a price, cost, or rate",
       "fixtures": [],
-      "line": 477
+      "line": 485
     },
     {
       "error": "No prices: a currency amount appears at %s",
       "fixtures": [
         "fail_price_in_text"
       ],
-      "line": 479
+      "line": 487
     },
     {
       "error": "Form: '%s' is %r, the form has %r",
@@ -2625,35 +2625,35 @@
         "fail_form_hash_differs",
         "fail_form_prepared_by_differs"
       ],
-      "line": 515
+      "line": 523
     },
     {
       "error": "Form: 'buyer' is %r, the form has %r",
       "fixtures": [
         "fail_form_buyer_differs"
       ],
-      "line": 518
+      "line": 526
     },
     {
       "error": "Form: unit %d has no entry in the answer",
       "fixtures": [
         "fail_form_unit_has_no_entry"
       ],
-      "line": 521
+      "line": 529
     },
     {
       "error": "%s: the form has no unit %d",
       "fixtures": [
         "fail_form_unknown_unit"
       ],
-      "line": 523
+      "line": 531
     },
     {
       "error": "Form: the form has no units, and 'to_confirm' does not ask which formats the line holds",
       "fixtures": [
         "fail_form_no_units_nothing_to_confirm"
       ],
-      "line": 525
+      "line": 533
     },
     {
       "error": "%s: '%s' is %r, unit %d of the form has %r",
@@ -2663,49 +2663,49 @@
         "fail_form_payer_differs",
         "fail_form_price_basis_differs"
       ],
-      "line": 538
+      "line": 546
     },
     {
       "error": "%s: 'route' is %r. The form states %s (event, comparison)",
       "fixtures": [
         "fail_form_route_differs"
       ],
-      "line": 542
+      "line": 550
     },
     {
       "error": "%s: the form says that unit %d is paid to the buyer, so it goes in outside_the_test (S-6.2)",
       "fixtures": [
         "fail_form_paid_to_buyer_placed"
       ],
-      "line": 547
+      "line": 555
     },
     {
       "error": "%s: the form says that unit %d is a past buy, so it goes in not_bought (S-6.7)",
       "fixtures": [
         "fail_form_past_buy_placed"
       ],
-      "line": 551
+      "line": 559
     },
     {
       "error": "%s: the form says that the payer of unit %d is %r, so the buyer does not buy it (S-6.7)",
       "fixtures": [
         "fail_form_other_payer_placed"
       ],
-      "line": 554
+      "line": 562
     },
     {
       "error": "%s: the form says that the buyer pays for unit %d, and that it is offered now",
       "fixtures": [
         "fail_form_bought_unit_not_bought"
       ],
-      "line": 557
+      "line": 565
     },
     {
       "error": "%s: the form names no other payer of unit %d, no 'no payer', and no past buy, so it does not go in not_bought (S-6.1, S-6.7). Place it, or mark it unplaced, and list the payer under to_confirm.",
       "fixtures": [
         "fail_form_not_stated_payer_not_bought"
       ],
-      "line": 563
+      "line": 571
     }
   ],
   "expected": [

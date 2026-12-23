@@ -30,6 +30,9 @@ class Units(unittest.TestCase):
     def test_an_unknown_mapping_row(self):
         self.assertIn("M-99", self.problems(lambda u: u["others"][0]["mapping_rows"].append("M-99")))
 
+    def test_an_unknown_row_that_can_carry_any_format(self):
+        self.assertIn("M-99", self.problems(lambda u: u.update(any_format_rows=["M-18", "M-99"])))
+
     def test_a_mapping_row_with_no_format(self):
         self.assertIn("M-04", self.problems(
             lambda u: [e.update(mapping_rows=["M-03"]) for e in u["others"] if e["id"] == "U-03"]))
