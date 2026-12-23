@@ -8,17 +8,13 @@ This case tests an offer that more than one row can fit, with a price on an outc
 - Hosts: Trophy and the game studio. Trophy sells the offer, and the studio is paid on the buy.
 - The subscription and the share of the budget are terms (N-2). They are not units.
 
-## Open: the owner decides
+## The row: M-16, promotions (the owner's choice, 2026-12-23)
 
-Three rows can fit. No row, note, or rule chooses between them for this offer, so the answer needs a judgment call.
+Three rows could fit. The owner chose M-16.
 
-| Row | For | Against |
-|---|---|---|
-| M-18, performance | The price is for each conversion, on the buyer's own site or store. | The counter is not stated. |
-| M-16, promotions | N-11: a reward that is a code or an entry is a promotion. | The price is not for each entry or redemption, as far as the text says. |
-| M-28, no native line | A player must reach a moment inside play. | The game has the moment without the brand. The buyer only chooses it. |
-
-If the buyer counts the conversions, performance is probable.
+- **M-16, promotions.** The buyer's reward is a discount or a product. A discount given to a player is a code, and a product is a sample. A reward that is a code or an entry is a promotion (N-11). The answer cites M-16.
+- **Not M-28.** The moment is in a game that the buyer's audience already plays. The buyer adds its reward to the moment, and sets or changes no goal inside play (the decision term "A brand's objective inside play").
+- **M-18 is a line, not the row.** The line of the promotion follows its price basis (SR-price-basis). If a conversion is the redemption of the reward, the line is Promotions. If it is another outcome on the buyer's side, and a party that is none of the hosts counts it, the line is Performance. While the counter is not stated, the unit is unplaced.
 
 `to_confirm` asks:
 

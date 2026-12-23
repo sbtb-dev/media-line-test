@@ -41,7 +41,7 @@ The rules that all forms follow. The owner accepted the four on 2026-12-23.
 | social-per-engagement | Claude wrote the text and the form. The social network is a host and the counter. **Accepted by the owner, 2026-12-23.** |
 | display-per-click, listing-per-install, sweepstakes-per-redemption | Claude wrote the texts and the forms. Each tests one statement of SR-price-basis. **Accepted by the owner, 2026-12-23.** |
 | twitch, both | The payer of the publishers' Drops campaigns is `not stated`, although the description names the publishers: the text does not say who pays for them. **Accepted by the owner, 2026-12-23.** |
-| trophy-2026-12 | One unit. The two fixed fees are in `Terms`. The Wendy's and Chipotle campaigns are not units, because the text does not say that the seller ran them. The counter is `not stated`. The choice between three rows is open (see its `expected.md`). **Accepted by the owner, 2026-12-23.** The choice of row is still open. |
+| trophy-2026-12 | One unit. The two fixed fees are in `Terms`. The Wendy's and Chipotle campaigns are not units, because the text does not say that the seller ran them. The counter is `not stated`. The choice between three rows is open (see its `expected.md`). **Accepted by the owner, 2026-12-23.** The owner chose row M-16 on the same day. |
 | twitch, both | The parts of the sponsorship are not a unit, because the text names none. In the publisher's view, the campaigns are two units: the buyer's own, and those of the other publishers. **Accepted by the owner, 2026-12-23.** |
 
 ## How to review

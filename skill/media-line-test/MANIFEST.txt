@@ -5,7 +5,7 @@ SHA-256 of each file:
 53effd1d07847f46a695e931d2a68b7ceb9e36f102b430ba43ec25f285b1857b  SKILL.md
 2807e9d7d95f2ca2f1b35dc3543d82073dfbe9d9eba644bc32260860a6101e1f  data/mapping.yaml
 112c11436edcaf96b1f02ffd0147ebfbc5dabaa025144936047abdad3e525b7a  data/units.yaml
-7cc0d7308d5da63201284764cbad23c1b7af4f1605303518455312c18040d68e  references/DECISION_TERMS.md
+7cf13ffa6069b02beada480ff019858ddbbd1a683d96423bb62af9e35886e16f  references/DECISION_TERMS.md
 57ea2f93ca9d6df3600a68ba52ef4a2d3a27203930d6dfb1c2ed0bb511d1c59b  references/GLOSSARY.md
 e4e99d2fd7cbb661f792d4a6d5540e8764e4618635fdb3e8350d46be31c38a99  references/INPUT_FORM.md
 3e13e1d8dcd9bb74d78c685cf2013a5ba4c0d06eba2cf90bd2371e09952b36f2  references/INSTRUCTIONS.md
@@ -17,4 +17,4 @@ e715044742e204d9e7ee7d86038e257a012d317b4e68be6c98df862db99663bf  references/RUL
 a973ca417464fdf112ecb13543bcee0b96b657c7c9b77704e3673af9a99945dc  scripts/check.py
 1513c6e6f40b24096d146e829d5c37eacca2c5c974ff91401c5868e8e8d6a850  scripts/check_form.py
 
-SHA-256 of the sorted list of file hashes (one hash per line): 268a436ac7615826d2243423ee1b20cec8e1f4b43bd2cdecfa3eaa8c73d754b9
+SHA-256 of the sorted list of file hashes (one hash per line): 9eb0dcc232c5e8e58da6a968ea48a2b6b942de2e83be5ebfce8547a2d33fc0f4

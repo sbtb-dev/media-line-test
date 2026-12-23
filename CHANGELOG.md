@@ -30,6 +30,7 @@ This repository uses semantic versions.
 - **Sponsorship of a property** (M-09) is apart from an event made for the buyer (M-17).
 - **Row M-05 ("immersive" formats) is retired.** An image is Display and a video is Video, by the format. A portal unit is Display (M-01). Before, the row gave "Display or video" with nothing to decide it.
 - **A payer or a status "not stated"** does not put a unit under "not bought".
+- **A reward on a moment that a game already has** is placed by N-11, for example as a promotion (M-16). Only a goal that the brand sets or changes inside play is an objective (M-28).
 - **The rule** (`line-test/RULE.md`) does not change in meaning. It says "buying route" for the deal term, because "route" now names only a currency or a record.
 
 *Earlier answers*
@@ -43,7 +44,7 @@ This repository uses semantic versions.
 - **The forms of the cases:** Claude wrote them. The owner reviewed the general rules and each listed choice on 2026-12-23 (`tests/FORM_REVIEW.md`).
 - **No tool has tested the helper against a model.** Its tests check its script and its files only.
 - **The light chain is not tested.**
-- **Open questions:** which mapping row fits the Trophy offer (M-16, M-18, or M-28). The format ID of a unit that a price basis places in Performance can differ between runs. Condition 4 does not count it. One unit with two price bases is not covered.
+- **Open questions:** an interstitial priced per install often has the format ID `not_stated`, not Display. Condition 4 does not count it. One unit with two price bases is not covered.
 
 The full record of the changes follows.
 
@@ -352,6 +353,15 @@ Reason: the owner accepted the correction on 2026-12-23. The check took `format_
 - **Two new tests.** The failed answer of case 29 passes the new check.
 - **The manifest hash of both skills changes.**
 - **`tests/runs/2026-12-23-v0.10.0-format-rows/`, new,** on this build (`268a436a`). Cases 29, `fact-reply-names-a-line`, and `independent-mmp-installs`, three runs each. 9 of 9 first answers passed the check, with no difference from the draft values. Every unit and result agrees. No answer wrote U-14. Case 29: `not_stated` in 3 of 3. The two interstitial cases: `not_stated` in 5 of 6, and U-01 in 1, the one answer that cited M-01. `SKILL.md` names M-01 for an interstitial, but most answers cited only M-18. Condition 4 does not count `format_id`. Not changed. Cost: 0.36 USD.
+
+**The row of the Trophy offer**
+
+Reason: the owner decided the open question of `trophy-2026-12` on 2026-12-23. Three rows could fit, and no test chose between them.
+
+- **Row M-16.** The buyer's reward is a discount or a product: a code or a sample, so a promotion (N-11). The line follows the price basis. While the counter is not stated, the unit is unplaced, as before.
+- **`DECISION_TERMS.md` has a new term, "A brand's objective inside play (M-28), and not a reward on a moment that the game already has".** Yes: the brand sets or changes a goal inside play. No: the buyer adds its reward to a moment that the game has without the brand. Place the reward by N-11. Not stated: ask, and with no answer, unplaced. Overwolf unit 9, "achievement rewards built around the buyer's brand", stays M-28.
+- **The case** pins the cite M-16 as a draft. Its "Open" table in `expected.md` is now the decision.
+- **The manifest hash of both skills changes.**
 
 ## 0.9.1 — 2026-12-13
 

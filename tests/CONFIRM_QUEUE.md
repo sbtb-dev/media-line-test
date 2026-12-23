@@ -8,7 +8,7 @@ This worksheet is for the owner. It lists each draft expected value, and what ea
 
 **What it does not show.** A run that agrees with a draft value does not show that the value is right. A model's answer is not a record. Only the owner sets `"status": "confirmed"`, by hand, in the `expected.json` file. This script never changes an `expected.json` file. See `CONTRIBUTING.md`.
 
-Draft values: **95**. With at least one run on 0.10.0: **95**. With no run: **0**.
+Draft values: **96**. With at least one run on 0.10.0: **96**. With no run: **0**.
 
 ## Values with runs
 
@@ -945,6 +945,14 @@ Draft values: **95**. With at least one run on 0.10.0: **95**. With no run: **0*
   - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-13/trophy-2026-12/rep-1: agrees. line match
   - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-13/trophy-2026-12/rep-2: agrees. line match
   - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-13/trophy-2026-12/rep-3: agrees. line match
+
+### trophy-2026-12: reward for a moment, `cites`
+
+- File: `tests/cases/trophy-2026-12/expected.json`. Draft value: `M-16`.
+- Runs: 3. In agreement: 0.
+  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-13/trophy-2026-12/rep-1: DIFFERS. cites ABSENT (M-16)
+  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-13/trophy-2026-12/rep-2: DIFFERS. cites ABSENT (M-16)
+  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-13/trophy-2026-12/rep-3: DIFFERS. cites ABSENT (M-16)
 
 ## Values with no run on 0.10.0
 

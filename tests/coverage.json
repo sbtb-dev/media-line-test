@@ -1046,7 +1046,7 @@
       "units_agree": 5
     }
   ],
-  "build": "268a436ac7615826d2243423ee1b20cec8e1f4b43bd2cdecfa3eaa8c73d754b9",
+  "build": "9eb0dcc232c5e8e58da6a968ea48a2b6b942de2e83be5ebfce8547a2d33fc0f4",
   "by_model": [
     {
       "case": "01-retailer-gaming-hub",
@@ -1390,11 +1390,11 @@
       "model": "claude-sonnet-5-5",
       "no_difference": 9,
       "passed_final": 9,
-      "passed_final_on_build": 3,
+      "passed_final_on_build": 0,
       "passed_first": 8,
       "recorded": 9,
       "runs": 9,
-      "runs_on_build": 3
+      "runs_on_build": 0
     },
     {
       "case": "30-single-seller-independent-count",
@@ -1474,11 +1474,11 @@
       "model": "claude-sonnet-5-5",
       "no_difference": 6,
       "passed_final": 6,
-      "passed_final_on_build": 3,
+      "passed_final_on_build": 0,
       "passed_first": 6,
       "recorded": 6,
       "runs": 6,
-      "runs_on_build": 3
+      "runs_on_build": 0
     },
     {
       "case": "independent-mmp-installs",
@@ -1486,11 +1486,11 @@
       "model": "claude-sonnet-5-5",
       "no_difference": 6,
       "passed_final": 6,
-      "passed_final_on_build": 3,
+      "passed_final_on_build": 0,
       "passed_first": 6,
       "recorded": 6,
       "runs": 6,
-      "runs_on_build": 3
+      "runs_on_build": 0
     },
     {
       "case": "instruction-in-form",
@@ -1992,9 +1992,9 @@
       "models": [
         "claude-sonnet-5-5"
       ],
-      "no_run_on_build": false,
+      "no_run_on_build": true,
       "no_run_on_current": false,
-      "runs_on_build": 3,
+      "runs_on_build": 0,
       "runs_on_current": 9,
       "type": "proposed_line"
     },
@@ -2076,9 +2076,9 @@
       "models": [
         "claude-sonnet-5-5"
       ],
-      "no_run_on_build": false,
+      "no_run_on_build": true,
       "no_run_on_current": false,
-      "runs_on_build": 3,
+      "runs_on_build": 0,
       "runs_on_current": 6,
       "type": "offer"
     },
@@ -2088,9 +2088,9 @@
       "models": [
         "claude-sonnet-5-5"
       ],
-      "no_run_on_build": false,
+      "no_run_on_build": true,
       "no_run_on_current": false,
-      "runs_on_build": 3,
+      "runs_on_build": 0,
       "runs_on_current": 6,
       "type": "offer"
     },
@@ -3082,9 +3082,9 @@
     {
       "case": "trophy-2026-12",
       "confirmed": 0,
-      "draft": 1,
+      "draft": 2,
       "file": "tests/cases/trophy-2026-12/expected.json",
-      "values": 1
+      "values": 2
     },
     {
       "case": "twitch-winter-drops-2026-12",
@@ -3103,8 +3103,8 @@
   ],
   "expected_totals": {
     "confirmed": 0,
-    "draft": 95,
-    "values": 95
+    "draft": 96,
+    "values": 96
   },
   "ids": [
     {
@@ -3213,7 +3213,9 @@
       "status": "active"
     },
     {
-      "cases": [],
+      "cases": [
+        "trophy-2026-12"
+      ],
       "id": "M-16",
       "kind": "mapping row",
       "runs_on_current": 9,
