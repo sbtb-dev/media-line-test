@@ -11,7 +11,7 @@ What changes: The brand and the reward. The unbranded version has no reward
 Written in order: not stated
 Read on: not stated
 Difference only: not stated
-Verifier: not stated
+Verifier: The party that proposes the line
 Membership decided by: not stated
 Sorted before buy: not stated
 Buy can fail: not stated

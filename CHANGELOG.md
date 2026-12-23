@@ -318,6 +318,7 @@ Reason: the gap above. The owner accepted the change on 2026-12-18.
 - **`money` is now a test of meaning,** in `forms/INPUT_FORM.md`: the text says that the payer pays for the unit (a sale, a purchase, a price, a fee, a budget, or a price basis). Before, `tests/FORM_REVIEW.md` had a list of six words that only the case forms used. The helper had no rule. The owner chose this on 2026-12-23.
 - **Checked against all 74 units with `money` or `not stated`.** One changed: unit 1 of `ad-funded-cloud-access` is `money`, because its form states a price basis. No expected value changes: `money` and `not stated` give the same result.
 - **The manifest hash of both skills changes,** because both get `INPUT_FORM.md`.
+- **The owner accepted the four general rules, the nine choices about units, and the seven choices about hosts and counters** in `tests/FORM_REVIEW.md`. One form changed with them: the verifier of case 22 is "The party that proposes the line", because its text says "We compare completion". Before, it was `not stated`. Its result stays F-3, because the brand and the reward both change (R-1). The earlier runs of case 22 are on the earlier form.
 
 ## 0.9.1 — 2026-12-13
 
