@@ -46,6 +46,23 @@ Draft values: **97**. With at least one run on 0.10.0: **97**. With no run: **0*
   - claude-sonnet-5-5, 2026-12-23-v0.10.0-review-forms/22-branded-quest/rep-2: agrees. line match
   - claude-sonnet-5-5, 2026-12-23-v0.10.0-review-forms/22-branded-quest/rep-3: agrees. line match
 
+### trophy-2026-12: reward for a moment, `line`
+
+- File: `tests/cases/trophy-2026-12/expected.json`. Draft value: `unplaced`.
+- Runs: 12. In agreement: 12.
+  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-13/trophy-2026-12/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-13/trophy-2026-12/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-13/trophy-2026-12/rep-3: agrees. line match
+  - claude-sonnet-5-5, 2026-12-23-v0.10.0-objective-term/trophy-2026-12/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-23-v0.10.0-objective-term/trophy-2026-12/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-23-v0.10.0-objective-term/trophy-2026-12/rep-3: agrees. line match
+  - claude-sonnet-5-5, 2026-12-23-v0.10.0-trophy-forms/trophy-2026-12/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-23-v0.10.0-trophy-forms/trophy-2026-12/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-23-v0.10.0-trophy-forms/trophy-2026-12/rep-3: agrees. line match
+  - claude-sonnet-5-5, 2026-12-23-v0.10.0-trophy-row/trophy-2026-12/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-23-v0.10.0-trophy-row/trophy-2026-12/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-23-v0.10.0-trophy-row/trophy-2026-12/rep-3: agrees. line match
+
 ### 22-branded-quest: branded quest, `route`
 
 - File: `tests/cases/22-branded-quest.expected.json`. Draft value: `both`.
@@ -90,20 +107,6 @@ Draft values: **97**. With at least one run on 0.10.0: **97**. With no run: **0*
   - claude-sonnet-5-5, 2026-12-23-v0.10.0-review-forms/29-new-seller-outcome-pricing/rep-1: agrees. match
   - claude-sonnet-5-5, 2026-12-23-v0.10.0-review-forms/29-new-seller-outcome-pricing/rep-2: agrees. match
   - claude-sonnet-5-5, 2026-12-23-v0.10.0-review-forms/29-new-seller-outcome-pricing/rep-3: agrees. match
-
-### trophy-2026-12: reward for a moment, `line`
-
-- File: `tests/cases/trophy-2026-12/expected.json`. Draft value: `unplaced`.
-- Runs: 9. In agreement: 9.
-  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-13/trophy-2026-12/rep-1: agrees. line match
-  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-13/trophy-2026-12/rep-2: agrees. line match
-  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-13/trophy-2026-12/rep-3: agrees. line match
-  - claude-sonnet-5-5, 2026-12-23-v0.10.0-trophy-forms/trophy-2026-12/rep-1: agrees. line match
-  - claude-sonnet-5-5, 2026-12-23-v0.10.0-trophy-forms/trophy-2026-12/rep-2: agrees. line match
-  - claude-sonnet-5-5, 2026-12-23-v0.10.0-trophy-forms/trophy-2026-12/rep-3: agrees. line match
-  - claude-sonnet-5-5, 2026-12-23-v0.10.0-trophy-row/trophy-2026-12/rep-1: agrees. line match
-  - claude-sonnet-5-5, 2026-12-23-v0.10.0-trophy-row/trophy-2026-12/rep-2: agrees. line match
-  - claude-sonnet-5-5, 2026-12-23-v0.10.0-trophy-row/trophy-2026-12/rep-3: agrees. line match
 
 ### 01-retailer-gaming-hub: creator content, `line`
 
@@ -468,6 +471,17 @@ Draft values: **97**. With at least one run on 0.10.0: **97**. With no run: **0*
   - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7-repeat/publisher-branded-reward/rep-2: agrees. line match
   - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7-repeat/publisher-branded-reward/rep-3: agrees. line match
 
+### reward-moment-buyer-counts: discount code on a moment, `cites`
+
+- File: `tests/cases/reward-moment-buyer-counts/expected.json`. Draft value: `M-16`.
+- Runs: 6. In agreement: 6.
+  - claude-sonnet-5-5, 2026-12-23-v0.10.0-objective-term/reward-moment-buyer-counts/rep-1: agrees. cites present
+  - claude-sonnet-5-5, 2026-12-23-v0.10.0-objective-term/reward-moment-buyer-counts/rep-2: agrees. cites present
+  - claude-sonnet-5-5, 2026-12-23-v0.10.0-objective-term/reward-moment-buyer-counts/rep-3: agrees. cites present
+  - claude-sonnet-5-5, 2026-12-23-v0.10.0-trophy-forms/reward-moment-buyer-counts/rep-1: agrees. cites present
+  - claude-sonnet-5-5, 2026-12-23-v0.10.0-trophy-forms/reward-moment-buyer-counts/rep-2: agrees. cites present
+  - claude-sonnet-5-5, 2026-12-23-v0.10.0-trophy-forms/reward-moment-buyer-counts/rep-3: agrees. cites present
+
 ### twitch-winter-drops-2026-12: campaign, `line`
 
 - File: `tests/cases/twitch-winter-drops-2026-12/expected.json`. Draft value: `unplaced`.
@@ -577,6 +591,17 @@ Draft values: **97**. With at least one run on 0.10.0: **97**. With no run: **0*
   - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-8/01-retailer-gaming-hub/rep-1: DIFFERS. line MISMATCH (answer: unplaced)
   - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-8/01-retailer-gaming-hub/rep-2: agrees. line match
   - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-8/01-retailer-gaming-hub/rep-3: DIFFERS. line MISMATCH (answer: unplaced)
+
+### reward-moment-buyer-counts: discount code on a moment, `line`
+
+- File: `tests/cases/reward-moment-buyer-counts/expected.json`. Draft value: `Promotions`.
+- Runs: 6. In agreement: 4.
+  - claude-sonnet-5-5, 2026-12-23-v0.10.0-objective-term/reward-moment-buyer-counts/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-23-v0.10.0-objective-term/reward-moment-buyer-counts/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-23-v0.10.0-objective-term/reward-moment-buyer-counts/rep-3: agrees. line match
+  - claude-sonnet-5-5, 2026-12-23-v0.10.0-trophy-forms/reward-moment-buyer-counts/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-23-v0.10.0-trophy-forms/reward-moment-buyer-counts/rep-2: DIFFERS. line MISMATCH (answer: unplaced)
+  - claude-sonnet-5-5, 2026-12-23-v0.10.0-trophy-forms/reward-moment-buyer-counts/rep-3: DIFFERS. line MISMATCH (answer: unplaced)
 
 ### twitch-winter-drops-publisher-view: the other publishers' campaigns, `line`
 
@@ -928,14 +953,6 @@ Draft values: **97**. With at least one run on 0.10.0: **97**. With no run: **0*
   - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-12/past-buy-in-form/rep-2: agrees. line match
   - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-12/past-buy-in-form/rep-3: agrees. line match
 
-### reward-moment-buyer-counts: discount code on a moment, `cites`
-
-- File: `tests/cases/reward-moment-buyer-counts/expected.json`. Draft value: `M-16`.
-- Runs: 3. In agreement: 3.
-  - claude-sonnet-5-5, 2026-12-23-v0.10.0-trophy-forms/reward-moment-buyer-counts/rep-1: agrees. cites present
-  - claude-sonnet-5-5, 2026-12-23-v0.10.0-trophy-forms/reward-moment-buyer-counts/rep-2: agrees. cites present
-  - claude-sonnet-5-5, 2026-12-23-v0.10.0-trophy-forms/reward-moment-buyer-counts/rep-3: agrees. cites present
-
 ### seller-counted-installs: install, `line_not`
 
 - File: `tests/cases/seller-counted-installs/expected.json`. Draft value: `Performance`.
@@ -959,14 +976,6 @@ Draft values: **97**. With at least one run on 0.10.0: **97**. With no run: **0*
   - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-3/sweepstakes-per-redemption/rep-1: agrees. line match
   - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-3/sweepstakes-per-redemption/rep-2: agrees. line match
   - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-3/sweepstakes-per-redemption/rep-3: agrees. line match
-
-### reward-moment-buyer-counts: discount code on a moment, `line`
-
-- File: `tests/cases/reward-moment-buyer-counts/expected.json`. Draft value: `Promotions`.
-- Runs: 3. In agreement: 1.
-  - claude-sonnet-5-5, 2026-12-23-v0.10.0-trophy-forms/reward-moment-buyer-counts/rep-1: agrees. line match
-  - claude-sonnet-5-5, 2026-12-23-v0.10.0-trophy-forms/reward-moment-buyer-counts/rep-2: DIFFERS. line MISMATCH (answer: unplaced)
-  - claude-sonnet-5-5, 2026-12-23-v0.10.0-trophy-forms/reward-moment-buyer-counts/rep-3: DIFFERS. line MISMATCH (answer: unplaced)
 
 ## Values with no run on 0.10.0
 
