@@ -5,7 +5,7 @@ Claude wrote the forms of the placement cases on 2026-12-16, from the seller's t
 The rules that all forms follow:
 
 - The text says "you" and names no brand: the buyer is `not stated`, and the payer is `buyer`.
-- The payment is `money` only if the text says sell, price, bill, charge, pay, or budget. Otherwise it is `not stated`.
+- The payment is `money` if the text says that the payer pays for the unit: the seller sells it, the payer buys it, or the text states a price, a fee, a budget, or a price basis for it. Otherwise it is `not stated` (`forms/INPUT_FORM.md`). The owner chose this test of meaning on 2026-12-23, in place of a list of six words. All 74 units with `money` or `not stated` were checked against it. One changed: unit 1 of `ad-funded-cloud-access`, which states a price basis.
 - The seller is a host of each unit that it sells.
 - A claim, such as "gamers pay high attention", is not in the form.
 

@@ -509,6 +509,8 @@ Make one unit for each thing that is paid for separately, and for each format. A
 | `none` | Nobody pays |
 | `not stated` | The text does not say |
 
+**`money` or `not stated`.** Write `money` if the text says that the payer pays for the unit: the seller sells it, the payer buys it, or the text states a price, a fee, a budget, or a price basis for it. A word such as "package", "partner", or "bundle" does not say it. If the text does not say it, write `not stated`. `money` and `not stated` give the same result. The other values can change it, for example `paid_to_buyer` (S-6.2) and `given_as_payment` (S-6.3).
+
 ## The proposal
 
 For a proposed line only.

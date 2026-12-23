@@ -37,7 +37,7 @@ This repository uses semantic versions.
 
 *What is tested, and what is not*
 
-- **Model runs.** 202 answers on 0.10.0, from the harness and one model (`claude-sonnet-5-5`). Each of the 50 placement cases has three answers or more. The build changed after each correction, so the runs are on 10 builds. Only the two Twitch cases ran on the release build. On the last runs of each case, 97 of 97 units are in the same place in every run, and each of the 14 proposed lines has the same result and failed step. These runs are rehearsals. They do not count for 1.0.0.
+- **Model runs.** 202 answers on 0.10.0, from the harness and one model (`claude-sonnet-5-5`). Each of the 50 placement cases has three answers or more. The build changed after each correction, so the runs are on 10 builds. No run is on the release build: the owner's review of the case forms changed the build after the last run. On the last runs of each case, 97 of 97 units are in the same place in every run, and each of the 14 proposed lines has the same result and failed step. These runs are rehearsals. They do not count for 1.0.0.
 - **All 94 expected values are drafts.** The owner has confirmed none for the form input.
 - **The forms of the cases are drafts.** Claude wrote them. `tests/FORM_REVIEW.md` lists the choices for the owner's review.
 - **No tool has tested the helper against a model.** Its tests check its script and its files only.
@@ -312,6 +312,12 @@ Reason: the gap above. The owner accepted the change on 2026-12-18.
 - **Drafts.** `twitch-winter-drops-2026-12`: unit 2 (the publishers' campaigns) is unplaced, not `not_bought`. The draft table says the same for the rewards. `twitch-winter-drops-publisher-view`: unit 3 (the other publishers' campaigns) is pinned for the first time, as unplaced. Its draft table did not list it. No other case has a unit with a payer "not stated".
 - **The manifest hash changes.**
 - **`tests/runs/2026-12-18-v0.10.0-rehearsal-15/`, new,** on this build (`ead05125`). The two Twitch cases. 6 of 6 answers passed the check at the first answer, with no difference from the draft values. All 9 units agree in all three runs: the units with a payer "not stated" are unplaced. Cost: 0.46 USD.
+
+**The owner's review of the case forms: the payment**
+
+- **`money` is now a test of meaning,** in `forms/INPUT_FORM.md`: the text says that the payer pays for the unit (a sale, a purchase, a price, a fee, a budget, or a price basis). Before, `tests/FORM_REVIEW.md` had a list of six words that only the case forms used. The helper had no rule. The owner chose this on 2026-12-23.
+- **Checked against all 74 units with `money` or `not stated`.** One changed: unit 1 of `ad-funded-cloud-access` is `money`, because its form states a price basis. No expected value changes: `money` and `not stated` give the same result.
+- **The manifest hash of both skills changes,** because both get `INPUT_FORM.md`.
 
 ## 0.9.1 — 2026-12-13
 
