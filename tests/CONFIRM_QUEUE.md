@@ -108,6 +108,118 @@ Draft values: **97**. With at least one run on 0.10.0: **97**. With no run: **0*
   - claude-sonnet-5-5, 2026-12-23-v0.10.0-review-forms/29-new-seller-outcome-pricing/rep-2: agrees. match
   - claude-sonnet-5-5, 2026-12-23-v0.10.0-review-forms/29-new-seller-outcome-pricing/rep-3: agrees. match
 
+### overwolf-2026-11: Epic Games, `line`
+
+- File: `tests/cases/overwolf-2026-11/expected.json`. Draft value: `not_bought`.
+- Runs: 9. In agreement: 9.
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7/overwolf-2026-11/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7-repeat/overwolf-2026-11/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7-repeat/overwolf-2026-11/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-9/overwolf-2026-11/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-9/overwolf-2026-11/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-9/overwolf-2026-11/rep-3: agrees. line match
+  - claude-sonnet-5-5, 2026-12-23-v0.10.0-overwolf-objective/overwolf-2026-11/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-23-v0.10.0-overwolf-objective/overwolf-2026-11/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-23-v0.10.0-overwolf-objective/overwolf-2026-11/rep-3: agrees. line match
+
+### overwolf-2026-11: Wendy's and Takis, `line`
+
+- File: `tests/cases/overwolf-2026-11/expected.json`. Draft value: `not_bought`.
+- Runs: 9. In agreement: 9.
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7/overwolf-2026-11/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7-repeat/overwolf-2026-11/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7-repeat/overwolf-2026-11/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-9/overwolf-2026-11/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-9/overwolf-2026-11/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-9/overwolf-2026-11/rep-3: agrees. line match
+  - claude-sonnet-5-5, 2026-12-23-v0.10.0-overwolf-objective/overwolf-2026-11/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-23-v0.10.0-overwolf-objective/overwolf-2026-11/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-23-v0.10.0-overwolf-objective/overwolf-2026-11/rep-3: agrees. line match
+
+### overwolf-2026-11: challenges, `cites`
+
+- File: `tests/cases/overwolf-2026-11/expected.json`. Draft value: `M-28`.
+- Runs: 9. In agreement: 9.
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7/overwolf-2026-11/rep-1: agrees. cites present
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7-repeat/overwolf-2026-11/rep-1: agrees. cites present
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7-repeat/overwolf-2026-11/rep-2: agrees. cites present
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-9/overwolf-2026-11/rep-1: agrees. cites present
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-9/overwolf-2026-11/rep-2: agrees. cites present
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-9/overwolf-2026-11/rep-3: agrees. cites present
+  - claude-sonnet-5-5, 2026-12-23-v0.10.0-overwolf-objective/overwolf-2026-11/rep-1: agrees. cites present
+  - claude-sonnet-5-5, 2026-12-23-v0.10.0-overwolf-objective/overwolf-2026-11/rep-2: agrees. cites present
+  - claude-sonnet-5-5, 2026-12-23-v0.10.0-overwolf-objective/overwolf-2026-11/rep-3: agrees. cites present
+
+### overwolf-2026-11: challenges, `line`
+
+- File: `tests/cases/overwolf-2026-11/expected.json`. Draft value: `no_native_line`.
+- Runs: 9. In agreement: 9.
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7/overwolf-2026-11/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7-repeat/overwolf-2026-11/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7-repeat/overwolf-2026-11/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-9/overwolf-2026-11/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-9/overwolf-2026-11/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-9/overwolf-2026-11/rep-3: agrees. line match
+  - claude-sonnet-5-5, 2026-12-23-v0.10.0-overwolf-objective/overwolf-2026-11/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-23-v0.10.0-overwolf-objective/overwolf-2026-11/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-23-v0.10.0-overwolf-objective/overwolf-2026-11/rep-3: agrees. line match
+
+### overwolf-2026-11: challenges, `route`
+
+- File: `tests/cases/overwolf-2026-11/expected.json`. Draft value: `neither`.
+- Runs: 9. In agreement: 9.
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7/overwolf-2026-11/rep-1: agrees. route match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7-repeat/overwolf-2026-11/rep-1: agrees. route match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7-repeat/overwolf-2026-11/rep-2: agrees. route match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-9/overwolf-2026-11/rep-1: agrees. route match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-9/overwolf-2026-11/rep-2: agrees. route match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-9/overwolf-2026-11/rep-3: agrees. route match
+  - claude-sonnet-5-5, 2026-12-23-v0.10.0-overwolf-objective/overwolf-2026-11/rep-1: agrees. route match
+  - claude-sonnet-5-5, 2026-12-23-v0.10.0-overwolf-objective/overwolf-2026-11/rep-2: agrees. route match
+  - claude-sonnet-5-5, 2026-12-23-v0.10.0-overwolf-objective/overwolf-2026-11/rep-3: agrees. route match
+
+### overwolf-2026-11: rewarded, `cites`
+
+- File: `tests/cases/overwolf-2026-11/expected.json`. Draft value: `N-11`.
+- Runs: 9. In agreement: 9.
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7/overwolf-2026-11/rep-1: agrees. cites present
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7-repeat/overwolf-2026-11/rep-1: agrees. cites present
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7-repeat/overwolf-2026-11/rep-2: agrees. cites present
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-9/overwolf-2026-11/rep-1: agrees. cites present
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-9/overwolf-2026-11/rep-2: agrees. cites present
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-9/overwolf-2026-11/rep-3: agrees. cites present
+  - claude-sonnet-5-5, 2026-12-23-v0.10.0-overwolf-objective/overwolf-2026-11/rep-1: agrees. cites present
+  - claude-sonnet-5-5, 2026-12-23-v0.10.0-overwolf-objective/overwolf-2026-11/rep-2: agrees. cites present
+  - claude-sonnet-5-5, 2026-12-23-v0.10.0-overwolf-objective/overwolf-2026-11/rep-3: agrees. cites present
+
+### overwolf-2026-11: tournaments, `cites`
+
+- File: `tests/cases/overwolf-2026-11/expected.json`. Draft value: `M-17`.
+- Runs: 9. In agreement: 9.
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7/overwolf-2026-11/rep-1: agrees. cites present
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7-repeat/overwolf-2026-11/rep-1: agrees. cites present
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7-repeat/overwolf-2026-11/rep-2: agrees. cites present
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-9/overwolf-2026-11/rep-1: agrees. cites present
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-9/overwolf-2026-11/rep-2: agrees. cites present
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-9/overwolf-2026-11/rep-3: agrees. cites present
+  - claude-sonnet-5-5, 2026-12-23-v0.10.0-overwolf-objective/overwolf-2026-11/rep-1: agrees. cites present
+  - claude-sonnet-5-5, 2026-12-23-v0.10.0-overwolf-objective/overwolf-2026-11/rep-2: agrees. cites present
+  - claude-sonnet-5-5, 2026-12-23-v0.10.0-overwolf-objective/overwolf-2026-11/rep-3: agrees. cites present
+
+### overwolf-2026-11: tournaments, `line`
+
+- File: `tests/cases/overwolf-2026-11/expected.json`. Draft value: `Experiential`.
+- Runs: 9. In agreement: 8.
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7/overwolf-2026-11/rep-1: DIFFERS. line MISMATCH (answer: unplaced)
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7-repeat/overwolf-2026-11/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7-repeat/overwolf-2026-11/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-9/overwolf-2026-11/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-9/overwolf-2026-11/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-9/overwolf-2026-11/rep-3: agrees. line match
+  - claude-sonnet-5-5, 2026-12-23-v0.10.0-overwolf-objective/overwolf-2026-11/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-23-v0.10.0-overwolf-objective/overwolf-2026-11/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-23-v0.10.0-overwolf-objective/overwolf-2026-11/rep-3: agrees. line match
+
 ### 01-retailer-gaming-hub: creator content, `line`
 
 - File: `tests/cases/01-retailer-gaming-hub.expected.json`. Draft value: `Creator`.
@@ -328,83 +440,6 @@ Draft values: **97**. With at least one run on 0.10.0: **97**. With no run: **0*
   - claude-sonnet-5-5, 2026-12-23-v0.10.0-format-rows/independent-mmp-installs/rep-2: agrees. line match
   - claude-sonnet-5-5, 2026-12-23-v0.10.0-format-rows/independent-mmp-installs/rep-3: agrees. line match
 
-### overwolf-2026-11: Epic Games, `line`
-
-- File: `tests/cases/overwolf-2026-11/expected.json`. Draft value: `not_bought`.
-- Runs: 6. In agreement: 6.
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7/overwolf-2026-11/rep-1: agrees. line match
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7-repeat/overwolf-2026-11/rep-1: agrees. line match
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7-repeat/overwolf-2026-11/rep-2: agrees. line match
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-9/overwolf-2026-11/rep-1: agrees. line match
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-9/overwolf-2026-11/rep-2: agrees. line match
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-9/overwolf-2026-11/rep-3: agrees. line match
-
-### overwolf-2026-11: Wendy's and Takis, `line`
-
-- File: `tests/cases/overwolf-2026-11/expected.json`. Draft value: `not_bought`.
-- Runs: 6. In agreement: 6.
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7/overwolf-2026-11/rep-1: agrees. line match
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7-repeat/overwolf-2026-11/rep-1: agrees. line match
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7-repeat/overwolf-2026-11/rep-2: agrees. line match
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-9/overwolf-2026-11/rep-1: agrees. line match
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-9/overwolf-2026-11/rep-2: agrees. line match
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-9/overwolf-2026-11/rep-3: agrees. line match
-
-### overwolf-2026-11: challenges, `cites`
-
-- File: `tests/cases/overwolf-2026-11/expected.json`. Draft value: `M-28`.
-- Runs: 6. In agreement: 6.
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7/overwolf-2026-11/rep-1: agrees. cites present
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7-repeat/overwolf-2026-11/rep-1: agrees. cites present
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7-repeat/overwolf-2026-11/rep-2: agrees. cites present
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-9/overwolf-2026-11/rep-1: agrees. cites present
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-9/overwolf-2026-11/rep-2: agrees. cites present
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-9/overwolf-2026-11/rep-3: agrees. cites present
-
-### overwolf-2026-11: challenges, `line`
-
-- File: `tests/cases/overwolf-2026-11/expected.json`. Draft value: `no_native_line`.
-- Runs: 6. In agreement: 6.
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7/overwolf-2026-11/rep-1: agrees. line match
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7-repeat/overwolf-2026-11/rep-1: agrees. line match
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7-repeat/overwolf-2026-11/rep-2: agrees. line match
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-9/overwolf-2026-11/rep-1: agrees. line match
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-9/overwolf-2026-11/rep-2: agrees. line match
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-9/overwolf-2026-11/rep-3: agrees. line match
-
-### overwolf-2026-11: challenges, `route`
-
-- File: `tests/cases/overwolf-2026-11/expected.json`. Draft value: `neither`.
-- Runs: 6. In agreement: 6.
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7/overwolf-2026-11/rep-1: agrees. route match
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7-repeat/overwolf-2026-11/rep-1: agrees. route match
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7-repeat/overwolf-2026-11/rep-2: agrees. route match
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-9/overwolf-2026-11/rep-1: agrees. route match
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-9/overwolf-2026-11/rep-2: agrees. route match
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-9/overwolf-2026-11/rep-3: agrees. route match
-
-### overwolf-2026-11: rewarded, `cites`
-
-- File: `tests/cases/overwolf-2026-11/expected.json`. Draft value: `N-11`.
-- Runs: 6. In agreement: 6.
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7/overwolf-2026-11/rep-1: agrees. cites present
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7-repeat/overwolf-2026-11/rep-1: agrees. cites present
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7-repeat/overwolf-2026-11/rep-2: agrees. cites present
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-9/overwolf-2026-11/rep-1: agrees. cites present
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-9/overwolf-2026-11/rep-2: agrees. cites present
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-9/overwolf-2026-11/rep-3: agrees. cites present
-
-### overwolf-2026-11: tournaments, `cites`
-
-- File: `tests/cases/overwolf-2026-11/expected.json`. Draft value: `M-17`.
-- Runs: 6. In agreement: 6.
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7/overwolf-2026-11/rep-1: agrees. cites present
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7-repeat/overwolf-2026-11/rep-1: agrees. cites present
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7-repeat/overwolf-2026-11/rep-2: agrees. cites present
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-9/overwolf-2026-11/rep-1: agrees. cites present
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-9/overwolf-2026-11/rep-2: agrees. cites present
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-9/overwolf-2026-11/rep-3: agrees. cites present
-
 ### promoted-listing-per-click: promoted listing, `line`
 
 - File: `tests/cases/promoted-listing-per-click/expected.json`. Draft value: `Search`.
@@ -569,17 +604,6 @@ Draft values: **97**. With at least one run on 0.10.0: **97**. With no run: **0*
   - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-5/25-billboard-per-player-minute/rep-1: agrees. match
   - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-5/25-billboard-per-player-minute/rep-2: agrees. match
   - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-5/25-billboard-per-player-minute/rep-3: agrees. match
-
-### overwolf-2026-11: tournaments, `line`
-
-- File: `tests/cases/overwolf-2026-11/expected.json`. Draft value: `Experiential`.
-- Runs: 6. In agreement: 5.
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7/overwolf-2026-11/rep-1: DIFFERS. line MISMATCH (answer: unplaced)
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7-repeat/overwolf-2026-11/rep-1: agrees. line match
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7-repeat/overwolf-2026-11/rep-2: agrees. line match
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-9/overwolf-2026-11/rep-1: agrees. line match
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-9/overwolf-2026-11/rep-2: agrees. line match
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-9/overwolf-2026-11/rep-3: agrees. line match
 
 ### 01-retailer-gaming-hub: in-store events, `line`
 

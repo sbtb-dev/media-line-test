@@ -872,6 +872,27 @@
       "units_agree": 12
     },
     {
+      "build": "c813ff49",
+      "case": "overwolf-2026-11",
+      "differing_fields": [
+        "unit 1.cite",
+        "unit 10.cite",
+        "unit 2.cite",
+        "unit 3.cite",
+        "unit 4.cite",
+        "unit 5.cite",
+        "unit 7.cite",
+        "unit 9.cite"
+      ],
+      "distinct": 3,
+      "model": "claude-sonnet-5-5",
+      "result": "differ",
+      "result_agrees": null,
+      "runs": 3,
+      "units": 12,
+      "units_agree": 12
+    },
+    {
       "build": "7d4e0201",
       "case": "past-buy-in-form",
       "differing_fields": [
@@ -1582,15 +1603,15 @@
     },
     {
       "case": "overwolf-2026-11",
-      "compared": 6,
+      "compared": 9,
       "model": "claude-sonnet-5-5",
-      "no_difference": 6,
-      "passed_final": 5,
-      "passed_final_on_build": 0,
-      "passed_first": 3,
-      "recorded": 7,
-      "runs": 7,
-      "runs_on_build": 0
+      "no_difference": 9,
+      "passed_final": 8,
+      "passed_final_on_build": 3,
+      "passed_first": 6,
+      "recorded": 10,
+      "runs": 10,
+      "runs_on_build": 3
     },
     {
       "case": "past-buy-in-form",
@@ -2200,10 +2221,10 @@
       "models": [
         "claude-sonnet-5-5"
       ],
-      "no_run_on_build": true,
+      "no_run_on_build": false,
       "no_run_on_current": false,
-      "runs_on_build": 0,
-      "runs_on_current": 7,
+      "runs_on_build": 3,
+      "runs_on_current": 10,
       "type": "offer"
     },
     {
@@ -3201,14 +3222,14 @@
       "cases": [],
       "id": "M-02",
       "kind": "mapping row",
-      "runs_on_current": 9,
+      "runs_on_current": 12,
       "status": "active"
     },
     {
       "cases": [],
       "id": "M-03",
       "kind": "mapping row",
-      "runs_on_current": 27,
+      "runs_on_current": 30,
       "status": "active"
     },
     {
@@ -3310,7 +3331,7 @@
       ],
       "id": "M-17",
       "kind": "mapping row",
-      "runs_on_current": 13,
+      "runs_on_current": 16,
       "status": "active"
     },
     {
@@ -3359,7 +3380,7 @@
       "cases": [],
       "id": "M-24",
       "kind": "mapping row",
-      "runs_on_current": 12,
+      "runs_on_current": 15,
       "status": "active"
     },
     {
@@ -3382,7 +3403,7 @@
       ],
       "id": "M-27",
       "kind": "mapping row",
-      "runs_on_current": 47,
+      "runs_on_current": 50,
       "status": "active"
     },
     {
@@ -3391,7 +3412,7 @@
       ],
       "id": "M-28",
       "kind": "mapping row",
-      "runs_on_current": 21,
+      "runs_on_current": 24,
       "status": "active"
     },
     {
@@ -3405,7 +3426,7 @@
       "cases": [],
       "id": "N-2",
       "kind": "reading note, check, scope, rule, or form",
-      "runs_on_current": 54,
+      "runs_on_current": 57,
       "status": "active"
     },
     {
@@ -3440,7 +3461,7 @@
       "cases": [],
       "id": "N-7",
       "kind": "reading note, check, scope, rule, or form",
-      "runs_on_current": 44,
+      "runs_on_current": 46,
       "status": "active"
     },
     {
@@ -3463,7 +3484,7 @@
       "cases": [],
       "id": "N-10",
       "kind": "reading note, check, scope, rule, or form",
-      "runs_on_current": 96,
+      "runs_on_current": 99,
       "status": "active"
     },
     {
@@ -3473,14 +3494,14 @@
       ],
       "id": "N-11",
       "kind": "reading note, check, scope, rule, or form",
-      "runs_on_current": 50,
+      "runs_on_current": 53,
       "status": "active"
     },
     {
       "cases": [],
       "id": "N-12",
       "kind": "reading note, check, scope, rule, or form",
-      "runs_on_current": 22,
+      "runs_on_current": 25,
       "status": "active"
     },
     {
@@ -3580,7 +3601,7 @@
       ],
       "id": "S-6.7",
       "kind": "reading note, check, scope, rule, or form",
-      "runs_on_current": 21,
+      "runs_on_current": 24,
       "status": "active"
     },
     {
@@ -3636,7 +3657,7 @@
       "cases": [],
       "id": "SR-targeting",
       "kind": "second rule",
-      "runs_on_current": 18,
+      "runs_on_current": 21,
       "status": "active"
     },
     {
