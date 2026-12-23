@@ -454,6 +454,17 @@ Draft values: **96**. With at least one run on 0.10.0: **96**. With no run: **0*
   - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7-repeat/publisher-branded-reward/rep-2: agrees. line match
   - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7-repeat/publisher-branded-reward/rep-3: agrees. line match
 
+### trophy-2026-12: reward for a moment, `line`
+
+- File: `tests/cases/trophy-2026-12/expected.json`. Draft value: `unplaced`.
+- Runs: 6. In agreement: 6.
+  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-13/trophy-2026-12/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-13/trophy-2026-12/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-13/trophy-2026-12/rep-3: agrees. line match
+  - claude-sonnet-5-5, 2026-12-23-v0.10.0-trophy-row/trophy-2026-12/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-23-v0.10.0-trophy-row/trophy-2026-12/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-23-v0.10.0-trophy-row/trophy-2026-12/rep-3: agrees. line match
+
 ### twitch-winter-drops-2026-12: campaign, `line`
 
 - File: `tests/cases/twitch-winter-drops-2026-12/expected.json`. Draft value: `unplaced`.
@@ -938,21 +949,16 @@ Draft values: **96**. With at least one run on 0.10.0: **96**. With no run: **0*
   - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-3/sweepstakes-per-redemption/rep-2: agrees. line match
   - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-3/sweepstakes-per-redemption/rep-3: agrees. line match
 
-### trophy-2026-12: reward for a moment, `line`
-
-- File: `tests/cases/trophy-2026-12/expected.json`. Draft value: `unplaced`.
-- Runs: 3. In agreement: 3.
-  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-13/trophy-2026-12/rep-1: agrees. line match
-  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-13/trophy-2026-12/rep-2: agrees. line match
-  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-13/trophy-2026-12/rep-3: agrees. line match
-
 ### trophy-2026-12: reward for a moment, `cites`
 
 - File: `tests/cases/trophy-2026-12/expected.json`. Draft value: `M-16`.
-- Runs: 3. In agreement: 0.
+- Runs: 6. In agreement: 0.
   - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-13/trophy-2026-12/rep-1: DIFFERS. cites ABSENT (M-16)
   - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-13/trophy-2026-12/rep-2: DIFFERS. cites ABSENT (M-16)
   - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-13/trophy-2026-12/rep-3: DIFFERS. cites ABSENT (M-16)
+  - claude-sonnet-5-5, 2026-12-23-v0.10.0-trophy-row/trophy-2026-12/rep-1: DIFFERS. cites ABSENT (M-16)
+  - claude-sonnet-5-5, 2026-12-23-v0.10.0-trophy-row/trophy-2026-12/rep-2: DIFFERS. cites ABSENT (M-16)
+  - claude-sonnet-5-5, 2026-12-23-v0.10.0-trophy-row/trophy-2026-12/rep-3: DIFFERS. cites ABSENT (M-16)
 
 ## Values with no run on 0.10.0
 
