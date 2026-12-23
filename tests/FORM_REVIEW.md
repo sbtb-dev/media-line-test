@@ -14,7 +14,7 @@ The rules that all forms follow. The owner accepted the four on 2026-12-23.
 | Case | The choice |
 |---|---|
 | 01, overwolf | Targeting is a unit of its own, because the seller lists it as a thing that it sells. In case 14 it is in `Terms`, because the text uses it to describe the ads. The rule: a thing that the text lists as sold is a unit. Words that describe how a unit is sold go in `Terms`. **Accepted by the owner, 2026-12-23.** |
-| 03 | The portal unit is unit 3. The expected values have no value for it. |
+| 03 | The portal unit is unit 3. In the review, the owner retired row M-05 and placed the portal in M-01 (2026-12-23). The draft value of unit 3 is Display. **Accepted by the owner, 2026-12-23.** |
 | 04 | The branded world is one unit, not a build and a presence. **Accepted by the owner, 2026-12-23.** |
 | 05 | The host of the broadcast spots is the seller and the league. **Accepted by the owner, 2026-12-23.** |
 | 06 | The counter is `not stated`. So the draft value is "unplaced" (SR-price-basis, statement 4). **Accepted by the owner, 2026-12-23.** |

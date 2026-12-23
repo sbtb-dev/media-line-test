@@ -112,6 +112,28 @@ Draft values: **95**. With at least one run on 0.10.0: **95**. With no run: **0*
   - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-8/01-retailer-gaming-hub/rep-2: agrees. line match
   - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-8/01-retailer-gaming-hub/rep-3: agrees. line match
 
+### 03-immersive-ad-formats: a video unit, `line`
+
+- File: `tests/cases/03-immersive-ad-formats.expected.json`. Draft value: `Video`.
+- Runs: 6. In agreement: 6.
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-2/03-immersive-ad-formats/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-2/03-immersive-ad-formats/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-2/03-immersive-ad-formats/rep-3: agrees. line match
+  - claude-sonnet-5-5, 2026-12-23-v0.10.0-review-case03/03-immersive-ad-formats/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-23-v0.10.0-review-case03/03-immersive-ad-formats/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-23-v0.10.0-review-case03/03-immersive-ad-formats/rep-3: agrees. line match
+
+### 03-immersive-ad-formats: an image unit, `line`
+
+- File: `tests/cases/03-immersive-ad-formats.expected.json`. Draft value: `Display`.
+- Runs: 6. In agreement: 6.
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-2/03-immersive-ad-formats/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-2/03-immersive-ad-formats/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-2/03-immersive-ad-formats/rep-3: agrees. line match
+  - claude-sonnet-5-5, 2026-12-23-v0.10.0-review-case03/03-immersive-ad-formats/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-23-v0.10.0-review-case03/03-immersive-ad-formats/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-23-v0.10.0-review-case03/03-immersive-ad-formats/rep-3: agrees. line match
+
 ### 04-branded-world: branded world, `line`
 
 - File: `tests/cases/04-branded-world.expected.json`. Draft value: `no_native_line`.
@@ -486,6 +508,17 @@ Draft values: **95**. With at least one run on 0.10.0: **95**. With no run: **0*
   - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-15/twitch-winter-drops-publisher-view/rep-2: agrees. line match
   - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-15/twitch-winter-drops-publisher-view/rep-3: agrees. line match
 
+### 03-immersive-ad-formats: a portal unit, `line`
+
+- File: `tests/cases/03-immersive-ad-formats.expected.json`. Draft value: `Display`.
+- Runs: 6. In agreement: 3.
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-2/03-immersive-ad-formats/rep-1: DIFFERS. line MISMATCH (answer: unplaced)
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-2/03-immersive-ad-formats/rep-2: DIFFERS. line MISMATCH (answer: unplaced)
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-2/03-immersive-ad-formats/rep-3: DIFFERS. line MISMATCH (answer: unplaced)
+  - claude-sonnet-5-5, 2026-12-23-v0.10.0-review-case03/03-immersive-ad-formats/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-23-v0.10.0-review-case03/03-immersive-ad-formats/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-23-v0.10.0-review-case03/03-immersive-ad-formats/rep-3: agrees. line match
+
 ### 02-live-stream-package: creator mentions your product, `line`
 
 - File: `tests/cases/02-live-stream-package.expected.json`. Draft value: `Creator`.
@@ -501,22 +534,6 @@ Draft values: **95**. With at least one run on 0.10.0: **95**. With no run: **0*
   - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-1/02-live-stream-package/rep-1: agrees. line match
   - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-1/02-live-stream-package/rep-2: agrees. line match
   - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-1/02-live-stream-package/rep-3: agrees. line match
-
-### 03-immersive-ad-formats: a video unit, `line`
-
-- File: `tests/cases/03-immersive-ad-formats.expected.json`. Draft value: `Video`.
-- Runs: 3. In agreement: 3.
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-2/03-immersive-ad-formats/rep-1: agrees. line match
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-2/03-immersive-ad-formats/rep-2: agrees. line match
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-2/03-immersive-ad-formats/rep-3: agrees. line match
-
-### 03-immersive-ad-formats: an image unit, `line`
-
-- File: `tests/cases/03-immersive-ad-formats.expected.json`. Draft value: `Display`.
-- Runs: 3. In agreement: 3.
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-2/03-immersive-ad-formats/rep-1: agrees. line match
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-2/03-immersive-ad-formats/rep-2: agrees. line match
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-2/03-immersive-ad-formats/rep-3: agrees. line match
 
 ### 05-esports-sponsorship: broadcast spots, `line`
 
@@ -901,14 +918,6 @@ Draft values: **95**. With at least one run on 0.10.0: **95**. With no run: **0*
   - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-13/trophy-2026-12/rep-1: agrees. line match
   - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-13/trophy-2026-12/rep-2: agrees. line match
   - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-13/trophy-2026-12/rep-3: agrees. line match
-
-### 03-immersive-ad-formats: a portal unit, `line`
-
-- File: `tests/cases/03-immersive-ad-formats.expected.json`. Draft value: `Display`.
-- Runs: 3. In agreement: 0.
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-2/03-immersive-ad-formats/rep-1: DIFFERS. line MISMATCH (answer: unplaced)
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-2/03-immersive-ad-formats/rep-2: DIFFERS. line MISMATCH (answer: unplaced)
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-2/03-immersive-ad-formats/rep-3: DIFFERS. line MISMATCH (answer: unplaced)
 
 ## Values with no run on 0.10.0
 

@@ -332,6 +332,7 @@ Reason: the owner found a wrong result in the review of case 03 (the stopping ru
 - **The build** no longer reads the old generated table in `mapping/MAPPING.md` when it checks the cited IDs, because step 2 writes the table again from the data file and checks it. Before, a row could not be retired: the old table still named it.
 - **An answer of an earlier build that cites M-05 fails the check of this build.**
 - **The manifest hash of both skills changes.**
+- **`tests/runs/2026-12-23-v0.10.0-review-case03/`, new,** on this build (`0e1e0884`). Case 03, three runs. All 3 first answers passed the check, with no difference from the draft values. 3 of 3 units agree: the image is Display, the video is Video, and the portal is Display (U-04, M-01), with no judgment call and no question. Cost: 0.18 USD.
 
 ## 0.9.1 — 2026-12-13
 
