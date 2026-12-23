@@ -1,0 +1,62 @@
+{
+  "version": "0.10.0",
+  "manifest_hash": "268a436ac7615826d2243423ee1b20cec8e1f4b43bd2cdecfa3eaa8c73d754b9",
+  "source_commit": "9dfdc281462e28381ec3d643d60e40fec8157a0c",
+  "working_tree_clean": true,
+  "protocol_hash": "c3e432ddca16896bae72a1935b990cc253d21d86188f190969d18ec8618f25fc",
+  "messages_hash": "823259277b373d3e2f651896064df541c4a1d19aa877d315ced9751dab060c81",
+  "context_sha256": "99d9e0475561b1ab766522efe8f885b7bdc5c0fa68946e2f1f9e2efda5857d9d",
+  "harness_version": "0.2.0",
+  "vendor": "anthropic",
+  "model_requested": "claude-sonnet-5-5",
+  "model_returned": [
+    "claude-sonnet-5-5"
+  ],
+  "sampling": {},
+  "max_output_tokens": 12000,
+  "adapter_options": {
+    "api_version": "2026-10-21",
+    "auth_scheme": "bearer"
+  },
+  "started": "2026-12-23T18:38:47Z",
+  "ended": "2026-12-23T18:41:29Z",
+  "totals": {
+    "calls": 13,
+    "tokens": 496224,
+    "cost": 0.360538
+  },
+  "context_tokens": {
+    "value": 39252,
+    "how": "counted"
+  },
+  "limits": {
+    "max_calls": 30,
+    "max_output_tokens": 12000,
+    "max_input_tokens": 60000,
+    "token_budget": 800000,
+    "daily_token_limit": 9000000,
+    "call_timeout_s": 180,
+    "run_time_limit_s": 1800,
+    "max_consecutive_failures": 2,
+    "concurrency": 1,
+    "repetitions": 3
+  },
+  "guard_stop": null,
+  "provenance": {
+    "version": "observed (VERSION file)",
+    "manifest_hash": "observed (MANIFEST.txt)",
+    "source_commit": "observed (git)",
+    "protocol_hash": "observed",
+    "harness_version": "observed",
+    "vendor": "config",
+    "model_requested": "config",
+    "model_returned": "vendor response",
+    "sampling": "config, sent as written",
+    "started": "observed",
+    "ended": "observed",
+    "totals.calls": "observed",
+    "totals.tokens": "vendor response (usage fields)",
+    "totals.cost": "computed from vendor token counts and the owner's local rates",
+    "context_tokens": "vendor response when counted, else estimated by the harness"
+  }
+}

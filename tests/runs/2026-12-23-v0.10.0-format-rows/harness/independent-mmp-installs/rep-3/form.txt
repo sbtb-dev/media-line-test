@@ -1,0 +1,17 @@
+INPUT FORM 1
+Type: offer
+Prepared by: user
+Buyer: not stated
+Seller: An in-game ad network
+
+UNIT 1
+Description: Interstitial ads in games
+Status: offered now
+Payer: buyer
+Payment: money
+Price basis: P-04
+Counter: A mobile measurement partner
+Hosts: seller; The game's publisher
+Terms: The network does not own the measurement partner, and the partner is not paid on the buy
+Quote: The same network sells the same interstitials priced per install
+Quote: A named mobile measurement partner, which the network does not own and which is not paid on the buy, counts the installs

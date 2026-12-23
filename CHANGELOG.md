@@ -351,6 +351,7 @@ Reason: the owner accepted the correction on 2026-12-23. The check took `format_
 - **`SKILL.md`:** `format_id` names what is shown. A row cited for another reason (a payment, targeting, or a row of `any_format_rows`) does not decide it.
 - **Two new tests.** The failed answer of case 29 passes the new check.
 - **The manifest hash of both skills changes.**
+- **`tests/runs/2026-12-23-v0.10.0-format-rows/`, new,** on this build (`268a436a`). Cases 29, `fact-reply-names-a-line`, and `independent-mmp-installs`, three runs each. 9 of 9 first answers passed the check, with no difference from the draft values. Every unit and result agrees. No answer wrote U-14. Case 29: `not_stated` in 3 of 3. The two interstitial cases: `not_stated` in 5 of 6, and U-01 in 1, the one answer that cited M-01. `SKILL.md` names M-01 for an interstitial, but most answers cited only M-18. Condition 4 does not count `format_id`. Not changed. Cost: 0.36 USD.
 
 ## 0.9.1 — 2026-12-13
 

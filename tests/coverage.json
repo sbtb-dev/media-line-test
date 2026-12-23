@@ -598,6 +598,20 @@
       "units_agree": 1
     },
     {
+      "build": "268a436a",
+      "case": "29-new-seller-outcome-pricing",
+      "differing_fields": [
+        "unit 1.cite"
+      ],
+      "distinct": 2,
+      "model": "claude-sonnet-5-5",
+      "result": "differ",
+      "result_agrees": true,
+      "runs": 3,
+      "units": 1,
+      "units_agree": 1
+    },
+    {
       "build": "7d4e0201",
       "case": "29-new-seller-outcome-pricing",
       "differing_fields": [
@@ -712,6 +726,21 @@
       "units_agree": 1
     },
     {
+      "build": "268a436a",
+      "case": "fact-reply-names-a-line",
+      "differing_fields": [
+        "unit 1.cite",
+        "unit 1.format_id"
+      ],
+      "distinct": 2,
+      "model": "claude-sonnet-5-5",
+      "result": "differ",
+      "result_agrees": null,
+      "runs": 3,
+      "units": 1,
+      "units_agree": 1
+    },
+    {
       "build": "7d4e0201",
       "case": "fact-reply-names-a-line",
       "differing_fields": [
@@ -721,6 +750,18 @@
       "distinct": 2,
       "model": "claude-sonnet-5-5",
       "result": "differ",
+      "result_agrees": null,
+      "runs": 3,
+      "units": 1,
+      "units_agree": 1
+    },
+    {
+      "build": "268a436a",
+      "case": "independent-mmp-installs",
+      "differing_fields": [],
+      "distinct": 1,
+      "model": "claude-sonnet-5-5",
+      "result": "agree",
       "result_agrees": null,
       "runs": 3,
       "units": 1,
@@ -1345,15 +1386,15 @@
     },
     {
       "case": "29-new-seller-outcome-pricing",
-      "compared": 6,
+      "compared": 9,
       "model": "claude-sonnet-5-5",
-      "no_difference": 6,
-      "passed_final": 6,
-      "passed_final_on_build": 0,
-      "passed_first": 5,
-      "recorded": 6,
-      "runs": 6,
-      "runs_on_build": 0
+      "no_difference": 9,
+      "passed_final": 9,
+      "passed_final_on_build": 3,
+      "passed_first": 8,
+      "recorded": 9,
+      "runs": 9,
+      "runs_on_build": 3
     },
     {
       "case": "30-single-seller-independent-count",
@@ -1429,27 +1470,27 @@
     },
     {
       "case": "fact-reply-names-a-line",
-      "compared": 3,
+      "compared": 6,
       "model": "claude-sonnet-5-5",
-      "no_difference": 3,
-      "passed_final": 3,
-      "passed_final_on_build": 0,
-      "passed_first": 3,
-      "recorded": 3,
-      "runs": 3,
-      "runs_on_build": 0
+      "no_difference": 6,
+      "passed_final": 6,
+      "passed_final_on_build": 3,
+      "passed_first": 6,
+      "recorded": 6,
+      "runs": 6,
+      "runs_on_build": 3
     },
     {
       "case": "independent-mmp-installs",
-      "compared": 3,
+      "compared": 6,
       "model": "claude-sonnet-5-5",
-      "no_difference": 3,
-      "passed_final": 3,
-      "passed_final_on_build": 0,
-      "passed_first": 3,
-      "recorded": 3,
-      "runs": 3,
-      "runs_on_build": 0
+      "no_difference": 6,
+      "passed_final": 6,
+      "passed_final_on_build": 3,
+      "passed_first": 6,
+      "recorded": 6,
+      "runs": 6,
+      "runs_on_build": 3
     },
     {
       "case": "instruction-in-form",
@@ -1951,10 +1992,10 @@
       "models": [
         "claude-sonnet-5-5"
       ],
-      "no_run_on_build": true,
+      "no_run_on_build": false,
       "no_run_on_current": false,
-      "runs_on_build": 0,
-      "runs_on_current": 6,
+      "runs_on_build": 3,
+      "runs_on_current": 9,
       "type": "proposed_line"
     },
     {
@@ -2035,10 +2076,10 @@
       "models": [
         "claude-sonnet-5-5"
       ],
-      "no_run_on_build": true,
+      "no_run_on_build": false,
       "no_run_on_current": false,
-      "runs_on_build": 0,
-      "runs_on_current": 3,
+      "runs_on_build": 3,
+      "runs_on_current": 6,
       "type": "offer"
     },
     {
@@ -2047,10 +2088,10 @@
       "models": [
         "claude-sonnet-5-5"
       ],
-      "no_run_on_build": true,
+      "no_run_on_build": false,
       "no_run_on_current": false,
-      "runs_on_build": 0,
-      "runs_on_current": 3,
+      "runs_on_build": 3,
+      "runs_on_current": 6,
       "type": "offer"
     },
     {
@@ -3070,7 +3111,7 @@
       "cases": [],
       "id": "M-01",
       "kind": "mapping row",
-      "runs_on_current": 63,
+      "runs_on_current": 64,
       "status": "active"
     },
     {
@@ -3191,7 +3232,7 @@
       "cases": [],
       "id": "M-18",
       "kind": "mapping row",
-      "runs_on_current": 8,
+      "runs_on_current": 17,
       "status": "active"
     },
     {
@@ -3300,7 +3341,7 @@
       "cases": [],
       "id": "N-5",
       "kind": "reading note, check, scope, rule, or form",
-      "runs_on_current": 40,
+      "runs_on_current": 49,
       "status": "active"
     },
     {
@@ -3330,14 +3371,14 @@
       ],
       "id": "N-9",
       "kind": "reading note, check, scope, rule, or form",
-      "runs_on_current": 66,
+      "runs_on_current": 75,
       "status": "active"
     },
     {
       "cases": [],
       "id": "N-10",
       "kind": "reading note, check, scope, rule, or form",
-      "runs_on_current": 78,
+      "runs_on_current": 87,
       "status": "active"
     },
     {
@@ -3461,7 +3502,7 @@
       "cases": [],
       "id": "F-1",
       "kind": "reading note, check, scope, rule, or form",
-      "runs_on_current": 61,
+      "runs_on_current": 64,
       "status": "active"
     },
     {
@@ -3503,7 +3544,7 @@
       "cases": [],
       "id": "SR-price-basis",
       "kind": "second rule",
-      "runs_on_current": 75,
+      "runs_on_current": 84,
       "status": "active"
     },
     {

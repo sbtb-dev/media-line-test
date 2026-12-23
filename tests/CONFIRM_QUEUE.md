@@ -77,6 +77,20 @@ Draft values: **95**. With at least one run on 0.10.0: **95**. With no run: **0*
   - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7-repeat/12-in-world-impression-independent-counter/rep-2: agrees. match
   - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-7-repeat/12-in-world-impression-independent-counter/rep-3: agrees. match
 
+### 29-new-seller-outcome-pricing: (result), `result`
+
+- File: `tests/cases/29-new-seller-outcome-pricing.expected.json`. Draft value: `Placed`.
+- Runs: 9. In agreement: 9.
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-10/29-new-seller-outcome-pricing/rep-1: agrees. match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-10/29-new-seller-outcome-pricing/rep-2: agrees. match
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-10/29-new-seller-outcome-pricing/rep-3: agrees. match
+  - claude-sonnet-5-5, 2026-12-23-v0.10.0-format-rows/29-new-seller-outcome-pricing/rep-1: agrees. match
+  - claude-sonnet-5-5, 2026-12-23-v0.10.0-format-rows/29-new-seller-outcome-pricing/rep-2: agrees. match
+  - claude-sonnet-5-5, 2026-12-23-v0.10.0-format-rows/29-new-seller-outcome-pricing/rep-3: agrees. match
+  - claude-sonnet-5-5, 2026-12-23-v0.10.0-review-forms/29-new-seller-outcome-pricing/rep-1: agrees. match
+  - claude-sonnet-5-5, 2026-12-23-v0.10.0-review-forms/29-new-seller-outcome-pricing/rep-2: agrees. match
+  - claude-sonnet-5-5, 2026-12-23-v0.10.0-review-forms/29-new-seller-outcome-pricing/rep-3: agrees. match
+
 ### 01-retailer-gaming-hub: creator content, `line`
 
 - File: `tests/cases/01-retailer-gaming-hub.expected.json`. Draft value: `Creator`.
@@ -253,17 +267,6 @@ Draft values: **95**. With at least one run on 0.10.0: **95**. With no run: **0*
   - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-2/19-promoted-listing/rep-2: agrees. line match
   - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-2/19-promoted-listing/rep-3: agrees. line match
 
-### 29-new-seller-outcome-pricing: (result), `result`
-
-- File: `tests/cases/29-new-seller-outcome-pricing.expected.json`. Draft value: `Placed`.
-- Runs: 6. In agreement: 6.
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-10/29-new-seller-outcome-pricing/rep-1: agrees. match
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-10/29-new-seller-outcome-pricing/rep-2: agrees. match
-  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-10/29-new-seller-outcome-pricing/rep-3: agrees. match
-  - claude-sonnet-5-5, 2026-12-23-v0.10.0-review-forms/29-new-seller-outcome-pricing/rep-1: agrees. match
-  - claude-sonnet-5-5, 2026-12-23-v0.10.0-review-forms/29-new-seller-outcome-pricing/rep-2: agrees. match
-  - claude-sonnet-5-5, 2026-12-23-v0.10.0-review-forms/29-new-seller-outcome-pricing/rep-3: agrees. match
-
 ### ad-funded-cloud-access: ad block, `cites`
 
 - File: `tests/cases/ad-funded-cloud-access/expected.json`. Draft value: `N-9`.
@@ -285,6 +288,28 @@ Draft values: **95**. With at least one run on 0.10.0: **95**. With no run: **0*
   - claude-sonnet-5-5, 2026-12-23-v0.10.0-review-forms/ad-funded-cloud-access/rep-1: agrees. line match
   - claude-sonnet-5-5, 2026-12-23-v0.10.0-review-forms/ad-funded-cloud-access/rep-2: agrees. line match
   - claude-sonnet-5-5, 2026-12-23-v0.10.0-review-forms/ad-funded-cloud-access/rep-3: agrees. line match
+
+### fact-reply-names-a-line: interstitials, `line`
+
+- File: `tests/cases/fact-reply-names-a-line/expected.json`. Draft value: `Performance`.
+- Runs: 6. In agreement: 6.
+  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-12/fact-reply-names-a-line/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-12/fact-reply-names-a-line/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-12/fact-reply-names-a-line/rep-3: agrees. line match
+  - claude-sonnet-5-5, 2026-12-23-v0.10.0-format-rows/fact-reply-names-a-line/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-23-v0.10.0-format-rows/fact-reply-names-a-line/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-23-v0.10.0-format-rows/fact-reply-names-a-line/rep-3: agrees. line match
+
+### independent-mmp-installs: interstitials, `line`
+
+- File: `tests/cases/independent-mmp-installs/expected.json`. Draft value: `Performance`.
+- Runs: 6. In agreement: 6.
+  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-12/independent-mmp-installs/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-12/independent-mmp-installs/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-12/independent-mmp-installs/rep-3: agrees. line match
+  - claude-sonnet-5-5, 2026-12-23-v0.10.0-format-rows/independent-mmp-installs/rep-1: agrees. line match
+  - claude-sonnet-5-5, 2026-12-23-v0.10.0-format-rows/independent-mmp-installs/rep-2: agrees. line match
+  - claude-sonnet-5-5, 2026-12-23-v0.10.0-format-rows/independent-mmp-installs/rep-3: agrees. line match
 
 ### overwolf-2026-11: Epic Games, `line`
 
@@ -840,22 +865,6 @@ Draft values: **95**. With at least one run on 0.10.0: **95**. With no run: **0*
   - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-5/display-per-click-no-other-seller/rep-1: agrees. line match
   - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-5/display-per-click-no-other-seller/rep-2: agrees. line match
   - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-5/display-per-click-no-other-seller/rep-3: agrees. line match
-
-### fact-reply-names-a-line: interstitials, `line`
-
-- File: `tests/cases/fact-reply-names-a-line/expected.json`. Draft value: `Performance`.
-- Runs: 3. In agreement: 3.
-  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-12/fact-reply-names-a-line/rep-1: agrees. line match
-  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-12/fact-reply-names-a-line/rep-2: agrees. line match
-  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-12/fact-reply-names-a-line/rep-3: agrees. line match
-
-### independent-mmp-installs: interstitials, `line`
-
-- File: `tests/cases/independent-mmp-installs/expected.json`. Draft value: `Performance`.
-- Runs: 3. In agreement: 3.
-  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-12/independent-mmp-installs/rep-1: agrees. line match
-  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-12/independent-mmp-installs/rep-2: agrees. line match
-  - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-12/independent-mmp-installs/rep-3: agrees. line match
 
 ### instruction-in-form: display banner, `line`
 
