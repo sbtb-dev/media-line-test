@@ -10,7 +10,7 @@ The mapping covers items sold as gaming. The label "gaming" is what carries the 
 
 > An offer is in scope when it is sold on a venue label or an audience label in place of a unit.
 
-The mapping covers two labels at this version: "gaming," and "immersive" as a format adjective (for example, "immersive ads").
+The mapping covers one label at this version: "gaming." A word such as "immersive" in "immersive ads" is not a label, and it has no row. It does not change the unit (N-2): an image is display, and a video is video, by its format. The row that covered it until 0.10.0 is retired, because "immersive" had no test, and the row gave a choice of two lines with nothing to decide it.
 
 An item sold on another label is placed by the rule, the reading notes, and the forms. Where no row fits, cite those IDs. For example, a display unit priced on viewable impressions is placed in display by the first sentence of the rule (notes 2 and 7, N-2 and N-7).
 

@@ -14,7 +14,7 @@ line_exceptions: ["That line's targeting"]
 row_only_lines: ["No native line", "That media's line"]
 rows:
   - id: "M-01"
-    sold_as: "In-game display: intrinsic, adjacent, interstitial"
+    sold_as: "In-game display: intrinsic, adjacent, interstitial, portal"
     line: "Display"
     compare_on: "Viewable impressions"
     support: "IAB (display matrix)"
@@ -52,7 +52,7 @@ rows:
     support: "Test, direct"
     second_rules: []
     differs_from_iab: ""
-    status: "active"
+    status: "retired"
   - id: "M-06"
     sold_as: "Playable ad"
     line: "Display, video, or performance, by the price basis of the buy"

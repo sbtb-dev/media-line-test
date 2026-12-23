@@ -197,8 +197,14 @@ def validate(check, data, version):
     for missing in sorted(from_data - (in_rule | in_sr | in_form)):
         problems.append("ID %s is in the data file but not in the source text" % missing)
     # Every ID that any file cites must exist and must not be retired.
+    generated = re.compile(re.escape(BEGIN) + r".*?" + re.escape(END), re.S)
     for rel in ID_SCAN_FILES:
-        for token in sorted(set(ID_TOKEN.findall(read(rel)))):
+        text = read(rel)
+        if rel == "mapping/MAPPING.md":
+            # The table is written again from the data file in step 2, and checked there.
+            # The old table can hold a row that the data file has just retired.
+            text = generated.sub("", text)
+        for token in sorted(set(ID_TOKEN.findall(text))):
             if token not in active:
                 problems.append("%s cites %s, which %s" % (
                     rel, token, "is retired" if token in retired else "does not exist"))

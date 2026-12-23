@@ -944,7 +944,7 @@
       "units_agree": 5
     }
   ],
-  "build": "fb327412a22d74e3398c29d6c3a9ea98e96bf428f66f3f0cb62699972856c2e7",
+  "build": "0e1e08846079b9337e3a5163a4668a0d8a0ccafd830cab36a605b80b4e347fbd",
   "by_model": [
     {
       "case": "01-retailer-gaming-hub",
@@ -2665,9 +2665,9 @@
     {
       "case": "03-immersive-ad-formats",
       "confirmed": 0,
-      "draft": 2,
+      "draft": 3,
       "file": "tests/cases/03-immersive-ad-formats.expected.json",
-      "values": 2
+      "values": 3
     },
     {
       "case": "04-branded-world",
@@ -3001,8 +3001,8 @@
   ],
   "expected_totals": {
     "confirmed": 0,
-    "draft": 94,
-    "values": 94
+    "draft": 95,
+    "values": 95
   },
   "ids": [
     {
@@ -3038,7 +3038,7 @@
       "id": "M-05",
       "kind": "mapping row",
       "runs_on_current": 3,
-      "status": "active"
+      "status": "retired"
     },
     {
       "cases": [],

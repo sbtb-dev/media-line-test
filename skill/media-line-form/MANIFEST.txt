@@ -4,7 +4,7 @@ Version: 0.1.0
 SHA-256 of each file:
 01a11beb460d10738620fe5dc7ccb90d40537519c888e729542047b0817880d7  SKILL.md
 e9dd8507f4bf0c6f42458e41aea833ad0bd3f6127272335eee9bf4d58541ed67  VERSION
-b4eefa17ba232fb123c7f91fd8faf04204a6e11bcee7f8d2c2f27ad3eeb1ee38  data/units.yaml
+4bcf186a84eec338e6925e371a855091f34672f85dc265ebd14685b949260917  data/units.yaml
 5d9db8f09a9b03302e9a44d9c3c5760261e9f534e30fab4afa13099b6fd67364  references/GLOSSARY.md
 81ddd08e1f0cf642ccf9eb3467fc157c5b0636bef5fa366503fe5d52ef1dc7d9  references/INPUT_FORM.md
 ec19e6d0631c6d3969d790946b83114ac4e30f09a8dd8b47038b4a4250fbb1d9  references/INSTRUCTIONS.md
@@ -12,4 +12,4 @@ b0e3ab8aa7d9d6551c9d6b838fbfcd2099fdb960cf463c7fd7352ed15cb6c94b  references/UNI
 7af034df0fbb0a393ce2a88652848ae3e093a9a83759019c460bea21ccc9637a  scripts/check_draft.py
 1513c6e6f40b24096d146e829d5c37eacca2c5c974ff91401c5868e8e8d6a850  scripts/check_form.py
 
-SHA-256 of the sorted list of file hashes (one hash per line): 97561a868b06ae534a85b38cf1bc8f3b99b4f212897d0ad8a154b1e987851522
+SHA-256 of the sorted list of file hashes (one hash per line): cdd7d1e3c7baf4f4bf51c9bd312f9e717d5749ab798e9ee15e5de76bef0204b6

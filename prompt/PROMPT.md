@@ -228,7 +228,7 @@ The mapping covers items sold as gaming. The label "gaming" is what carries the 
 
 > An offer is in scope when it is sold on a venue label or an audience label in place of a unit.
 
-The mapping covers two labels at this version: "gaming," and "immersive" as a format adjective (for example, "immersive ads").
+The mapping covers one label at this version: "gaming." A word such as "immersive" in "immersive ads" is not a label, and it has no row. It does not change the unit (N-2): an image is display, and a video is video, by its format. The row that covered it until 0.10.0 is retired, because "immersive" had no test, and the row gave a choice of two lines with nothing to decide it.
 
 An item sold on another label is placed by the rule, the reading notes, and the forms. Where no row fits, cite those IDs. For example, a display unit priced on viewable impressions is placed in display by the first sentence of the rule (notes 2 and 7, N-2 and N-7).
 
@@ -318,11 +318,10 @@ Read the notes on scope, support labels, and second rules first.
 
 | ID | Sold as gaming | Line | Compare on | Support |
 |---|---|---|---|---|
-| M-01 | In-game display: intrinsic, adjacent, interstitial | Display | Viewable impressions | IAB (display matrix) |
+| M-01 | In-game display: intrinsic, adjacent, interstitial, portal | Display | Viewable impressions | IAB (display matrix) |
 | M-02 | Overlays and app inventory | Display | Viewable impressions | Test, direct |
 | M-03 | In-game video, rewarded video, in-stream | Video | Completed views | IAB (video matrix) |
 | M-04 | In-game audio | Audio | Completed listens | IAB (audio matrix) |
-| M-05 | Platform formats sold as "immersive" (image, video, portal units) | Display or video | The matching line's unit | Test, direct |
 | M-06 | Playable ad | Display, video, or performance, by the price basis of the buy | The matching line's unit | Test, after a second rule. Differs: IAB lists playables under Custom. |
 | M-07 | Creator package: mentions or integrations the creator performs | Creator | The creator line's units: a fixed price for each post or video, or a view | Test, after a second rule |
 | M-08 | Automated overlay in a live stream | Display | Viewable impressions | Test, after a second rule |
@@ -396,10 +395,10 @@ If the form names no format, the format of a unit is the format of the mapping r
 
 | ID | Format | Mapping rows | Other words for it |
 |---|---|---|---|
-| U-01 | Display | M-01, M-02, M-05, M-08, M-11 | display, image |
-| U-02 | Video | M-03, M-05, M-11 | video, rewarded video |
+| U-01 | Display | M-01, M-02, M-08, M-11 | display, image |
+| U-02 | Video | M-03, M-11 | video, rewarded video |
 | U-03 | Audio | M-04 | audio |
-| U-04 | Portal unit | M-05 | portal |
+| U-04 | Portal unit | M-01 | portal |
 | U-05 | Playable | M-06 | playable, playable ad |
 | U-06 | Creator work | M-07 | creator, creator mention, creator mentions, creator content |
 | U-07 | Paid social | M-12 | social, social posts |

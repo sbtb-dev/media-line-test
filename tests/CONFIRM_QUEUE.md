@@ -8,7 +8,7 @@ This worksheet is for the owner. It lists each draft expected value, and what ea
 
 **What it does not show.** A run that agrees with a draft value does not show that the value is right. A model's answer is not a record. Only the owner sets `"status": "confirmed"`, by hand, in the `expected.json` file. This script never changes an `expected.json` file. See `CONTRIBUTING.md`.
 
-Draft values: **94**. With at least one run on 0.10.0: **94**. With no run: **0**.
+Draft values: **95**. With at least one run on 0.10.0: **95**. With no run: **0**.
 
 ## Values with runs
 
@@ -901,6 +901,14 @@ Draft values: **94**. With at least one run on 0.10.0: **94**. With no run: **0*
   - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-13/trophy-2026-12/rep-1: agrees. line match
   - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-13/trophy-2026-12/rep-2: agrees. line match
   - claude-sonnet-5-5, 2026-12-18-v0.10.0-rehearsal-13/trophy-2026-12/rep-3: agrees. line match
+
+### 03-immersive-ad-formats: a portal unit, `line`
+
+- File: `tests/cases/03-immersive-ad-formats.expected.json`. Draft value: `Display`.
+- Runs: 3. In agreement: 0.
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-2/03-immersive-ad-formats/rep-1: DIFFERS. line MISMATCH (answer: unplaced)
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-2/03-immersive-ad-formats/rep-2: DIFFERS. line MISMATCH (answer: unplaced)
+  - claude-sonnet-5-5, 2026-12-17-v0.10.0-rehearsal-2/03-immersive-ad-formats/rep-3: DIFFERS. line MISMATCH (answer: unplaced)
 
 ## Values with no run on 0.10.0
 

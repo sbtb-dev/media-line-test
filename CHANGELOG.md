@@ -28,6 +28,7 @@ This repository uses semantic versions.
 - **A price basis that is not the format's own.** The second rule SR-price-basis now applies to every unit, in five statements. Examples: a promoted listing priced per click is Search. A display banner priced per click goes to N-9.
 - **Six mapping rows name their price bases:** M-07, M-10, and M-12 to M-15. The owner chose them from general knowledge. A user can name another seller of the same format on the same price basis in the field `also_sold_by`. The answer then marks a judgment call.
 - **Sponsorship of a property** (M-09) is apart from an event made for the buyer (M-17).
+- **Row M-05 ("immersive" formats) is retired.** An image is Display and a video is Video, by the format. A portal unit is Display (M-01). Before, the row gave "Display or video" with nothing to decide it.
 - **A payer or a status "not stated"** does not put a unit under "not bought".
 - **The rule** (`line-test/RULE.md`) does not change in meaning. It says "buying route" for the deal term, because "route" now names only a currency or a record.
 
@@ -319,6 +320,18 @@ Reason: the gap above. The owner accepted the change on 2026-12-18.
 - **Checked against all 74 units with `money` or `not stated`.** One changed: unit 1 of `ad-funded-cloud-access` is `money`, because its form states a price basis. No expected value changes: `money` and `not stated` give the same result.
 - **The manifest hash of both skills changes,** because both get `INPUT_FORM.md`.
 - **The owner accepted the four general rules, the nine choices about units, and the seven choices about hosts and counters** in `tests/FORM_REVIEW.md`. One form changed with them: the verifier of case 22 is "The party that proposes the line", because its text says "We compare completion". Before, it was `not stated`. Its result stays F-3, because the brand and the reward both change (R-1). The earlier runs of case 22 are on the earlier form.
+
+**Row M-05 is retired**
+
+Reason: the owner found a wrong result in the review of case 03 (the stopping rule permits a change). M-05 placed "platform formats sold as immersive (image, video, portal units)" in "Display or video". "Immersive" had no test, nothing limited the row to those three formats, and no test chose between the two lines. For an image and a video, the format already decides (N-2). For a portal, nothing decided, so the portal unit of case 03 was unplaced in all runs. M-05 was the one row that gave a choice of lines with no test: M-06 and M-19 name the price basis, and M-11 names the format.
+
+- **`data/mapping.yaml`:** M-05 is `retired`. Its ID is never used again. M-01 now reads "In-game display: intrinsic, adjacent, interstitial, portal". This agrees with the swap test, which names the portal (U-04) as a standard creative.
+- **`data/units.yaml`:** U-04 maps to M-01. U-01 and U-02 no longer name M-05.
+- **`mapping/README.md`, section 1:** the mapping covers one label, "gaming". "Immersive" is a word that does not change the unit.
+- **Case 03:** unit 3 (the portal) has the draft value Display. The draft table cites M-01 and M-03.
+- **The build** no longer reads the old generated table in `mapping/MAPPING.md` when it checks the cited IDs, because step 2 writes the table again from the data file and checks it. Before, a row could not be retired: the old table still named it.
+- **An answer of an earlier build that cites M-05 fails the check of this build.**
+- **The manifest hash of both skills changes.**
 
 ## 0.9.1 — 2026-12-13
 

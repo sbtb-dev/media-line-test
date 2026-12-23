@@ -17,12 +17,12 @@ others:
   - id: "U-01"
     title: "Display"
     status: "active"
-    mapping_rows: ["M-01", "M-02", "M-05", "M-08", "M-11"]
+    mapping_rows: ["M-01", "M-02", "M-08", "M-11"]
     aliases: ["display", "image"]
   - id: "U-02"
     title: "Video"
     status: "active"
-    mapping_rows: ["M-03", "M-05", "M-11"]
+    mapping_rows: ["M-03", "M-11"]
     aliases: ["video", "rewarded video"]
   - id: "U-03"
     title: "Audio"
@@ -32,7 +32,7 @@ others:
   - id: "U-04"
     title: "Portal unit"
     status: "active"
-    mapping_rows: ["M-05"]
+    mapping_rows: ["M-01"]
     aliases: ["portal"]
   - id: "U-05"
     title: "Playable"

@@ -10,10 +10,10 @@ If the form names no format, the format of a unit is the format of the mapping r
 
 | ID | Format | Mapping rows | Other words for it |
 |---|---|---|---|
-| U-01 | Display | M-01, M-02, M-05, M-08, M-11 | display, image |
-| U-02 | Video | M-03, M-05, M-11 | video, rewarded video |
+| U-01 | Display | M-01, M-02, M-08, M-11 | display, image |
+| U-02 | Video | M-03, M-11 | video, rewarded video |
 | U-03 | Audio | M-04 | audio |
-| U-04 | Portal unit | M-05 | portal |
+| U-04 | Portal unit | M-01 | portal |
 | U-05 | Playable | M-06 | playable, playable ad |
 | U-06 | Creator work | M-07 | creator, creator mention, creator mentions, creator content |
 | U-07 | Paid social | M-12 | social, social posts |

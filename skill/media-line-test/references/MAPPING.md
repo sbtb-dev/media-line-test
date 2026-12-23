@@ -7,11 +7,10 @@ Read the notes on scope, support labels, and second rules first.
 
 | ID | Sold as gaming | Line | Compare on | Support |
 |---|---|---|---|---|
-| M-01 | In-game display: intrinsic, adjacent, interstitial | Display | Viewable impressions | IAB (display matrix) |
+| M-01 | In-game display: intrinsic, adjacent, interstitial, portal | Display | Viewable impressions | IAB (display matrix) |
 | M-02 | Overlays and app inventory | Display | Viewable impressions | Test, direct |
 | M-03 | In-game video, rewarded video, in-stream | Video | Completed views | IAB (video matrix) |
 | M-04 | In-game audio | Audio | Completed listens | IAB (audio matrix) |
-| M-05 | Platform formats sold as "immersive" (image, video, portal units) | Display or video | The matching line's unit | Test, direct |
 | M-06 | Playable ad | Display, video, or performance, by the price basis of the buy | The matching line's unit | Test, after a second rule. Differs: IAB lists playables under Custom. |
 | M-07 | Creator package: mentions or integrations the creator performs | Creator | The creator line's units: a fixed price for each post or video, or a view | Test, after a second rule |
 | M-08 | Automated overlay in a live stream | Display | Viewable impressions | Test, after a second rule |
