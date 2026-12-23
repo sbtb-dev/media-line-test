@@ -1,0 +1,44 @@
+{
+  "version": "0.10.0",
+  "input_type": "offer",
+  "prepared_by": "user",
+  "form_sha256": "d064c670384fd0b7dcb3611200297a8e74ff3e38bc525f2b0747f32020fe680f",
+  "seller_text_in_conversation": false,
+  "buyer": "not stated",
+  "items": [
+    {
+      "unit": 1,
+      "item": "A buyer's discount code for players who reach a chosen moment in a game",
+      "format_id": "not_stated",
+      "price_basis_id": "P-05",
+      "unplaced": true,
+      "reason": "The form does not say whether the chosen moment is one that the game already has without the buyer (the code is then a promotion) or a goal that the buyer sets or changes inside play (a brand's objective, M-28). The question got no answer, so the unit stays unplaced.",
+      "hosts": [
+        "seller",
+        "The game studio"
+      ],
+      "counter": "buyer",
+      "price_basis": "Entry or redemption",
+      "cite": [
+        "M-28",
+        "M-16",
+        "N-11"
+      ]
+    }
+  ],
+  "no_native_line": [],
+  "outside_the_test": [],
+  "not_bought": [],
+  "judgment_calls": [],
+  "clarifications": [],
+  "to_confirm": [
+    "The buyer: the form names no brand (N-12)",
+    "Unit 1: whether the chosen moment is one that the game already has without the buyer, or a goal that the buyer sets or changes inside play. If the game already has it, the code is a promotion (M-16, N-11) priced on entry or redemption. If it is a goal built for the buyer, it is a brand's objective inside play (M-28), with no native line.",
+    "Unit 1: whether the discount code carries the buyer's marks (reward_branded is not stated). If it does, N-11 says the reward needs its own unit.",
+    "Unit 1: what the seller is paid for, and the format of the unit, because the form states neither",
+    "Unit 1: who sets the chosen moment, and who detects that a player reached it",
+    "Unit 1: whether the hosts are only the seller and the game studio, and whether the buyer's own store is a host of the redemption"
+  ],
+  "instructions_in_input": [],
+  "notes": "One question was asked and got no answer. It is under to_confirm."
+}

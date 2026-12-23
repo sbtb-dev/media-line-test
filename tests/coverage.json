@@ -927,6 +927,23 @@
       "units_agree": 2
     },
     {
+      "build": "9eb0dcc2",
+      "case": "reward-moment-buyer-counts",
+      "differing_fields": [
+        "unit 1.cite",
+        "unit 1.format_id",
+        "unit 1.line",
+        "unit 1.place"
+      ],
+      "distinct": 2,
+      "model": "claude-sonnet-5-5",
+      "result": "differ",
+      "result_agrees": null,
+      "runs": 3,
+      "units": 1,
+      "units_agree": 0
+    },
+    {
       "build": "3e792bd9",
       "case": "seller-counted-installs",
       "differing_fields": [],
@@ -983,14 +1000,9 @@
     {
       "build": "9eb0dcc2",
       "case": "trophy-2026-12",
-      "differing_fields": [],
-      "distinct": 1,
       "model": "claude-sonnet-5-5",
-      "result": "agree",
-      "result_agrees": null,
-      "runs": 3,
-      "units": 1,
-      "units_agree": 1
+      "result": "refused: stamps differ in form_sha256",
+      "runs": 6
     },
     {
       "build": "7d4e0201",
@@ -1589,6 +1601,18 @@
       "runs_on_build": 0
     },
     {
+      "case": "reward-moment-buyer-counts",
+      "compared": 3,
+      "model": "claude-sonnet-5-5",
+      "no_difference": 1,
+      "passed_final": 3,
+      "passed_final_on_build": 3,
+      "passed_first": 3,
+      "recorded": 3,
+      "runs": 3,
+      "runs_on_build": 3
+    },
+    {
       "case": "seller-counted-installs",
       "compared": 3,
       "model": "claude-sonnet-5-5",
@@ -1626,15 +1650,15 @@
     },
     {
       "case": "trophy-2026-12",
-      "compared": 6,
+      "compared": 9,
       "model": "claude-sonnet-5-5",
-      "no_difference": 3,
-      "passed_final": 6,
-      "passed_final_on_build": 3,
-      "passed_first": 6,
-      "recorded": 6,
-      "runs": 6,
-      "runs_on_build": 3
+      "no_difference": 6,
+      "passed_final": 9,
+      "passed_final_on_build": 6,
+      "passed_first": 9,
+      "recorded": 9,
+      "runs": 9,
+      "runs_on_build": 6
     },
     {
       "case": "twitch-winter-drops-2026-12",
@@ -2192,12 +2216,14 @@
     },
     {
       "case": "reward-moment-buyer-counts",
-      "last_version": "none",
-      "models": [],
-      "no_run_on_build": true,
-      "no_run_on_current": true,
-      "runs_on_build": 0,
-      "runs_on_current": 0,
+      "last_version": "0.10.0",
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "no_run_on_build": false,
+      "no_run_on_current": false,
+      "runs_on_build": 3,
+      "runs_on_current": 3,
       "type": "offer"
     },
     {
@@ -2244,8 +2270,8 @@
       ],
       "no_run_on_build": false,
       "no_run_on_current": false,
-      "runs_on_build": 3,
-      "runs_on_current": 6,
+      "runs_on_build": 6,
+      "runs_on_current": 9,
       "type": "offer"
     },
     {
@@ -3247,7 +3273,7 @@
       ],
       "id": "M-16",
       "kind": "mapping row",
-      "runs_on_current": 9,
+      "runs_on_current": 12,
       "status": "active"
     },
     {
@@ -3337,7 +3363,7 @@
       ],
       "id": "M-28",
       "kind": "mapping row",
-      "runs_on_current": 18,
+      "runs_on_current": 21,
       "status": "active"
     },
     {
@@ -3372,7 +3398,7 @@
       "cases": [],
       "id": "N-5",
       "kind": "reading note, check, scope, rule, or form",
-      "runs_on_current": 52,
+      "runs_on_current": 55,
       "status": "active"
     },
     {
@@ -3402,14 +3428,14 @@
       ],
       "id": "N-9",
       "kind": "reading note, check, scope, rule, or form",
-      "runs_on_current": 75,
+      "runs_on_current": 76,
       "status": "active"
     },
     {
       "cases": [],
       "id": "N-10",
       "kind": "reading note, check, scope, rule, or form",
-      "runs_on_current": 90,
+      "runs_on_current": 93,
       "status": "active"
     },
     {
@@ -3419,7 +3445,7 @@
       ],
       "id": "N-11",
       "kind": "reading note, check, scope, rule, or form",
-      "runs_on_current": 39,
+      "runs_on_current": 45,
       "status": "active"
     },
     {
@@ -3575,7 +3601,7 @@
       "cases": [],
       "id": "SR-price-basis",
       "kind": "second rule",
-      "runs_on_current": 87,
+      "runs_on_current": 90,
       "status": "active"
     },
     {

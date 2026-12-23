@@ -1,0 +1,39 @@
+{
+  "key": "4c9af06685232c4e63ee8bd743f35ac4c79c8a08515a3fe9427ee33e33783e63",
+  "key_fields": {
+    "manifest_hash": "9eb0dcc232c5e8e58da6a968ea48a2b6b942de2e83be5ebfce8547a2d33fc0f4",
+    "protocol_hash": "c3e432ddca16896bae72a1935b990cc253d21d86188f190969d18ec8618f25fc",
+    "messages_hash": "823259277b373d3e2f651896064df541c4a1d19aa877d315ced9751dab060c81",
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "sampling": {},
+    "case": "reward-moment-buyer-counts",
+    "form_sha256": "d064c670384fd0b7dcb3611200297a8e74ff3e38bc525f2b0747f32020fe680f",
+    "reply_sha256": null,
+    "repetition": 1
+  },
+  "case": "reward-moment-buyer-counts",
+  "type": "offer",
+  "repetition": 1,
+  "attempt": 1,
+  "turns": 1,
+  "first_pass": true,
+  "final_pass": true,
+  "failure": null,
+  "status": "complete",
+  "questions": 0,
+  "compare": {
+    "answer": "answer.json",
+    "differences": 0,
+    "lines": [
+      "discount code on a moment found: Discount code for players who reach a chosen momen; line match; cites present"
+    ]
+  },
+  "tokens": {
+    "input": 390,
+    "output": 2782,
+    "cache_read": 39436,
+    "cache_write": 0
+  },
+  "attempts_of_calls": 1
+}
